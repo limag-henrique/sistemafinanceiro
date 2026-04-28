@@ -1,6 +1,6 @@
 ### Levantamento de Requisitos e Modelagem (E5)
 
-Este documento detalha as histórias de usuário e a modelagem inicial para os módulos de **Fluxo de Caixa** e **Cofrinho (Metas Financeiras)**, sob responsabilidade da integrante Luiza [5, 6].
+Este documento detalha as histórias de usuário e a modelagem inicial para os módulos de **Fluxo de Caixa** e **Cofrinho (Metas Financeiras)**.
 
 #### User Stories (Requisitos Funcionais)
 
