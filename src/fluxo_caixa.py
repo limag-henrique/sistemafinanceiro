@@ -1,13 +1,13 @@
 from datetime import datetime
 
 class Transacao:
-    """Classe base que utiliza Encapsulamento para proteger os dados."""
+    """Classe base (Abstração) para movimentações financeiras."""
     def __init__(self, valor: float, descricao: str, data: str = None):
-        # Programação Defensiva: Validação de valor positivo (E9) [1, 4]
+        # Programação Defensiva: Validação de campos (E9)
         if valor <= 0:
-            raise ValueError("O valor deve ser maior que zero.")
+            raise ValueError("O valor deve ser estritamente positivo.")
         
-        self._valor = valor
+        self._valor = valor  # Encapsulamento: Atributo protegido
         self._descricao = descricao
         self._data = data if data else datetime.now().strftime("%d/%m/%Y")
 
@@ -16,7 +16,7 @@ class Transacao:
         return self._valor
 
     def to_dict(self):
-        """Prepara os dados para persistência em JSON [1]."""
+        """Serialização para persistência em JSON (E7)."""
         return {
             "valor": self._valor,
             "descricao": self._descricao,
@@ -24,45 +24,45 @@ class Transacao:
         }
 
 class Receita(Transacao):
-    """Herança: Especialização para ganhos [5]."""
+    """Subclasse para ganhos (Herança)."""
     def __init__(self, valor, descricao, data=None, fixa=True):
         super().__init__(valor, descricao, data)
         self._fixa = fixa
 
     def to_dict(self):
-        d = super().to_dict()
-        d["tipo"] = "Receita"
-        d["fixa"] = self._fixa
-        return d
+        dados = super().to_dict()
+        dados["tipo"] = "Receita"
+        dados["fixa"] = self._fixa
+        return dados
 
 class Despesa(Transacao):
-    """Herança: Especialização para gastos com categorias [1]."""
+    """Subclasse para gastos categorizados."""
     def __init__(self, valor, descricao, categoria, data=None):
         super().__init__(valor, descricao, data)
         self._categoria = categoria
 
     def to_dict(self):
-        d = super().to_dict()
-        d["tipo"] = "Despesa"
-        d["categoria"] = self._categoria
-        return d
+        dados = super().to_dict()
+        dados["tipo"] = "Despesa"
+        dados["categoria"] = self._categoria
+        return dados
 
 class GerenciadorFinanceiro:
     def __init__(self):
-        self.historico = []
+        self._transacoes = []
 
     def adicionar(self, t: Transacao):
-        self.historico.append(t)
+        self._transacoes.append(t)
 
     def calcular_balanco_mensal(self):
-        """Lógica: Somatório de receitas - despesas [1]."""
-        receitas = sum(t.valor for t in self.historico if isinstance(t, Receita))
-        despesas = sum(t.valor for t in self.historico if isinstance(t, Despesa))
-        return receitas - despesas
+        """Cálculo: Somatório de Receitas - Despesas (US03)."""
+        total_r = sum(t.valor for t in self._transacoes if isinstance(t, Receita))
+        total_d = sum(t.valor for t in self._transacoes if isinstance(t, Despesa))
+        return total_r - total_d
 
-    def saldo_disponivel_aporte(self, margem_reserva=0.2):
-        """Lógica: Saldo livre após reserva de 20% (Regra do grupo) [1]."""
+    def saldo_disponivel_aporte(self, reserva_percentual=0.2):
+        """Regra do grupo: Balanço mensal menos margem de segurança (20%)."""
         balanco = self.calcular_balanco_mensal()
         if balanco <= 0:
             return 0.0
-        return round(balanco * (1 - margem_reserva), 2)
+        return round(balanco * (1 - reserva_percentual), 2)
