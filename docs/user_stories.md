@@ -22,19 +22,34 @@ Este documento detalha as histórias de usuário e a modelagem inicial para os m
 | :--- | :--- |
 | **Responsabilidades** | **Colaborações** |
 | Armazenar valor, data e descrição. | Nenhuma. |
-| Fornecer interface comum para Receitas e Despesas. | |
+| Fornecer interface comum para Receitas e Despesas (Abstração). | |
+| Garantir que o valor seja estritamente positivo (Programação Defensiva). | |
 
 | **Classe: Receita (Herda de Transacao)** | |
 | :--- | :--- |
 | **Responsabilidades** | **Colaborações** |
-| Validar se o valor inserido é positivo. | GerenciadorFinanceiro. |
-| Diferenciar receitas fixas de variáveis. | |
+| Diferenciar receitas fixas de variáveis. | GerenciadorFinanceiro. |
+| Serializar dados para o histórico (JSON). | |
+
+| **Classe: Despesa (Herda de Transacao)** | |
+| :--- | :--- |
+| **Responsabilidades** | **Colaborações** |
+| Categorizar o gasto (ex: essencial, lazer, educação). | GerenciadorFinanceiro. |
+| Serializar dados para o histórico (JSON). | |
+
+| **Classe: GerenciadorFinanceiro** | |
+| :--- | :--- |
+| **Responsabilidades** | **Colaborações** |
+| Armazenar e gerenciar a lista de transações. | Receita, Despesa. |
+| Calcular o balanço mensal (Somatório Receitas - Despesas). | |
+| Calcular o saldo disponível para aportes (considerando reserva). | |
 
 | **Classe: MetaFinanceira** | |
 | :--- | :--- |
 | **Responsabilidades** | **Colaborações** |
-| Armazenar valor alvo, prazo e montante atual. | API_Taxas (Selic/CDI). |
+| Armazenar valor alvo, prazo e montante acumulado. | API_Taxas (Módulo da Yasmin). |
 | Calcular o aporte mensal necessário usando juros compostos. | |
+| Implementar fallback de taxa caso a integração falhe. | |
 
 ---
 
