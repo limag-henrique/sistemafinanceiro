@@ -1,27 +1,55 @@
-# Interface pra estratégias de investimento (Markowitz, etc).
-# Cada estratégia recebe ativos + capital e diz como alocar.
-
 from abc import ABC, abstractmethod
 from src.contratos.ativo import Ativo
 
+
 class EstrategiaInvestimento(ABC):
-    """Classe base pra qualquer estratégia de otimização de carteira."""
+    """Interface para estratégias de investimento.
+
+    Define como a estratégia deve recomendar a alocação de ativos
+    e calcular o risco/retorno da carteira.
+    """
 
     @abstractmethod
     def get_nome(self) -> str:
-        """Nome da estratégia, tipo 'Markowitz'."""
+        """Pega o nome da estratégia.
+
+        Returns:
+            str: O nome (ex: 'Markowitz').
+        """
 
     @abstractmethod
     def recomendar_alocacao(self, ativos: list[Ativo], capital: float) -> dict[str, float]:
-        """Dado uma lista de ativos e um capital, retorna como dividir o dinheiro.
-        Retorno é tipo {'PETR4.SA': 0.3, 'VALE3.SA': 0.7} (soma = 1.0)."""
+        """Calcula como dividir o dinheiro entre os ativos.
+
+        Args:
+            ativos (list[Ativo]): Os ativos disponíveis.
+            capital (float): Total de dinheiro pra investir.
+
+        Returns:
+            dict[str, float]: Quanto colocar em cada ativo (ex: {'PETR4.SA': 0.3}).
+                A soma de tudo deve dar 1.0.
+        """
 
     @abstractmethod
     def calcular_risco(self, ativos: list[Ativo], pesos: dict[str, float]) -> float:
-        """Calcula a volatilidade da carteira com os pesos dados.
-        Ex: 0.15 = 15% ao ano."""
+        """Calcula o risco (volatilidade) da carteira.
+
+        Args:
+            ativos (list[Ativo]): Os ativos da carteira.
+            pesos (dict[str, float]): O peso de cada ativo.
+
+        Returns:
+            float: Risco estimado ao ano (ex: 0.15 pra 15%).
+        """
 
     @abstractmethod
     def calcular_retorno_esperado(self, ativos: list[Ativo], pesos: dict[str, float]) -> float:
-        """Retorno esperado da carteira com os pesos dados.
-        Ex: 0.12 = 12% ao ano."""
+        """Calcula quanto a carteira deve render.
+
+        Args:
+            ativos (list[Ativo]): Os ativos da carteira.
+            pesos (dict[str, float]): O peso de cada ativo.
+
+        Returns:
+            float: Retorno esperado ao ano (ex: 0.12 pra 12%).
+        """

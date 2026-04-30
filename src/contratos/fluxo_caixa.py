@@ -1,16 +1,16 @@
-class Transacao:
-    def __init__(self, valor: float, descricao: str, data: str):
-        pass
+from abc import ABC, abstractmethod
 
-class Receita(Transacao):
-    def __init__(self, valor, descricao, data, fixa: bool):
-        pass
 
-class Despesa(Transacao):
-    def __init__(self, valor, descricao, data, categoria: str):
-        pass
+class IGerenciadorFinanceiro(ABC):
+    """Interface do gerenciador financeiro.
 
-class GerenciadorFinanceiro:
-    def calcular_balanco(self):
-        """Soma receitas e subtrai despesas"""
-        pass
+    Ele que junta as transações e calcula o fluxo de caixa.
+    """
+
+    @abstractmethod
+    def calcular_balanco(self) -> float:
+        """Calcula o saldo total (Receitas menos Despesas).
+
+        Returns:
+            float: O balanço final.
+        """

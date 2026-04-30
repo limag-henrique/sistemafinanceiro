@@ -1,48 +1,91 @@
-# Classe base (abstrata) pra representar qualquer ativo financeiro.
-# Ações, FIIs, renda fixa, etc. devem herdar dessa classe.
-
 from abc import ABC, abstractmethod
 
 
 class Ativo(ABC):
-    """Classe base pra ativos financeiros. Toda subclasse precisa
-    implementar os métodos abstratos abaixo."""
+    """Classe base para ativos financeiros.
+
+    Ações, FIIs, Renda Fixa, etc. devem implementar essa interface.
+    """
 
     @abstractmethod
     def get_ticker(self) -> str:
-        """Retorna o código do ativo, tipo 'PETR4.SA'."""
+        """Pega o código de negociação do ativo.
+
+        Returns:
+            str: O código (ex: 'PETR4.SA').
+        """
 
     @abstractmethod
     def get_nome(self) -> str:
-        """Retorna o nome do ativo, tipo 'Petrobras PN'."""
+        """Pega o nome do ativo.
+
+        Returns:
+            str: O nome completo (ex: 'Petrobras PN').
+        """
 
     @abstractmethod
     def get_tipo(self) -> str:
-        """Retorna o tipo: 'acao', 'fii' ou 'renda_fixa'."""
+        """Pega o tipo de ativo.
+
+        Returns:
+            str: O tipo ('acao', 'fii' ou 'renda_fixa').
+        """
 
     @abstractmethod
     def preco_atual(self) -> float:
-        """Busca e retorna o preço atual do ativo."""
+        """Busca a cotação atual do ativo.
+
+        Returns:
+            float: O preço mais recente.
+        """
 
     @abstractmethod
     def valor_mercado(self) -> float:
-        """Retorna preço * quantidade (valor total da posição)."""
+        """Calcula o valor total da posição na carteira.
+
+        Returns:
+            float: Preço multiplicado pela quantidade.
+        """
 
     @abstractmethod
     def retorno_estimado(self, dias: int) -> float:
-        """Projeção de retorno em percentual pra um período de N dias.
-        Ex: 0.05 significa 5%."""
+        """Estima o retorno para um certo período de dias.
+
+        Args:
+            dias (int): Quantidade de dias da projeção.
+
+        Returns:
+            float: Retorno em decimal (ex: 0.05 significa 5%).
+        """
 
     @abstractmethod
     def historico_precos(self, inicio: str, fim: str) -> list[dict]:
-        """Retorna histórico de preços entre duas datas (formato 'AAAA-MM-DD').
-        Cada item da lista é um dict com 'data' e 'fechamento'."""
+        """Pega o histórico de preços num intervalo de datas.
+
+        Args:
+            inicio (str): Data inicial ('AAAA-MM-DD').
+            fim (str): Data final ('AAAA-MM-DD').
+
+        Returns:
+            list[dict]: Lista com dicionários contendo 'data' e 'fechamento'.
+        """
 
     @abstractmethod
     def to_dict(self) -> dict:
-        """Converte o ativo pra dicionário, pra salvar em JSON."""
+        """Converte o ativo para dicionário.
+
+        Returns:
+            dict: Os dados do ativo para salvar em JSON.
+        """
 
     @classmethod
     @abstractmethod
     def from_dict(cls, dados: dict) -> "Ativo":
-        """Cria um ativo a partir de um dicionário salvo."""
+        """Recria o ativo a partir de um dicionário.
+
+        Args:
+            dados (dict): Os dados salvos.
+
+        Returns:
+            Ativo: A instância do ativo.
+        """
