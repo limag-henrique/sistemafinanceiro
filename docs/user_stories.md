@@ -51,6 +51,57 @@ Este documento detalha as histórias de usuário e a modelagem inicial para os m
 | Calcular o aporte mensal necessário usando juros compostos. | |
 | Implementar fallback de taxa caso a integração falhe. | |
 
+### 3. Classes de Investimento (Módulo Portfolio)
+
+| **Classe: Investimento (Base Abstrata)** | |
+| :--- | :--- |
+| **Responsabilidades** | **Colaborações** |
+| Armazenar nome e valorInvestido. | Portfolio. |
+| Declarar calcularRendimento() puro (abstrata). | |
+| Declarar getTipo() puro (abstrata). | |
+| Expor getNome() e getters básicos. | |
+| Definir destrutor virtual. | |
+
+| **Classe: Acao (Herda de Investimento)** | |
+| :--- | :--- |
+| **Responsabilidades** | **Colaborações** |
+| Armazenar ticket, quantidade. | Portfolio. |
+| Armazenar precoAtual. | Investimento. |
+| Armazenar rendimento: precoAtual*qtd-custo. | |
+| Atualizar precoAtual via setter. | |
+| Retornar tipo "Ação". | |
+
+| **Classe: FII (Herda de Investimento)** | |
+| :--- | :--- |
+| **Responsabilidades** | **Colaborações** |
+| Armazenar codigo e cotas. | Portfolio. |
+| Armazenar dividendYield (%/mês). | Investimento. |
+| Calcular rendimento: valorização+proventos. | |
+| Calcular proventos separadamente. | |
+| Atualizar preço e DY via setters. | |
+| Retornar tipo "FII". | |
+
+| **Classe: RendaFixa (Herda de Investimento)** | |
+| :--- | :--- |
+| **Responsabilidades** | **Colaborações** |
+| Armazenar taxaAnual e indexador. | Portfolio. |
+| Armazenar vencimento e prazoMeses. | Investimento. |
+| Calcular rendimento via juros compostos. | |
+| Verificar se título está vencido. | |
+| Retornar tipo "RendaFixa". | |
+| Exibir alerta de vencimento. | |
+
+| **Classe: Portfolio** | |
+| :--- | :--- |
+| **Responsabilidades** | **Colaborações** |
+| Manter coleção vector<Investimento*>. | Investimento. |
+| Adicionar e remover ativos pelo nome. | Acao. |
+| Calcular valorTotal() consolidado. | FII. |
+| Calcular rendimentoTotal() consolidado. | RendaFixa. |
+| Listar ativos filtrados por tipo. | |
+| Exibir resumo consolidado de todos os ativos. | |
+| Liberar memória dos ponteiros no destrutor. | |
+
 ---
 
 ### Observações Técnicas
