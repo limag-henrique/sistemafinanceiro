@@ -9,7 +9,7 @@ class Transacao(ABC):
     """
 
     @abstractmethod
-    def get_valor(self) -> float:
+    def valor(self) -> float:
         """Pega o valor da transação.
 
         Returns:
@@ -17,7 +17,7 @@ class Transacao(ABC):
         """
 
     @abstractmethod
-    def get_data(self) -> str:
+    def data(self) -> str:
         """Pega a data da transação.
 
         Returns:
@@ -25,7 +25,7 @@ class Transacao(ABC):
         """
 
     @abstractmethod
-    def get_descricao(self) -> str:
+    def descricao(self) -> str:
         """Pega a descrição da transação.
 
         Returns:
@@ -33,7 +33,7 @@ class Transacao(ABC):
         """
 
     @abstractmethod
-    def get_categoria(self) -> str:
+    def categoria(self) -> str:
         """Pega a categoria da transação.
 
         Returns:
