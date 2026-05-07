@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 
 
-class Meta(ABC):
+class MetaFinanceira(ABC):
     """Interface para metas de economia (os cofrinhos).
 
     Define o básico para acompanhar o progresso de um objetivo financeiro.
@@ -34,4 +34,28 @@ class Meta(ABC):
 
         Returns:
             float: Tempo restante estimado ou chance de dar certo.
+        """
+        
+    @abstractmethod
+    def calcular_aporte_mensal(self) -> float:
+        """Calcula o valor necessário de aporte mensal.
+
+        Returns:
+            float: O valor estimado de aporte mensal.
+        """
+
+    @abstractmethod
+    def obter_taxa_com_fallback(self) -> float:
+        """Pega a taxa financeira usada no cálculo da meta.
+
+        Returns:
+            float: A taxa financeira usada no cálculo.
+        """
+
+    @abstractmethod
+    def get_progresso(self) -> float:
+        """Pega o percentual de progresso da meta financeira.
+
+        Returns:
+            float: O percentual de conclusão da meta.
         """
