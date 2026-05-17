@@ -1,13 +1,12 @@
 from datetime import datetime
 
 class Transacao:
-    """Classe base (Abstração) para movimentações financeiras."""
+    """Classe base pra qualquer movimentação de dinheiro."""
     def __init__(self, valor: float, descricao: str, data: str = None):
-        # Programação Defensiva: Validação de campos (E9)
         if valor <= 0:
-            raise ValueError("O valor deve ser estritamente positivo.")
+            raise ValueError("O valor tem que ser maior que zero.")
         
-        self._valor = valor  # Encapsulamento: Atributo protegido
+        self._valor = valor
         self._descricao = descricao
         self._data = data if data else datetime.now().strftime("%d/%m/%Y")
 
@@ -16,7 +15,7 @@ class Transacao:
         return self._valor
 
     def to_dict(self):
-        """Serialização para persistência em JSON (E7)."""
+        """Transforma os dados num dicionário pra salvar em JSON."""
         return {
             "valor": self._valor,
             "descricao": self._descricao,
@@ -24,7 +23,7 @@ class Transacao:
         }
 
 class Receita(Transacao):
-    """Subclasse para ganhos (Herança)."""
+    """Representa um dinheiro que entrou (salário, freelance, etc)."""
     def __init__(self, valor, descricao, data=None, fixa=True):
         super().__init__(valor, descricao, data)
         self._fixa = fixa
@@ -36,7 +35,7 @@ class Receita(Transacao):
         return dados
 
 class Despesa(Transacao):
-    """Subclasse para gastos categorizados."""
+    """Representa um gasto, com categoria (essencial, lazer, etc)."""
     def __init__(self, valor, descricao, categoria, data=None):
         super().__init__(valor, descricao, data)
         self._categoria = categoria
@@ -55,13 +54,13 @@ class GerenciadorFinanceiro:
         self._transacoes.append(t)
 
     def calcular_balanco_mensal(self):
-        """Cálculo: Somatório de Receitas - Despesas (US03)."""
+        """Soma tudo que entrou e subtrai tudo que saiu."""
         total_r = sum(t.valor for t in self._transacoes if isinstance(t, Receita))
         total_d = sum(t.valor for t in self._transacoes if isinstance(t, Despesa))
         return total_r - total_d
 
     def saldo_disponivel_aporte(self, reserva_percentual=0.2):
-        """Regra do grupo: Balanço mensal menos margem de segurança (20%)."""
+        """Pega o saldo do mês e tira 20% de reserva. O resto pode investir."""
         balanco = self.calcular_balanco_mensal()
         if balanco <= 0:
             return 0.0

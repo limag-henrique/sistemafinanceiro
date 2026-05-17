@@ -1,12 +1,12 @@
 VENV = .venv
-PYTHON = $(VENV)/bin/python
+PYTHON = $(VENV)/Scripts/python
 PIP = $(PYTHON) -m pip
 
 all: install
 
 install:
 	@echo "Criando ambiente virtual..."
-	python3 -m venv $(VENV)
+	python -m venv $(VENV)
 
 	@echo "Atualizando pip..."
 	$(PIP) install --upgrade pip
@@ -14,11 +14,11 @@ install:
 	@echo "Instalando dependências..."
 	$(PIP) install -r requirements.txt
 
-	@echo "Instalação concluída!"
+	@echo "Pronto!"
 
 run:
-	@echo "Iniciando aplicação..."
-	$(PYTHON) -m streamlit run src/main.py
+	@echo "Abrindo o sistema..."
+	$(PYTHON) -m streamlit run src/app.py
 
 clean:
 	rm -rf $(VENV)

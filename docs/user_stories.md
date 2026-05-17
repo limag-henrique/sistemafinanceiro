@@ -1,111 +1,95 @@
-### Levantamento de Requisitos e Modelagem (E5)
+### Requisitos e Modelagem
 
-Este documento detalha as histórias de usuário e a modelagem inicial para os módulos de **Fluxo de Caixa** e **Cofrinho (Metas Financeiras)**.
+Este documento descreve as funcionalidades e a estrutura de classes dos módulos de **Fluxo de Caixa** e **Cofrinho (Metas)**.
 
-#### User Stories (Requisitos Funcionais)
+#### Funcionalidades
 
 **Módulo: Fluxo de Caixa**
-- **US01 - Registro de Receitas:** Como usuário, quero cadastrar minhas receitas (fixas ou variáveis), informando valor e descrição, para que eu tenha controle da minha renda mensal bruta.
-- **US02 - Categorização de Despesas:** Como usuário, quero registrar meus gastos e categorizá-los (ex: essencial, lazer, educação), para identificar para onde meu dinheiro está sendo destinado.
-- **US03 - Balanço Mensal Automático:** Como usuário, quero que o sistema calcule automaticamente o saldo disponível (Receitas - Despesas), para saber quanto posso destinar a aportes ou investimentos.
+- **US01 - Cadastro de Receitas:** O usuário cadastra suas receitas (fixas ou variáveis) com valor e descrição, pra ter controle do quanto ganha por mês.
+- **US02 - Cadastro de Despesas:** O usuário registra seus gastos e coloca uma categoria em cada um (essencial, lazer, educação), pra saber pra onde o dinheiro tá indo.
+- **US03 - Saldo do Mês:** O sistema calcula quanto sobrou no mês (receitas menos despesas), pra o usuário saber quanto pode investir.
 
-**Módulo: Cofrinho / Metas Financeiras**
-- **US04 - Criação de Metas:** Como usuário, quero criar metas específicas (ex: "Reserva de Emergência", "Viagem"), definindo um valor alvo e um prazo, para organizar meus objetivos de longo prazo.
-- **US05 - Simulação de Aportes:** Como usuário, quero que o sistema calcule o valor necessário de aporte mensal com base em taxas como Selic ou CDI, para planejar meus depósitos de forma realista.
-- **US06 - Acompanhamento de Progresso:** Como usuário, quero visualizar o percentual de conclusão de cada meta com base nos aportes realizados e no rendimento projetado.
+**Módulo: Cofrinho / Metas**
+- **US04 - Criar Metas:** O usuário cria metas como "Reserva de Emergência" ou "Viagem", com um valor alvo e prazo, pra organizar seus objetivos.
+- **US05 - Simular Aportes:** O sistema calcula quanto precisa depositar por mês, usando taxas como Selic ou CDI, pra ter um plano realista.
+- **US06 - Ver Progresso:** O usuário vê quanto já completou de cada meta, considerando os depósitos feitos e o rendimento esperado.
 
 ---
 
-### 2. Cartões CRC (Modelagem de Classes)
+### 2. Cartões CRC (Estrutura das Classes)
 
 | **Classe: Transacao (Base)** | |
 | :--- | :--- |
-| **Responsabilidades** | **Colaborações** |
-| Armazenar valor, data e descrição. | Nenhuma. |
-| Fornecer interface comum para Receitas e Despesas (Abstração). | |
-| Garantir que o valor seja estritamente positivo (Programação Defensiva). | |
+| **O que faz** | **Trabalha com** |
+| Guarda valor, data e descrição. | Nenhuma. |
+| Serve de modelo pra Receitas e Despesas. | |
+| Não aceita valor negativo ou zero. | |
 
-| **Classe: Receita (Herda de Transacao)** | |
+| **Classe: Receita (herda de Transacao)** | |
 | :--- | :--- |
-| **Responsabilidades** | **Colaborações** |
-| Diferenciar receitas fixas de variáveis. | GerenciadorFinanceiro. |
-| Serializar dados para o histórico (JSON). | |
+| **O que faz** | **Trabalha com** |
+| Diferencia receita fixa de variável. | GerenciadorFinanceiro. |
+| Salva os dados em JSON. | |
 
-| **Classe: Despesa (Herda de Transacao)** | |
+| **Classe: Despesa (herda de Transacao)** | |
 | :--- | :--- |
-| **Responsabilidades** | **Colaborações** |
-| Categorizar o gasto (ex: essencial, lazer, educação). | GerenciadorFinanceiro. |
-| Serializar dados para o histórico (JSON). | |
+| **O que faz** | **Trabalha com** |
+| Coloca categoria no gasto (essencial, lazer, educação). | GerenciadorFinanceiro. |
+| Salva os dados em JSON. | |
 
 | **Classe: GerenciadorFinanceiro** | |
 | :--- | :--- |
-| **Responsabilidades** | **Colaborações** |
-| Armazenar e gerenciar a lista de transações. | Receita, Despesa. |
-| Calcular o balanço mensal (Somatório Receitas - Despesas). | |
-| Calcular o saldo disponível para aportes (considerando reserva). | |
+| **O que faz** | **Trabalha com** |
+| Guarda a lista de transações. | Receita, Despesa. |
+| Calcula o saldo do mês (receitas - despesas). | |
+| Calcula quanto sobra pra investir (tirando a reserva). | |
 
 | **Classe: MetaFinanceira** | |
 | :--- | :--- |
-| **Responsabilidades** | **Colaborações** |
-| Armazenar valor alvo, prazo e montante acumulado. | API_Taxas (Módulo da Yasmin). |
-| Calcular o aporte mensal necessário usando juros compostos. | |
-| Implementar fallback de taxa caso a integração falhe. | |
+| **O que faz** | **Trabalha com** |
+| Guarda o valor alvo, prazo e quanto já juntou. | Módulo de taxas (Yasmin). |
+| Calcula o aporte mensal usando juros compostos. | |
+| Usa uma taxa padrão se a API cair. | |
 
-### 3. Classes de Investimento (Módulo Portfolio)
+### 3. Classes de Investimento
 
-| **Classe: Investimento (Base Abstrata)** | |
+| **Classe: Investimento (Base)** | |
 | :--- | :--- |
-| **Responsabilidades** | **Colaborações** |
-| Armazenar nome e valorInvestido. | Portfolio. |
-| Declarar calcularRendimento() puro (abstrata). | |
-| Declarar getTipo() puro (abstrata). | |
-| Expor getNome() e getters básicos. | |
-| Definir destrutor virtual. | |
+| **O que faz** | **Trabalha com** |
+| Guarda nome e valor investido. | Portfolio. |
+| Define calcularRendimento() e getTipo() como obrigatórios. | |
 
-| **Classe: Acao (Herda de Investimento)** | |
+| **Classe: Acao (herda de Investimento)** | |
 | :--- | :--- |
-| **Responsabilidades** | **Colaborações** |
-| Armazenar ticket, quantidade. | Portfolio. |
-| Armazenar precoAtual. | Investimento. |
-| Armazenar rendimento: precoAtual*qtd-custo. | |
-| Atualizar precoAtual via setter. | |
-| Retornar tipo "Ação". | |
+| **O que faz** | **Trabalha com** |
+| Guarda ticker, quantidade e preço atual. | Portfolio, Investimento. |
+| Calcula rendimento: preço atual * quantidade - custo. | |
 
-| **Classe: FII (Herda de Investimento)** | |
+| **Classe: FII (herda de Investimento)** | |
 | :--- | :--- |
-| **Responsabilidades** | **Colaborações** |
-| Armazenar codigo e cotas. | Portfolio. |
-| Armazenar dividendYield (%/mês). | Investimento. |
-| Calcular rendimento: valorização+proventos. | |
-| Calcular proventos separadamente. | |
-| Atualizar preço e DY via setters. | |
-| Retornar tipo "FII". | |
+| **O que faz** | **Trabalha com** |
+| Guarda código, cotas e dividend yield. | Portfolio, Investimento. |
+| Calcula rendimento contando valorização e proventos. | |
 
-| **Classe: RendaFixa (Herda de Investimento)** | |
+| **Classe: RendaFixa (herda de Investimento)** | |
 | :--- | :--- |
-| **Responsabilidades** | **Colaborações** |
-| Armazenar taxaAnual e indexador. | Portfolio. |
-| Armazenar vencimento e prazoMeses. | Investimento. |
-| Calcular rendimento via juros compostos. | |
-| Verificar se título está vencido. | |
-| Retornar tipo "RendaFixa". | |
-| Exibir alerta de vencimento. | |
+| **O que faz** | **Trabalha com** |
+| Guarda taxa anual, indexador e vencimento. | Portfolio, Investimento. |
+| Calcula rendimento por juros compostos. | |
+| Avisa se o título já venceu. | |
 
 | **Classe: Portfolio** | |
 | :--- | :--- |
-| **Responsabilidades** | **Colaborações** |
-| Manter coleção vector<Investimento*>. | Investimento. |
-| Adicionar e remover ativos pelo nome. | Acao. |
-| Calcular valorTotal() consolidado. | FII. |
-| Calcular rendimentoTotal() consolidado. | RendaFixa. |
-| Listar ativos filtrados por tipo. | |
-| Exibir resumo consolidado de todos os ativos. | |
-| Liberar memória dos ponteiros no destrutor. | |
+| **O que faz** | **Trabalha com** |
+| Guarda a coleção de investimentos. | Investimento, Acao, FII, RendaFixa. |
+| Adiciona e remove ativos pelo nome. | |
+| Calcula valor total e rendimento total. | |
+| Filtra ativos por tipo. | |
 
 ---
 
-### Observações Técnicas
+### Observações
 
-- **Linguagem:** O sistema será implementado em **Python**, utilizando um Makefile para execução (`make run`).
-- **Programação Defensiva:** As classes de Meta deverão prever um valor de **"fallback"** para as taxas Selic/CDI caso a API do Banco Central esteja fora do ar, garantindo a robustez exigida.
-- **Persistência:** Os dados de receitas, despesas e metas serão salvos localmente em formato **JSON ou SQLite**.
+- **Linguagem:** Python, com Makefile pra rodar (`make run`).
+- **Tratamento de falhas:** As classes de Meta usam uma taxa padrão caso a API do Banco Central esteja fora do ar.
+- **Salvamento:** Dados de receitas, despesas e metas ficam em JSON ou SQLite local.

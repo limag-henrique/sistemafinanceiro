@@ -2,15 +2,15 @@ from abc import ABC, abstractmethod
 
 
 class Transacao(ABC):
-    """Classe base para movimentações financeiras.
+    """Classe base pra movimentações de dinheiro.
 
-    Define o contrato para as classes Receita e Despesa, seguindo
-    a modelagem de Cartões CRC do projeto.
+    As classes Receita e Despesa precisam seguir esse modelo,
+    conforme os Cartões CRC do projeto.
     """
 
     @abstractmethod
     def valor(self) -> float:
-        """Pega o valor da transação.
+        """Retorna o valor da transação.
 
         Returns:
             float: O valor.
@@ -18,7 +18,7 @@ class Transacao(ABC):
 
     @abstractmethod
     def data(self) -> str:
-        """Pega a data da transação.
+        """Retorna a data da transação.
 
         Returns:
             str: Data no formato 'AAAA-MM-DD'.
@@ -26,7 +26,7 @@ class Transacao(ABC):
 
     @abstractmethod
     def descricao(self) -> str:
-        """Pega a descrição da transação.
+        """Retorna a descrição da transação.
 
         Returns:
             str: Descrição (ex: 'Salário de abril').
@@ -34,7 +34,7 @@ class Transacao(ABC):
 
     @abstractmethod
     def categoria(self) -> str:
-        """Pega a categoria da transação.
+        """Retorna a categoria da transação.
 
         Returns:
             str: Categoria (ex: 'essencial', 'lazer').
@@ -42,27 +42,27 @@ class Transacao(ABC):
 
     @abstractmethod
     def validar(self) -> bool:
-        """Verifica se os dados estão consistentes.
+        """Verifica se os dados estão corretos.
 
         Returns:
-            bool: True se estiver tudo ok, False se não.
+            bool: True se tiver tudo certo, False se não.
         """
 
     @abstractmethod
     def to_dict(self) -> dict:
-        """Converte a transação para dicionário.
+        """Transforma a transação num dicionário pra salvar.
 
         Returns:
-            dict: Os dados da transação pra salvar em JSON.
+            dict: Os dados da transação em formato de dicionário.
         """
 
     @classmethod
     @abstractmethod
     def from_dict(cls, dados: dict) -> "Transacao":
-        """Cria uma Transacao a partir de um dicionário.
+        """Cria uma Transacao a partir de dados salvos.
 
         Args:
-            dados (dict): Os dados salvos.
+            dados (dict): Os dados que foram salvos.
 
         Returns:
             Transacao: A transação recriada.

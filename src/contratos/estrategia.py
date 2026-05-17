@@ -3,15 +3,15 @@ from src.contratos.ativo import Ativo
 
 
 class EstrategiaInvestimento(ABC):
-    """Interface para estratégias de investimento.
+    """Interface pra estratégias de investimento.
 
-    Define como a estratégia deve recomendar a alocação de ativos
-    e calcular o risco/retorno da carteira.
+    Define como uma estratégia deve distribuir o dinheiro
+    entre os ativos e calcular o risco e retorno.
     """
 
     @abstractmethod
     def get_nome(self) -> str:
-        """Pega o nome da estratégia.
+        """Retorna o nome da estratégia.
 
         Returns:
             str: O nome (ex: 'Markowitz').
@@ -23,23 +23,23 @@ class EstrategiaInvestimento(ABC):
 
         Args:
             ativos (list[Ativo]): Os ativos disponíveis.
-            capital (float): Total de dinheiro pra investir.
+            capital (float): Quanto tem pra investir.
 
         Returns:
             dict[str, float]: Quanto colocar em cada ativo (ex: {'PETR4.SA': 0.3}).
-                A soma de tudo deve dar 1.0.
+                A soma deve dar 1.0.
         """
 
     @abstractmethod
     def calcular_risco(self, ativos: list[Ativo], pesos: dict[str, float]) -> float:
-        """Calcula o risco (volatilidade) da carteira.
+        """Calcula o risco da carteira.
 
         Args:
             ativos (list[Ativo]): Os ativos da carteira.
             pesos (dict[str, float]): O peso de cada ativo.
 
         Returns:
-            float: Risco estimado ao ano (ex: 0.15 pra 15%).
+            float: Risco ao ano (ex: 0.15 = 15%).
         """
 
     @abstractmethod
@@ -51,5 +51,5 @@ class EstrategiaInvestimento(ABC):
             pesos (dict[str, float]): O peso de cada ativo.
 
         Returns:
-            float: Retorno esperado ao ano (ex: 0.12 pra 12%).
+            float: Retorno ao ano (ex: 0.12 = 12%).
         """

@@ -2,36 +2,39 @@ from abc import ABC, abstractmethod
 
 
 class GerenciadorFinanceiro(ABC):
-    """Interface do gerenciador financeiro.
+    """Interface do gerenciador de finanças.
 
-    Ele que junta as transações e calcula o fluxo de caixa.
+    Junta todas as transações e calcula o fluxo de caixa.
     """
 
     @abstractmethod
     def calcular_balanco(self) -> float:
-        """Calcula o saldo total (Receitas menos Despesas).
+        """Calcula o saldo total (receitas menos despesas).
 
         Returns:
-            float: O balanço final.
+            float: O saldo final.
         """
+
     @abstractmethod
-    def adicionar(self, transacao: Transacao) -> None:
-        """ Adiciona uma transação ao fluxo de caixa.
+    def adicionar(self, transacao) -> None:
+        """Adiciona uma transação no fluxo de caixa.
+
         Args:
-            transacao (Transacao): A transação que será adicionada.
-        """ 
+            transacao: A transação que vai entrar.
+        """
 
     @abstractmethod
     def calcular_balanco_mensal(self, mes: int, ano: int) -> float:
-         """Calcula o balanço mensal do fluxo de caixa.
+        """Calcula o saldo de um mês específico.
 
-          Returns:
-            float: O saldo mensal disponível.
+        Returns:
+            float: O saldo daquele mês.
         """
 
     @abstractmethod
     def saldo_disponivel_aporte(self) -> float:
-         """Pega o saldo disponível para aporte.
-         Returns:
-            float: O valor disponível para aporte.
+        """Retorna quanto sobra pra investir.
+
+        Returns:
+            float: O valor disponível pra aporte.
         """
