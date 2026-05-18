@@ -42,3 +42,21 @@
     - **API do Banco Central:** Taxa Selic, IPCA e CDI atuais.
 - **Interface:**
     - **Streamlit:** Dashboard interativo que mostra gráficos e dados financeiros direto no navegador.
+
+---
+
+### Como rodar o sistema
+
+1. **Instale as dependências** (só precisa fazer na primeira vez):
+   ```bash
+   make install
+   ```
+2. **Rode o sistema**:
+   ```bash
+   make run
+   ```
+
+---
+
+Depois de rodar, o sistema vai abrir automaticamente no seu navegador. Se não abrir, é só acessar `http://localhost:8501`.
+
