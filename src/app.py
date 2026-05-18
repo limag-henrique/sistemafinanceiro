@@ -1,14 +1,14 @@
 import streamlit as st
 from pathlib import Path
 
-# Configura a página principal
+# Configura a pagina principal
 st.set_page_config(
     page_title="Sistema Financeiro",
     page_icon=None,
     layout="wide"
 )
 
-# Esconde o rodapé padrão do Streamlit
+# Esconde o rodape padrao do streamlit
 st.markdown(
     """
     <style>
@@ -19,10 +19,10 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-# Pasta onde o app.py está
+# Diretorio base do arquivo
 BASE_DIR = Path(__file__).parent
 
-# --- Dados de exemplo guardados na sessão ---
+# Dados iniciais de teste na session
 if "receitas" not in st.session_state:
     st.session_state.receitas = [
         {"valor": 3500.00, "descricao": "Salário", "data": "01/05/2026", "fixa": True},
@@ -58,12 +58,15 @@ if "investimentos" not in st.session_state:
         {"nome": "IVVB11", "tipo": "ETF", "valor_investido": 800.00, "rendimento": 6.50, "data_compra": "01/04/2026"},
     ]
 
-# --- Navegação ---
+# Configuração da navegação de paginas
 visao_geral = st.Page(str(BASE_DIR / "pages" / "visao_geral.py"), title="Visão Geral")
+receitas = st.Page(str(BASE_DIR / "pages" / "receitas.py"), title="Receitas")
+despesas = st.Page(str(BASE_DIR / "pages" / "despesas.py"), title="Despesas")
 
 pg = st.navigation(
     {
         "Menu": [visao_geral],
+        "Transações": [receitas, despesas],
     }
 )
 
