@@ -157,39 +157,9 @@ with col_metas:
         st.text(f"{meta['nome']}")
         st.progress(min(progresso, 1.0), text=f"R$ {meta['montante_atual']:,.2f} / R$ {meta['valor_alvo']:,.2f} ({progresso*100:.0f}%)")
 
-# =============================================
-# LINHA 4 - Investimentos Feitos
-# =============================================
-st.markdown("---")
-st.subheader("Investimentos Feitos")
 
-investimentos = st.session_state.investimentos
 
-if investimentos:
-    # Monta a tabela
-    df_inv = pd.DataFrame(investimentos)
-    df_inv.columns = ["Nome", "Tipo", "Valor Investido (R$)", "Rendimento (%)", "Data da Compra"]
-
-    # Calcula totais
-    total_investido = sum(i["valor_investido"] for i in investimentos)
-    rendimento_medio = sum(i["rendimento"] for i in investimentos) / len(investimentos)
-
-    col_inv1, col_inv2, col_inv3 = st.columns(3)
-    col_inv1.metric("Total Investido", f"R$ {total_investido:,.2f}")
-    col_inv2.metric("Rendimento Médio", f"{rendimento_medio:.2f}%")
-    col_inv3.metric("Quantidade de Ativos", f"{len(investimentos)}")
-
-    st.dataframe(
-        df_inv,
-        use_container_width=True,
-        hide_index=True
-    )
-else:
-    st.info("Nenhum investimento registrado ainda.")
-
-# =============================================
 # LINHA 5 - Sugestão de Investimentos
-# =============================================
 st.markdown("---")
 st.subheader("Você deve investir em")
 st.info("Seção em construção")

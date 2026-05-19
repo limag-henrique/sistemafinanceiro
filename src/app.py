@@ -62,11 +62,13 @@ if "investimentos" not in st.session_state:
 visao_geral = st.Page(str(BASE_DIR / "pages" / "visao_geral.py"), title="Visão Geral")
 receitas = st.Page(str(BASE_DIR / "pages" / "receitas.py"), title="Receitas")
 despesas = st.Page(str(BASE_DIR / "pages" / "despesas.py"), title="Despesas")
+portfolio = st.Page(str(BASE_DIR / "pages" / "portfolio.py"), title="Portfólio")
 
 pg = st.navigation(
     {
         "Menu": [visao_geral],
         "Transações": [receitas, despesas],
+        "Investimentos": [portfolio],
     }
 )
 
