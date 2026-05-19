@@ -31,7 +31,7 @@
 - **Orientação a Objetos:** Classe base `Ativo` com subclasses `Acao`, `FII`, `RendaFixa`. Polimorfismo nos cálculos de rendimento.
 - **Modelagem:** User Stories e Cartões CRC pra definir as classes antes de programar.
 - **Tratamento de erros:** Blocos `try-except` nas chamadas de API pra lidar com falhas de rede.
-- **Organização:** GitHub com commits frequentes, Makefile pra rodar o projeto (`make run`).
+- **Organização:** GitHub com commits frequentes, além de scripts diretos e um Makefile pra rodar o projeto.
 
 **Tecnologias usadas**
 
@@ -47,7 +47,26 @@
 
 ### Como rodar o sistema
 
+Escolha a opção adequada para o seu sistema operacional:
+
+#### Opção 1: Windows (PowerShell ou Prompt de Comando - CMD)
+
 1. **Instale as dependências** (só precisa fazer na primeira vez):
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\python -m pip install --upgrade pip
+   .venv\Scripts\python -m pip install -r requirements.txt
+   ```
+
+2. **Rode o sistema**:
+   ```powershell
+   .venv\Scripts\python -m streamlit run src/app.py
+   ```
+
+#### Opção 2: Linux / macOS (ou Windows com suporte a Make)
+Se o seu terminal possuir suporte ao comando `make`:
+
+1. **Instale as dependências**:
    ```bash
    make install
    ```
