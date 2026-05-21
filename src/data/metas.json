@@ -1,1 +1,9 @@
-[]
+[
+    {
+        "nome": "Notebook Novo",
+        "valor_alvo": 5000.0,
+        "prazo_meses": 12,
+        "taxa_anual": 0.14,
+        "valor_atual": 0.0
+    }
+]

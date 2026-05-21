@@ -1,1 +1,14 @@
-[]
+[
+    {
+        "descricao": "Salário",
+        "valor": 3000.0,
+        "data": "2026-05-18",
+        "categoria": "trabalho"
+    },
+    {
+        "descricao": "Freelance",
+        "valor": 800.0,
+        "data": "2026-05-10",
+        "categoria": "extra"
+    }
+]

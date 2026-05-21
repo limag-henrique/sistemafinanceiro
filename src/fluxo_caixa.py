@@ -1,67 +1,37 @@
+from src.contratos.fluxo_caixa import GerenciadorFinanceiro as IGerenciadorFinanceiro
+from src.models.receita import Receita
+from src.models.despesa import Despesa
 from datetime import datetime
 
-class Transacao:
-    """Classe base pra qualquer movimentação de dinheiro."""
-    def __init__(self, valor: float, descricao: str, data: str = None):
-        if valor <= 0:
-            raise ValueError("O valor tem que ser maior que zero.")
-        
-        self._valor = valor
-        self._descricao = descricao
-        self._data = data if data else datetime.now().strftime("%d/%m/%Y")
-
-    @property
-    def valor(self):
-        return self._valor
-
-    def to_dict(self):
-        """Transforma os dados num dicionário pra salvar em JSON."""
-        return {
-            "valor": self._valor,
-            "descricao": self._descricao,
-            "data": self._data
-        }
-
-class Receita(Transacao):
-    """Representa um dinheiro que entrou (salário, freelance, etc)."""
-    def __init__(self, valor, descricao, data=None, fixa=True):
-        super().__init__(valor, descricao, data)
-        self._fixa = fixa
-
-    def to_dict(self):
-        dados = super().to_dict()
-        dados["tipo"] = "Receita"
-        dados["fixa"] = self._fixa
-        return dados
-
-class Despesa(Transacao):
-    """Representa um gasto, com categoria (essencial, lazer, etc)."""
-    def __init__(self, valor, descricao, categoria, data=None):
-        super().__init__(valor, descricao, data)
-        self._categoria = categoria
-
-    def to_dict(self):
-        dados = super().to_dict()
-        dados["tipo"] = "Despesa"
-        dados["categoria"] = self._categoria
-        return dados
-
-class GerenciadorFinanceiro:
+class GerenciadorFinanceiro(IGerenciadorFinanceiro):
     def __init__(self):
         self._transacoes = []
 
-    def adicionar(self, t: Transacao):
-        self._transacoes.append(t)
+    def adicionar(self, transacao) -> None:
+        self._transacoes.append(transacao)
 
-    def calcular_balanco_mensal(self):
-        """Soma tudo que entrou e subtrai tudo que saiu."""
-        total_r = sum(t.valor for t in self._transacoes if isinstance(t, Receita))
-        total_d = sum(t.valor for t in self._transacoes if isinstance(t, Despesa))
+    def calcular_balanco(self) -> float:
+        total_r = sum(t.valor() for t in self._transacoes if isinstance(t, Receita))
+        total_d = sum(t.valor() for t in self._transacoes if isinstance(t, Despesa))
         return total_r - total_d
 
-    def saldo_disponivel_aporte(self, reserva_percentual=0.2):
-        """Pega o saldo do mês e tira 20% de reserva. O resto pode investir."""
-        balanco = self.calcular_balanco_mensal()
+    def calcular_balanco_mensal(self, mes: int, ano: int) -> float:
+        total_r = 0.0
+        total_d = 0.0
+        for t in self._transacoes:
+            try:
+                data_t = datetime.strptime(t.data(), "%Y-%m-%d")
+                if data_t.month == mes and data_t.year == ano:
+                    if isinstance(t, Receita):
+                        total_r += t.valor()
+                    elif isinstance(t, Despesa):
+                        total_d += t.valor()
+            except ValueError:
+                continue
+        return total_r - total_d
+
+    def saldo_disponivel_aporte(self) -> float:
+        balanco = self.calcular_balanco()
         if balanco <= 0:
             return 0.0
-        return round(balanco * (1 - reserva_percentual), 2)
+        return round(balanco * (1 - 0.2), 2)

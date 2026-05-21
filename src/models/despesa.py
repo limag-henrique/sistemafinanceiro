@@ -1,7 +1,8 @@
 from datetime import datetime
+from src.contratos.transacao import Transacao
 
 
-class Despesa:
+class Despesa(Transacao):
     CATEGORIAS_VALIDAS = [
         "alimentacao",
         "transporte",
@@ -12,36 +13,53 @@ class Despesa:
         "outros"
     ]
 
-    def __init__(self, descricao, valor, data, categoria="outros"):
+    def __init__(self, descricao: str, valor: float, data: str, categoria: str = "outros"):
         if valor <= 0:
             raise ValueError("O valor da despesa deve ser positivo")
 
         if categoria not in self.CATEGORIAS_VALIDAS:
             raise ValueError("Categoria inválida")
 
-        self.descricao = descricao
-        self.valor = float(valor)
-        self.data = data
-        self.categoria = categoria
+        self._descricao = descricao
+        self._valor = float(valor)
+        self._data = data
+        self._categoria = categoria
 
-        self.validar_data()
+        if not self.validar():
+            raise ValueError("Data inválida")
 
-    def validar_data(self):
-        datetime.strptime(self.data, "%Y-%m-%d")
+    def valor(self) -> float:
+        return self._valor
 
-    def to_dict(self):
+    def data(self) -> str:
+        return self._data
+
+    def descricao(self) -> str:
+        return self._descricao
+
+    def categoria(self) -> str:
+        return self._categoria
+
+    def validar(self) -> bool:
+        try:
+            datetime.strptime(self._data, "%Y-%m-%d")
+            return True
+        except ValueError:
+            return False
+
+    def to_dict(self) -> dict:
         return {
-            "descricao": self.descricao,
-            "valor": self.valor,
-            "data": self.data,
-            "categoria": self.categoria
+            "descricao": self._descricao,
+            "valor": self._valor,
+            "data": self._data,
+            "categoria": self._categoria
         }
 
     @classmethod
-    def from_dict(cls, data):
+    def from_dict(cls, dados: dict) -> "Transacao":
         return cls(
-            descricao=data["descricao"],
-            valor=data["valor"],
-            data=data["data"],
-            categoria=data["categoria"]
+            descricao=dados["descricao"],
+            valor=dados["valor"],
+            data=dados["data"],
+            categoria=dados.get("categoria", "outros")
         )

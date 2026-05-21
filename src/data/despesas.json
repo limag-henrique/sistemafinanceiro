@@ -1,1 +1,14 @@
-[]
+[
+    {
+        "descricao": "Mercado",
+        "valor": 500.0,
+        "data": "2026-05-11",
+        "categoria": "alimentacao"
+    },
+    {
+        "descricao": "Ônibus",
+        "valor": 200.0,
+        "data": "2026-05-12",
+        "categoria": "transporte"
+    }
+]

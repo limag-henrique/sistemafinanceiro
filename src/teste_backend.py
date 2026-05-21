@@ -1,10 +1,10 @@
-from models.receita import Receita
-from models.despesa import Despesa
-from models.meta import Meta
+from src.models.receita import Receita
+from src.models.despesa import Despesa
+from src.models.meta import Meta
 
-from services.persistencia import Persistencia
-from services.fluxo_caixa import FluxoCaixa
-from services.cofrinho import Cofrinho
+from src.services.persistencia import Persistencia
+from src.fluxo_caixa import GerenciadorFinanceiro
+from src.services.cofrinho import Cofrinho
 
 
 receitas = [
@@ -18,6 +18,11 @@ despesas = [
     Despesa("Ônibus", 200, "2026-05-12", "transporte")
 ]
 
+gerenciador = GerenciadorFinanceiro()
+for r in receitas:
+    gerenciador.adicionar(r)
+for d in despesas:
+    gerenciador.adicionar(d)
 
 meta = Meta(
     nome="Notebook Novo",
@@ -27,11 +32,13 @@ meta = Meta(
 )
 
 
-balanco = FluxoCaixa.calcular_balanco(receitas, despesas)
-print(f"Balanço mensal: R$ {balanco:.2f}")
+balanco = gerenciador.calcular_balanco()
+print(f"Balanço total: R$ {balanco:.2f}")
 
+balanco_maio = gerenciador.calcular_balanco_mensal(5, 2026)
+print(f"Balanço de Maio/2026: R$ {balanco_maio:.2f}")
 
-aporte = FluxoCaixa.saldo_disponivel_aporte(receitas, despesas)
+aporte = gerenciador.saldo_disponivel_aporte()
 print(f"Saldo disponível para aporte: R$ {aporte:.2f}")
 
 
