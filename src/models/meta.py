@@ -12,8 +12,23 @@ class Meta:
         self.taxa_anual = float(taxa_anual)
         self.valor_atual = float(valor_atual)
 
+
     def progresso(self):
         return (self.valor_atual / self.valor_alvo) * 100
+
+    def _taxa_mensal(self):
+        return (1 + self.taxa_anual) ** (1/12) - 1
+
+    def calcular_aporte_mensal(self):
+        i = self._taxa_mensal()
+        n = self.prazo_meses
+        fv = self.valor_alvo
+
+        if i == 0:
+            return fv / n
+
+        return (fv * i) / ((1 + i) ** n - 1)
+
 
     def to_dict(self):
         return {
