@@ -148,3 +148,72 @@ else:
         use_container_width=True,
         hide_index=True
     )
+
+    # Inteligência: Otimização de Markowitz
+    st.markdown("---")
+    st.subheader("🤖 Inteligência: Otimização de Carteira (Markowitz)")
+    st.markdown("Encontre a distribuição ideal para maximizar seu retorno ajustado ao risco.")
+    
+    from src.services.markowitz import otimizar_portfolio
+
+    with st.expander("Clique para otimizar seus ativos de renda variável"):
+        # Filtra os ativos para focar em renda variável
+        ativos_otimizaveis = [
+            inv["nome"] for inv in investimentos 
+            if inv["tipo"].lower() in ["ação", "acao", "fii", "etf", "bdr"]
+        ]
+        
+        if len(ativos_otimizaveis) < 2:
+            st.warning("É necessário ter ao menos 2 ativos de Renda Variável (Ações, FIIs, ETFs) para rodar a otimização.")
+        else:
+            st.write(f"**Ativos que serão avaliados:** {', '.join(ativos_otimizaveis)}")
+            
+            if st.button("Gerar Alocação Inteligente", type="primary"):
+                with st.spinner("Analisando histórico de preços e calculando matriz de covariância..."):
+                    try:
+                        resultado_markowitz = otimizar_portfolio(ativos_otimizaveis)
+                        pesos = resultado_markowitz["pesos"]
+                        
+                        if not pesos:
+                            st.warning("Não foi possível otimizar. Os ativos não possuem dados suficientes.")
+                        else:
+                            st.success("Otimização concluída com sucesso!")
+                            
+                            c1, c2 = st.columns(2)
+                            
+                            with c1:
+                                st.markdown("### Sugestão de Alocação")
+                                df_pesos = pd.DataFrame({
+                                    "Ativo": pesos.keys(),
+                                    "Alocação": pesos.values()
+                                })
+                                # Filtra alocações irrelevantes (< 1%) para limpar o gráfico
+                                df_pesos = df_pesos[df_pesos["Alocação"] > 0.01] 
+                                
+                                fig_mark = px.pie(
+                                    df_pesos,
+                                    values="Alocação",
+                                    names="Ativo",
+                                    hole=0.4,
+                                    color_discrete_sequence=px.colors.sequential.Teal
+                                )
+                                fig_mark.update_traces(textinfo="percent+label")
+                                fig_mark.update_layout(margin=dict(t=10, b=10, l=10, r=10))
+                                st.plotly_chart(fig_mark, use_container_width=True)
+                                
+                            with c2:
+                                st.markdown("### Expectativas da Carteira Otimizada")
+                                ret_esp = resultado_markowitz["retorno_esperado"] * 100
+                                rsc_esp = resultado_markowitz["risco_esperado"] * 100
+                                sr_esp = resultado_markowitz["sharpe_ratio"]
+                                
+                                st.metric("Retorno Esperado (Anualizado)", f"{ret_esp:.2f}%")
+                                st.metric("Risco / Volatilidade (Anualizada)", f"{rsc_esp:.2f}%")
+                                st.metric("Índice de Sharpe", f"{sr_esp:.2f}")
+                                
+                                st.info(
+                                    "O **Índice de Sharpe** mede a relação risco/retorno. "
+                                    "Quanto maior, melhor é o retorno para cada unidade de risco assumida."
+                                )
+                    except Exception as e:
+                        st.error(f"Erro durante a otimização: {str(e)}")
