@@ -1,5 +1,7 @@
 import streamlit as st
 from pathlib import Path
+from src.models.meta import Meta
+from src.services.taxa_service import obter_taxa_selic_cdi
 
 # Configura a pagina principal
 st.set_page_config(
