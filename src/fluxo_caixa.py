@@ -38,12 +38,12 @@ class GerenciadorFinanceiro(IGerenciadorFinanceiro):
 
     def investir_em_meta(self, meta):
 
-    aporte = meta.calcular_aporte_mensal()
-
-    if aporte > self.saldo_disponivel_aporte():
-        raise ValueError(
-            "Saldo insuficiente para realizar aporte."
-        )
+        aporte = meta.calcular_aporte_mensal()
+    
+        if aporte > self.saldo_disponivel_aporte():
+            raise ValueError(
+                "Saldo insuficiente para realizar aporte."
+            )
 
     despesa = Despesa(
         descricao=f"Aporte para {meta.nome}",
