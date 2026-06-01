@@ -8,6 +8,9 @@ st.sidebar.header("Configurações Avançadas")
 ir_api_key = st.sidebar.text_input("API Key - Imposto de Renda", type="password", help="Insira 'IR-12345' para testar a simulação")
 calc_lucro_desde = st.sidebar.date_input("Calcular lucro a partir de (Opcional):", value=None)
 
+st.sidebar.markdown("---")
+openai_api_key = st.sidebar.text_input("API Key - Mistral AI", type="password", value="wTRyN7jk0TocQwnOeuSRrTwwTgUW2M4M", help="Insira sua chave da Mistral AI para utilizar a inteligência artificial de análise.")
+
 st.title("Portfólio de Investimentos")
 st.caption("Acompanhe seus ativos e a distribuição da sua carteira")
 
@@ -29,7 +32,7 @@ else:
         with st.spinner("Buscando cotações atualizadas..."):
             from src.services.yfinance_client import buscar_precos_multiplos
             tickers = []
-            for inv in investimentos:
+            for inv in investimentos_dicts:
                 if inv.get("is_custom"):
                     continue
                 if inv.get("operacao_usd"):
@@ -43,7 +46,7 @@ else:
     if st.button("Atualizar Cotações Agora", icon="🔄"):
         from src.services.yfinance_client import buscar_precos_multiplos
         tickers = []
-        for inv in investimentos:
+        for inv in investimentos_dicts:
             if inv.get("is_custom"):
                 continue
             if inv.get("operacao_usd"):
@@ -65,7 +68,7 @@ else:
             data_fim = calc_lucro_desde + datetime.timedelta(days=7) # +7 pra garantir dia útil
             # Apenas BRL=X e ações que não são customizadas
             tickers_to_fetch = set(["BRL=X", "BRL=X.SA"])
-            for inv in investimentos:
+            for inv in investimentos_dicts:
                 if not inv.get("is_custom") and inv.get("nome") != "USD":
                     tickers_to_fetch.add(inv["nome"])
             
@@ -311,16 +314,28 @@ else:
     st.markdown("---")
     st.subheader("Lista de Ativos e Transações")
 
-    df_exibicao = df_inv[["nome", "tipo", "status", "plataforma", "valor_investido", "valor_atual", "lucro_prejuizo", "rendimento", "lucro_usd", "ir_status", "ir_devido", "data_compra"]].copy()
+    df_exibicao = df_inv.copy()
     
-    # Formatação especial para exibição
-    df_exibicao["lucro_usd"] = df_exibicao["lucro_usd"].apply(lambda x: f"US$ {x:,.2f}" if pd.notna(x) and x != 0 else "-")
-    df_exibicao["ir_devido"] = df_exibicao["ir_devido"].apply(lambda x: f"R$ {x:,.2f}" if pd.notna(x) and x > 0 else "-")
+    # Preparando as colunas solicitadas: Compra/Venda, Data Compra, Data Venda, Retorno Calculado, Retorno Real
+    df_exibicao["Ação"] = df_exibicao["status"].apply(lambda s: "Venda" if s == "Vendido" else "Compra/Hold")
+    df_exibicao["Data Compra"] = df_exibicao.get("data_compra", "-")
+    df_exibicao["Data Venda"] = df_exibicao.get("data_venda", "-")
+    df_exibicao["Data Venda"] = df_exibicao["Data Venda"].fillna("-")
     
-    df_exibicao.columns = ["Ativo", "Tipo", "Status", "Plataforma", "Investido (R$)", "Atual/Venda (R$)", "Lucro (R$)", "Rendimento (%)", "Lucro USD", "Status IR", "IR Devido", "Data"]
+    # Retorno Calculado = Lucro/Prejuízo Bruto
+    df_exibicao["Retorno Calculado"] = df_exibicao["lucro_prejuizo"]
+    
+    # Retorno Real = Lucro - IR Devido - Taxas
+    df_exibicao["taxas_brl"] = df_exibicao.get("taxas_brl", 0).fillna(0)
+    df_exibicao["ir_devido"] = df_exibicao["ir_devido"].fillna(0)
+    df_exibicao["Retorno Real"] = df_exibicao["lucro_prejuizo"] - df_exibicao["ir_devido"] - df_exibicao["taxas_brl"]
+
+    df_tabela = df_exibicao[["nome", "tipo", "Ação", "Data Compra", "Data Venda", "valor_investido", "Retorno Calculado", "Retorno Real", "ir_status"]].copy()
+    
+    df_tabela.columns = ["Ativo", "Tipo", "Operação", "Data Compra", "Data Venda", "Valor Investido (R$)", "Retorno Bruto (R$)", "Retorno Real (R$)", "Status IR"]
 
     st.dataframe(
-        df_exibicao,
+        df_tabela,
         use_container_width=True,
         hide_index=True
     )
@@ -328,15 +343,15 @@ else:
     # Inteligência e Predição
     st.markdown("---")
     st.subheader("Inteligência e Predição (Otimização de Carteira)")
-    st.markdown("Análise avançada: otimização de risco-retorno, correlação de ativos e projeções estatísticas.")
+    st.markdown("Análise avançada: otimização de risco-retorno, correlação de ativos, projeções e inteligência artificial.")
     
     from src.services.markowitz import otimizar_portfolio
     from src.services.inteligencia import calcular_matriz_correlacao, sugerir_ativos_descorrelacionados, gerar_projecao_crescimento
 
-    tab_opt, tab_corr, tab_pred = st.tabs(["Otimização (Markowitz)", "Análise de Correlação", "Predição de Crescimento"])
+    tab_opt, tab_corr, tab_pred, tab_ia = st.tabs(["Otimização (Markowitz)", "Análise de Correlação", "Predição de Crescimento", "Análise com IA (Mistral)"])
 
     ativos_otimizaveis = [
-        inv["nome"] for inv in investimentos 
+        inv["nome"] for inv in investimentos_dicts 
         if inv["tipo"].lower() in ["ação", "acao", "fii", "etf", "bdr", "criptomoeda"]
     ]
 
@@ -517,3 +532,43 @@ else:
                 f"com risco/volatilidade de **{risco_base*100:.2f}%**.\n"
                 f"O aporte anual considerado foi de **R$ {aporte_anual:,.2f}**."
             )
+
+    with tab_ia:
+        st.markdown("Utilize a inteligência artificial para analisar seus dados e obter insights personalizados.")
+        if not openai_api_key:
+            st.warning("⚠️ Insira sua chave da Mistral AI (API Key) na barra lateral para liberar esta funcionalidade.")
+        else:
+            prompt_user = st.text_area("O que você deseja perguntar à IA sobre o seu portfólio?", placeholder="Ex: Calcule o lucro real considerando inflação e impostos. Avalie minha exposição ao dólar.")
+            if st.button("Analisar com IA", type="primary"):
+                with st.spinner("Analisando seus investimentos..."):
+                    import json
+                    from openai import OpenAI
+                    try:
+                        client = OpenAI(
+                            api_key=openai_api_key,
+                            base_url="https://api.mistral.ai/v1"
+                        )
+                        
+                        contexto_carteira = df_inv.to_dict(orient="records")
+                        
+                        prompt_system = (
+                            "Você é um consultor financeiro altamente qualificado. "
+                            "Analise a carteira de investimentos do usuário, em formato JSON, "
+                            "e responda à pergunta dele. Baseie-se nos preços de compra, "
+                            "venda, taxas e datas."
+                        )
+                        
+                        response = client.chat.completions.create(
+                            model="mistral-large-latest",
+                            messages=[
+                                {"role": "system", "content": prompt_system},
+                                {"role": "user", "content": f"Minha carteira: {json.dumps(contexto_carteira)}\n\nMinha pergunta: {prompt_user}"}
+                            ],
+                            temperature=0.5
+                        )
+                        
+                        resposta_ia = response.choices[0].message.content
+                        st.markdown("### Resposta da Inteligência Artificial")
+                        st.write(resposta_ia)
+                    except Exception as e:
+                        st.error(f"Erro ao comunicar com a Mistral AI: {e}")

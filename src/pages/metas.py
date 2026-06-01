@@ -146,8 +146,10 @@ saldo_aporte = max(saldo * 0.8, 0)
 
 total_restante = sum(m["valor_alvo"] - m["montante_atual"] for m in st.session_state.metas)
 
-if total_restante <= 0:
+if len(st.session_state.metas) > 0 and total_restante <= 0:
     st.success("🎉 Parabéns! Você já atingiu (ou tem recursos suficientes para) todas as suas metas atuais!")
+elif len(st.session_state.metas) == 0:
+    st.info("Nenhuma meta cadastrada no momento.")
 elif saldo_aporte > 0:
     meses_necessarios = total_restante / saldo_aporte
     
