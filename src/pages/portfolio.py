@@ -2,6 +2,11 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+import datetime
+
+st.sidebar.header("Configurações Avançadas")
+ir_api_key = st.sidebar.text_input("API Key - Imposto de Renda", type="password", help="Insira 'IR-12345' para testar a simulação")
+calc_lucro_desde = st.sidebar.date_input("Calcular lucro a partir de (Opcional):", value=None)
 
 st.title("Portfólio de Investimentos")
 st.caption("Acompanhe seus ativos e a distribuição da sua carteira")
@@ -53,71 +58,118 @@ else:
 
     precos = st.session_state.precos_atuais
 
+    precos_historicos = {}
+    if calc_lucro_desde:
+        with st.spinner("Buscando preços históricos para a data selecionada..."):
+            from src.services.yfinance_client import buscar_historico_datas
+            data_fim = calc_lucro_desde + datetime.timedelta(days=7) # +7 pra garantir dia útil
+            # Apenas BRL=X e ações que não são customizadas
+            tickers_to_fetch = set(["BRL=X", "BRL=X.SA"])
+            for inv in investimentos:
+                if not inv.get("is_custom") and inv.get("nome") != "USD":
+                    tickers_to_fetch.add(inv["nome"])
+            
+            for t in tickers_to_fetch:
+                hist = buscar_historico_datas(t, calc_lucro_desde.strftime("%Y-%m-%d"), data_fim.strftime("%Y-%m-%d"))
+                if hist:
+                    precos_historicos[t] = hist[0]["fechamento"]
+
+    from src.services.ir_service import calcular_imposto_renda
+
     def calcular_valores(row):
         nome = row["nome"]
         is_usd = row.get("operacao_usd", False)
+        status = row.get("status", "Ativo")
         
         # Pega a cotação sem .SA e com .SA como fallback
-        cotacao_dolar = precos.get("BRL=X") or precos.get("BRL=X.SA") or 5.0
-        if pd.isna(cotacao_dolar):
-            cotacao_dolar = 5.0
+        cotacao_dolar_atual = precos.get("BRL=X") or precos.get("BRL=X.SA") or 5.0
+        if pd.isna(cotacao_dolar_atual):
+            cotacao_dolar_atual = 5.0
             
-        if is_usd:
-            # Se a operação é em USD, a 'quantidade' salva é na verdade o saldo em dólares,
-            # não a quantidade de cotas. Portanto, calculamos com base apenas na cotação cambial.
-            qtd = row.get("quantidade", 0)
-            if pd.isna(qtd):
-                qtd = 0
-            valor_atual = qtd * cotacao_dolar
-                
-            valor_inv = row.get("valor_investido", 0)
-            if pd.isna(valor_inv):
-                valor_inv = 0
-                
-            lucro_brl = valor_atual - valor_inv
-            rendimento = (lucro_brl / valor_inv) * 100 if valor_inv > 0 else 0
+        cotacao_dolar_historico = precos_historicos.get("BRL=X") or precos_historicos.get("BRL=X.SA") or cotacao_dolar_atual
             
-            # Lucro em USD (valor atual em USD menos investimento original em USD)
-            preco_compra = row.get("preco_compra", 5.0)
-            if pd.isna(preco_compra) or preco_compra == 0:
-                preco_compra = 5.0
+        valor_inv_original = row.get("valor_investido", 0)
+        if pd.isna(valor_inv_original): valor_inv_original = 0
+        
+        qtd = row.get("quantidade", 0)
+        if pd.isna(qtd): qtd = 0
+        
+        preco_venda = row.get("preco_venda", 0)
+        
+        # Define valor base para cálculo de lucro
+        valor_base = valor_inv_original
+        if calc_lucro_desde:
+            data_compra_str = row.get("data_compra", "")
+            try:
+                data_compra = datetime.datetime.strptime(data_compra_str, "%d/%m/%Y").date()
+            except:
+                data_compra = calc_lucro_desde # se não tem data, assume que foi na data
                 
-            inv_original_usd = valor_inv / preco_compra
-            valor_atual_usd = valor_atual / cotacao_dolar
-            lucro_usd = valor_atual_usd - inv_original_usd
-            
-            return pd.Series([valor_atual, lucro_brl, rendimento, lucro_usd])
+            if data_compra < calc_lucro_desde:
+                # O investimento já existia antes da data filtro. O "valor investido" (base) passa a ser o valor dele NA DATA FILTRO.
+                if is_usd:
+                    # Para moedas, o valor era a qtd * cotacao na data
+                    valor_base = qtd * cotacao_dolar_historico
+                else:
+                    preco_na_data = precos_historicos.get(nome) or row.get("preco_compra", 0)
+                    valor_base = qtd * preco_na_data
+
+        if status == "Vendido":
+            # Para ativos já vendidos
+            if is_usd:
+                valor_atual = qtd * cotacao_dolar_atual # Apenas um fallback para métricas, embora já tenha saído
+                # Se for cripto/ação que foi vendida, o valor de venda está em usd. 
+                # Se preco_venda existe, ele é o valor recebido em USD, ou real? O mockup tem preco_venda.
+                if row.get("preco_venda"):
+                    lucro_usd = row.get("preco_venda") - row.get("preco_compra", 0)
+                    # Lucro BRL: lucro_usd * cotacao
+                    lucro_brl = lucro_usd * cotacao_dolar_atual
+                    valor_atual = valor_inv_original + lucro_brl # Simulando
+                else:
+                    lucro_brl = 0
+                    lucro_usd = 0
+            else:
+                valor_atual = row.get("valor_venda", valor_inv_original)
+                lucro_brl = valor_atual - valor_base
+                lucro_usd = 0
+                
+            rendimento = (lucro_brl / valor_base) * 100 if valor_base > 0 else 0
             
         else:
-            # Ativo Nacional / Cripto
-            valor_inv = row.get("valor_investido", 0)
-            if pd.isna(valor_inv):
-                valor_inv = 0
-                
-            if "quantidade" in row and pd.notna(row["quantidade"]) and "preco_compra" in row and pd.notna(row["preco_compra"]):
-                if row.get("is_custom"):
-                    preco_ativo = row["preco_compra"]
+            # Ativos Ativos na Carteira
+            if is_usd:
+                # O USD direto
+                if nome == "USD":
+                    valor_atual = qtd * cotacao_dolar_atual
+                    lucro_brl = valor_atual - valor_base
+                    lucro_usd = 0.0 # não há lucro em usd para dolar puro
                 else:
-                    preco_ativo = precos.get(nome) or precos.get(f"{nome}.SA")
-                    if pd.isna(preco_ativo) or preco_ativo is None:
-                        preco_ativo = row["preco_compra"]
+                    # Ações estrangeiras não cadastradas com quantidade exata. 
+                    preco_ativo = precos.get(nome) or row.get("preco_compra", 0)
+                    # Aqui precisaria da quantidade em ações, se estiver na carteira
+                    valor_atual_usd = qtd * preco_ativo
+                    valor_atual = valor_atual_usd * cotacao_dolar_atual
+                    lucro_usd = valor_atual_usd - (valor_base / cotacao_dolar_historico if calc_lucro_desde else row.get("preco_compra", 0) * qtd)
+                    lucro_brl = valor_atual - valor_base
                     
-                valor_atual = row["quantidade"] * preco_ativo
-                lucro_brl = valor_atual - valor_inv
-                rendimento = (lucro_brl / valor_inv) * 100 if valor_inv > 0 else 0
+                rendimento = (lucro_brl / valor_base) * 100 if valor_base > 0 else 0
             else:
-                # Mock data antigo que não possui 'quantidade' ou 'preco_compra'
-                rend = row.get("rendimento", 0)
-                if pd.isna(rend):
-                    rend = 0
-                valor_atual = valor_inv * (1 + rend / 100)
-                lucro_brl = valor_atual - valor_inv
-                rendimento = rend
-                
-            return pd.Series([valor_atual, lucro_brl, rendimento, 0.0])
+                # Ativo Nacional / Cripto BRL
+                preco_ativo = row.get("preco_compra", 0) if row.get("is_custom") else (precos.get(nome) or precos.get(f"{nome}.SA") or row.get("preco_compra", 0))
+                valor_atual = qtd * preco_ativo
+                lucro_brl = valor_atual - valor_base
+                rendimento = (lucro_brl / valor_base) * 100 if valor_base > 0 else 0
+                lucro_usd = 0.0
+
+        # Calcula o imposto de renda sobre o lucro
+        ir_info = calcular_imposto_renda(row, lucro_brl, ir_api_key)
+        ir_status = f"{ir_info['status']} ({ir_info['aliquota']}%)" if ir_info['aliquota'] > 0 else ir_info['status']
+        ir_devido = ir_info['valor_devido']
+
+        return pd.Series([valor_atual, lucro_brl, rendimento, lucro_usd, ir_status, ir_devido])
 
     res = df_inv.apply(calcular_valores, axis=1)
-    df_inv[["valor_atual", "lucro_prejuizo", "rendimento", "lucro_usd"]] = res
+    df_inv[["valor_atual", "lucro_prejuizo", "rendimento", "lucro_usd", "ir_status", "ir_devido"]] = res
 
     # Posição e Métricas Gerais
     total_investido = df_inv["valor_investido"].sum()
@@ -259,12 +311,13 @@ else:
     st.markdown("---")
     st.subheader("Lista de Ativos e Transações")
 
-    df_exibicao = df_inv[["nome", "tipo", "plataforma", "valor_investido", "valor_atual", "lucro_prejuizo", "rendimento", "lucro_usd", "data_compra"]].copy()
+    df_exibicao = df_inv[["nome", "tipo", "status", "plataforma", "valor_investido", "valor_atual", "lucro_prejuizo", "rendimento", "lucro_usd", "ir_status", "ir_devido", "data_compra"]].copy()
     
     # Formatação especial para exibição
-    df_exibicao["lucro_usd"] = df_exibicao["lucro_usd"].apply(lambda x: f"US$ {x:,.2f}" if x != 0 else "-")
+    df_exibicao["lucro_usd"] = df_exibicao["lucro_usd"].apply(lambda x: f"US$ {x:,.2f}" if pd.notna(x) and x != 0 else "-")
+    df_exibicao["ir_devido"] = df_exibicao["ir_devido"].apply(lambda x: f"R$ {x:,.2f}" if pd.notna(x) and x > 0 else "-")
     
-    df_exibicao.columns = ["Ativo", "Tipo", "Plataforma", "Investido (R$)", "Atual (R$)", "Lucro/Prejuízo (R$)", "Rendimento (%)", "Lucro USD", "Data da Compra"]
+    df_exibicao.columns = ["Ativo", "Tipo", "Status", "Plataforma", "Investido (R$)", "Atual/Venda (R$)", "Lucro (R$)", "Rendimento (%)", "Lucro USD", "Status IR", "IR Devido", "Data"]
 
     st.dataframe(
         df_exibicao,

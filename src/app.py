@@ -24,42 +24,51 @@ st.markdown(
 # Diretorio base do arquivo
 BASE_DIR = Path(__file__).parent
 
-# Dados iniciais de teste na session
+# Dados reais do usuário na session
 if "receitas" not in st.session_state:
     st.session_state.receitas = [
-        {"valor": 3500.00, "descricao": "Salário", "data": "01/05/2026", "fixa": True},
-        {"valor": 800.00, "descricao": "Freelance", "data": "10/05/2026", "fixa": False},
-        {"valor": 3500.00, "descricao": "Salário", "data": "01/04/2026", "fixa": True},
-        {"valor": 200.00, "descricao": "Venda usados", "data": "15/04/2026", "fixa": False},
+        {"valor": 6322.18, "descricao": "Depósito (BRL)", "data": "17/07/2023", "fixa": False},
+        {"valor": 3495.00, "descricao": "Depósito (BRL)", "data": "04/05/2023", "fixa": False},
+        {"valor": 3080.00, "descricao": "Depósito (BRL)", "data": "09/05/2023", "fixa": False},
+        {"valor": 1343.45, "descricao": "Depósito (BRL)", "data": "14/05/2023", "fixa": False},
     ]
 
 if "despesas" not in st.session_state:
     st.session_state.despesas = [
-        {"valor": 1200.00, "descricao": "Aluguel", "data": "05/05/2026", "categoria": "essencial"},
-        {"valor": 450.00, "descricao": "Supermercado", "data": "08/05/2026", "categoria": "essencial"},
-        {"valor": 150.00, "descricao": "Cinema e jantar", "data": "12/05/2026", "categoria": "lazer"},
-        {"valor": 200.00, "descricao": "Curso online", "data": "15/05/2026", "categoria": "educação"},
-        {"valor": 80.00, "descricao": "Transporte", "data": "05/05/2026", "categoria": "essencial"},
-        {"valor": 1200.00, "descricao": "Aluguel", "data": "05/04/2026", "categoria": "essencial"},
-        {"valor": 500.00, "descricao": "Supermercado", "data": "10/04/2026", "categoria": "essencial"},
-        {"valor": 300.00, "descricao": "Roupas", "data": "20/04/2026", "categoria": "lazer"},
+        {"valor": 1446.00, "descricao": "Retirada (BRL)", "data": "06/11/2023", "categoria": "transferência"},
     ]
 
 if "metas" not in st.session_state:
-    st.session_state.metas = [
-        {"nome": "Reserva de Emergência", "valor_alvo": 10000.00, "montante_atual": 3500.00, "prazo_meses": 12},
-        {"nome": "Viagem", "valor_alvo": 5000.00, "montante_atual": 1200.00, "prazo_meses": 8},
-    ]
+    st.session_state.metas = []
 
 if "investimentos" not in st.session_state:
-    from src.models.ativos import Acao, FII, RendaFixa
+    from src.models.ativos import Acao
     st.session_state.investimentos = [
-        RendaFixa(nome="Tesouro Selic 2029", quantidade=1, preco_compra=2000.00, data_compra="10/01/2026", taxa_anual=0.105),
-        RendaFixa(nome="CDB Banco Inter", quantidade=1, preco_compra=1500.00, data_compra="15/02/2026", taxa_anual=0.11),
-        FII(ticker="HGLG11", nome="Cgsh Logistica", quantidade=10, preco_compra=300.00, data_compra="05/03/2026", plataforma="Inter"),
-        Acao(ticker="PETR4", nome="Petrobras", quantidade=30, preco_compra=40.00, data_compra="20/03/2026", plataforma="XP"),
-        FII(ticker="IVVB11", nome="iShares S&P 500", quantidade=3, preco_compra=266.66, data_compra="01/04/2026", plataforma="XP")
+        # Operações Dólar / Entradas USD
+        {"nome": "USD", "tipo": "Moeda", "valor_investido": 1110.49 * 5, "preco_compra": 5.0, "quantidade": 1110.49, "data_compra": "17/07/2023", "operacao_usd": True, "taxas_brl": 0, "valor_liquido_brl": 1110.49 * 5, "dolares_obtidos": 1110.49, "plataforma": "Kraken/Revolut", "status": "Concluída", "is_custom": True},
+        {"nome": "USD", "tipo": "Moeda", "valor_investido": 690.69 * 5, "preco_compra": 5.0, "quantidade": 690.69, "data_compra": "04/05/2023", "operacao_usd": True, "taxas_brl": 0, "valor_liquido_brl": 690.69 * 5, "dolares_obtidos": 690.69, "plataforma": "Kraken/Revolut", "status": "Concluída", "is_custom": True},
+        {"nome": "USD", "tipo": "Moeda", "valor_investido": 619.52 * 5, "preco_compra": 5.0, "quantidade": 619.52, "data_compra": "09/05/2023", "operacao_usd": True, "taxas_brl": 0, "valor_liquido_brl": 619.52 * 5, "dolares_obtidos": 619.52, "plataforma": "Kraken/Revolut", "status": "Concluída", "is_custom": True},
+        {"nome": "USD", "tipo": "Moeda", "valor_investido": 263.82 * 5, "preco_compra": 5.0, "quantidade": 263.82, "data_compra": "14/05/2023", "operacao_usd": True, "taxas_brl": 0, "valor_liquido_brl": 263.82 * 5, "dolares_obtidos": 263.82, "plataforma": "Kraken/Revolut", "status": "Concluída", "is_custom": True},
+        
+        # Histórico de Ativos (Fechados)
+        # Nota: Preço médio estimado, quantidade 1 como placeholder caso operacao_usd seja True, pois o que importa é valor em USD.
+        {"nome": "REV", "tipo": "Ação", "valor_investido": 1069.00, "preco_compra": 1069.00, "quantidade": 1, "data_compra": "09/07/2023", "operacao_usd": True, "preco_venda": 1110.19, "data_venda": "09/07/2023", "status": "Vendido", "plataforma": "Kraken"},
+        {"nome": "XRP-USD", "tipo": "Criptomoeda", "valor_investido": 874.34, "preco_compra": 874.34, "quantidade": 1, "data_compra": "17/07/2023", "operacao_usd": True, "preco_venda": 540.00, "data_venda": "17/07/2023", "status": "Vendido", "plataforma": "Revolut"},
+        {"nome": "DOGE-USD", "tipo": "Criptomoeda", "valor_investido": 231.47, "preco_compra": 231.47, "quantidade": 1, "data_compra": "18/07/2023", "operacao_usd": True, "preco_venda": 239.90, "data_venda": "18/07/2023", "status": "Vendido", "plataforma": "Revolut"},
+        {"nome": "XLM-USD", "tipo": "Criptomoeda", "valor_investido": 239.90, "preco_compra": 239.90, "quantidade": 1, "data_compra": "19/07/2023", "operacao_usd": True, "preco_venda": 247.18, "data_venda": "19/07/2023", "status": "Vendido", "plataforma": "Revolut"},
+        {"nome": "LINK-USD", "tipo": "Criptomoeda", "valor_investido": 247.18, "preco_compra": 247.18, "quantidade": 1, "data_compra": "20/07/2023", "operacao_usd": True, "preco_venda": 253.42, "data_venda": "20/07/2023", "status": "Vendido", "plataforma": "Revolut"},
+        {"nome": "DOGE-USD", "tipo": "Criptomoeda", "valor_investido": 253.42, "preco_compra": 253.42, "quantidade": 1, "data_compra": "09/08/2023", "operacao_usd": True, "preco_venda": 274.68, "data_venda": "09/08/2023", "status": "Vendido", "plataforma": "Revolut"},
+        {"nome": "GOOGL", "tipo": "Ação", "valor_investido": 542.32, "preco_compra": 542.32, "quantidade": 1, "data_compra": "24/11/2023", "operacao_usd": True, "preco_venda": 688.89, "data_venda": "24/11/2023", "status": "Vendido", "plataforma": "Kraken"},
+        {"nome": "SNDK", "tipo": "Ação", "valor_investido": 309.76, "preco_compra": 309.76, "quantidade": 1, "data_compra": "11/05/2023", "operacao_usd": True, "preco_venda": 290.14, "data_venda": "11/05/2023", "status": "Vendido", "plataforma": "Kraken"},
+        {"nome": "NVDA", "tipo": "Ação", "valor_investido": 553.95, "preco_compra": 553.95, "quantidade": 1, "data_compra": "12/05/2023", "operacao_usd": True, "preco_venda": 521.54, "data_venda": "12/05/2023", "status": "Vendido", "plataforma": "Kraken"},
+        
+        # Ativos na Carteira (Em Aberto)
+        # Vamos utilizar as classes apropriadas para os que estão na carteira
+        Acao(ticker="AMD", nome="AMD", quantidade=10.21, preco_compra=100.0, data_compra="04/05/2023", plataforma="Kraken", operacao_usd=True), # 1021.69 total
+        Acao(ticker="MU", nome="MU", quantidade=6.4, preco_compra=100.0, data_compra="11/05/2023", plataforma="Kraken", operacao_usd=True), # MUX/MU 640.76 total
+        Acao(ticker="SNDK", nome="SNDK", quantidade=5.21, preco_compra=100.0, data_compra="29/05/2023", plataforma="Kraken", operacao_usd=True), # 521.54 total
     ]
+
 
 # Configuração da navegação de paginas
 visao_geral = st.Page(str(BASE_DIR / "pages" / "visao_geral.py"), title="Visão Geral")
