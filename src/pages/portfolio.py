@@ -11,7 +11,8 @@ investimentos = st.session_state.get("investimentos", [])
 if not investimentos:
     st.info("Nenhum investimento registrado no momento.")
 else:
-    df_inv = pd.DataFrame(investimentos)
+    investimentos_dicts = [inv.to_dict() if hasattr(inv, 'to_dict') else inv for inv in investimentos]
+    df_inv = pd.DataFrame(investimentos_dicts)
 
     if "plataforma" not in df_inv.columns:
         df_inv["plataforma"] = "Não informada"
@@ -24,6 +25,8 @@ else:
             from src.services.yfinance_client import buscar_precos_multiplos
             tickers = []
             for inv in investimentos:
+                if inv.get("is_custom"):
+                    continue
                 if inv.get("operacao_usd"):
                     tickers.append("BRL=X")
                     if inv["nome"] != "USD":
@@ -36,6 +39,8 @@ else:
         from src.services.yfinance_client import buscar_precos_multiplos
         tickers = []
         for inv in investimentos:
+            if inv.get("is_custom"):
+                continue
             if inv.get("operacao_usd"):
                 tickers.append("BRL=X")
                 if inv["nome"] != "USD":
@@ -90,9 +95,12 @@ else:
                 valor_inv = 0
                 
             if "quantidade" in row and pd.notna(row["quantidade"]) and "preco_compra" in row and pd.notna(row["preco_compra"]):
-                preco_ativo = precos.get(nome) or precos.get(f"{nome}.SA")
-                if pd.isna(preco_ativo) or preco_ativo is None:
+                if row.get("is_custom"):
                     preco_ativo = row["preco_compra"]
+                else:
+                    preco_ativo = precos.get(nome) or precos.get(f"{nome}.SA")
+                    if pd.isna(preco_ativo) or preco_ativo is None:
+                        preco_ativo = row["preco_compra"]
                     
                 valor_atual = row["quantidade"] * preco_ativo
                 lucro_brl = valor_atual - valor_inv
@@ -329,6 +337,32 @@ else:
                                     st.metric("Retorno Esperado (Anualizado)", f"{ret_esp:.2f}%")
                                     st.metric("Risco / Volatilidade (Anualizada)", f"{rsc_esp:.2f}%")
                                     st.metric("Índice de Sharpe", f"{sr_esp:.2f}")
+                                    
+                                st.markdown("---")
+                                st.markdown("### Alertas de Rebalanceamento")
+                                df_rv = df_inv[df_inv["nome"].isin(ativos_otimizaveis)]
+                                total_rv = df_rv["valor_atual"].sum()
+                                
+                                if total_rv > 0:
+                                    alertas = []
+                                    for ativo, peso_ideal in pesos.items():
+                                        if peso_ideal < 0.01: continue
+                                        valor_atual_ativo = df_rv[df_rv["nome"] == ativo]["valor_atual"].sum()
+                                        peso_atual = valor_atual_ativo / total_rv
+                                        
+                                        diferenca = peso_ideal - peso_atual
+                                        if abs(diferenca) > 0.05:
+                                            acao = "COMPRAR" if diferenca > 0 else "VENDER"
+                                            alertas.append(f"**{ativo}**: Alvo {peso_ideal*100:.1f}% | Atual {peso_atual*100:.1f}%. Sugestão: **{acao}**.")
+                                            
+                                    if alertas:
+                                        st.warning("⚠️ **Alerta de Rebalanceamento:** Sua carteira de renda variável está fora das proporções ideais:")
+                                        for alerta in alertas:
+                                            st.write(alerta)
+                                    else:
+                                        st.success("✅ Sua carteira de renda variável está bem balanceada de acordo com a otimização!")
+                                else:
+                                    st.info("Não há saldo em renda variável para rebalancear.")
                                     
                                     st.info(
                                         "O **Índice de Sharpe** mede a relação risco/retorno. "

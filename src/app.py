@@ -52,12 +52,13 @@ if "metas" not in st.session_state:
     ]
 
 if "investimentos" not in st.session_state:
+    from src.models.ativos import Acao, FII, RendaFixa
     st.session_state.investimentos = [
-        {"nome": "Tesouro Selic 2029", "tipo": "Renda Fixa", "valor_investido": 2000.00, "rendimento": 5.25, "data_compra": "10/01/2026"},
-        {"nome": "CDB Banco Inter", "tipo": "Renda Fixa", "valor_investido": 1500.00, "rendimento": 4.80, "data_compra": "15/02/2026"},
-        {"nome": "HGLG11", "tipo": "FII", "valor_investido": 3000.00, "rendimento": 8.10, "data_compra": "05/03/2026"},
-        {"nome": "PETR4", "tipo": "Ação", "valor_investido": 1200.00, "rendimento": -2.30, "data_compra": "20/03/2026"},
-        {"nome": "IVVB11", "tipo": "ETF", "valor_investido": 800.00, "rendimento": 6.50, "data_compra": "01/04/2026"},
+        RendaFixa(nome="Tesouro Selic 2029", quantidade=1, preco_compra=2000.00, data_compra="10/01/2026", taxa_anual=0.105),
+        RendaFixa(nome="CDB Banco Inter", quantidade=1, preco_compra=1500.00, data_compra="15/02/2026", taxa_anual=0.11),
+        FII(ticker="HGLG11", nome="Cgsh Logistica", quantidade=10, preco_compra=300.00, data_compra="05/03/2026", plataforma="Inter"),
+        Acao(ticker="PETR4", nome="Petrobras", quantidade=30, preco_compra=40.00, data_compra="20/03/2026", plataforma="XP"),
+        FII(ticker="IVVB11", nome="iShares S&P 500", quantidade=3, preco_compra=266.66, data_compra="01/04/2026", plataforma="XP")
     ]
 
 # Configuração da navegação de paginas

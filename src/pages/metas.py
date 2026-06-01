@@ -97,6 +97,16 @@ else:
             st.markdown(f"**{m['nome']}** - Prazo: {m['prazo_meses']} meses")
             st.progress(min(progresso, 1.0), text=f"R$ {m['montante_atual']:,.2f} / R$ {m['valor_alvo']:,.2f} ({progresso*100:.0f}%)")
             
+            prazo = m['prazo_meses']
+            if prazo < 12:
+                sugestao = "Renda Fixa (Baixo Risco) - Foque em Tesouro Selic, CDBs com liquidez diária ou fundos DI para preservar seu capital no curto prazo."
+            elif prazo <= 36:
+                sugestao = "Carteira Híbrida (Médio Risco) - Combine Renda Fixa (LCI/LCA) com Fundos Imobiliários (FIIs) para buscar rentabilidade extra protegendo o principal."
+            else:
+                sugestao = "Carteira Diversificada (Risco Moderado/Alto) - Alocação em Ações, ETFs, FIIs e Tesouro IPCA para proteção contra inflação e ganhos compostos a longo prazo."
+                
+            st.info(f"🎯 **Recomendação de Ativos:** {sugestao}")
+            
         with col_btn_edit:
             if st.button("Editar", key=f"edit_meta_{i}"):
                 st.session_state.meta_editando = i

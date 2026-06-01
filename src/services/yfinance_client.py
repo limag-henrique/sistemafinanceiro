@@ -12,6 +12,7 @@ Serve como camada de dados para as subclasses de Ativo:
 
 import yfinance as yf
 import pandas as pd
+import requests
 from typing import Optional
 
 
@@ -325,6 +326,39 @@ def buscar_info(ticker: str) -> Optional[dict]:
     except Exception as e:
         print(f"[yfinance] Erro ao buscar info de '{ticker_norm}': {e}")
         return None
+
+
+def buscar_ativos_por_nome(query: str) -> list[dict]:
+    """Busca ativos no Yahoo Finance (autocomplete/predição).
+    
+    Args:
+        query: Termo de busca (nome ou ticker).
+        
+    Returns:
+        Lista de dicionários com os resultados correspondentes.
+    """
+    try:
+        url = f"https://query2.finance.yahoo.com/v1/finance/search?q={query}"
+        headers = {"User-Agent": "Mozilla/5.0"}
+        response = requests.get(url, headers=headers, timeout=5)
+        response.raise_for_status()
+        data = response.json()
+        
+        resultados = []
+        for quote in data.get("quotes", []):
+            # Filtra apenas os tipos mais comuns (Ações, ETFs, FIIs, etc)
+            if quote.get("quoteType") in ["EQUITY", "ETF", "MUTUALFUND", "INDEX", "CURRENCY", "CRYPTOCURRENCY"]:
+                resultados.append({
+                    "symbol": quote.get("symbol", ""),
+                    "shortname": quote.get("shortname", ""),
+                    "longname": quote.get("longname", quote.get("shortname", "")),
+                    "typeDisp": quote.get("typeDisp", "Ativo"),
+                    "exchDisp": quote.get("exchDisp", ""),
+                })
+        return resultados
+    except Exception as e:
+        print(f"[yfinance] Erro ao buscar ativos para '{query}': {e}")
+        return []
 
 
 # ---------------------------------------------------------------------------

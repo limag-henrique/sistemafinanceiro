@@ -11,52 +11,104 @@ if "investimentos" not in st.session_state:
 tipo_operacao = st.radio("Tipo de Operação", ["Ativo (Ações, FIIs, Cripto, etc)", "Operação em Dólar (Câmbio/Exterior)", "Saldo Direto em Dólar"])
 
 if tipo_operacao == "Ativo (Ações, FIIs, Cripto, etc)":
-    nome = st.text_input("Ticker do Ativo (ex: PETR4, BTC-USD)", placeholder="PETR4").strip().upper()
+    st.subheader("Busca Inteligente de Ativos")
+    
+    col_busca, col_btn = st.columns([3, 1])
+    termo_busca = col_busca.text_input("Pesquisar Ativo (Nome ou Ticker)", placeholder="Ex: Apple, PETR4, Tesouro")
+    
+    if "resultados_busca" not in st.session_state:
+        st.session_state.resultados_busca = []
+        
+    if col_btn.button("Buscar no Mercado", use_container_width=True):
+        if termo_busca:
+            with st.spinner("Buscando..."):
+                from src.services.yfinance_client import buscar_ativos_por_nome
+                st.session_state.resultados_busca = buscar_ativos_por_nome(termo_busca)
+                if not st.session_state.resultados_busca:
+                    st.warning("Nenhum ativo encontrado com esse termo.")
+                    
+    opcoes = ["Não encontrei meu ativo / Outro / Renda Fixa"]
+    for r in st.session_state.resultados_busca:
+        opcoes.append(f"{r['symbol']} - {r['longname']} ({r['exchDisp']})")
+        
+    ativo_selecionado = st.selectbox("Selecione o Ativo", opcoes)
+    
+    nome_final = ""
+    is_custom = False
+    
+    if ativo_selecionado == "Não encontrei meu ativo / Outro / Renda Fixa":
+        is_custom = True
+        st.info("Preencha os dados manualmente. Você pode configurar uma taxa de evolução baseada em índices do mercado.")
+        nome_final = st.text_input("Nome/Identificador do Ativo", placeholder="Ex: CDB Banco XP, LCI CAIXA, Tesouro Selic").strip().upper()
+    else:
+        # Pega o symbol antes do traço
+        nome_final = ativo_selecionado.split(" - ")[0].strip().upper()
+        st.success(f"Ativo selecionado: {nome_final}")
+        
     data_compra = st.date_input("Data da Compra", value=datetime.date.today())
     col_t, col_plat = st.columns(2)
     tipo_ativo = col_t.selectbox("Tipo de Ativo", ["Ação", "FII", "ETF", "Renda Fixa", "BDR", "Criptomoeda", "Outro"])
     plataforma = col_plat.text_input("Plataforma/Corretora", placeholder="Ex: XP, Binance, B3").strip()
     
     st.markdown("---")
-    st.subheader("Busca de Preço")
-    st.write("Obtenha automaticamente o valor do ativo na data de compra, ou insira manualmente.")
+    
+    indice_referencia = None
+    percentual_indice = None
+    taxa_fixa_adc = None
+    
+    if is_custom:
+        st.subheader("Taxa de Evolução Proposta")
+        st.write("Defina os parâmetros de rentabilidade se o ativo segue algum referenciador.")
+        c_ind1, c_ind2, c_ind3 = st.columns(3)
+        indice_referencia = c_ind1.selectbox("Índice Base", ["Fixo (Sem índice)", "CDI", "Selic", "IPCA", "CDB", "LCI", "IBOV", "Outro"])
+        if indice_referencia != "Fixo (Sem índice)":
+            percentual_indice = c_ind2.number_input("Correlação (%)", min_value=0.0, step=1.0, value=100.0, help="Ex: 100 para 100% do CDI")
+            taxa_fixa_adc = c_ind3.number_input("Taxa Adicional (+ % a.a.)", min_value=-50.0, step=0.1, value=0.0, help="Ex: 6 para IPCA + 6%")
+        else:
+            taxa_fixa_adc = c_ind2.number_input("Rentabilidade Fixa (% a.a.)", min_value=-100.0, step=0.1, value=10.0)
+            percentual_indice = 0.0
+            
+    st.markdown("---")
+    st.subheader("Busca de Preço / Valores")
     
     col_b, col_p = st.columns([1, 2])
     
     if "preco_buscado" not in st.session_state:
         st.session_state.preco_buscado = 0.0
         
-    if col_b.button("Buscar Preço Automático"):
-        if nome:
-            with st.spinner(f"Buscando histórico de {nome}..."):
+    if col_b.button("Buscar Preço Automático (se aplicável)", disabled=is_custom):
+        if not is_custom and nome_final:
+            with st.spinner(f"Buscando histórico de {nome_final}..."):
+                from src.services.yfinance_client import buscar_historico_datas
                 data_fim = data_compra + datetime.timedelta(days=5)
-                historico = buscar_historico_datas(nome, data_compra.strftime("%Y-%m-%d"), data_fim.strftime("%Y-%m-%d"))
+                historico = buscar_historico_datas(nome_final, data_compra.strftime("%Y-%m-%d"), data_fim.strftime("%Y-%m-%d"))
                 if historico:
                     st.session_state.preco_buscado = historico[0]["fechamento"]
                     st.success(f"Preço encontrado: R$ {st.session_state.preco_buscado}")
                 else:
                     st.error("Não foi possível encontrar o histórico. Insira o valor manualmente.")
         else:
-            st.warning("Preencha o Ticker primeiro.")
+            st.warning("Busca de preço não suportada para ativos customizados.")
             
     preco_compra = col_p.number_input("Preço de Compra (Unidade)", min_value=0.0, step=1.0, value=float(st.session_state.preco_buscado))
     quantidade = st.number_input("Quantidade Adquirida", min_value=0.01, step=1.0, value=1.0)
     
     if st.button("Salvar Transação", type="primary"):
-        if nome and preco_compra > 0:
-            novo_inv = {
-                "nome": nome,
-                "tipo": tipo_ativo,
-                "preco_compra": preco_compra,
-                "quantidade": quantidade,
-                "valor_investido": preco_compra * quantidade,
-                "rendimento": 0.0, 
-                "data_compra": data_compra.strftime("%d/%m/%Y"),
-                "operacao_usd": False,
-                "plataforma": plataforma if plataforma else "Não informada"
-            }
+        if nome_final and preco_compra > 0:
+            from src.models.ativos import Acao, FII, RendaFixa
+            novo_inv = None
+            
+            tipo_ativo_lower = tipo_ativo.lower()
+            if "ação" in tipo_ativo_lower or "acao" in tipo_ativo_lower or "bdr" in tipo_ativo_lower or "criptomoeda" in tipo_ativo_lower:
+                novo_inv = Acao(ticker=nome_final, nome=nome_final, quantidade=quantidade, preco_compra=preco_compra, data_compra=data_compra.strftime("%d/%m/%Y"), plataforma=plataforma, operacao_usd=False)
+            elif "fii" in tipo_ativo_lower or "etf" in tipo_ativo_lower:
+                novo_inv = FII(ticker=nome_final, nome=nome_final, quantidade=quantidade, preco_compra=preco_compra, data_compra=data_compra.strftime("%d/%m/%Y"), plataforma=plataforma, operacao_usd=False)
+            else:
+                taxa = (taxa_fixa_adc / 100.0) if taxa_fixa_adc is not None else 0.10
+                novo_inv = RendaFixa(nome=nome_final, quantidade=quantidade, preco_compra=preco_compra, data_compra=data_compra.strftime("%d/%m/%Y"), taxa_anual=taxa, plataforma=plataforma, is_custom=is_custom)
+                
             st.session_state.investimentos.append(novo_inv)
-            st.success(f"{nome} adicionado com sucesso!")
+            st.success(f"{nome_final} adicionado com sucesso!")
         else:
             st.error("Preencha o nome e o preço de compra (maior que zero).")
 
