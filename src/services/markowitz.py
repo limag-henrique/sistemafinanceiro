@@ -3,13 +3,13 @@ import numpy as np
 import scipy.optimize as sco
 
 # Importa a função que já existe para buscar o histórico de preços
-from src.services.yfinance_client import buscar_historico_periodo
+from src.services.yfinance_client import buscar_ohlc
 
 def preparar_dados_retornos(tickers: list[str], periodo: str = "1y") -> pd.DataFrame:
     df_precos = pd.DataFrame()
     
     for ticker in tickers:
-        df = buscar_historico_periodo(ticker, periodo=periodo, intervalo="1d")
+        df = buscar_ohlc(ticker, periodo=periodo, intervalo="1d")
         if df is not None and not df.empty:
             df_precos[ticker] = df["Close"]
             

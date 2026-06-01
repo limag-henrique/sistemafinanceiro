@@ -149,71 +149,169 @@ else:
         hide_index=True
     )
 
-    # Inteligência: Otimização de Markowitz
+    # Inteligência e Predição
     st.markdown("---")
-    st.subheader("🤖 Inteligência: Otimização de Carteira (Markowitz)")
-    st.markdown("Encontre a distribuição ideal para maximizar seu retorno ajustado ao risco.")
+    st.subheader("Inteligência e Predição (Otimização de Carteira)")
+    st.markdown("Análise avançada: otimização de risco-retorno, correlação de ativos e projeções estatísticas.")
     
     from src.services.markowitz import otimizar_portfolio
+    from src.services.inteligencia import calcular_matriz_correlacao, sugerir_ativos_descorrelacionados, gerar_projecao_crescimento
 
-    with st.expander("Clique para otimizar seus ativos de renda variável"):
-        # Filtra os ativos para focar em renda variável
-        ativos_otimizaveis = [
-            inv["nome"] for inv in investimentos 
-            if inv["tipo"].lower() in ["ação", "acao", "fii", "etf", "bdr"]
-        ]
-        
+    tab_opt, tab_corr, tab_pred = st.tabs(["Otimização (Markowitz)", "Análise de Correlação", "Predição de Crescimento"])
+
+    ativos_otimizaveis = [
+        inv["nome"] for inv in investimentos 
+        if inv["tipo"].lower() in ["ação", "acao", "fii", "etf", "bdr"]
+    ]
+
+    with tab_opt:
+        st.markdown("Encontre a distribuição ideal para maximizar seu retorno ajustado ao risco.")
+        with st.expander("Clique para otimizar seus ativos de renda variável", expanded=False):
+            if len(ativos_otimizaveis) < 2:
+                st.warning("É necessário ter ao menos 2 ativos de Renda Variável (Ações, FIIs, ETFs) para rodar a otimização.")
+            else:
+                st.write(f"**Ativos que serão avaliados:** {', '.join(ativos_otimizaveis)}")
+                
+                if st.button("Gerar Alocação Ideal", type="primary"):
+                    with st.spinner("Analisando histórico de preços e calculando matriz de covariância..."):
+                        try:
+                            resultado_markowitz = otimizar_portfolio(ativos_otimizaveis)
+                            pesos = resultado_markowitz["pesos"]
+                            
+                            if not pesos:
+                                st.warning("Não foi possível otimizar. Os ativos não possuem dados suficientes.")
+                            else:
+                                st.success("Otimização concluída com sucesso!")
+                                
+                                c1, c2 = st.columns(2)
+                                
+                                with c1:
+                                    st.markdown("### Sugestão de Alocação")
+                                    df_pesos = pd.DataFrame({
+                                        "Ativo": pesos.keys(),
+                                        "Alocação": pesos.values()
+                                    })
+                                    # Filtra alocações irrelevantes (< 1%) para limpar o gráfico
+                                    df_pesos = df_pesos[df_pesos["Alocação"] > 0.01] 
+                                    
+                                    fig_mark = px.pie(
+                                        df_pesos,
+                                        values="Alocação",
+                                        names="Ativo",
+                                        hole=0.4,
+                                        color_discrete_sequence=px.colors.sequential.Teal
+                                    )
+                                    fig_mark.update_traces(textinfo="percent+label")
+                                    fig_mark.update_layout(margin=dict(t=10, b=10, l=10, r=10))
+                                    st.plotly_chart(fig_mark, use_container_width=True)
+                                    
+                                with c2:
+                                    st.markdown("### Expectativas da Carteira Otimizada")
+                                    ret_esp = resultado_markowitz["retorno_esperado"] * 100
+                                    rsc_esp = resultado_markowitz["risco_esperado"] * 100
+                                    sr_esp = resultado_markowitz["sharpe_ratio"]
+                                    
+                                    st.metric("Retorno Esperado (Anualizado)", f"{ret_esp:.2f}%")
+                                    st.metric("Risco / Volatilidade (Anualizada)", f"{rsc_esp:.2f}%")
+                                    st.metric("Índice de Sharpe", f"{sr_esp:.2f}")
+                                    
+                                    st.info(
+                                        "O **Índice de Sharpe** mede a relação risco/retorno. "
+                                        "Quanto maior, melhor é o retorno para cada unidade de risco assumida."
+                                    )
+                                    # Salva no session state para usar na predição
+                                    st.session_state["retorno_esp"] = resultado_markowitz["retorno_esperado"]
+                                    st.session_state["risco_esp"] = resultado_markowitz["risco_esperado"]
+                        except Exception as e:
+                            st.error(f"Erro durante a otimização: {str(e)}")
+
+    with tab_corr:
+        st.markdown("Avalie a correlação entre seus ativos para evitar concentração de risco.")
         if len(ativos_otimizaveis) < 2:
-            st.warning("É necessário ter ao menos 2 ativos de Renda Variável (Ações, FIIs, ETFs) para rodar a otimização.")
+            st.warning("É necessário ter ao menos 2 ativos de Renda Variável na carteira para analisar a correlação.")
         else:
-            st.write(f"**Ativos que serão avaliados:** {', '.join(ativos_otimizaveis)}")
-            
-            if st.button("Gerar Alocação Inteligente", type="primary"):
-                with st.spinner("Analisando histórico de preços e calculando matriz de covariância..."):
-                    try:
-                        resultado_markowitz = otimizar_portfolio(ativos_otimizaveis)
-                        pesos = resultado_markowitz["pesos"]
+            if st.button("Gerar Análise de Correlação", type="primary"):
+                with st.spinner("Buscando dados históricos e calculando correlações..."):
+                    matriz = calcular_matriz_correlacao(ativos_otimizaveis)
+                    if matriz is not None:
+                        # Plota o heatmap de correlação
+                        fig_corr = px.imshow(
+                            matriz,
+                            text_auto=".2f",
+                            aspect="auto",
+                            color_continuous_scale="RdBu_r",
+                            title="Matriz de Correlação (1 ano)"
+                        )
+                        st.plotly_chart(fig_corr, use_container_width=True)
                         
-                        if not pesos:
-                            st.warning("Não foi possível otimizar. Os ativos não possuem dados suficientes.")
+                        st.markdown("### Sugestões de Diversificação")
+                        st.markdown("Ativos descorrelacionados com sua carteira atual para garantir estabilidade:")
+                        sugestoes = sugerir_ativos_descorrelacionados(ativos_otimizaveis)
+                        
+                        if sugestoes:
+                            df_sug = pd.DataFrame(sugestoes)
+                            df_sug.columns = ["Ativo de Diversificação", "Correlação Média"]
+                            
+                            st.dataframe(df_sug, use_container_width=True, hide_index=True)
+                            st.info("Ativos com correlação próxima de 0 ou negativa são excelentes para proteger a carteira contra volatilidades.")
                         else:
-                            st.success("Otimização concluída com sucesso!")
-                            
-                            c1, c2 = st.columns(2)
-                            
-                            with c1:
-                                st.markdown("### Sugestão de Alocação")
-                                df_pesos = pd.DataFrame({
-                                    "Ativo": pesos.keys(),
-                                    "Alocação": pesos.values()
-                                })
-                                # Filtra alocações irrelevantes (< 1%) para limpar o gráfico
-                                df_pesos = df_pesos[df_pesos["Alocação"] > 0.01] 
-                                
-                                fig_mark = px.pie(
-                                    df_pesos,
-                                    values="Alocação",
-                                    names="Ativo",
-                                    hole=0.4,
-                                    color_discrete_sequence=px.colors.sequential.Teal
-                                )
-                                fig_mark.update_traces(textinfo="percent+label")
-                                fig_mark.update_layout(margin=dict(t=10, b=10, l=10, r=10))
-                                st.plotly_chart(fig_mark, use_container_width=True)
-                                
-                            with c2:
-                                st.markdown("### Expectativas da Carteira Otimizada")
-                                ret_esp = resultado_markowitz["retorno_esperado"] * 100
-                                rsc_esp = resultado_markowitz["risco_esperado"] * 100
-                                sr_esp = resultado_markowitz["sharpe_ratio"]
-                                
-                                st.metric("Retorno Esperado (Anualizado)", f"{ret_esp:.2f}%")
-                                st.metric("Risco / Volatilidade (Anualizada)", f"{rsc_esp:.2f}%")
-                                st.metric("Índice de Sharpe", f"{sr_esp:.2f}")
-                                
-                                st.info(
-                                    "O **Índice de Sharpe** mede a relação risco/retorno. "
-                                    "Quanto maior, melhor é o retorno para cada unidade de risco assumida."
-                                )
-                    except Exception as e:
-                        st.error(f"Erro durante a otimização: {str(e)}")
+                            st.warning("Não foi possível gerar sugestões neste momento.")
+                    else:
+                        st.error("Erro ao gerar matriz de correlação.")
+
+    with tab_pred:
+        st.markdown("Projeção de crescimento com base nas expectativas estatísticas.")
+        
+        # Precisamos do retorno esperado e do risco. Se não foi calculado, calculamos uma média simples.
+        if "retorno_esp" not in st.session_state or "risco_esp" not in st.session_state:
+            st.warning("Para uma projeção mais precisa baseada em sua carteira, rode primeiro a **Otimização de Markowitz** na primeira aba.")
+            retorno_base = 0.10 # 10%
+            risco_base = 0.15 # 15%
+        else:
+            retorno_base = st.session_state["retorno_esp"]
+            risco_base = st.session_state["risco_esp"]
+            
+        col_form1, col_form2 = st.columns(2)
+        anos_projecao = col_form1.slider("Anos de Projeção", min_value=1, max_value=30, value=5)
+        aporte_anual = col_form2.number_input("Aporte Anual Estimado (R$)", min_value=0.0, value=0.0, step=1000.0)
+        
+        if st.button("Projetar Crescimento", type="primary"):
+            df_proj = gerar_projecao_crescimento(total_atual, retorno_base, risco_base, anos_projecao, aporte_anual)
+            
+            # Plota as linhas de projeção
+            fig_proj = go.Figure()
+            
+            fig_proj.add_trace(go.Scatter(
+                x=df_proj["Ano"], y=df_proj["Cenário Otimista"],
+                mode='lines', name='Otimista',
+                line=dict(width=1, color='rgba(46, 204, 113, 0.5)'),
+                fill=None
+            ))
+            
+            fig_proj.add_trace(go.Scatter(
+                x=df_proj["Ano"], y=df_proj["Cenário Pessimista"],
+                mode='lines', name='Pessimista',
+                line=dict(width=1, color='rgba(231, 76, 60, 0.5)'),
+                fill='tonexty', fillcolor='rgba(200, 200, 200, 0.2)'
+            ))
+            
+            fig_proj.add_trace(go.Scatter(
+                x=df_proj["Ano"], y=df_proj["Cenário Esperado"],
+                mode='lines+markers', name='Esperado',
+                line=dict(width=3, color='#3498db')
+            ))
+            
+            fig_proj.update_layout(
+                title="Cone de Projeção Estatística do Patrimônio",
+                xaxis_title="Anos",
+                yaxis_title="Patrimônio Projetado (R$)",
+                hovermode="x unified"
+            )
+            
+            st.plotly_chart(fig_proj, use_container_width=True)
+            
+            st.markdown(
+                f"**Resumo:** O modelo estima um retorno anual de **{retorno_base*100:.2f}%** "
+                f"com risco/volatilidade de **{risco_base*100:.2f}%**.\n"
+                f"O aporte anual considerado foi de **R$ {aporte_anual:,.2f}**."
+            )

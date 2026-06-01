@@ -6,7 +6,7 @@ from src.services.taxa_service import obter_taxa_selic_cdi
 # Configura a pagina principal
 st.set_page_config(
     page_title="Sistema Financeiro",
-    page_icon=None,
+    page_icon="src/assets/UFMG.png",
     layout="wide"
 )
 
