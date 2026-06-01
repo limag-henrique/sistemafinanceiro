@@ -22,6 +22,7 @@ with st.form("nova_despesa_form", clear_on_submit=True):
     with col2:
         data = st.text_input("Data (DD/MM/AAAA)", placeholder="Ex: 18/05/2026")
         categoria = st.selectbox("Categoria", options=CATEGORIAS, format_func=lambda x: x.capitalize())
+        repetir = st.checkbox("Repetir mês que vem?")
         
     cadastrar = st.form_submit_button("Adicionar Despesa")
     
@@ -37,7 +38,8 @@ with st.form("nova_despesa_form", clear_on_submit=True):
                 "valor": valor,
                 "descricao": descricao.strip(),
                 "data": data.strip(),
-                "categoria": categoria
+                "categoria": categoria,
+                "repetir": repetir
             }
             st.session_state.despesas.append(nova)
             st.success("Despesa adicionada com sucesso!")
@@ -67,6 +69,7 @@ if st.session_state.despesa_editando is not None:
                     cat_atual = "outros"
                 idx_cat = CATEGORIAS.index(cat_atual)
                 categoria_edit = st.selectbox("Categoria", options=CATEGORIAS, index=idx_cat, format_func=lambda x: x.capitalize())
+                repetir_edit = st.checkbox("Repetir mês que vem?", value=des.get("repetir", False))
                 
             salvar = st.form_submit_button("Salvar Alterações")
             cancelar = st.form_submit_button("Cancelar Edição")
@@ -83,7 +86,8 @@ if st.session_state.despesa_editando is not None:
                         "valor": valor_edit,
                         "descricao": desc_edit.strip(),
                         "data": data_edit.strip(),
-                        "categoria": categoria_edit
+                        "categoria": categoria_edit,
+                        "repetir": repetir_edit
                     }
                     st.session_state.despesa_editando = None
                     st.success("Alterações salvas!")
@@ -105,11 +109,13 @@ else:
     
     # Lista cada despesa com botoes de acao
     for i, d in enumerate(st.session_state.despesas):
+        repetir_str = " 🔄 *(Repete próximo mês)*" if d.get("repetir", False) else ""
+        
         # Cria colunas para os dados e botoes de acao
         col_info, col_btn_edit, col_btn_del = st.columns([5, 1, 1])
         
         with col_info:
-            st.markdown(f"**{d['descricao']}** - R$ {d['valor']:,.2f} em {d['data']} ({d['categoria'].capitalize()})")
+            st.markdown(f"**{d['descricao']}** - R$ {d['valor']:,.2f} em {d['data']} ({d['categoria'].capitalize()}){repetir_str}")
             
         with col_btn_edit:
             if st.button("Editar", key=f"edit_des_{i}"):

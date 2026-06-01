@@ -13,16 +13,108 @@ if not investimentos:
 else:
     df_inv = pd.DataFrame(investimentos)
 
-    # Calcula o valor atual estimado de cada ativo
-    df_inv["valor_atual"] = df_inv.apply(
-        lambda row: round(row["valor_investido"] * (1 + row["rendimento"] / 100), 2), axis=1
-    )
-    df_inv["lucro_prejuizo"] = df_inv["valor_atual"] - df_inv["valor_investido"]
+    if "plataforma" not in df_inv.columns:
+        df_inv["plataforma"] = "Não informada"
+    else:
+        df_inv["plataforma"] = df_inv["plataforma"].fillna("Não informada")
+        df_inv["plataforma"] = df_inv["plataforma"].replace("", "Não informada")
+
+    if "precos_atuais" not in st.session_state:
+        with st.spinner("Buscando cotações atualizadas..."):
+            from src.services.yfinance_client import buscar_precos_multiplos
+            tickers = []
+            for inv in investimentos:
+                if inv.get("operacao_usd"):
+                    tickers.append("BRL=X")
+                    if inv["nome"] != "USD":
+                        tickers.append(inv["nome"])
+                else:
+                    tickers.append(inv["nome"])
+            st.session_state.precos_atuais = buscar_precos_multiplos(list(set(tickers)))
+
+    if st.button("Atualizar Cotações Agora", icon="🔄"):
+        from src.services.yfinance_client import buscar_precos_multiplos
+        tickers = []
+        for inv in investimentos:
+            if inv.get("operacao_usd"):
+                tickers.append("BRL=X")
+                if inv["nome"] != "USD":
+                    tickers.append(inv["nome"])
+            else:
+                tickers.append(inv["nome"])
+        with st.spinner("Atualizando..."):
+            st.session_state.precos_atuais = buscar_precos_multiplos(list(set(tickers)))
+        st.rerun()
+
+    precos = st.session_state.precos_atuais
+
+    def calcular_valores(row):
+        nome = row["nome"]
+        is_usd = row.get("operacao_usd", False)
+        
+        # Pega a cotação sem .SA e com .SA como fallback
+        cotacao_dolar = precos.get("BRL=X") or precos.get("BRL=X.SA") or 5.0
+        if pd.isna(cotacao_dolar):
+            cotacao_dolar = 5.0
+            
+        if is_usd:
+            # Se a operação é em USD, a 'quantidade' salva é na verdade o saldo em dólares,
+            # não a quantidade de cotas. Portanto, calculamos com base apenas na cotação cambial.
+            qtd = row.get("quantidade", 0)
+            if pd.isna(qtd):
+                qtd = 0
+            valor_atual = qtd * cotacao_dolar
+                
+            valor_inv = row.get("valor_investido", 0)
+            if pd.isna(valor_inv):
+                valor_inv = 0
+                
+            lucro_brl = valor_atual - valor_inv
+            rendimento = (lucro_brl / valor_inv) * 100 if valor_inv > 0 else 0
+            
+            # Lucro em USD (valor atual em USD menos investimento original em USD)
+            preco_compra = row.get("preco_compra", 5.0)
+            if pd.isna(preco_compra) or preco_compra == 0:
+                preco_compra = 5.0
+                
+            inv_original_usd = valor_inv / preco_compra
+            valor_atual_usd = valor_atual / cotacao_dolar
+            lucro_usd = valor_atual_usd - inv_original_usd
+            
+            return pd.Series([valor_atual, lucro_brl, rendimento, lucro_usd])
+            
+        else:
+            # Ativo Nacional / Cripto
+            valor_inv = row.get("valor_investido", 0)
+            if pd.isna(valor_inv):
+                valor_inv = 0
+                
+            if "quantidade" in row and pd.notna(row["quantidade"]) and "preco_compra" in row and pd.notna(row["preco_compra"]):
+                preco_ativo = precos.get(nome) or precos.get(f"{nome}.SA")
+                if pd.isna(preco_ativo) or preco_ativo is None:
+                    preco_ativo = row["preco_compra"]
+                    
+                valor_atual = row["quantidade"] * preco_ativo
+                lucro_brl = valor_atual - valor_inv
+                rendimento = (lucro_brl / valor_inv) * 100 if valor_inv > 0 else 0
+            else:
+                # Mock data antigo que não possui 'quantidade' ou 'preco_compra'
+                rend = row.get("rendimento", 0)
+                if pd.isna(rend):
+                    rend = 0
+                valor_atual = valor_inv * (1 + rend / 100)
+                lucro_brl = valor_atual - valor_inv
+                rendimento = rend
+                
+            return pd.Series([valor_atual, lucro_brl, rendimento, 0.0])
+
+    res = df_inv.apply(calcular_valores, axis=1)
+    df_inv[["valor_atual", "lucro_prejuizo", "rendimento", "lucro_usd"]] = res
 
     # Posição e Métricas Gerais
     total_investido = df_inv["valor_investido"].sum()
     total_atual = df_inv["valor_atual"].sum()
-    rendimento_medio = df_inv["rendimento"].mean()
+    rendimento_medio = ((total_atual / total_investido) - 1) * 100 if total_investido > 0 else 0
     lucro_total = total_atual - total_investido
 
     col1, col2, col3, col4 = st.columns(4)
@@ -39,47 +131,66 @@ else:
     st.markdown("---")
     st.subheader("Distribuição da Carteira")
 
-    col_graf1, col_graf2 = st.columns(2)
+    # Gráfico de rosca por tipo de ativo
+    df_tipo = df_inv.groupby("tipo")["valor_investido"].sum().reset_index()
+    fig_tipo = px.pie(
+        df_tipo,
+        values="valor_investido",
+        names="tipo",
+        hole=0.45,
+        title="Por Tipo de Ativo",
+        color_discrete_sequence=["#3498db", "#2ecc71", "#e74c3c", "#f39c12", "#9b59b6"]
+    )
+    fig_tipo.update_layout(margin=dict(t=40, b=10), height=380)
+    fig_tipo.update_traces(
+        textposition="inside",
+        textinfo="percent+label",
+        hovertemplate="%{label}: R$ %{value:,.2f}<extra></extra>"
+    )
+    st.plotly_chart(fig_tipo, use_container_width=True)
 
-    with col_graf1:
-        # Gráfico de rosca por tipo de ativo
-        df_tipo = df_inv.groupby("tipo")["valor_investido"].sum().reset_index()
-        fig_tipo = px.pie(
-            df_tipo,
+    # Distribuição por Plataforma
+    st.markdown("---")
+    st.subheader("Distribuição por Plataforma/Corretora")
+
+    col_plat1, col_plat2 = st.columns(2)
+
+    with col_plat1:
+        df_plat = df_inv.groupby("plataforma")["valor_investido"].sum().reset_index()
+        fig_plat = px.pie(
+            df_plat,
             values="valor_investido",
-            names="tipo",
+            names="plataforma",
             hole=0.45,
-            title="Por Tipo de Ativo",
-            color_discrete_sequence=["#3498db", "#2ecc71", "#e74c3c", "#f39c12", "#9b59b6"]
+            title="Distribuição do Capital",
+            color_discrete_sequence=px.colors.qualitative.Pastel
         )
-        fig_tipo.update_layout(margin=dict(t=40, b=10), height=380)
-        fig_tipo.update_traces(
+        fig_plat.update_layout(margin=dict(t=40, b=10), height=380)
+        fig_plat.update_traces(
             textposition="inside",
             textinfo="percent+label",
             hovertemplate="%{label}: R$ %{value:,.2f}<extra></extra>"
         )
-        st.plotly_chart(fig_tipo, use_container_width=True)
+        st.plotly_chart(fig_plat, use_container_width=True)
 
-    with col_graf2:
-        # Treemap mostra o peso visual de cada ativo na carteira
-        fig_treemap = px.treemap(
-            df_inv,
-            path=["tipo", "nome"],
-            values="valor_investido",
-            title="Mapa da Carteira (proporção por ativo)",
-            color="rendimento",
-            color_continuous_scale=["#e74c3c", "#f39c12", "#2ecc71"],
-            color_continuous_midpoint=0
+    with col_plat2:
+        df_plat_bar = df_inv.groupby(["plataforma", "tipo"])["valor_investido"].sum().reset_index()
+        fig_plat_bar = px.bar(
+            df_plat_bar,
+            x="plataforma",
+            y="valor_investido",
+            color="tipo",
+            title="Tipos de Ativos por Plataforma",
+            barmode="stack",
+            color_discrete_sequence=["#3498db", "#2ecc71", "#e74c3c", "#f39c12", "#9b59b6"]
         )
-        fig_treemap.update_layout(
+        fig_plat_bar.update_layout(
+            xaxis_title="",
+            yaxis_title="R$",
             margin=dict(t=40, b=10),
-            height=380,
-            coloraxis_colorbar=dict(title="Rend. (%)")
+            height=380
         )
-        fig_treemap.update_traces(
-            hovertemplate="<b>%{label}</b><br>Investido: R$ %{value:,.2f}<br>Rendimento: %{color:.2f}%<extra></extra>"
-        )
-        st.plotly_chart(fig_treemap, use_container_width=True)
+        st.plotly_chart(fig_plat_bar, use_container_width=True)
 
     # Rendimento por Ativo
     st.markdown("---")
@@ -138,10 +249,14 @@ else:
 
     # Lista de Ativos
     st.markdown("---")
-    st.subheader("Lista de Ativos")
+    st.subheader("Lista de Ativos e Transações")
 
-    df_exibicao = df_inv[["nome", "tipo", "valor_investido", "valor_atual", "lucro_prejuizo", "rendimento", "data_compra"]].copy()
-    df_exibicao.columns = ["Ativo", "Tipo", "Investido (R$)", "Atual (R$)", "Lucro/Prejuízo (R$)", "Rendimento (%)", "Data da Compra"]
+    df_exibicao = df_inv[["nome", "tipo", "plataforma", "valor_investido", "valor_atual", "lucro_prejuizo", "rendimento", "lucro_usd", "data_compra"]].copy()
+    
+    # Formatação especial para exibição
+    df_exibicao["lucro_usd"] = df_exibicao["lucro_usd"].apply(lambda x: f"US$ {x:,.2f}" if x != 0 else "-")
+    
+    df_exibicao.columns = ["Ativo", "Tipo", "Plataforma", "Investido (R$)", "Atual (R$)", "Lucro/Prejuízo (R$)", "Rendimento (%)", "Lucro USD", "Data da Compra"]
 
     st.dataframe(
         df_exibicao,
@@ -161,7 +276,7 @@ else:
 
     ativos_otimizaveis = [
         inv["nome"] for inv in investimentos 
-        if inv["tipo"].lower() in ["ação", "acao", "fii", "etf", "bdr"]
+        if inv["tipo"].lower() in ["ação", "acao", "fii", "etf", "bdr", "criptomoeda"]
     ]
 
     with tab_opt:
