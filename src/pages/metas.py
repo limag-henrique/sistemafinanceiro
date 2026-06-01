@@ -54,7 +54,7 @@ if st.session_state.meta_editando is not None:
                 nome_edit = st.text_input("Nome da Meta", value=meta["nome"])
                 valor_alvo_edit = st.number_input("Valor Alvo (R$)", value=float(meta["valor_alvo"]), min_value=0.0, step=100.0, format="%.2f")
             with col2:
-                montante_atual_edit = st.number_input("Montante Atual (R$)", value=float(meta["montante_atual"]), min_value=0.0, step=100.0, format="%.2f")
+                montante_atual_edit = st.number_input("Montante Atual (R$)", value=float(meta.get("montante_atual", meta.get("valor_atual", 0.0))), min_value=0.0, step=100.0, format="%.2f")
                 prazo_meses_edit = st.number_input("Prazo (Meses)", value=int(meta["prazo_meses"]), min_value=1, step=1)
                 
             salvar = st.form_submit_button("Salvar Alterações")
@@ -89,13 +89,14 @@ if len(st.session_state.metas) == 0:
     st.info("Nenhuma meta cadastrada.")
 else:
     for i, m in enumerate(st.session_state.metas):
-        progresso = m["montante_atual"] / m["valor_alvo"] if m["valor_alvo"] > 0 else 0
+        montante_atual = m.get("montante_atual", m.get("valor_atual", 0.0))
+        progresso = montante_atual / m["valor_alvo"] if m["valor_alvo"] > 0 else 0
         
         col_info, col_btn_edit, col_btn_del = st.columns([5, 1, 1])
         
         with col_info:
             st.markdown(f"**{m['nome']}** - Prazo: {m['prazo_meses']} meses")
-            st.progress(min(progresso, 1.0), text=f"R$ {m['montante_atual']:,.2f} / R$ {m['valor_alvo']:,.2f} ({progresso*100:.0f}%)")
+            st.progress(min(progresso, 1.0), text=f"R$ {montante_atual:,.2f} / R$ {m['valor_alvo']:,.2f} ({progresso*100:.0f}%)")
             
             prazo = m['prazo_meses']
             if prazo < 12:
@@ -144,7 +145,7 @@ total_despesas = sum(d["valor"] for d in despesas_mes)
 saldo = total_receitas - total_despesas
 saldo_aporte = max(saldo * 0.8, 0)
 
-total_restante = sum(m["valor_alvo"] - m["montante_atual"] for m in st.session_state.metas)
+total_restante = sum(m["valor_alvo"] - m.get("montante_atual", m.get("valor_atual", 0.0)) for m in st.session_state.metas)
 
 if len(st.session_state.metas) > 0 and total_restante <= 0:
     st.success("🎉 Parabéns! Você já atingiu (ou tem recursos suficientes para) todas as suas metas atuais!")

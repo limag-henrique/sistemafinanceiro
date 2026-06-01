@@ -1,24 +1,8 @@
-def calcular_imposto_renda(ativo: dict, lucro: float, api_key: str = "") -> dict:
+def calcular_imposto_renda(ativo: dict, lucro: float) -> dict:
     """
-    Simula uma API de verificação de Imposto de Renda.
+    Simula o cálculo de Imposto de Renda.
     Verifica se a venda/posse do ativo está sujeita a imposto de renda e qual a alíquota aplicável.
     """
-    if not api_key:
-        return {
-            "aplicavel": False,
-            "status": "Chave de API ausente",
-            "aliquota": 0.0,
-            "valor_devido": 0.0
-        }
-
-    # Validação simples da API Key mockada
-    if api_key != "IR-12345":
-        return {
-            "aplicavel": False,
-            "status": "API Key Inválida",
-            "aliquota": 0.0,
-            "valor_devido": 0.0
-        }
 
     tipo = ativo.get("tipo", "").lower()
     

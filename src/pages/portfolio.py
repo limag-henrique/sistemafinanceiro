@@ -5,11 +5,10 @@ import plotly.graph_objects as go
 import datetime
 
 st.sidebar.header("Configurações Avançadas")
-ir_api_key = st.sidebar.text_input("API Key - Imposto de Renda", type="password", help="Insira 'IR-12345' para testar a simulação")
 calc_lucro_desde = st.sidebar.date_input("Calcular lucro a partir de (Opcional):", value=None)
 
 st.sidebar.markdown("---")
-openai_api_key = st.sidebar.text_input("API Key - Mistral AI", type="password", value="wTRyN7jk0TocQwnOeuSRrTwwTgUW2M4M", help="Insira sua chave da Mistral AI para utilizar a inteligência artificial de análise.")
+openai_api_key = "wTRyN7jk0TocQwnOeuSRrTwwTgUW2M4M"
 
 st.title("Portfólio de Investimentos")
 st.caption("Acompanhe seus ativos e a distribuição da sua carteira")
@@ -165,7 +164,7 @@ else:
                 lucro_usd = 0.0
 
         # Calcula o imposto de renda sobre o lucro
-        ir_info = calcular_imposto_renda(row, lucro_brl, ir_api_key)
+        ir_info = calcular_imposto_renda(row, lucro_brl)
         ir_status = f"{ir_info['status']} ({ir_info['aliquota']}%)" if ir_info['aliquota'] > 0 else ir_info['status']
         ir_devido = ir_info['valor_devido']
 
@@ -536,7 +535,7 @@ else:
     with tab_ia:
         st.markdown("Utilize a inteligência artificial para analisar seus dados e obter insights personalizados.")
         if not openai_api_key:
-            st.warning("⚠️ Insira sua chave da Mistral AI (API Key) na barra lateral para liberar esta funcionalidade.")
+            st.warning("⚠️ Chave da Mistral AI não configurada.")
         else:
             prompt_user = st.text_area("O que você deseja perguntar à IA sobre o seu portfólio?", placeholder="Ex: Calcule o lucro real considerando inflação e impostos. Avalie minha exposição ao dólar.")
             if st.button("Analisar com IA", type="primary"):

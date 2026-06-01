@@ -308,6 +308,7 @@ with col_metas:
         st.info("Nenhuma meta ativa no momento.")
     else:
         for meta in st.session_state.metas:
-            progresso = meta["montante_atual"] / meta["valor_alvo"] if meta["valor_alvo"] > 0 else 0
+            montante_atual = meta.get("montante_atual", meta.get("valor_atual", 0.0))
+            progresso = montante_atual / meta["valor_alvo"] if meta["valor_alvo"] > 0 else 0
             st.text(f"{meta['nome']}")
-            st.progress(min(progresso, 1.0), text=f"R$ {meta['montante_atual']:,.2f} / R$ {meta['valor_alvo']:,.2f} ({progresso*100:.0f}%)")
+            st.progress(min(progresso, 1.0), text=f"R$ {montante_atual:,.2f} / R$ {meta['valor_alvo']:,.2f} ({progresso*100:.0f}%)")
