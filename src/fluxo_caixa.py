@@ -35,3 +35,25 @@ class GerenciadorFinanceiro(IGerenciadorFinanceiro):
         if balanco <= 0:
             return 0.0
         return round(balanco * (1 - 0.2), 2)
+
+    def investir_em_meta(self, meta):
+
+    aporte = meta.calcular_aporte_mensal()
+
+    if aporte > self.saldo_disponivel_aporte():
+        raise ValueError(
+            "Saldo insuficiente para realizar aporte."
+        )
+
+    despesa = Despesa(
+        descricao=f"Aporte para {meta.nome}",
+        valor=aporte,
+        data=datetime.now().strftime("%Y-%m-%d"),
+        categoria="outros"
+    )
+
+    self.adicionar(despesa)
+
+    meta.valor_atual += aporte
+
+    return aporte
