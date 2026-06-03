@@ -20,6 +20,7 @@ with st.form("nova_receita_form", clear_on_submit=True):
     with col2:
         data = st.text_input("Data (DD/MM/AAAA)", placeholder="Ex: 18/05/2026")
         fixa = st.selectbox("Tipo de Receita", options=[True, False], format_func=lambda x: "Fixa" if x else "Variável")
+        repetir = st.checkbox("Repetir mês que vem?")
     
     cadastrar = st.form_submit_button("Adicionar Receita")
     
@@ -35,7 +36,8 @@ with st.form("nova_receita_form", clear_on_submit=True):
                 "valor": valor,
                 "descricao": descricao.strip(),
                 "data": data.strip(),
-                "fixa": fixa
+                "fixa": fixa,
+                "repetir": repetir
             }
             st.session_state.receitas.append(nova)
             st.success("Receita adicionada com sucesso!")
@@ -58,7 +60,8 @@ if st.session_state.receita_editando is not None:
                 desc_edit = st.text_input("Descrição / Origem", value=rec["descricao"])
             with col2:
                 data_edit = st.text_input("Data (DD/MM/AAAA)", value=rec["data"])
-                fixa_edit = st.selectbox("Tipo de Receita", options=[True, False], index=0 if rec["fixa"] else 1, format_func=lambda x: "Fixa" if x else "Variável")
+                fixa_edit = st.selectbox("Tipo de Receita", options=[True, False], index=0 if rec.get("fixa", False) else 1, format_func=lambda x: "Fixa" if x else "Variável")
+                repetir_edit = st.checkbox("Repetir mês que vem?", value=rec.get("repetir", False))
                 
             salvar = st.form_submit_button("Salvar Alterações")
             cancelar = st.form_submit_button("Cancelar Edição")
@@ -75,7 +78,8 @@ if st.session_state.receita_editando is not None:
                         "valor": valor_edit,
                         "descricao": desc_edit.strip(),
                         "data": data_edit.strip(),
-                        "fixa": fixa_edit
+                        "fixa": fixa_edit,
+                        "repetir": repetir_edit
                     }
                     st.session_state.receita_editando = None
                     st.success("Alterações salvas!")
@@ -97,13 +101,14 @@ else:
     
     # Lista cada receita com botoes de acao
     for i, r in enumerate(st.session_state.receitas):
-        tipo_str = "Fixa" if r["fixa"] else "Variável"
+        tipo_str = "Fixa" if r.get("fixa", False) else "Variável"
+        repetir_str = " 🔄 *(Repete próximo mês)*" if r.get("repetir", False) else ""
         
         # Cria colunas para os dados e botoes de acao
         col_info, col_btn_edit, col_btn_del = st.columns([5, 1, 1])
         
         with col_info:
-            st.markdown(f"**{r['descricao']}** - R$ {r['valor']:,.2f} em {r['data']} ({tipo_str})")
+            st.markdown(f"**{r['descricao']}** - R$ {r['valor']:,.2f} em {r['data']} ({tipo_str}){repetir_str}")
             
         with col_btn_edit:
             if st.button("Editar", key=f"edit_rec_{i}"):

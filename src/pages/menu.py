@@ -1,9 +1,10 @@
 import streamlit as st
 import plotly.express as px
+import plotly.graph_objects as go
 import pandas as pd
 
-st.title("Visão Geral")
-st.caption("Resumo financeiro do mês atual")
+st.title("Menu Principal")
+st.caption("Visão geral e resumo financeiro do mês")
 
 # --- Função pra filtrar por mês ---
 def filtrar_por_mes(lista, mes, ano):
@@ -11,10 +12,9 @@ def filtrar_por_mes(lista, mes, ano):
     resultado = []
     for item in lista:
         partes = item["data"].split("/")
-        if int(partes[1]) == mes and int(partes[2]) == ano:
+        if len(partes) == 3 and int(partes[1]) == mes and int(partes[2]) == ano:
             resultado.append(item)
     return resultado
-
 
 # Mês atual e anterior pra comparar
 MES_ATUAL = 5
@@ -62,7 +62,7 @@ col4.metric(
 
 # LINHA 2 - Gráficos
 st.markdown("---")
-col_graf1, col_graf2 = st.columns(2)
+col_graf1, col_graf2, col_graf3 = st.columns(3)
 
 # Gráfico de barras: quanto entrou e quanto saiu
 with col_graf1:
@@ -97,26 +97,110 @@ with col_graf2:
 
     gastos_por_cat = {}
     for d in despesas_mes:
-        cat = d["categoria"]
+        cat = d.get("categoria", "Outros")
         gastos_por_cat[cat] = gastos_por_cat.get(cat, 0) + d["valor"]
 
-    df_cat = pd.DataFrame([
+    df_cat_despesas = pd.DataFrame([
         {"Categoria": cat, "Valor": val}
         for cat, val in gastos_por_cat.items()
     ])
 
-    fig_rosca = px.pie(
-        df_cat,
-        values="Valor",
-        names="Categoria",
-        hole=0.4,
-        color_discrete_sequence=px.colors.qualitative.Set2
-    )
-    fig_rosca.update_layout(
-        margin=dict(t=10, b=10),
-        height=350
-    )
-    st.plotly_chart(fig_rosca, width="stretch")
+    if not df_cat_despesas.empty:
+        fig_rosca_desp = px.pie(
+            df_cat_despesas,
+            values="Valor",
+            names="Categoria",
+            hole=0.4,
+            color_discrete_sequence=px.colors.qualitative.Set2
+        )
+        fig_rosca_desp.update_layout(
+            margin=dict(t=10, b=10),
+            height=350
+        )
+        st.plotly_chart(fig_rosca_desp, width="stretch")
+    else:
+        st.info("Nenhuma despesa para exibir.")
+
+with col_graf3:
+    st.subheader("Receitas por Categoria")
+    
+    receitas_por_cat = {}
+    for r in receitas_mes:
+        # Tenta pegar categoria, ou assume pela descricao
+        cat = r.get("categoria", "Não categorizada")
+        if cat == "Não categorizada" and "Depósito" in r.get("descricao", ""):
+            cat = "Depósito"
+            
+        receitas_por_cat[cat] = receitas_por_cat.get(cat, 0) + r["valor"]
+
+    df_cat_receitas = pd.DataFrame([
+        {"Categoria": cat, "Valor": val}
+        for cat, val in receitas_por_cat.items()
+    ])
+
+    if not df_cat_receitas.empty:
+        fig_rosca_rec = px.pie(
+            df_cat_receitas,
+            values="Valor",
+            names="Categoria",
+            hole=0.4,
+            color_discrete_sequence=px.colors.qualitative.Pastel
+        )
+        fig_rosca_rec.update_layout(
+            margin=dict(t=10, b=10),
+            height=350
+        )
+        st.plotly_chart(fig_rosca_rec, width="stretch")
+    else:
+        st.info("Nenhuma receita para exibir.")
+
+# Gráfico extra: Destinos do Dinheiro (Fluxo)
+st.markdown("---")
+st.subheader("Fluxo de Receitas para Despesas e Metas")
+# Sankey Diagram
+if total_receitas > 0:
+    labels = ["Total Receitas"]
+    source = []
+    target = []
+    value = []
+    
+    # Índices
+    idx_receita_total = 0
+    current_idx = 1
+    
+    # Destinos
+    for cat, val in gastos_por_cat.items():
+        labels.append(f"Despesa: {cat.capitalize()}")
+        source.append(idx_receita_total)
+        target.append(current_idx)
+        value.append(val)
+        current_idx += 1
+        
+    saldo_restante = total_receitas - total_despesas
+    if saldo_restante > 0:
+        labels.append("Saldo Restante (Aportes/Metas)")
+        source.append(idx_receita_total)
+        target.append(current_idx)
+        value.append(saldo_restante)
+        
+    fig_sankey = go.Figure(data=[go.Sankey(
+        node = dict(
+          pad = 15,
+          thickness = 20,
+          line = dict(color = "black", width = 0.5),
+          label = labels,
+          color = "blue"
+        ),
+        link = dict(
+          source = source,
+          target = target,
+          value = value
+      ))])
+      
+    fig_sankey.update_layout(height=400, margin=dict(t=10, b=10))
+    st.plotly_chart(fig_sankey, use_container_width=True)
+else:
+    st.info("Adicione receitas para visualizar o fluxo do dinheiro.")
 
 # LINHA 3 - Evolução do Fluxo de Caixa
 st.markdown("---")
@@ -131,9 +215,14 @@ for d in st.session_state.despesas:
 
 if movimentacoes:
     df_fluxo = pd.DataFrame(movimentacoes)
-    # Converte as datas pra datetime pra poder ordenar
-    df_fluxo["data_dt"] = pd.to_datetime(df_fluxo["data"], format="%d/%m/%Y")
-    df_fluxo = df_fluxo.sort_values("data_dt")
+    # Tenta converter as datas de forma robusta
+    try:
+        df_fluxo["data_dt"] = pd.to_datetime(df_fluxo["data"], format="%d/%m/%Y")
+    except ValueError:
+        # Fallback if dates are in another format like YYYY-MM-DD
+        df_fluxo["data_dt"] = pd.to_datetime(df_fluxo["data"], errors="coerce")
+        
+    df_fluxo = df_fluxo.dropna(subset=["data_dt"]).sort_values("data_dt")
 
     # Calcula o saldo acumulado
     df_fluxo["saldo_acumulado"] = df_fluxo["valor"].cumsum()
@@ -197,7 +286,6 @@ col_ind, col_metas = st.columns(2)
 with col_ind:
     st.subheader("Indicadores")
 
-    # Quanto do que ganhou conseguiu guardar
     if total_receitas > 0:
         taxa_poupanca = (saldo / total_receitas) * 100
     else:
@@ -205,39 +293,22 @@ with col_ind:
 
     st.metric("Taxa de Poupança", f"{taxa_poupanca:.1f}%")
 
-    # Maior gasto do mês
     if despesas_mes:
         maior = max(despesas_mes, key=lambda d: d["valor"])
         st.metric("Maior Despesa", f"R$ {maior['valor']:,.2f}", delta=maior["descricao"])
 
-    # Categoria que mais pesou
     if gastos_por_cat:
         cat_mais_cara = max(gastos_por_cat, key=gastos_por_cat.get)
         st.metric("Categoria Mais Cara", cat_mais_cara.capitalize(), delta=f"R$ {gastos_por_cat[cat_mais_cara]:,.2f}")
 
 with col_metas:
     st.subheader("Metas (Cofrinhos)")
-
-    for meta in st.session_state.metas:
-        progresso = meta["montante_atual"] / meta["valor_alvo"]
-        st.text(f"{meta['nome']}")
-        st.progress(min(progresso, 1.0), text=f"R$ {meta['montante_atual']:,.2f} / R$ {meta['valor_alvo']:,.2f} ({progresso*100:.0f}%)")
-
-# LINHA 5 - Sugestão de Investimentos
-st.markdown("---")
-st.subheader("Você deve investir em")
-st.info("Seção em construção")
-
-col_sug1, col_sug2, col_sug3 = st.columns(3)
-
-with col_sug1:
-    st.metric("Renda Fixa", "--")
-    st.caption("Tesouro Selic, CDB, LCI/LCA")
-
-with col_sug2:
-    st.metric("Fundos Imobiliários", "--")
-    st.caption("FIIs com dividendos mensais")
-
-with col_sug3:
-    st.metric("Ações", "--")
-    st.caption("Ações da B3 e ETFs")
+    
+    if len(st.session_state.metas) == 0:
+        st.info("Nenhuma meta ativa no momento.")
+    else:
+        for meta in st.session_state.metas:
+            montante_atual = meta.get("montante_atual", meta.get("valor_atual", 0.0))
+            progresso = montante_atual / meta["valor_alvo"] if meta["valor_alvo"] > 0 else 0
+            st.text(f"{meta['nome']}")
+            st.progress(min(progresso, 1.0), text=f"R$ {montante_atual:,.2f} / R$ {meta['valor_alvo']:,.2f} ({progresso*100:.0f}%)")
