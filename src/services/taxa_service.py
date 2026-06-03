@@ -46,18 +46,20 @@ def _parsear_registro(registro: dict) -> tuple[Optional[datetime], float]:
         >>> _parsear_registro({"data": "01/05/2025", "valor": "-0.14"})
         (datetime(2025, 5, 1), -0.14)
     """
-    # Parsing da data
     data_str = registro.get("data", "")
     try:
         data = datetime.strptime(data_str, "%d/%m/%Y")
-    except ValueError:
+    except (ValueError, TypeError):
+        print(f"[taxa_service] Data inválida recebida: '{data_str}'")
         data = None
  
-    # Parsing do valor — trata vírgula como separador decimal (pt-BR)
-    valor_str = registro.get("valor", "0").replace(",", ".")
+    valor_str = str(registro.get("valor", "0")).replace(",", ".")
     try:
         valor = float(valor_str)
-    except ValueError:
+        if not (-100.0 <= valor <= 1000.0):  # sanidade: taxa absurda indica dado corrompido
+            raise ValueError(f"Valor fora do intervalo esperado: {valor}")
+    except (ValueError, TypeError) as e:
+        print(f"[taxa_service] Valor inválido recebido '{valor_str}': {e}")
         valor = 0.0
  
     return data, valor
@@ -66,28 +68,52 @@ def _parsear_registro(registro: dict) -> tuple[Optional[datetime], float]:
 def _buscar_serie(serie: int, fallback: float) -> tuple[Optional[datetime], float]:
     """Busca o valor mais recente de uma série do SGS/BCB.
  
+    Trata separadamente cada tipo de falha possível:
+        - Timeout          → rede lenta ou BCB indisponível
+        - ConnectionError  → sem internet
+        - HTTPError        → BCB retornou 4xx/5xx
+        - JSONDecodeError  → resposta não é JSON válido
+        - ValueError       → JSON veio mas no formato errado
+ 
     Args:
         serie:    número da série no SGS.
-        fallback: valor percentual retornado em caso de falha.
+        fallback: valor percentual retornado em caso de qualquer falha.
  
     Returns:
         Tupla (data_referencia, valor_percentual).
         Em caso de falha, retorna (None, fallback).
     """
+    url = _BASE_URL.format(serie=serie)
+    response = None
     try:
-        url = _BASE_URL.format(serie=serie)
         response = requests.get(url, timeout=_TIMEOUT)
         response.raise_for_status()
+ 
         dados = response.json()
  
-        if not dados or not isinstance(dados, list):
-            raise ValueError("Resposta vazia ou formato inesperado")
+        if not isinstance(dados, list) or len(dados) == 0:
+            raise ValueError(f"Formato inesperado na série {serie}: {dados}")
  
         return _parsear_registro(dados[0])
  
+    except requests.exceptions.Timeout:
+        print(f"[taxa_service] Timeout ao buscar série {serie} (>{_TIMEOUT}s). Usando fallback.")
+    except requests.exceptions.ConnectionError:
+        print(f"[taxa_service] Sem conexão ao buscar série {serie}. Usando fallback.")
+    except requests.exceptions.HTTPError as e:
+        print(f"[taxa_service] Erro HTTP {response.status_code} na série {serie}: {e}. Usando fallback.")
+    except requests.exceptions.JSONDecodeError:
+        print(f"[taxa_service] Resposta não é JSON válido na série {serie}. Usando fallback.")
+    except ValueError as e:
+        print(f"[taxa_service] Dado inválido na série {serie}: {e}. Usando fallback.")
     except Exception as e:
-        print(f"[taxa_service] Erro ao buscar série {serie}: {e}")
-        return None, fallback
+        print(f"[taxa_service] Erro inesperado na série {serie}: {type(e).__name__}: {e}. Usando fallback.")
+    finally:
+        # Garante que a sessão de resposta seja fechada mesmo em caso de erro
+        if response is not None:
+            response.close()
+ 
+    return None, fallback
  
  
 # ---------------------------------------------------------------------------
@@ -103,10 +129,6 @@ def obter_taxa_selic_cdi() -> float:
  
     Returns:
         Taxa Selic anual em decimal, ou 0.10 em caso de falha.
- 
-    Examples:
-        >>> obter_taxa_selic_cdi()
-        0.1075
     """
     _, taxa_pct = _buscar_serie(serie=432, fallback=10.0)
     return taxa_pct / 100.0
@@ -117,14 +139,9 @@ def obter_cdi() -> float:
  
     Série SGS 12 — CDI overnight acumulado.
     A API já retorna em % a.a. — apenas divide por 100.
-    (Não aplica conversão mensal→anual: seria incorreto para essa série.)
  
     Returns:
         CDI anual em decimal, ou 0.10 em caso de falha.
- 
-    Examples:
-        >>> obter_cdi()
-        0.1065
     """
     _, taxa_pct = _buscar_serie(serie=12, fallback=10.0)
     return taxa_pct / 100.0
@@ -139,12 +156,6 @@ def obter_ipca() -> float:
  
     Returns:
         IPCA anual em decimal, ou 0.045 em caso de falha.
- 
-    Examples:
-        >>> obter_ipca()   # mês com 0.38% → ~4.66% a.a.
-        0.0466
-        >>> obter_ipca()   # deflação: -0.14% a.m. → -1.66% a.a.
-        -0.0166
     """
     _, taxa_mensal_pct = _buscar_serie(serie=433, fallback=0.375)
     taxa_mensal = taxa_mensal_pct / 100.0
@@ -154,9 +165,6 @@ def obter_ipca() -> float:
  
 def obter_taxas() -> dict:
     """Retorna Selic, CDI e IPCA com data de referência.
- 
-    Útil para o Streamlit exibir as taxas no dashboard e para
-    os cofrinhos calcularem rendimento real (acima da inflação).
  
     Returns:
         Dict com taxas anuais em decimal e datas de referência:
