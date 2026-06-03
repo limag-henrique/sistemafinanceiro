@@ -1,57 +1,127 @@
+from __future__ import annotations
+
 import json
 import os
+import re
 from pathlib import Path
+from typing import Any
+
+from src.exceptions import PersistenciaError
 from src.models.ativos import Acao, FII, RendaFixa
 
 BASE_DIR = Path(__file__).parent.parent
 DATA_DIR = BASE_DIR / "data"
+USERS_DATA_DIR = DATA_DIR / "usuarios_dados"
 
-# Garantir que o diretório data exista
 os.makedirs(DATA_DIR, exist_ok=True)
+os.makedirs(USERS_DATA_DIR, exist_ok=True)
 
-def salvar_dados(chave: str, dados: list):
-    """Salva uma lista de dicionários num arquivo json."""
-    caminho = DATA_DIR / f"{chave}.json"
-    
-    dados_para_salvar = []
-    for item in dados:
-        if hasattr(item, "to_dict"):
-            dados_para_salvar.append(item.to_dict())
-        else:
-            dados_para_salvar.append(item)
-            
-    with open(caminho, "w", encoding="utf-8") as f:
-        json.dump(dados_para_salvar, f, indent=4, ensure_ascii=False)
 
-def carregar_dados(chave: str) -> list:
-    """Carrega dados de um arquivo json e converte para objetos se necessário."""
-    caminho = DATA_DIR / f"{chave}.json"
-    if not caminho.exists():
-        return []
-        
-    with open(caminho, "r", encoding="utf-8") as f:
-        try:
+def _usuario_seguro(usuario: str | None) -> str:
+    usuario = (usuario or "default").strip().lower()
+    usuario = re.sub(r"[^a-z0-9_.-]", "_", usuario)
+    return usuario or "default"
+
+
+def obter_usuario_ativo() -> str:
+    """Obtém o usuário autenticado no Streamlit, com fallback seguro."""
+    try:
+        import streamlit as st
+
+        return _usuario_seguro(st.session_state.get("usuario_atual", "default"))
+    except Exception:
+        return _usuario_seguro(os.environ.get("SISTEMA_FINANCEIRO_USUARIO", "default"))
+
+
+def obter_diretorio_usuario(usuario: str | None = None) -> Path:
+    usuario_ok = _usuario_seguro(usuario or obter_usuario_ativo())
+    caminho = USERS_DATA_DIR / usuario_ok
+    caminho.mkdir(parents=True, exist_ok=True)
+    return caminho
+
+
+def _caminho(chave: str, usuario: str | None = None) -> Path:
+    chave_segura = re.sub(r"[^a-zA-Z0-9_-]", "", chave)
+    if not chave_segura:
+        raise PersistenciaError("Nome de arquivo de dados inválido.")
+    return obter_diretorio_usuario(usuario) / f"{chave_segura}.json"
+
+
+def _caminho_legado(chave: str) -> Path:
+    return DATA_DIR / f"{chave}.json"
+
+
+def _serializar_item(item: Any) -> Any:
+    if hasattr(item, "to_dict"):
+        return item.to_dict()
+    return item
+
+
+def salvar_dados(chave: str, dados: list, usuario: str | None = None) -> None:
+    """Salva uma lista em JSON no espaço do usuário autenticado."""
+    caminho = _caminho(chave, usuario)
+    dados_para_salvar = [_serializar_item(item) for item in dados]
+    try:
+        with open(caminho, "w", encoding="utf-8") as f:
+            json.dump(dados_para_salvar, f, indent=4, ensure_ascii=False)
+    except OSError as exc:
+        raise PersistenciaError(f"Não foi possível salvar os dados de {chave}.") from exc
+
+
+def _carregar_json(caminho: Path) -> list:
+    try:
+        with open(caminho, "r", encoding="utf-8") as f:
             dados = json.load(f)
-        except json.JSONDecodeError:
-            return []
-            
-    # Reconstrução de objetos se for investimentos
-    if chave == "investimentos":
-        objetos = []
-        for d in dados:
-            if "tipo" in d:
-                t = d["tipo"].lower()
-                if t == "ação" or t == "acao":
-                    objetos.append(Acao.from_dict(d))
-                elif t == "fii":
-                    objetos.append(FII.from_dict(d))
-                elif t == "renda fixa":
-                    objetos.append(RendaFixa.from_dict(d))
-                else:
-                    # Pode ser dicionário normal (ex: moedas/USD que estavam salvos como dict no mock)
-                    objetos.append(d)
-            else:
-                objetos.append(d)
-        return objetos
-        
+    except json.JSONDecodeError as exc:
+        raise PersistenciaError(f"O arquivo {caminho.name} está corrompido ou fora do formato esperado.") from exc
+    except OSError as exc:
+        raise PersistenciaError(f"Não foi possível ler o arquivo {caminho.name}.") from exc
+
+    if dados is None:
+        return []
+    if not isinstance(dados, list):
+        raise PersistenciaError(f"O arquivo {caminho.name} deveria conter uma lista de registros.")
     return dados
+
+
+def _reconstruir_investimento(dados: dict) -> Any:
+    tipo = str(dados.get("tipo", "")).lower()
+    status = str(dados.get("status", "Ativo")).lower()
+
+    # Registros vendidos ou operações especiais possuem campos extras que não
+    # fazem parte das subclasses Ativo; por isso permanecem como dicionário.
+    if status not in ["ativo", "concluída", "concluida"] or "preco_venda" in dados or dados.get("is_custom"):
+        return dados
+
+    try:
+        if tipo in ["ação", "acao", "bdr", "criptomoeda"]:
+            return Acao.from_dict(dados)
+        if tipo in ["fii", "etf"]:
+            return FII.from_dict(dados)
+        if tipo == "renda fixa":
+            return RendaFixa.from_dict(dados)
+    except Exception:
+        # Se um registro antigo estiver incompleto, mantém o dicionário para a UI não quebrar.
+        return dados
+    return dados
+
+
+def carregar_dados(chave: str, usuario: str | None = None) -> list:
+    """Carrega dados do usuário; se não existir, tenta os dados legados do projeto."""
+    caminho = _caminho(chave, usuario)
+    caminho_legado = _caminho_legado(chave)
+
+    if caminho.exists():
+        dados = _carregar_json(caminho)
+    elif caminho_legado.exists():
+        dados = _carregar_json(caminho_legado)
+    else:
+        return []
+
+    if chave == "investimentos":
+        return [_reconstruir_investimento(d) if isinstance(d, dict) else d for d in dados]
+    return dados
+
+
+def dados_usuario_existem(chave: str, usuario: str | None = None) -> bool:
+    return _caminho(chave, usuario).exists()
