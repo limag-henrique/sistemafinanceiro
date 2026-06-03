@@ -1,5 +1,7 @@
+import datetime
 import streamlit as st
-
+from src.services.ui_helpers import exibir_erro_amigavel
+from src.services.transacao_service import TransacaoService
 st.title("Gerenciamento de Receitas")
 st.caption("CRUD integrado ao motor de fluxo de caixa e à camada de validação.")
 
@@ -21,7 +23,7 @@ with st.form("nova_receita_form", clear_on_submit=True):
         valor = st.number_input("Valor (R$)", min_value=0.0, step=10.0, format="%.2f")
         descricao = st.text_input("Descrição / Origem")
     with col2:
-        data = st.text_input("Data (DD/MM/AAAA)", placeholder="Ex: 18/05/2026")
+        data = st.date_input("Data", value=datetime.date.today(), format="DD/MM/YYYY")
         fixa = st.selectbox("Tipo de Receita", options=[True, False], format_func=lambda x: "Fixa" if x else "Variável")
         repetir = st.checkbox("Repetir mês que vem?")
 
@@ -38,7 +40,7 @@ with st.form("nova_receita_form", clear_on_submit=True):
                 nova = {
                     "valor": valor,
                     "descricao": descricao.strip(),
-                    "data": data.strip(),
+                    "data": data.strftime("%d/%m/%Y"),
                     "fixa": fixa,
                     "repetir": repetir
                 }
@@ -61,7 +63,11 @@ if st.session_state.receita_editando is not None:
                 valor_edit = st.number_input("Valor (R$)", value=float(rec["valor"]), min_value=0.0, step=10.0, format="%.2f")
                 desc_edit = st.text_input("Descrição / Origem", value=rec["descricao"])
             with col2:
-                data_edit = st.text_input("Data (DD/MM/AAAA)", value=rec["data"])
+                try:
+                    _data_edit_val = datetime.datetime.strptime(rec["data"], "%d/%m/%Y").date()
+                except Exception:
+                    _data_edit_val = datetime.date.today()
+                data_edit = st.date_input("Data", value=_data_edit_val, format="DD/MM/YYYY")
                 fixa_edit = st.selectbox("Tipo de Receita", options=[True, False], index=0 if rec.get("fixa", False) else 1, format_func=lambda x: "Fixa" if x else "Variável")
                 repetir_edit = st.checkbox("Repetir mês que vem?", value=rec.get("repetir", False))
 
@@ -73,7 +79,7 @@ if st.session_state.receita_editando is not None:
                 try:
                     if not desc_edit.strip():
                         st.error("A descrição não pode ficar vazia!")
-                    elif not data_edit.strip():
+                    elif not data_edit:
                         st.error("A data não pode ficar vazia!")
                     elif valor_edit <= 0:
                         st.error("O valor precisa ser maior que zero!")
@@ -81,7 +87,7 @@ if st.session_state.receita_editando is not None:
                         st.session_state.receitas[index_edit] = {
                             "valor": valor_edit,
                             "descricao": desc_edit.strip(),
-                            "data": data_edit.strip(),
+                            "data": data_edit.strftime("%d/%m/%Y"),
                             "fixa": fixa_edit,
                             "repetir": repetir_edit
                         }
@@ -108,12 +114,12 @@ else:
 
     for i, r in enumerate(st.session_state.receitas):
         tipo_str = "Fixa" if r.get("fixa", False) else "Variável"
-        repetir_str = " 🔄 *(Repete próximo mês)*" if r.get("repetir", False) else ""
+        repetir_str = " *(Repete próximo mês)*" if r.get("repetir", False) else ""
         
         # Cria colunas para os dados e botoes de acao
         col_info, col_btn_edit, col_btn_del = st.columns([5, 1, 1])
         with col_info:
-            st.markdown(f"**{r['descricao']}** - R$ {r['valor']:,.2f} em {data_exibicao} ({tipo_str}){repetir_str}")
+            st.markdown(f"**{r['descricao']}** - R$ {r['valor']:,.2f} em {r.get('data', '')} ({tipo_str}){repetir_str}")
         with col_btn_edit:
             if st.button("Editar", key=f"edit_rec_{i}"):
                 st.session_state.receita_editando = i

@@ -1,0 +1,30 @@
+[
+    {
+        "valor": 6322.18,
+        "descricao": "Depósito (BRL)",
+        "data": "17/07/2023",
+        "categoria": "geral",
+        "fixa": false
+    },
+    {
+        "valor": 3495.0,
+        "descricao": "Depósito (BRL)",
+        "data": "04/05/2023",
+        "categoria": "geral",
+        "fixa": false
+    },
+    {
+        "valor": 3080.0,
+        "descricao": "Depósito (BRL)",
+        "data": "09/05/2023",
+        "categoria": "geral",
+        "fixa": false
+    },
+    {
+        "valor": 1343.45,
+        "descricao": "Depósito (BRL)",
+        "data": "14/05/2023",
+        "categoria": "geral",
+        "fixa": false
+    }
+]

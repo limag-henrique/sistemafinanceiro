@@ -5,7 +5,7 @@ import pandas as pd
 from datetime import datetime
 from src.services.validadores import normalizar_data
 
-st.title("Menu Principal")
+st.title("Principal")
 st.caption("Visão geral e resumo financeiro do mês")
 
 # --- Função pra filtrar por mês ---

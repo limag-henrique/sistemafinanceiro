@@ -166,7 +166,7 @@ with st.sidebar:
 
 inicializar_dados_usuario()
 
-menu_page = st.Page(str(BASE_DIR / "pages" / "menu.py"), title="Menu")
+menu_page = st.Page(str(BASE_DIR / "pages" / "menu.py"), title="Principal")
 receitas = st.Page(str(BASE_DIR / "pages" / "receitas.py"), title="Receitas")
 despesas = st.Page(str(BASE_DIR / "pages" / "despesas.py"), title="Despesas")
 metas = st.Page(str(BASE_DIR / "pages" / "metas.py"), title="Metas")
