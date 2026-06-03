@@ -1,9 +1,11 @@
 """
-src/services/yfinance_client.py  (com cache offline)
+src/services/yfinance_client.py
  
-Diferença em relação à versão anterior:
-    - buscar_preco_atual() salva no cache após sucesso
-    - Em caso de falha, tenta cache antes de retornar None
+Módulo de acesso ao Yahoo Finance com defesa de rede completa:
+    - Retry automático com backoff exponencial (até 3 tentativas)
+    - Rate limit (HTTP 429 / "Too Many Requests") identificado e aguardado
+    - Falha de DNS identificada separadamente
+    - Fallback: cache local → None
 """
  
 try:
@@ -11,11 +13,16 @@ try:
 except ModuleNotFoundError:
     yf = None
  
+import socket
+import time
 import pandas as pd
 import requests
 from typing import Optional
  
 from src.services.cache_service import salvar_valor, obter_valor, obter_entrada_completa
+ 
+_MAX_RETRIES = 3
+_RETRY_DELAY = 2.0  # segundos (dobra a cada tentativa)
  
  
 def _normalizar_ticker(ticker: str) -> str:
@@ -36,9 +43,22 @@ def _limpar_indice(df: pd.DataFrame) -> pd.DataFrame:
  
 def _yfinance_disponivel() -> bool:
     if yf is None:
-        print("[yfinance] Biblioteca yfinance não instalada.")
+        print("[yfinance] Biblioteca não instalada.")
         return False
     return True
+ 
+ 
+def _e_rate_limit(e: Exception) -> bool:
+    msg = str(e).lower()
+    return "429" in msg or "rate limit" in msg or "too many requests" in msg
+ 
+ 
+def _e_falha_dns(e: Exception) -> bool:
+    msg = str(e).lower()
+    return (isinstance(e, socket.gaierror)
+            or "gaierror" in msg
+            or "name or service not known" in msg
+            or "nodename nor servname" in msg)
  
  
 # ---------------------------------------------------------------------------
@@ -46,36 +66,50 @@ def _yfinance_disponivel() -> bool:
 # ---------------------------------------------------------------------------
  
 def buscar_preco_atual(ticker: str) -> Optional[float]:
-    """Retorna o preço mais recente. Fallback: cache → None."""
+    """Retorna preço mais recente. Retry em rate limit. Fallback: cache → None."""
     if not _yfinance_disponivel():
         return None
  
     ticker_norm = _normalizar_ticker(ticker)
-    chave = f"yfinance_preco_{ticker_norm}"
+    chave       = f"yfinance_preco_{ticker_norm}"
+    delay       = _RETRY_DELAY
  
-    try:
-        ativo = yf.Ticker(ticker_norm)
-        preco = ativo.fast_info.last_price
+    for tentativa in range(1, _MAX_RETRIES + 1):
+        try:
+            preco = yf.Ticker(ticker_norm).fast_info.last_price
+            if preco is None:
+                raise ValueError(f"Preço None para '{ticker_norm}'")
+            preco = float(preco)
+            salvar_valor(chave, preco)
+            return preco
  
-        if preco is None:
-            raise ValueError(f"Preço None para '{ticker_norm}'")
+        except ValueError as e:
+            print(f"[yfinance] Dado inválido '{ticker_norm}': {e}")
+            break
  
-        preco = float(preco)
-        salvar_valor(chave, preco)  # salva no cache após sucesso
-        return preco
+        except Exception as e:
+            if _e_rate_limit(e):
+                print(f"[yfinance] Rate limit '{ticker_norm}'. Aguardando {delay}s "
+                      f"(tentativa {tentativa}/{_MAX_RETRIES}).")
+                time.sleep(delay)
+                delay *= 2
+                continue
+            if _e_falha_dns(e):
+                print(f"[yfinance] Falha de DNS para '{ticker_norm}'.")
+                break
+            print(f"[yfinance] Erro '{ticker_norm}' (tentativa {tentativa}/{_MAX_RETRIES}): "
+                  f"{type(e).__name__}: {e}")
  
-    except ValueError as e:
-        print(f"[yfinance] Dado inválido para '{ticker_norm}': {e}")
-    except Exception as e:
-        print(f"[yfinance] Erro ao buscar preço de '{ticker_norm}': {type(e).__name__}: {e}")
+        if tentativa < _MAX_RETRIES:
+            time.sleep(delay)
+            delay *= 2
  
-    # Fallback: cache
     valor_cache = obter_valor(chave)
     if valor_cache is not None:
         entrada = obter_entrada_completa(chave)
-        print(f"[yfinance] Usando cache para '{ticker_norm}': {valor_cache} (salvo em {entrada.get('atualizado_em')})")
+        print(f"[yfinance] Cache '{ticker_norm}': {valor_cache} "
+              f"(salvo em {entrada.get('atualizado_em')})")
         return float(valor_cache)
- 
     return None
  
  
@@ -86,32 +120,51 @@ def buscar_ohlc(
     periodo: Optional[str] = "1y",
     intervalo: str = "1d",
 ) -> Optional[pd.DataFrame]:
-    """Retorna histórico OHLCV. Sem cache (dados grandes — usa buscar_preco_atual como proxy)."""
+    """Retorna histórico OHLCV. Retry em rate limit. Sem cache (dados grandes)."""
     if not _yfinance_disponivel():
         return None
  
     ticker_norm = _normalizar_ticker(ticker)
-    try:
-        ativo = yf.Ticker(ticker_norm)
-        hist = ativo.history(start=inicio, end=fim, interval=intervalo) if inicio and fim \
-               else ativo.history(period=periodo, interval=intervalo)
+    delay       = _RETRY_DELAY
  
-        if hist is None or hist.empty:
-            raise ValueError(f"Histórico vazio para '{ticker_norm}'")
+    for tentativa in range(1, _MAX_RETRIES + 1):
+        try:
+            ativo = yf.Ticker(ticker_norm)
+            hist  = (ativo.history(start=inicio, end=fim, interval=intervalo)
+                     if inicio and fim
+                     else ativo.history(period=periodo, interval=intervalo))
  
-        colunas_ausentes = {"Open", "High", "Low", "Close", "Volume"} - set(hist.columns)
-        if colunas_ausentes:
-            raise ValueError(f"Colunas ausentes: {colunas_ausentes}")
+            if hist is None or hist.empty:
+                raise ValueError(f"Histórico vazio para '{ticker_norm}'")
  
-        df = hist[["Open", "High", "Low", "Close", "Volume"]].copy()
-        df = df.astype({"Open": "float64", "High": "float64", "Low": "float64",
-                        "Close": "float64", "Volume": "float64"})
-        return _limpar_indice(df)
+            ausentes = {"Open", "High", "Low", "Close", "Volume"} - set(hist.columns)
+            if ausentes:
+                raise ValueError(f"Colunas ausentes: {ausentes}")
  
-    except ValueError as e:
-        print(f"[yfinance] Dado inválido para '{ticker_norm}': {e}")
-    except Exception as e:
-        print(f"[yfinance] Erro ao buscar OHLC de '{ticker_norm}': {type(e).__name__}: {e}")
+            df = hist[["Open", "High", "Low", "Close", "Volume"]].copy()
+            df = df.astype({c: "float64" for c in df.columns})
+            return _limpar_indice(df)
+ 
+        except ValueError as e:
+            print(f"[yfinance] Dado inválido OHLC '{ticker_norm}': {e}")
+            break
+ 
+        except Exception as e:
+            if _e_rate_limit(e):
+                print(f"[yfinance] Rate limit OHLC '{ticker_norm}'. Aguardando {delay}s "
+                      f"(tentativa {tentativa}/{_MAX_RETRIES}).")
+                time.sleep(delay)
+                delay *= 2
+                continue
+            if _e_falha_dns(e):
+                print(f"[yfinance] Falha de DNS OHLC '{ticker_norm}'.")
+                break
+            print(f"[yfinance] Erro OHLC '{ticker_norm}' (tentativa {tentativa}/{_MAX_RETRIES}): "
+                  f"{type(e).__name__}: {e}")
+ 
+        if tentativa < _MAX_RETRIES:
+            time.sleep(delay)
+            delay *= 2
  
     return None
  
@@ -135,36 +188,48 @@ def buscar_fechamentos_multiplos(
     periodo: str = "1y",
     intervalo: str = "1d",
 ) -> Optional[pd.DataFrame]:
-    if not _yfinance_disponivel():
-        return None
-    if not tickers:
+    if not _yfinance_disponivel() or not tickers:
         return None
  
     normalizados = [_normalizar_ticker(t) for t in tickers]
-    try:
-        dados = yf.download(tickers=normalizados, period=periodo,
-                            interval=intervalo, auto_adjust=True, progress=False)
+    delay        = _RETRY_DELAY
  
-        if dados is None or dados.empty:
-            raise ValueError("Download vazio")
+    for tentativa in range(1, _MAX_RETRIES + 1):
+        try:
+            dados = yf.download(tickers=normalizados, period=periodo,
+                                interval=intervalo, auto_adjust=True, progress=False)
+            if dados is None or dados.empty:
+                raise ValueError("Download vazio")
  
-        fechamentos = (dados["Close"] if isinstance(dados.columns, pd.MultiIndex)
-                       else dados[["Close"]].rename(columns={"Close": normalizados[0]}))
+            fechamentos = (dados["Close"] if isinstance(dados.columns, pd.MultiIndex)
+                           else dados[["Close"]].rename(columns={"Close": normalizados[0]}))
+            return _limpar_indice(fechamentos.astype("float64"))
  
-        return _limpar_indice(fechamentos.astype("float64"))
+        except ValueError as e:
+            print(f"[yfinance] Dado inválido lote: {e}")
+            break
  
-    except KeyError as e:
-        print(f"[yfinance] Coluna ausente no lote: {e}")
-    except ValueError as e:
-        print(f"[yfinance] Dado inválido no lote: {e}")
-    except Exception as e:
-        print(f"[yfinance] Erro no download em lote: {type(e).__name__}: {e}")
+        except Exception as e:
+            if _e_rate_limit(e):
+                print(f"[yfinance] Rate limit lote. Aguardando {delay}s "
+                      f"(tentativa {tentativa}/{_MAX_RETRIES}).")
+                time.sleep(delay)
+                delay *= 2
+                continue
+            if _e_falha_dns(e):
+                print(f"[yfinance] Falha de DNS no download em lote.")
+                break
+            print(f"[yfinance] Erro lote (tentativa {tentativa}/{_MAX_RETRIES}): "
+                  f"{type(e).__name__}: {e}")
+ 
+        if tentativa < _MAX_RETRIES:
+            time.sleep(delay)
+            delay *= 2
  
     return None
  
  
 def buscar_precos_multiplos(tickers: list[str]) -> dict[str, Optional[float]]:
-    """Busca em lote. Por ticker que falhar, tenta cache individualmente."""
     df = buscar_fechamentos_multiplos(tickers, periodo="2d")
     if df is None:
         return {_normalizar_ticker(t): buscar_preco_atual(t) for t in tickers}
@@ -182,7 +247,6 @@ def buscar_precos_multiplos(tickers: list[str]) -> dict[str, Optional[float]]:
                 resultado[ticker_norm] = obter_valor(f"yfinance_preco_{ticker_norm}")
         except (KeyError, TypeError, ValueError):
             resultado[ticker_norm] = buscar_preco_atual(ticker_norm)
- 
     return resultado
  
  
@@ -191,95 +255,142 @@ def buscar_info(ticker: str) -> Optional[dict]:
         return None
  
     ticker_norm = _normalizar_ticker(ticker)
-    try:
-        ativo = yf.Ticker(ticker_norm)
-        info = ativo.info
+    delay       = _RETRY_DELAY
  
-        if not info or not isinstance(info, dict):
-            raise ValueError(f"Info vazia para '{ticker_norm}'")
+    for tentativa in range(1, _MAX_RETRIES + 1):
+        try:
+            info = yf.Ticker(ticker_norm).info
+            if not info or not isinstance(info, dict):
+                raise ValueError(f"Info vazia para '{ticker_norm}'")
  
-        quote_type = info.get("quoteType", "").upper()
-        tipo_mapeado = {"EQUITY": "acao", "ETF": "fii", "MUTUALFUND": "fii"}.get(
-            quote_type, quote_type.lower())
+            quote_type   = info.get("quoteType", "").upper()
+            tipo_mapeado = {"EQUITY": "acao", "ETF": "fii", "MUTUALFUND": "fii"}.get(
+                quote_type, quote_type.lower())
  
-        return {
-            "ticker":         ticker_norm,
-            "nome":           info.get("longName") or info.get("shortName", ticker_norm),
-            "tipo":           tipo_mapeado,
-            "setor":          info.get("sector", "N/A"),
-            "moeda":          info.get("currency", "BRL"),
-            "preco_atual":    info.get("currentPrice") or info.get("regularMarketPrice"),
-            "variacao_dia":   info.get("regularMarketChangePercent"),
-            "dividend_yield": info.get("dividendYield"),
-            "p_vp":           info.get("priceToBook"),
-        }
+            return {
+                "ticker":         ticker_norm,
+                "nome":           info.get("longName") or info.get("shortName", ticker_norm),
+                "tipo":           tipo_mapeado,
+                "setor":          info.get("sector", "N/A"),
+                "moeda":          info.get("currency", "BRL"),
+                "preco_atual":    info.get("currentPrice") or info.get("regularMarketPrice"),
+                "variacao_dia":   info.get("regularMarketChangePercent"),
+                "dividend_yield": info.get("dividendYield"),
+                "p_vp":           info.get("priceToBook"),
+            }
  
-    except ValueError as e:
-        print(f"[yfinance] Dado inválido para '{ticker_norm}': {e}")
-    except Exception as e:
-        print(f"[yfinance] Erro ao buscar info de '{ticker_norm}': {type(e).__name__}: {e}")
+        except ValueError as e:
+            print(f"[yfinance] Info inválida '{ticker_norm}': {e}")
+            break
+ 
+        except Exception as e:
+            if _e_rate_limit(e):
+                print(f"[yfinance] Rate limit info '{ticker_norm}'. Aguardando {delay}s.")
+                time.sleep(delay)
+                delay *= 2
+                continue
+            if _e_falha_dns(e):
+                print(f"[yfinance] Falha de DNS info '{ticker_norm}'.")
+                break
+            print(f"[yfinance] Erro info '{ticker_norm}': {type(e).__name__}: {e}")
+            break
+ 
+        if tentativa < _MAX_RETRIES:
+            time.sleep(delay)
+            delay *= 2
  
     return None
  
  
 def buscar_ativos_por_nome(query: str, filtro: str = "todos") -> list[dict]:
-    url = f"https://query2.finance.yahoo.com/v1/finance/search?q={query}"
+    url      = f"https://query2.finance.yahoo.com/v1/finance/search?q={query}"
+    headers  = {"User-Agent": "Mozilla/5.0"}
+    delay    = _RETRY_DELAY
     response = None
-    try:
-        response = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=5)
-        response.raise_for_status()
-        data = response.json()
  
-        if not isinstance(data, dict) or "quotes" not in data:
-            raise ValueError(f"Formato inesperado: {list(data.keys())}")
+    for tentativa in range(1, _MAX_RETRIES + 1):
+        try:
+            response = requests.get(url, headers=headers, timeout=5)
  
-        resultados = []
-        for quote in data.get("quotes", []):
-            if quote.get("quoteType") not in ["EQUITY", "ETF", "MUTUALFUND",
-                                               "INDEX", "CURRENCY", "CRYPTOCURRENCY"]:
-                continue
-            symbol    = quote.get("symbol", "")
-            exch_disp = quote.get("exchDisp", "")
- 
-            if quote.get("quoteType") == "CRYPTOCURRENCY":
-                categoria = "Criptomoeda"
-            elif ("São Paulo" in exch_disp or "SAO" in exch_disp.upper()
-                  or symbol.endswith(".SA") or "BVMF" in exch_disp.upper()):
-                categoria = "B3"
-            else:
-                categoria = "Internacional"
- 
-            if filtro == "real" and categoria != "B3":
-                continue
-            if filtro == "dolar" and categoria not in ("Internacional", "Criptomoeda"):
+            if response.status_code == 429:
+                retry_after = int(response.headers.get("Retry-After", delay))
+                print(f"[yfinance] Rate limit busca '{query}'. Aguardando {retry_after}s "
+                      f"(tentativa {tentativa}/{_MAX_RETRIES}).")
+                time.sleep(retry_after)
+                delay *= 2
                 continue
  
-            resultados.append({
-                "symbol":    symbol,
-                "shortname": quote.get("shortname", ""),
-                "longname":  quote.get("longname", quote.get("shortname", "")),
-                "typeDisp":  quote.get("typeDisp", "Ativo"),
-                "exchDisp":  exch_disp,
-                "categoria": categoria,
-            })
-        return resultados
+            response.raise_for_status()
+            data = response.json()
  
-    except requests.exceptions.Timeout:
-        print(f"[yfinance] Timeout na busca por '{query}'.")
-    except requests.exceptions.ConnectionError:
-        print(f"[yfinance] Sem conexão na busca por '{query}'.")
-    except requests.exceptions.HTTPError as e:
-        status = response.status_code if response is not None else "?"
-        print(f"[yfinance] HTTP {status} na busca por '{query}': {e}")
-    except requests.exceptions.JSONDecodeError:
-        print(f"[yfinance] JSON inválido na busca por '{query}'.")
-    except ValueError as e:
-        print(f"[yfinance] Formato inesperado na busca por '{query}': {e}")
-    except Exception as e:
-        print(f"[yfinance] Erro inesperado na busca por '{query}': {type(e).__name__}: {e}")
-    finally:
-        if response is not None:
-            response.close()
+            if not isinstance(data, dict) or "quotes" not in data:
+                raise ValueError(f"Formato inesperado: {list(data.keys())}")
+ 
+            resultados = []
+            for quote in data.get("quotes", []):
+                if quote.get("quoteType") not in ["EQUITY", "ETF", "MUTUALFUND",
+                                                   "INDEX", "CURRENCY", "CRYPTOCURRENCY"]:
+                    continue
+                symbol    = quote.get("symbol", "")
+                exch_disp = quote.get("exchDisp", "")
+ 
+                if quote.get("quoteType") == "CRYPTOCURRENCY":
+                    categoria = "Criptomoeda"
+                elif ("São Paulo" in exch_disp or "SAO" in exch_disp.upper()
+                      or symbol.endswith(".SA") or "BVMF" in exch_disp.upper()):
+                    categoria = "B3"
+                else:
+                    categoria = "Internacional"
+ 
+                if filtro == "real"   and categoria != "B3":
+                    continue
+                if filtro == "dolar"  and categoria not in ("Internacional", "Criptomoeda"):
+                    continue
+ 
+                resultados.append({
+                    "symbol":    symbol,
+                    "shortname": quote.get("shortname", ""),
+                    "longname":  quote.get("longname", quote.get("shortname", "")),
+                    "typeDisp":  quote.get("typeDisp", "Ativo"),
+                    "exchDisp":  exch_disp,
+                    "categoria": categoria,
+                })
+            return resultados
+ 
+        except requests.exceptions.Timeout:
+            print(f"[yfinance] Timeout busca '{query}' (tentativa {tentativa}/{_MAX_RETRIES}).")
+        except requests.exceptions.ConnectionError as e:
+            if _e_falha_dns(e):
+                print(f"[yfinance] Falha de DNS busca '{query}'.")
+                break
+            print(f"[yfinance] Sem conexão busca '{query}'.")
+        except requests.exceptions.HTTPError as e:
+            status = response.status_code if response is not None else "?"
+            print(f"[yfinance] HTTP {status} busca '{query}': {e}.")
+            break
+        except requests.exceptions.JSONDecodeError:
+            print(f"[yfinance] JSON inválido busca '{query}'.")
+            break
+        except ValueError as e:
+            print(f"[yfinance] Formato inesperado busca '{query}': {e}.")
+            break
+        except Exception as e:
+            print(f"[yfinance] Erro inesperado busca '{query}': {type(e).__name__}: {e}.")
+            break
+        finally:
+            if response is not None:
+                response.close()
+                response = None
+ 
+        if tentativa < _MAX_RETRIES:
+            time.sleep(delay)
+            delay *= 2
  
     return []
+ 
+ 
+if __name__ == "__main__":
+    print("=== buscar_preco_atual ===")
+    for t in ["PETR4", "HGLG11", "AAPL", "INVALIDO999"]:
+        print(f"  {t:15} -> {buscar_preco_atual(t)}")
  
