@@ -1,19 +1,46 @@
-from datetime import datetime
+from __future__ import annotations
+
 from src.contratos.transacao import Transacao
+from src.services.validadores import normalizar_data, texto_obrigatorio, valor_positivo
 
 
 class Receita(Transacao):
-    def __init__(self, descricao: str, valor: float, data: str, categoria: str = "geral"):
-        if valor <= 0:
-            raise ValueError("O valor da receita deve ser positivo")
+    """Representa uma entrada financeira do usuário.
 
-        self._descricao = descricao
-        self._valor = float(valor)
-        self._data = data
-        self._categoria = categoria
+    A classe implementa o contrato ``Transacao`` e é usada tanto pelo motor de
+    fluxo de caixa quanto pelas operações CRUD da interface.
+    """
 
-        if not self.validar():
-            raise ValueError("Data inválida")
+    CATEGORIAS_VALIDAS = [
+        "geral",
+        "salario",
+        "trabalho",
+        "freelance",
+        "extra",
+        "investimento",
+        "outros",
+    ]
+
+    def __init__(
+        self,
+        descricao: str,
+        valor: float,
+        data: str,
+        categoria: str = "geral",
+        fixa: bool = False,
+        repetir: bool = False,
+    ):
+        self._descricao = texto_obrigatorio(descricao, "descrição")
+        self._valor = valor_positivo(valor, "valor da receita")
+        self._data = normalizar_data(data, "data da receita")
+        self._categoria = self._normalizar_categoria(categoria)
+        self._fixa = bool(fixa)
+        self._repetir = bool(repetir)
+
+    @staticmethod
+    def _normalizar_categoria(categoria: str) -> str:
+        texto = (categoria or "geral").strip().lower()
+        return texto if texto else "geral"
 
     def valor(self) -> float:
         return self._valor
@@ -27,26 +54,32 @@ class Receita(Transacao):
     def categoria(self) -> str:
         return self._categoria
 
+    def fixa(self) -> bool:
+        return self._fixa
+
+    def repetir(self) -> bool:
+        return self._repetir
+
     def validar(self) -> bool:
-        try:
-            datetime.strptime(self._data, "%Y-%m-%d")
-            return True
-        except ValueError:
-            return False
+        return self._valor > 0 and bool(self._descricao) and bool(self._data)
 
     def to_dict(self) -> dict:
         return {
             "descricao": self._descricao,
             "valor": self._valor,
             "data": self._data,
-            "categoria": self._categoria
+            "categoria": self._categoria,
+            "fixa": self._fixa,
+            "repetir": self._repetir,
         }
 
     @classmethod
-    def from_dict(cls, dados: dict) -> "Transacao":
+    def from_dict(cls, dados: dict) -> "Receita":
         return cls(
-            descricao=dados["descricao"],
-            valor=dados["valor"],
-            data=dados["data"],
-            categoria=dados.get("categoria", "geral")
+            descricao=dados.get("descricao", ""),
+            valor=dados.get("valor", 0),
+            data=dados.get("data", ""),
+            categoria=dados.get("categoria", "geral"),
+            fixa=dados.get("fixa", False),
+            repetir=dados.get("repetir", False),
         )

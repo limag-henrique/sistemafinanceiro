@@ -1,32 +1,40 @@
-from datetime import datetime
+from __future__ import annotations
+
 from src.contratos.transacao import Transacao
+from src.services.validadores import categoria_valida, normalizar_data, texto_obrigatorio, valor_positivo
 
 
 class Despesa(Transacao):
+    """Representa uma saída financeira do usuário."""
+
     CATEGORIAS_VALIDAS = [
+        "essencial",
         "alimentacao",
         "transporte",
         "lazer",
         "moradia",
         "educacao",
+        "educação",
         "saude",
-        "outros"
+        "saúde",
+        "transferencia",
+        "transferência",
+        "outros",
     ]
 
-    def __init__(self, descricao: str, valor: float, data: str, categoria: str = "outros"):
-        if valor <= 0:
-            raise ValueError("O valor da despesa deve ser positivo")
-
-        if categoria not in self.CATEGORIAS_VALIDAS:
-            raise ValueError("Categoria inválida")
-
-        self._descricao = descricao
-        self._valor = float(valor)
-        self._data = data
-        self._categoria = categoria
-
-        if not self.validar():
-            raise ValueError("Data inválida")
+    def __init__(
+        self,
+        descricao: str,
+        valor: float,
+        data: str,
+        categoria: str = "outros",
+        repetir: bool = False,
+    ):
+        self._descricao = texto_obrigatorio(descricao, "descrição")
+        self._valor = valor_positivo(valor, "valor da despesa")
+        self._data = normalizar_data(data, "data da despesa")
+        self._categoria = categoria_valida(categoria or "outros", self.CATEGORIAS_VALIDAS)
+        self._repetir = bool(repetir)
 
     def valor(self) -> float:
         return self._valor
@@ -40,26 +48,27 @@ class Despesa(Transacao):
     def categoria(self) -> str:
         return self._categoria
 
+    def repetir(self) -> bool:
+        return self._repetir
+
     def validar(self) -> bool:
-        try:
-            datetime.strptime(self._data, "%Y-%m-%d")
-            return True
-        except ValueError:
-            return False
+        return self._valor > 0 and bool(self._descricao) and bool(self._data)
 
     def to_dict(self) -> dict:
         return {
             "descricao": self._descricao,
             "valor": self._valor,
             "data": self._data,
-            "categoria": self._categoria
+            "categoria": self._categoria,
+            "repetir": self._repetir,
         }
 
     @classmethod
-    def from_dict(cls, dados: dict) -> "Transacao":
+    def from_dict(cls, dados: dict) -> "Despesa":
         return cls(
-            descricao=dados["descricao"],
-            valor=dados["valor"],
-            data=dados["data"],
-            categoria=dados.get("categoria", "outros")
+            descricao=dados.get("descricao", ""),
+            valor=dados.get("valor", 0),
+            data=dados.get("data", ""),
+            categoria=dados.get("categoria", "outros"),
+            repetir=dados.get("repetir", False),
         )
