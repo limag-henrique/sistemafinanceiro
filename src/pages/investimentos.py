@@ -15,79 +15,87 @@ st.caption("Registre compras de ativos e operações cambiais com validação de
 if "investimentos" not in st.session_state:
     st.session_state.investimentos = []
 
+# Session state para cache de busca (bugfix: manter seleção entre re-renders)
+if "busca_termo_anterior" not in st.session_state:
+    st.session_state.busca_termo_anterior = ""
+if "busca_resultados_cache" not in st.session_state:
+    st.session_state.busca_resultados_cache = []
+if "renda_fixa_resultados_cache" not in st.session_state:
+    st.session_state.renda_fixa_resultados_cache = []
+
 tipo_operacao = st.radio("Tipo de Operação", ["Ativo em Real", "Ativo em Dólar", "Saldo convertido em dólar"])
 
 if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
     is_usd_asset = tipo_operacao == "Ativo em Dólar"
     st.subheader("Busca Inteligente de Ativos")
-
+    
     termo_busca = st.text_input("Pesquisar Ativo (Nome ou Ticker)", placeholder="Ex: Apple, PETR4, Tesouro")
-
-    resultados = []
+    
     if termo_busca:
-        try:
-            from src.services.yfinance_client import buscar_ativos_por_nome
-
-            resultados = buscar_ativos_por_nome(termo_busca)
-        except Exception as erro:
-            exibir_erro_amigavel(erro, "busca do ativo")
-
-    if termo_busca:
+        from src.services.yfinance_client import buscar_ativos_por_nome
+        resultados = buscar_ativos_por_nome(termo_busca)
+        
         opcoes = ["Não encontrei meu ativo / Outro / Renda Fixa"]
         for r in resultados:
             opcoes.append(f"{r['symbol']} - {r.get('longname', 'Desconhecido')} ({r.get('exchDisp', '')})")
-
+            
         ativo_selecionado = st.selectbox("Selecione o Ativo", opcoes)
+        
         nome_final = ""
         is_custom = False
-
+        
         if ativo_selecionado == "Não encontrei meu ativo / Outro / Renda Fixa":
             is_custom = True
             nome_final = st.text_input("Nome/Identificador do Ativo", placeholder="Ex: CDB Banco XP").strip().upper()
+        elif ativo_selecionado in mapa_rf:
+            # Selecionou um ativo de Renda Fixa da base local
+            is_renda_fixa_local = True
+            rf_data = mapa_rf[ativo_selecionado]
+            nome_final = rf_data["nome"].upper()
+            st.success(f"Ativo de Renda Fixa selecionado: **{rf_data['nome']}** ({rf_data['indexador']})")
         else:
-            nome_final = ativo_selecionado.split(" - ")[0].strip().upper()
+            # Selecionou um ativo da API Yahoo
+            # Extrair o symbol da string formatada: "[TAG] SYMBOL - Name (Exchange)"
+            try:
+                parte_apos_tag = ativo_selecionado.split("] ")[1]  # "SYMBOL - Name (Exchange)"
+                nome_final = parte_apos_tag.split(" - ")[0].strip().upper()
+            except (IndexError, ValueError):
+                nome_final = ativo_selecionado.strip().upper()
             st.success(f"Ativo selecionado: {nome_final}")
-
+            
         if is_custom or nome_final:
             data_compra = st.date_input("Data da Compra", value=datetime.date.today())
-
+            
             tipo_sugerido = "Ação"
             if not is_custom and resultados:
                 for r in resultados:
-                    if r["symbol"] == nome_final:
-                        if r.get("typeDisp") == "ETF":
-                            tipo_sugerido = "ETF"
-                        elif r.get("typeDisp") == "Cryptocurrency":
-                            tipo_sugerido = "Criptomoeda"
-                        elif "FII" in r.get("longname", "").upper() or "FUNDO" in r.get("longname", "").upper():
-                            tipo_sugerido = "FII"
-
+                    if r['symbol'] == nome_final:
+                        if r.get('typeDisp') == 'ETF': tipo_sugerido = "ETF"
+                        elif r.get('typeDisp') == 'Cryptocurrency': tipo_sugerido = "Criptomoeda"
+                        elif 'FII' in r.get('longname', '').upper() or 'FUNDO' in r.get('longname', '').upper(): tipo_sugerido = "FII"
+                        
             tipos_disponiveis = ["Ação", "FII", "ETF", "Renda Fixa", "BDR", "Criptomoeda", "Outro"]
             idx_sugerido = tipos_disponiveis.index(tipo_sugerido) if tipo_sugerido in tipos_disponiveis else 0
 
             tipo_ativo = st.selectbox("Tipo de Ativo", tipos_disponiveis, index=idx_sugerido)
             plataforma = st.text_input("Plataforma/Corretora", placeholder="Ex: XP, Binance, B3").strip()
-
+            
             taxa_fixa_adc = 10.0
-            if is_custom or tipo_ativo == "Renda Fixa":
+            if is_custom:
                 taxa_fixa_adc = st.number_input("Rentabilidade Fixa (% a.a.)", min_value=-100.0, step=0.1, value=10.0)
-
+            
             preco_buscado = 0.0
             if not is_custom and nome_final:
-                try:
-                    from src.services.yfinance_client import buscar_historico_datas
-
-                    data_fim = data_compra + datetime.timedelta(days=5)
-                    historico = buscar_historico_datas(nome_final, data_compra.strftime("%Y-%m-%d"), data_fim.strftime("%Y-%m-%d"))
-                    if historico:
-                        preco_buscado = historico[0]["fechamento"]
-                        st.info(f"Preço histórico sugerido para o dia: R$ {preco_buscado:.2f}")
-                except Exception as erro:
-                    exibir_erro_amigavel(erro, "busca de preço histórico")
-
+                from src.services.yfinance_client import buscar_historico_datas
+                data_fim = data_compra + datetime.timedelta(days=5)
+                historico = buscar_historico_datas(nome_final, data_compra.strftime("%Y-%m-%d"), data_fim.strftime("%Y-%m-%d"))
+                if historico:
+                    preco_buscado = historico[0]["fechamento"]
+                    st.info(f"Preço histórico sugerido para o dia: R$ {preco_buscado:.2f}")
+                    
             preco_compra = st.number_input("Preço de Compra (Unidade)", min_value=0.0, step=1.0, value=float(preco_buscado))
             quantidade = st.number_input("Quantidade Adquirida", min_value=0.01, step=1.0, value=1.0)
-
+            
             if st.button("Salvar Transação", type="primary"):
                 try:
                     nome_validado = nome_final.strip().upper()
@@ -125,16 +133,9 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                             operacao_usd=is_usd_asset,
                         )
                     else:
-                        novo_inv = RendaFixa(
-                            nome=nome_validado,
-                            quantidade=qtd_ok,
-                            preco_compra=preco_ok,
-                            data_compra=data_ok,
-                            taxa_anual=taxa_fixa_adc / 100.0,
-                            plataforma=plataforma or "Não informada",
-                            is_custom=True,
-                        )
-
+                        taxa = (taxa_fixa_adc / 100.0) if is_custom else 0.10
+                        novo_inv = RendaFixa(nome=nome_final, quantidade=quantidade, preco_compra=preco_compra, data_compra=data_compra.strftime("%d/%m/%Y"), taxa_anual=taxa, plataforma=plataforma, is_custom=is_custom)
+                        
                     st.session_state.investimentos.append(novo_inv)
                     salvar_dados("investimentos", st.session_state.investimentos)
                     st.session_state.pop("precos_atuais", None)
@@ -150,32 +151,18 @@ elif tipo_operacao == "Saldo convertido em dólar":
     nome_usd = col_n1.text_input("Ativo / Identificador", value="USD").strip().upper()
     plataforma = col_n2.text_input("Plataforma/Corretora (USD)", placeholder="Ex: Avenue, Nomad, Wise").strip()
     data_compra_usd = st.date_input("Data da Compra / Conversão", value=datetime.date.today())
-
+    
     valor_pago_brl = st.number_input("Valor Bruto Pago em Real (R$)", min_value=0.0, step=100.0, value=1000.0)
-
+    
     cotacao_buscada = 5.0
-    try:
-        from src.services.yfinance_client import buscar_historico_datas
-
-        historico = buscar_historico_datas(
-            "BRL=X",
-            data_compra_usd.strftime("%Y-%m-%d"),
-            (data_compra_usd + datetime.timedelta(days=5)).strftime("%Y-%m-%d"),
-        )
-        if historico:
-            cotacao_buscada = historico[0]["fechamento"]
-            st.info(f"Cotação automática encontrada para o dia da operação: R$ {cotacao_buscada:.4f}")
-    except Exception as erro:
-        exibir_erro_amigavel(erro, "busca da cotação")
-
-    cotacao_compra = st.number_input(
-        "Cotação Utilizada (R$)",
-        min_value=0.1,
-        step=0.01,
-        value=float(cotacao_buscada),
-        help="Modifique se houver spread ou IOF inclusos na sua cotação.",
-    )
-
+    from src.services.yfinance_client import buscar_historico_datas
+    historico = buscar_historico_datas("BRL=X", data_compra_usd.strftime("%Y-%m-%d"), (data_compra_usd + datetime.timedelta(days=5)).strftime("%Y-%m-%d"))
+    if historico:
+        cotacao_buscada = historico[0]["fechamento"]
+        st.info(f"Cotação automática encontrada para o dia da operação: R$ {cotacao_buscada:.4f}")
+        
+    cotacao_compra = st.number_input("Cotação Utilizada (R$)", min_value=0.1, step=0.01, value=float(cotacao_buscada), help="Modifique se houver spread ou IOF inclusos na sua cotação.")
+    
     st.markdown("---")
     st.subheader("Taxas e Deduções Específicas")
     tem_taxas = st.checkbox("Informar taxas que reduziram o montante")
@@ -186,7 +173,7 @@ elif tipo_operacao == "Saldo convertido em dólar":
         col_t1, col_t2 = st.columns(2)
         taxa_perc = col_t1.number_input("Impostos/Spread (%)", min_value=0.0, step=0.1, value=1.1)
         taxa_fixa = col_t2.number_input("Taxa Fixa (R$)", min_value=0.0, step=1.0, value=0.0)
-
+        
     valor_taxas_total_brl = (valor_pago_brl * (taxa_perc / 100)) + taxa_fixa
     valor_liquido_brl = valor_pago_brl - valor_taxas_total_brl
     dolares_obtidos = valor_liquido_brl / cotacao_compra if cotacao_compra > 0 else 0
@@ -245,14 +232,10 @@ else:
         with st.expander(f"{nome} - {tipo} (Qtd: {qtd:.2f})"):
             with st.form(f"form_edit_inv_{i}"):
                 novo_nome = st.text_input("Nome", value=nome)
-                novo_tipo = st.selectbox(
-                    "Tipo",
-                    ["Ação", "FII", "ETF", "Renda Fixa", "BDR", "Criptomoeda", "Moeda", "Outro"],
-                    index=["Ação", "FII", "ETF", "Renda Fixa", "BDR", "Criptomoeda", "Moeda", "Outro"].index(tipo) if tipo in ["Ação", "FII", "ETF", "Renda Fixa", "BDR", "Criptomoeda", "Moeda", "Outro"] else 7,
-                )
+                novo_tipo = st.text_input("Tipo", value=tipo)
                 nova_qtd = st.number_input("Quantidade", value=float(qtd), min_value=0.0, step=0.01)
                 novo_preco = st.number_input("Preço de Compra", value=float(inv_dict.get("preco_compra", 0.0)), min_value=0.0, step=0.01)
-                nova_data = st.text_input("Data de Compra", value=inv_dict.get("data_compra", ""))
+                nova_data = st.text_input("Data de Compra (DD/MM/YYYY)", value=inv_dict.get("data_compra", ""))
                 nova_plataforma = st.text_input("Plataforma", value=inv_dict.get("plataforma", ""))
 
                 col1, col2 = st.columns(2)

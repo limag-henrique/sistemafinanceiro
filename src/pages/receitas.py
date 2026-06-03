@@ -1,9 +1,5 @@
 import streamlit as st
 
-from src.services.transacao_service import TransacaoService
-from src.services.ui_helpers import exibir_erro_amigavel
-from src.services.validadores import formatar_data_br
-
 st.title("Gerenciamento de Receitas")
 st.caption("CRUD integrado ao motor de fluxo de caixa e à camada de validação.")
 
@@ -25,23 +21,27 @@ with st.form("nova_receita_form", clear_on_submit=True):
         valor = st.number_input("Valor (R$)", min_value=0.0, step=10.0, format="%.2f")
         descricao = st.text_input("Descrição / Origem")
     with col2:
-        data = st.text_input("Data", placeholder="Ex: 18/05/2026 ou 2026-05-18")
-        categoria = st.selectbox("Categoria", options=CATEGORIAS, format_func=lambda x: x.capitalize())
+        data = st.text_input("Data (DD/MM/AAAA)", placeholder="Ex: 18/05/2026")
         fixa = st.selectbox("Tipo de Receita", options=[True, False], format_func=lambda x: "Fixa" if x else "Variável")
         repetir = st.checkbox("Repetir mês que vem?")
 
     cadastrar = st.form_submit_button("Adicionar Receita")
     if cadastrar:
-        try:
-            st.session_state.receitas = TransacaoService.adicionar(
-                "receitas",
-                descricao=descricao,
-                valor=valor,
-                data=data,
-                categoria=categoria,
-                fixa=fixa,
-                repetir=repetir,
-            )
+        if not descricao.strip():
+            st.error("Por favor, digite uma descrição!")
+        elif not data.strip():
+            st.error("Por favor, informe a data!")
+        elif valor <= 0:
+            st.error("O valor precisa ser maior que zero!")
+        else:
+            nova = {
+                "valor": valor,
+                "descricao": descricao.strip(),
+                "data": data.strip(),
+                "fixa": fixa,
+                "repetir": repetir
+            }
+            st.session_state.receitas.append(nova)
             st.success("Receita adicionada com sucesso!")
             st.rerun()
         except Exception as erro:
@@ -60,15 +60,8 @@ if st.session_state.receita_editando is not None:
                 valor_edit = st.number_input("Valor (R$)", value=float(rec["valor"]), min_value=0.0, step=10.0, format="%.2f")
                 desc_edit = st.text_input("Descrição / Origem", value=rec["descricao"])
             with col2:
-                data_edit = st.text_input("Data", value=formatar_data_br(rec["data"]))
-                cat_atual = rec.get("categoria", "geral") if rec.get("categoria", "geral") in CATEGORIAS else "geral"
-                categoria_edit = st.selectbox("Categoria", options=CATEGORIAS, index=CATEGORIAS.index(cat_atual), format_func=lambda x: x.capitalize())
-                fixa_edit = st.selectbox(
-                    "Tipo de Receita",
-                    options=[True, False],
-                    index=0 if rec.get("fixa", False) else 1,
-                    format_func=lambda x: "Fixa" if x else "Variável",
-                )
+                data_edit = st.text_input("Data (DD/MM/AAAA)", value=rec["data"])
+                fixa_edit = st.selectbox("Tipo de Receita", options=[True, False], index=0 if rec.get("fixa", False) else 1, format_func=lambda x: "Fixa" if x else "Variável")
                 repetir_edit = st.checkbox("Repetir mês que vem?", value=rec.get("repetir", False))
 
             col_salvar, col_cancelar = st.columns(2)
@@ -76,17 +69,20 @@ if st.session_state.receita_editando is not None:
             cancelar = col_cancelar.form_submit_button("Cancelar Edição")
 
             if salvar:
-                try:
-                    st.session_state.receitas = TransacaoService.atualizar(
-                        "receitas",
-                        index_edit,
-                        descricao=desc_edit,
-                        valor=valor_edit,
-                        data=data_edit,
-                        categoria=categoria_edit,
-                        fixa=fixa_edit,
-                        repetir=repetir_edit,
-                    )
+                if not desc_edit.strip():
+                    st.error("A descrição não pode ficar vazia!")
+                elif not data_edit.strip():
+                    st.error("A data não pode ficar vazia!")
+                elif valor_edit <= 0:
+                    st.error("O valor precisa ser maior que zero!")
+                else:
+                    st.session_state.receitas[index_edit] = {
+                        "valor": valor_edit,
+                        "descricao": desc_edit.strip(),
+                        "data": data_edit.strip(),
+                        "fixa": fixa_edit,
+                        "repetir": repetir_edit
+                    }
                     st.session_state.receita_editando = None
                     st.success("Alterações salvas!")
                     st.rerun()
@@ -111,8 +107,8 @@ else:
     for i, r in enumerate(st.session_state.receitas):
         tipo_str = "Fixa" if r.get("fixa", False) else "Variável"
         repetir_str = " 🔄 *(Repete próximo mês)*" if r.get("repetir", False) else ""
-        data_exibicao = formatar_data_br(r["data"])
-
+        
+        # Cria colunas para os dados e botoes de acao
         col_info, col_btn_edit, col_btn_del = st.columns([5, 1, 1])
         with col_info:
             st.markdown(f"**{r['descricao']}** - R$ {r['valor']:,.2f} em {data_exibicao} ({tipo_str}){repetir_str}")

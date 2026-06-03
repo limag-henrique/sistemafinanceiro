@@ -84,7 +84,9 @@ class FII(AtivoNegociavel):
 class RendaFixa(Ativo):
     """Ativo de renda fixa com marcação por juros compostos."""
 
-    def __init__(self, nome, quantidade, preco_compra, data_compra, taxa_anual=0.10, plataforma="Não informada", is_custom=False):
+    def __init__(self, nome, quantidade, preco_compra, data_compra, taxa_anual=0.10,
+                 plataforma="Não informada", is_custom=False, percentual_cdi=100.0,
+                 prazo_meses=0, taxa_administracao=0.0, dias_resgate=0, banco=""):
         self.nome = texto_obrigatorio(nome, "nome do ativo")
         self.quantidade = valor_positivo(quantidade, "quantidade")
         self.preco_compra = valor_positivo(preco_compra, "preço de compra")
@@ -94,7 +96,11 @@ class RendaFixa(Ativo):
             self.taxa_anual = -1
         self.plataforma = plataforma or "Não informada"
         self.is_custom = bool(is_custom)
-
+        self.percentual_cdi = percentual_cdi
+        self.prazo_meses = prazo_meses
+        self.taxa_administracao = taxa_administracao
+        self.dias_resgate = dias_resgate
+        self.banco = banco
     def get_ticker(self) -> str:
         return self.nome
 
@@ -112,7 +118,13 @@ class RendaFixa(Ativo):
             dias_passados = 0
 
         dias_passados = max(0, dias_passados)
-        taxa_diaria = (1 + self.taxa_anual) ** (1 / 365) - 1
+
+        # Desconta taxa de administração da taxa efetiva
+        taxa_efetiva = self.taxa_anual - (self.taxa_administracao / 100.0)
+        if taxa_efetiva < 0:
+            taxa_efetiva = 0
+            
+        taxa_diaria = (1 + taxa_efetiva) ** (1/365) - 1
         return round(self.preco_compra * ((1 + taxa_diaria) ** dias_passados), 2)
 
     def valor_mercado(self) -> float:
@@ -135,6 +147,11 @@ class RendaFixa(Ativo):
             "taxa_anual": self.taxa_anual,
             "plataforma": self.plataforma,
             "is_custom": self.is_custom,
+            "percentual_cdi": self.percentual_cdi,
+            "prazo_meses": self.prazo_meses,
+            "taxa_administracao": self.taxa_administracao,
+            "dias_resgate": self.dias_resgate,
+            "banco": self.banco,
             "status": "Ativo",
         }
 
@@ -148,4 +165,9 @@ class RendaFixa(Ativo):
             taxa_anual=dados.get("taxa_anual", 0.10),
             plataforma=dados.get("plataforma", "Não informada"),
             is_custom=dados.get("is_custom", True),
+            percentual_cdi=dados.get("percentual_cdi", 100.0),
+            prazo_meses=dados.get("prazo_meses", 0),
+            taxa_administracao=dados.get("taxa_administracao", 0.0),
+            dias_resgate=dados.get("dias_resgate", 0),
+            banco=dados.get("banco", "")
         )

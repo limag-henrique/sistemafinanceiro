@@ -344,14 +344,15 @@ def buscar_info(ticker: str) -> Optional[dict]:
         return None
 
 
-def buscar_ativos_por_nome(query: str) -> list[dict]:
+def buscar_ativos_por_nome(query: str, filtro: str = "todos") -> list[dict]:
     """Busca ativos no Yahoo Finance (autocomplete/predição).
     
     Args:
         query: Termo de busca (nome ou ticker).
+        filtro: Filtro de exchange — "real" (somente B3), "dolar" (somente internacionais/cripto), "todos".
         
     Returns:
-        Lista de dicionários com os resultados correspondentes.
+        Lista de dicionários com os resultados correspondentes, cada um com campo 'categoria'.
     """
     try:
         url = f"https://query2.finance.yahoo.com/v1/finance/search?q={query}"
@@ -364,12 +365,33 @@ def buscar_ativos_por_nome(query: str) -> list[dict]:
         for quote in data.get("quotes", []):
             # Filtra apenas os tipos mais comuns (Ações, ETFs, FIIs, etc)
             if quote.get("quoteType") in ["EQUITY", "ETF", "MUTUALFUND", "INDEX", "CURRENCY", "CRYPTOCURRENCY"]:
+                symbol = quote.get("symbol", "")
+                exch_disp = quote.get("exchDisp", "")
+                type_disp = quote.get("typeDisp", "Ativo")
+                
+                # Classificação por categoria
+                if quote.get("quoteType") == "CRYPTOCURRENCY":
+                    categoria = "Criptomoeda"
+                elif ("São Paulo" in exch_disp or "SAO" in exch_disp.upper() 
+                      or symbol.endswith(".SA")
+                      or "BVMF" in exch_disp.upper()):
+                    categoria = "B3"
+                else:
+                    categoria = "Internacional"
+                
+                # Aplicar filtro
+                if filtro == "real" and categoria not in ("B3",):
+                    continue
+                elif filtro == "dolar" and categoria not in ("Internacional", "Criptomoeda"):
+                    continue
+                
                 resultados.append({
-                    "symbol": quote.get("symbol", ""),
+                    "symbol": symbol,
                     "shortname": quote.get("shortname", ""),
                     "longname": quote.get("longname", quote.get("shortname", "")),
-                    "typeDisp": quote.get("typeDisp", "Ativo"),
-                    "exchDisp": quote.get("exchDisp", ""),
+                    "typeDisp": type_disp,
+                    "exchDisp": exch_disp,
+                    "categoria": categoria,
                 })
         return resultados
     except Exception as e:
