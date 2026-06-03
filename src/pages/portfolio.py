@@ -3,12 +3,13 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import datetime
+import os
 
 st.sidebar.header("Configurações Avançadas")
 calc_lucro_desde = st.sidebar.date_input("Calcular lucro a partir de (Opcional):", value=None)
 
 st.sidebar.markdown("---")
-openai_api_key = "wTRyN7jk0TocQwnOeuSRrTwwTgUW2M4M"
+openai_api_key = os.getenv("MISTRAL_API_KEY", "")
 
 st.title("Portfólio de Investimentos")
 st.caption("Acompanhe seus ativos e a distribuição da sua carteira")
@@ -18,7 +19,11 @@ investimentos = st.session_state.get("investimentos", [])
 if not investimentos:
     st.info("Nenhum investimento registrado no momento.")
 else:
-    investimentos_dicts = [inv.to_dict() if hasattr(inv, 'to_dict') else inv for inv in investimentos]
+    from src.services.portfolio_service import PortfolioService
+    from src.services.ui_helpers import exibir_erro_amigavel
+    from src.services.validadores import normalizar_data
+
+    investimentos_dicts = [PortfolioService.normalizar_investimento(inv) for inv in investimentos]
     df_inv = pd.DataFrame(investimentos_dicts)
 
     if "plataforma" not in df_inv.columns:
@@ -27,38 +32,33 @@ else:
         df_inv["plataforma"] = df_inv["plataforma"].fillna("Não informada")
         df_inv["plataforma"] = df_inv["plataforma"].replace("", "Não informada")
 
-    if "precos_atuais" not in st.session_state:
-        with st.spinner("Buscando cotações atualizadas..."):
-            from src.services.yfinance_client import buscar_precos_multiplos
-            tickers = []
-            for inv in investimentos_dicts:
-                if inv.get("is_custom"):
-                    continue
-                if inv.get("operacao_usd"):
-                    tickers.append("BRL=X")
-                    if inv["nome"] != "USD":
-                        tickers.append(inv["nome"])
-                else:
-                    tickers.append(inv["nome"])
-            st.session_state.precos_atuais = buscar_precos_multiplos(list(set(tickers)))
+    for coluna_numerica in ["valor_investido", "valor_atual", "preco_compra", "preco_venda", "valor_venda", "quantidade", "taxas_brl"]:
+        if coluna_numerica in df_inv.columns:
+            df_inv[coluna_numerica] = pd.to_numeric(df_inv[coluna_numerica], errors="coerce").fillna(0.0)
+
+    if "status" not in df_inv.columns:
+        df_inv["status"] = "Ativo"
+    df_inv["status"] = df_inv["status"].fillna("Ativo")
+
+    if PortfolioService.precisa_atualizar(st.session_state.get("precos_atualizados_em")):
+        with st.spinner("Atualizando marcação a mercado da carteira..."):
+            try:
+                st.session_state.precos_atuais = PortfolioService.atualizar_precos(investimentos_dicts)
+                st.session_state.precos_atualizados_em = datetime.datetime.now().isoformat()
+            except Exception as erro:
+                st.session_state.precos_atuais = st.session_state.get("precos_atuais", {})
+                exibir_erro_amigavel(erro, "atualização de cotações")
 
     if st.button("Atualizar Cotações Agora", icon="🔄"):
-        from src.services.yfinance_client import buscar_precos_multiplos
-        tickers = []
-        for inv in investimentos_dicts:
-            if inv.get("is_custom"):
-                continue
-            if inv.get("operacao_usd"):
-                tickers.append("BRL=X")
-                if inv["nome"] != "USD":
-                    tickers.append(inv["nome"])
-            else:
-                tickers.append(inv["nome"])
         with st.spinner("Atualizando..."):
-            st.session_state.precos_atuais = buscar_precos_multiplos(list(set(tickers)))
+            try:
+                st.session_state.precos_atuais = PortfolioService.atualizar_precos(investimentos_dicts)
+                st.session_state.precos_atualizados_em = datetime.datetime.now().isoformat()
+            except Exception as erro:
+                exibir_erro_amigavel(erro, "atualização de cotações")
         st.rerun()
 
-    precos = st.session_state.precos_atuais
+    precos = st.session_state.get("precos_atuais", {})
 
     precos_historicos = {}
     if calc_lucro_desde:
@@ -103,7 +103,7 @@ else:
         if calc_lucro_desde:
             data_compra_str = row.get("data_compra", "")
             try:
-                data_compra = datetime.datetime.strptime(data_compra_str, "%d/%m/%Y").date()
+                data_compra = datetime.datetime.strptime(normalizar_data(data_compra_str), "%Y-%m-%d").date()
             except:
                 data_compra = calc_lucro_desde # se não tem data, assume que foi na data
                 
@@ -316,6 +316,9 @@ else:
     df_exibicao = df_inv.copy()
     
     # Preparando as colunas solicitadas: Compra/Venda, Data Compra, Data Venda, Retorno Calculado, Retorno Real
+    if "status" not in df_exibicao.columns:
+        df_exibicao["status"] = "Ativo"
+    df_exibicao["status"] = df_exibicao["status"].fillna("Ativo")
     df_exibicao["Ação"] = df_exibicao["status"].apply(lambda s: "Venda" if s == "Vendido" else "Compra/Hold")
     df_exibicao["Data Compra"] = df_exibicao.get("data_compra", "-")
     df_exibicao["Data Venda"] = df_exibicao.get("data_venda", "-")
@@ -404,7 +407,31 @@ else:
                                     st.metric("Retorno Esperado (Anualizado)", f"{ret_esp:.2f}%")
                                     st.metric("Risco / Volatilidade (Anualizada)", f"{rsc_esp:.2f}%")
                                     st.metric("Índice de Sharpe", f"{sr_esp:.2f}")
-                                    
+
+                                    st.session_state["retorno_esp"] = resultado_markowitz["retorno_esperado"]
+                                    st.session_state["risco_esp"] = resultado_markowitz["risco_esperado"]
+
+                                with st.expander("Ver matrizes e fronteira eficiente"):
+                                    matriz_cov = resultado_markowitz.get("matriz_covariancia")
+                                    matriz_corr = resultado_markowitz.get("matriz_correlacao")
+                                    fronteira = resultado_markowitz.get("fronteira_eficiente", [])
+                                    if matriz_cov is not None:
+                                        st.markdown("**Matriz de Covariância Anualizada**")
+                                        st.dataframe(matriz_cov.round(4), use_container_width=True)
+                                    if matriz_corr is not None:
+                                        st.markdown("**Matriz de Correlação**")
+                                        st.dataframe(matriz_corr.round(4), use_container_width=True)
+                                    if fronteira:
+                                        df_fronteira = pd.DataFrame(fronteira)
+                                        fig_front = px.line(
+                                            df_fronteira,
+                                            x="risco",
+                                            y="retorno",
+                                            markers=True,
+                                            title="Fronteira Eficiente"
+                                        )
+                                        st.plotly_chart(fig_front, use_container_width=True)
+
                                 st.markdown("---")
                                 st.markdown("### Alertas de Rebalanceamento")
                                 df_rv = df_inv[df_inv["nome"].isin(ativos_otimizaveis)]
@@ -435,9 +462,6 @@ else:
                                         "O **Índice de Sharpe** mede a relação risco/retorno. "
                                         "Quanto maior, melhor é o retorno para cada unidade de risco assumida."
                                     )
-                                    # Salva no session state para usar na predição
-                                    st.session_state["retorno_esp"] = resultado_markowitz["retorno_esperado"]
-                                    st.session_state["risco_esp"] = resultado_markowitz["risco_esperado"]
                         except Exception as e:
                             st.error(f"Erro durante a otimização: {str(e)}")
 
