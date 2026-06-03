@@ -1,4 +1,5 @@
 import streamlit as st
+import datetime
 
 st.title("Gerenciamento de Despesas")
 
@@ -20,7 +21,7 @@ with st.form("nova_despesa_form", clear_on_submit=True):
         valor = st.number_input("Valor (R$)", min_value=0.0, step=10.0, format="%.2f")
         descricao = st.text_input("Descrição do gasto")
     with col2:
-        data = st.text_input("Data (DD/MM/AAAA)", placeholder="Ex: 18/05/2026")
+        data = st.date_input("Data", value=datetime.date.today(), format="DD/MM/YYYY")
         categoria = st.selectbox("Categoria", options=CATEGORIAS, format_func=lambda x: x.capitalize())
         repetir = st.checkbox("Repetir mês que vem?")
         
@@ -37,7 +38,7 @@ with st.form("nova_despesa_form", clear_on_submit=True):
             nova = {
                 "valor": valor,
                 "descricao": descricao.strip(),
-                "data": data.strip(),
+                "data": data.strftime("%d/%m/%Y"),
                 "categoria": categoria,
                 "repetir": repetir
             }
@@ -61,7 +62,11 @@ if st.session_state.despesa_editando is not None:
                 valor_edit = st.number_input("Valor (R$)", value=des["valor"], min_value=0.0, step=10.0, format="%.2f")
                 desc_edit = st.text_input("Descrição do gasto", value=des["descricao"])
             with col2:
-                data_edit = st.text_input("Data (DD/MM/AAAA)", value=des["data"])
+                try:
+                    data_edit_default = datetime.datetime.strptime(des["data"], "%d/%m/%Y").date()
+                except (ValueError, TypeError):
+                    data_edit_default = datetime.date.today()
+                data_edit = st.date_input("Data", value=data_edit_default, format="DD/MM/YYYY")
                 
                 # seleciona a categoria certa no selectbox
                 cat_atual = des["categoria"]
@@ -85,7 +90,7 @@ if st.session_state.despesa_editando is not None:
                     st.session_state.despesas[index_edit] = {
                         "valor": valor_edit,
                         "descricao": desc_edit.strip(),
-                        "data": data_edit.strip(),
+                        "data": data_edit.strftime("%d/%m/%Y"),
                         "categoria": categoria_edit,
                         "repetir": repetir_edit
                     }
@@ -109,7 +114,7 @@ else:
     
     # Lista cada despesa com botoes de acao
     for i, d in enumerate(st.session_state.despesas):
-        repetir_str = " 🔄 *(Repete próximo mês)*" if d.get("repetir", False) else ""
+        repetir_str = ""
         
         # Cria colunas para os dados e botoes de acao
         col_info, col_btn_edit, col_btn_del = st.columns([5, 1, 1])

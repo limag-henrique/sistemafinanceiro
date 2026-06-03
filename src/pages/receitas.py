@@ -1,4 +1,5 @@
 import streamlit as st
+import datetime
 
 st.title("Gerenciamento de Receitas")
 
@@ -18,7 +19,7 @@ with st.form("nova_receita_form", clear_on_submit=True):
         valor = st.number_input("Valor (R$)", min_value=0.0, step=10.0, format="%.2f")
         descricao = st.text_input("Descrição / Origem")
     with col2:
-        data = st.text_input("Data (DD/MM/AAAA)", placeholder="Ex: 18/05/2026")
+        data = st.date_input("Data", value=datetime.date.today(), format="DD/MM/YYYY")
         fixa = st.selectbox("Tipo de Receita", options=[True, False], format_func=lambda x: "Fixa" if x else "Variável")
         repetir = st.checkbox("Repetir mês que vem?")
     
@@ -35,7 +36,7 @@ with st.form("nova_receita_form", clear_on_submit=True):
             nova = {
                 "valor": valor,
                 "descricao": descricao.strip(),
-                "data": data.strip(),
+                "data": data.strftime("%d/%m/%Y"),
                 "fixa": fixa,
                 "repetir": repetir
             }
@@ -59,7 +60,11 @@ if st.session_state.receita_editando is not None:
                 valor_edit = st.number_input("Valor (R$)", value=rec["valor"], min_value=0.0, step=10.0, format="%.2f")
                 desc_edit = st.text_input("Descrição / Origem", value=rec["descricao"])
             with col2:
-                data_edit = st.text_input("Data (DD/MM/AAAA)", value=rec["data"])
+                try:
+                    data_edit_default = datetime.datetime.strptime(rec["data"], "%d/%m/%Y").date()
+                except (ValueError, TypeError):
+                    data_edit_default = datetime.date.today()
+                data_edit = st.date_input("Data", value=data_edit_default, format="DD/MM/YYYY")
                 fixa_edit = st.selectbox("Tipo de Receita", options=[True, False], index=0 if rec.get("fixa", False) else 1, format_func=lambda x: "Fixa" if x else "Variável")
                 repetir_edit = st.checkbox("Repetir mês que vem?", value=rec.get("repetir", False))
                 
@@ -77,7 +82,7 @@ if st.session_state.receita_editando is not None:
                     st.session_state.receitas[index_edit] = {
                         "valor": valor_edit,
                         "descricao": desc_edit.strip(),
-                        "data": data_edit.strip(),
+                        "data": data_edit.strftime("%d/%m/%Y"),
                         "fixa": fixa_edit,
                         "repetir": repetir_edit
                     }
@@ -102,7 +107,7 @@ else:
     # Lista cada receita com botoes de acao
     for i, r in enumerate(st.session_state.receitas):
         tipo_str = "Fixa" if r.get("fixa", False) else "Variável"
-        repetir_str = " 🔄 *(Repete próximo mês)*" if r.get("repetir", False) else ""
+        repetir_str = ""
         
         # Cria colunas para os dados e botoes de acao
         col_info, col_btn_edit, col_btn_del = st.columns([5, 1, 1])

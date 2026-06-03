@@ -4,11 +4,8 @@ import plotly.express as px
 import plotly.graph_objects as go
 import datetime
 
-st.sidebar.header("Configurações Avançadas")
-calc_lucro_desde = st.sidebar.date_input("Calcular lucro a partir de (Opcional):", value=None)
-
-st.sidebar.markdown("---")
 openai_api_key = "wTRyN7jk0TocQwnOeuSRrTwwTgUW2M4M"
+
 
 st.title("Portfólio de Investimentos")
 st.caption("Acompanhe seus ativos e a distribuição da sua carteira")
@@ -27,68 +24,55 @@ else:
         df_inv["plataforma"] = df_inv["plataforma"].fillna("Não informada")
         df_inv["plataforma"] = df_inv["plataforma"].replace("", "Não informada")
 
+    def _atualizar_cotacoes(investimentos_dicts):
+        from src.services.yfinance_client import buscar_precos_multiplos
+        from src.services.kraken_client import buscar_precos_kraken
+        tickers_yf = []
+        tickers_kraken = []
+        
+        for inv in investimentos_dicts:
+            tipo = inv.get("tipo", "").lower()
+            nome = inv["nome"]
+            
+            if inv.get("operacao_usd"):
+                tickers_yf.append("BRL=X")
+            
+            if "criptomoeda" in tipo:
+                tickers_kraken.append(nome)
+            elif not inv.get("is_custom") and "renda fixa" not in tipo and nome != "USD":
+                tickers_yf.append(nome)
+                
+        precos_finais = {}
+        if tickers_yf:
+            precos_finais.update(buscar_precos_multiplos(list(set(tickers_yf))))
+        if tickers_kraken:
+            precos_finais.update(buscar_precos_kraken(list(set(tickers_kraken))))
+        return precos_finais
+
     if "precos_atuais" not in st.session_state:
-        with st.spinner("Buscando cotações atualizadas..."):
-            from src.services.yfinance_client import buscar_precos_multiplos
-            tickers = []
-            for inv in investimentos_dicts:
-                if inv.get("is_custom"):
-                    continue
-                if inv.get("operacao_usd"):
-                    tickers.append("BRL=X")
-                    if inv["nome"] != "USD":
-                        tickers.append(inv["nome"])
-                else:
-                    tickers.append(inv["nome"])
-            st.session_state.precos_atuais = buscar_precos_multiplos(list(set(tickers)))
+        with st.spinner("Buscando cotações atualizadas (Yahoo & Kraken)..."):
+            st.session_state.precos_atuais = _atualizar_cotacoes(investimentos_dicts)
 
     if st.button("Atualizar Cotações Agora", icon="🔄"):
-        from src.services.yfinance_client import buscar_precos_multiplos
-        tickers = []
-        for inv in investimentos_dicts:
-            if inv.get("is_custom"):
-                continue
-            if inv.get("operacao_usd"):
-                tickers.append("BRL=X")
-                if inv["nome"] != "USD":
-                    tickers.append(inv["nome"])
-            else:
-                tickers.append(inv["nome"])
-        with st.spinner("Atualizando..."):
-            st.session_state.precos_atuais = buscar_precos_multiplos(list(set(tickers)))
+        with st.spinner("Atualizando cotações..."):
+            st.session_state.precos_atuais = _atualizar_cotacoes(investimentos_dicts)
         st.rerun()
 
     precos = st.session_state.precos_atuais
 
-    precos_historicos = {}
-    if calc_lucro_desde:
-        with st.spinner("Buscando preços históricos para a data selecionada..."):
-            from src.services.yfinance_client import buscar_historico_datas
-            data_fim = calc_lucro_desde + datetime.timedelta(days=7) # +7 pra garantir dia útil
-            # Apenas BRL=X e ações que não são customizadas
-            tickers_to_fetch = set(["BRL=X", "BRL=X.SA"])
-            for inv in investimentos_dicts:
-                if not inv.get("is_custom") and inv.get("nome") != "USD":
-                    tickers_to_fetch.add(inv["nome"])
-            
-            for t in tickers_to_fetch:
-                hist = buscar_historico_datas(t, calc_lucro_desde.strftime("%Y-%m-%d"), data_fim.strftime("%Y-%m-%d"))
-                if hist:
-                    precos_historicos[t] = hist[0]["fechamento"]
-
     from src.services.ir_service import calcular_imposto_renda
+    from src.services.bacen_client import calcular_rendimento_renda_fixa
 
     def calcular_valores(row):
         nome = row["nome"]
         is_usd = row.get("operacao_usd", False)
+        tipo = row.get("tipo", "").lower()
         status = row.get("status", "Ativo")
         
         # Pega a cotação sem .SA e com .SA como fallback
         cotacao_dolar_atual = precos.get("BRL=X") or precos.get("BRL=X.SA") or 5.0
         if pd.isna(cotacao_dolar_atual):
             cotacao_dolar_atual = 5.0
-            
-        cotacao_dolar_historico = precos_historicos.get("BRL=X") or precos_historicos.get("BRL=X.SA") or cotacao_dolar_atual
             
         valor_inv_original = row.get("valor_investido", 0)
         if pd.isna(valor_inv_original): valor_inv_original = 0
@@ -98,35 +82,17 @@ else:
         
         preco_venda = row.get("preco_venda", 0)
         
-        # Define valor base para cálculo de lucro
+        # Base é sempre o valor investido original
         valor_base = valor_inv_original
-        if calc_lucro_desde:
-            data_compra_str = row.get("data_compra", "")
-            try:
-                data_compra = datetime.datetime.strptime(data_compra_str, "%d/%m/%Y").date()
-            except:
-                data_compra = calc_lucro_desde # se não tem data, assume que foi na data
-                
-            if data_compra < calc_lucro_desde:
-                # O investimento já existia antes da data filtro. O "valor investido" (base) passa a ser o valor dele NA DATA FILTRO.
-                if is_usd:
-                    # Para moedas, o valor era a qtd * cotacao na data
-                    valor_base = qtd * cotacao_dolar_historico
-                else:
-                    preco_na_data = precos_historicos.get(nome) or row.get("preco_compra", 0)
-                    valor_base = qtd * preco_na_data
 
         if status == "Vendido":
             # Para ativos já vendidos
             if is_usd:
-                valor_atual = qtd * cotacao_dolar_atual # Apenas um fallback para métricas, embora já tenha saído
-                # Se for cripto/ação que foi vendida, o valor de venda está em usd. 
-                # Se preco_venda existe, ele é o valor recebido em USD, ou real? O mockup tem preco_venda.
+                valor_atual = qtd * cotacao_dolar_atual
                 if row.get("preco_venda"):
                     lucro_usd = row.get("preco_venda") - row.get("preco_compra", 0)
-                    # Lucro BRL: lucro_usd * cotacao
                     lucro_brl = lucro_usd * cotacao_dolar_atual
-                    valor_atual = valor_inv_original + lucro_brl # Simulando
+                    valor_atual = valor_inv_original + lucro_brl
                 else:
                     lucro_brl = 0
                     lucro_usd = 0
@@ -144,21 +110,29 @@ else:
                 if nome == "USD":
                     valor_atual = qtd * cotacao_dolar_atual
                     lucro_brl = valor_atual - valor_base
-                    lucro_usd = 0.0 # não há lucro em usd para dolar puro
+                    lucro_usd = 0.0
                 else:
-                    # Ações estrangeiras não cadastradas com quantidade exata. 
                     preco_ativo = precos.get(nome) or row.get("preco_compra", 0)
-                    # Aqui precisaria da quantidade em ações, se estiver na carteira
                     valor_atual_usd = qtd * preco_ativo
                     valor_atual = valor_atual_usd * cotacao_dolar_atual
-                    lucro_usd = valor_atual_usd - (valor_base / cotacao_dolar_historico if calc_lucro_desde else row.get("preco_compra", 0) * qtd)
+                    lucro_usd = valor_atual_usd - (row.get("preco_compra", 0) * qtd)
                     lucro_brl = valor_atual - valor_base
                     
                 rendimento = (lucro_brl / valor_base) * 100 if valor_base > 0 else 0
             else:
                 # Ativo Nacional / Cripto BRL
-                preco_ativo = row.get("preco_compra", 0) if row.get("is_custom") else (precos.get(nome) or precos.get(f"{nome}.SA") or row.get("preco_compra", 0))
-                valor_atual = qtd * preco_ativo
+                if "renda fixa" in tipo or (row.get("is_custom") and "renda" in tipo):
+                    import datetime
+                    data_compra_str = row.get("data_compra", datetime.date.today().strftime("%d/%m/%Y"))
+                    taxa = row.get("taxa_anual", 0.10)
+                    pct_cdi = row.get("percentual_cdi", 0.0)
+                    
+                    valor_atual = calcular_rendimento_renda_fixa(data_compra_str, taxa, valor_base, pct_cdi)
+                    preco_ativo = valor_atual / qtd if qtd > 0 else 0
+                else:
+                    preco_ativo = precos.get(nome) or precos.get(f"{nome}.SA") or row.get("preco_compra", 0)
+                    valor_atual = qtd * preco_ativo
+                    
                 lucro_brl = valor_atual - valor_base
                 rendimento = (lucro_brl / valor_base) * 100 if valor_base > 0 else 0
                 lucro_usd = 0.0
@@ -489,7 +463,7 @@ else:
             
         col_form1, col_form2 = st.columns(2)
         anos_projecao = col_form1.slider("Anos de Projeção", min_value=1, max_value=30, value=5)
-        aporte_anual = col_form2.number_input("Aporte Anual Estimado (R$)", min_value=0.0, value=0.0, step=1000.0)
+        aporte_anual = col_form2.number_input("Aporte Anual Estimado (R$)", min_value=0.0, value=0.0, step=1000.0, format="%.2f")
         
         if st.button("Projetar Crescimento", type="primary"):
             df_proj = gerar_projecao_crescimento(total_atual, retorno_base, risco_base, anos_projecao, aporte_anual)
