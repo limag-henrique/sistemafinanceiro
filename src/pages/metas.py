@@ -8,7 +8,7 @@ from src.services.ui_helpers import exibir_erro_amigavel
 from src.services.transacao_service import TransacaoService
 
 st.title("Metas")
-st.caption("Cofrinhos financeiros com validação, persistência e integração ao fluxo de caixa.")
+
 
 try:
     st.session_state.metas = carregar_dados("metas")
@@ -108,20 +108,7 @@ else:
         m = normalizar_meta_dict(m_raw)
         montante_atual = float(m.get("valor_atual", 0.0))
         progresso = montante_atual / m["valor_alvo"] if m["valor_alvo"] > 0 else 0
-
-        col_info, col_btn_aporte, col_btn_edit, col_btn_del = st.columns([5, 2, 1, 1])
-        with col_info:
-            st.markdown(f"**{m['nome']}** - Prazo: {m['prazo_meses']} meses")
-            st.progress(min(progresso, 1.0), text=f"R$ {montante_atual:,.2f} / R$ {m['valor_alvo']:,.2f} ({progresso*100:.0f}%)")
-
-            prazo = m["prazo_meses"]
-            if prazo < 12:
-                sugestao = "Renda Fixa (baixo risco), como Tesouro Selic ou CDB com liquidez diária."
-            elif prazo <= 36:
-                sugestao = "Carteira híbrida, combinando renda fixa e FIIs."
-            else:
-                sugestao = "Carteira diversificada com ações, ETFs, FIIs e Tesouro IPCA."
-            st.info(f"🎯 **Recomendação de Ativos:** {sugestao}")
+        falta = max(0.0, m["valor_alvo"] - montante_atual)
 
         # Instanciar a meta para calcular aporte e realizar operação
         try:
@@ -129,52 +116,112 @@ else:
             aporte_sugerido = meta_obj.calcular_aporte_mensal()
         except Exception:
             aporte_sugerido = 0.0
+            meta_obj = None
 
-        with col_btn_aporte:
-            st.write("")  # espaçamento vertical para alinhar com o botão
-            if st.button(f"Fazer Aporte\n(R$ {aporte_sugerido:,.2f})", key=f"aporte_meta_{i}", use_container_width=True):
-                try:
-                    gerenciador = TransacaoService.gerar_fluxo_caixa()
-                    aporte_feito = gerenciador.investir_em_meta(meta_obj)
+        with st.container(border=True):
+            # Linha 1: Título/Prazo e Ações
+            col_header, col_actions = st.columns([5, 4])
+            with col_header:
+                st.markdown(f"<h3 style='margin:0; padding:0; font-family:sans-serif;'>{m['nome']}</h3>", unsafe_allow_html=True)
+                st.markdown(f"<span style='color: gray; font-size: 14px; font-family:sans-serif;'>📅 Prazo: <b>{m['prazo_meses']}</b> meses</span>", unsafe_allow_html=True)
+            
+            with col_actions:
+                col_ap, col_ed, col_de = st.columns([2, 1, 1])
+                with col_ap:
+                    btn_aporte = st.button(f"Aporte\nR$ {aporte_sugerido:,.2f}", key=f"aporte_meta_{i}", use_container_width=True)
+                with col_ed:
+                    btn_edit = st.button("Editar", key=f"edit_meta_{i}", use_container_width=True)
+                with col_de:
+                    btn_del = st.button("Excluir", key=f"del_meta_{i}", use_container_width=True)
+            
+            # Linha 2: Métricas e Progresso
+            bg_falta = "rgba(245, 124, 0, 0.08)" if falta > 0 else "rgba(46, 125, 50, 0.08)"
+            border_falta = "#f57c00" if falta > 0 else "#2e7d32"
+            text_falta_title = "#f57c00" if falta > 0 else "#2e7d32"
+            text_falta_val = "#e65100" if falta > 0 else "#1b5e20"
+            label_falta = "Falta Conseguir" if falta > 0 else "Status"
+            val_falta_str = f"R$ {falta:,.2f}" if falta > 0 else "Meta Concluída! 🎉"
+            percent_restante_str = f"{(1 - progresso)*100:.0f}% restante" if falta > 0 else "Concluída!"
+            
+            # Cor do progresso (laranja se < 50%, verde se >= 50%)
+            bar_color = "linear-gradient(90deg, #ffb74d 0%, #f57c00 100%)" if progresso < 0.5 else "linear-gradient(90deg, #66bb6a 0%, #43a047 100%)"
+            
+            metrics_html = f"""<div style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 15px; margin-bottom: 15px; font-family: sans-serif;">
+<div style="flex: 1; min-width: 150px; background: rgba(46, 125, 50, 0.08); padding: 12px; border-radius: 8px; border-left: 4px solid #2e7d32; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+<div style="font-size: 11px; color: #2e7d32; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;">Já Acumulado</div>
+<div style="font-size: 18px; font-weight: bold; color: var(--text-color, #111); margin-top: 4px;">R$ {montante_atual:,.2f}</div>
+<div style="font-size: 12px; color: #2e7d32; margin-top: 2px; font-weight: 600;">{progresso*100:.1f}% da meta</div>
+</div>
+<div style="flex: 1; min-width: 150px; background: {bg_falta}; padding: 12px; border-radius: 8px; border-left: 4px solid {border_falta}; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+<div style="font-size: 11px; color: {text_falta_title}; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;">{label_falta}</div>
+<div style="font-size: 18px; font-weight: bold; color: {text_falta_val}; margin-top: 4px;">{val_falta_str}</div>
+<div style="font-size: 12px; color: {text_falta_title}; margin-top: 2px; font-weight: 600;">{percent_restante_str}</div>
+</div>
+<div style="flex: 1; min-width: 150px; background: rgba(21, 101, 192, 0.08); padding: 12px; border-radius: 8px; border-left: 4px solid #1565c0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+<div style="font-size: 11px; color: #1565c0; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;">Objetivo Alvo</div>
+<div style="font-size: 18px; font-weight: bold; color: var(--text-color, #111); margin-top: 4px;">R$ {m['valor_alvo']:,.2f}</div>
+<div style="font-size: 12px; color: #1565c0; margin-top: 2px; font-weight: 600;">Valor final</div>
+</div>
+</div>
+<div style="margin: 15px 0 15px 0; font-family: sans-serif;">
+<div style="width: 100%; background-color: var(--secondary-background-color, #e0e0e0); height: 10px; border-radius: 5px; overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);">
+<div style="width: {min(progresso*100, 100.0)}%; background: {bar_color}; height: 100%; border-radius: 5px; box-shadow: 0 1px 2px rgba(0,0,0,0.15); transition: width 0.5s ease;"></div>
+</div>
+</div>"""
+            st.markdown(metrics_html, unsafe_allow_html=True)
 
-                    # Adicionar como despesa no fluxo de caixa (salvando localmente)
-                    new_despesa = gerenciador._transacoes[-1]
-                    st.session_state.despesas = TransacaoService.adicionar(
-                        "despesas",
-                        descricao=new_despesa.descricao(),
-                        valor=new_despesa.valor(),
-                        data=new_despesa.data(),
-                        categoria=new_despesa.categoria()
-                    )
+            # Recomendação de Ativos
+            prazo = m["prazo_meses"]
+            if prazo < 12:
+                sugestao = "Renda Fixa (baixo risco), como Tesouro Selic ou CDB com liquidez diária."
+            elif prazo <= 36:
+                sugestao = "Carteira híbrida, combinando renda fixa e FIIs."
+            else:
+                sugestao = "Carteira diversificada com ações, ETFs, FIIs e Tesouro IPCA."
+            st.info(f"💡 **Recomendação de Ativos:** {sugestao}")
 
-                    # Atualizar valor da meta
-                    m["valor_atual"] = meta_obj.valor_atual
-                    st.session_state.metas[i] = m
-                    salvar_metas_atualizadas()
+        # Ações dos botões
+        if btn_aporte:
+            try:
+                if meta_obj is None:
+                    raise ValueError("Não foi possível carregar a meta.")
+                gerenciador = TransacaoService.gerar_fluxo_caixa()
+                aporte_feito = gerenciador.investir_em_meta(meta_obj)
 
-                    st.success(f"Aporte de R$ {aporte_feito:,.2f} realizado com sucesso!")
-                    st.rerun()
-                except Exception as erro:
-                    exibir_erro_amigavel(erro, "aporte na meta")
+                # Adicionar como despesa no fluxo de caixa (salvando localmente)
+                new_despesa = gerenciador._transacoes[-1]
+                st.session_state.despesas = TransacaoService.adicionar(
+                    "despesas",
+                    descricao=new_despesa.descricao(),
+                    valor=new_despesa.valor(),
+                    data=new_despesa.data(),
+                    categoria=new_despesa.categoria()
+                )
 
-        with col_btn_edit:
-            st.write("")
-            if st.button("Editar", key=f"edit_meta_{i}", use_container_width=True):
-                st.session_state.meta_editando = i
+                # Atualizar valor da meta
+                m["valor_atual"] = meta_obj.valor_atual
+                st.session_state.metas[i] = m
+                salvar_metas_atualizadas()
+
+                st.success(f"Aporte de R$ {aporte_feito:,.2f} realizado com sucesso!")
                 st.rerun()
+            except Exception as erro:
+                exibir_erro_amigavel(erro, "aporte na meta")
 
-        with col_btn_del:
-            st.write("")
-            if st.button("Excluir", key=f"del_meta_{i}", use_container_width=True):
-                try:
-                    st.session_state.metas.pop(i)
-                    salvar_metas_atualizadas()
-                    if st.session_state.meta_editando == i:
-                        st.session_state.meta_editando = None
-                    st.success("Meta excluída.")
-                    st.rerun()
-                except Exception as erro:
-                    exibir_erro_amigavel(erro, "exclusão da meta")
+        if btn_edit:
+            st.session_state.meta_editando = i
+            st.rerun()
+
+        if btn_del:
+            try:
+                st.session_state.metas.pop(i)
+                salvar_metas_atualizadas()
+                if st.session_state.meta_editando == i:
+                    st.session_state.meta_editando = None
+                st.success("Meta excluída.")
+                st.rerun()
+            except Exception as erro:
+                exibir_erro_amigavel(erro, "exclusão da meta")
 
 st.write("---")
 st.subheader("Previsão de Conclusão")
@@ -191,7 +238,7 @@ total_restante = sum(
 )
 
 if st.session_state.metas and total_restante <= 0:
-    st.success("🎉 Parabéns! Você já atingiu todas as metas atuais!")
+    st.success("Parabéns! Você já atingiu todas as metas atuais!")
 elif not st.session_state.metas:
     st.info("Nenhuma meta cadastrada no momento.")
 elif saldo_aporte > 0:
@@ -202,6 +249,6 @@ elif saldo_aporte > 0:
         anos = int(meses_necessarios // 12)
         meses = int(meses_necessarios % 12)
         tempo_str = f"**{anos} anos e {meses} meses**" if meses > 0 else f"**{anos} anos**"
-    st.info(f"💡 Se continuar assim (aportando R$ {saldo_aporte:,.2f} por mês), chegará lá em {tempo_str}.")
+    st.info(f"Se continuar assim (aportando R$ {saldo_aporte:,.2f} por mês), chegará lá em {tempo_str}.")
 else:
-    st.warning("⚠️ Atualmente seu saldo para aporte está zerado ou negativo. Revise suas despesas para conseguir atingir suas metas!")
+    st.warning("Atualmente seu saldo para aporte está zerado ou negativo. Revise suas despesas para conseguir atingir suas metas!")

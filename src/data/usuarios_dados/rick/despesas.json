@@ -1,9 +1,51 @@
 [
     {
-        "descricao": "Alimentação UFMG",
+        "descricao": "UFMG Alimentação",
+        "valor": 350.0,
+        "data": "2026-06-03",
+        "categoria": "educação",
+        "repetir": true
+    },
+    {
+        "descricao": "UFMG Transporte",
         "valor": 300.0,
+        "data": "2026-06-01",
+        "categoria": "educação",
+        "repetir": true
+    },
+    {
+        "descricao": "Spotify",
+        "valor": 13.0,
         "data": "2026-06-01",
         "categoria": "essencial",
         "repetir": true
+    },
+    {
+        "descricao": "Balada",
+        "valor": 150.0,
+        "data": "2026-06-02",
+        "categoria": "lazer",
+        "repetir": false
+    },
+    {
+        "descricao": "Date",
+        "valor": 85.0,
+        "data": "2026-06-03",
+        "categoria": "lazer",
+        "repetir": false
+    },
+    {
+        "descricao": "Cinema",
+        "valor": 80.0,
+        "data": "2026-06-03",
+        "categoria": "lazer",
+        "repetir": false
+    },
+    {
+        "descricao": "Aporte para São Paulo",
+        "valor": 100.0,
+        "data": "2026-06-03",
+        "categoria": "outros",
+        "repetir": false
     }
 ]

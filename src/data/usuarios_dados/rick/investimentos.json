@@ -1,1 +1,54 @@
-[]
+[
+    {
+        "nome": "AMD",
+        "ticker": "AMD",
+        "tipo": "Ação",
+        "quantidade": 2.7171,
+        "preco_compra": 376.34,
+        "valor_investido": 1022.55,
+        "data_compra": "2026-05-04",
+        "plataforma": "Kraken",
+        "operacao_usd": true,
+        "status": "Ativo"
+    },
+    {
+        "nome": "MU",
+        "ticker": "MU",
+        "tipo": "Ação",
+        "quantidade": 0.825841,
+        "preco_compra": 799.67,
+        "valor_investido": 660.4,
+        "data_compra": "2026-05-11",
+        "plataforma": "Kraken",
+        "operacao_usd": true,
+        "status": "Ativo"
+    },
+    {
+        "nome": "SNDK",
+        "ticker": "SNDK",
+        "tipo": "Ação",
+        "quantidade": 0.307579,
+        "preco_compra": 1695.79,
+        "valor_investido": 521.59,
+        "data_compra": "2026-05-29",
+        "plataforma": "Kraken",
+        "operacao_usd": true,
+        "status": "Ativo"
+    },
+    {
+        "nome": "USD",
+        "tipo": "Moeda",
+        "valor_investido": 1343.45,
+        "preco_compra": 5.1,
+        "quantidade": 263.421568627451,
+        "rendimento": 0.0,
+        "data_compra": "2026-05-14",
+        "operacao_usd": true,
+        "taxas_brl": 0.0,
+        "valor_liquido_brl": 1343.45,
+        "dolares_obtidos": 263.421568627451,
+        "plataforma": "Inter International",
+        "status": "Ativo",
+        "is_custom": true
+    }
+]

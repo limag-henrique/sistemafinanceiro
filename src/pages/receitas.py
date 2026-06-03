@@ -3,7 +3,7 @@ import streamlit as st
 from src.services.ui_helpers import exibir_erro_amigavel
 from src.services.transacao_service import TransacaoService
 st.title("Gerenciamento de Receitas")
-st.caption("CRUD integrado ao motor de fluxo de caixa e à camada de validação.")
+
 
 try:
     st.session_state.receitas = TransacaoService.listar_dicts("receitas")

@@ -10,7 +10,7 @@
     {
         "descricao": "Pensão",
         "valor": 1000.0,
-        "data": "2026-06-01",
+        "data": "2026-06-03",
         "categoria": "geral",
         "fixa": true,
         "repetir": true

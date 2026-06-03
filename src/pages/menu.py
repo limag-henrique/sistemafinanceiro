@@ -317,5 +317,23 @@ with col_metas:
         for meta in st.session_state.metas:
             montante_atual = meta.get("montante_atual", meta.get("valor_atual", 0.0))
             progresso = montante_atual / meta["valor_alvo"] if meta["valor_alvo"] > 0 else 0
-            st.text(f"{meta['nome']}")
-            st.progress(min(progresso, 1.0), text=f"R$ {montante_atual:,.2f} / R$ {meta['valor_alvo']:,.2f} ({progresso*100:.0f}%)")
+            falta = max(0.0, meta["valor_alvo"] - montante_atual)
+            
+            # Mini card HTML
+            falta_text = f"Restam: R$ {falta:,.2f}" if falta > 0 else "Concluída! 🎉"
+            color_progress = "#2e7d32" if progresso >= 1.0 else "#f57c00" if progresso < 0.5 else "#43a047"
+            
+            mini_card_html = f"""<div style="border: 1px solid var(--border-color, rgba(0,0,0,0.1)); border-radius: 8px; padding: 12px; margin-bottom: 12px; background-color: var(--secondary-background-color, rgba(0,0,0,0.02)); font-family: sans-serif;">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+<span style="font-weight: bold; color: var(--text-color, #333);">{meta['nome']}</span>
+<span style="font-size: 12px; font-weight: bold; color: {color_progress};">{progresso*100:.0f}%</span>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-color, #666); margin-bottom: 8px; opacity: 0.85;">
+<span>Acumulado: R$ {montante_atual:,.2f}</span>
+<span style="font-weight: bold; color: {'#d32f2f' if falta > 0 else '#2e7d32'};">{falta_text}</span>
+</div>
+<div style="width: 100%; background-color: var(--border-color, rgba(0,0,0,0.1)); height: 6px; border-radius: 3px; overflow: hidden;">
+<div style="width: {min(progresso*100, 100.0)}%; background-color: {color_progress}; height: 100%; border-radius: 3px;"></div>
+</div>
+</div>"""
+            st.markdown(mini_card_html, unsafe_allow_html=True)

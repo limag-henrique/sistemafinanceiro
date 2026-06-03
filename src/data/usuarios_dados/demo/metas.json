@@ -1,0 +1,9 @@
+[
+    {
+        "nome": "Carro Novo",
+        "valor_alvo": 50000.0,
+        "prazo_meses": 24,
+        "taxa_anual": 0.145,
+        "valor_atual": 15000.0
+    }
+]

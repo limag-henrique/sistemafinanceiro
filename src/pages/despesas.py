@@ -4,7 +4,7 @@ from src.services.ui_helpers import exibir_erro_amigavel
 from src.services.transacao_service import TransacaoService
 from src.models.despesa import Despesa
 st.title("Gerenciamento de Despesas")
-st.caption("CRUD integrado ao motor de fluxo de caixa e à camada de validação.")
+
 
 try:
     st.session_state.despesas = TransacaoService.listar_dicts("despesas")
