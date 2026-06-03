@@ -1,0 +1,9 @@
+[
+    {
+        "nome": "Meta E2E",
+        "valor_alvo": 10000.0,
+        "prazo_meses": 12,
+        "taxa_anual": 0.145,
+        "valor_atual": 2626.08
+    }
+]

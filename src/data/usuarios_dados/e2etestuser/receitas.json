@@ -1,0 +1,10 @@
+[
+    {
+        "descricao": "Receita de Teste",
+        "valor": 5000.0,
+        "data": "2026-06-03",
+        "categoria": "geral",
+        "fixa": true,
+        "repetir": false
+    }
+]

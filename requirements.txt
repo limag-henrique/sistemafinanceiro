@@ -9,3 +9,4 @@ plotly
 customtkinter
 streamlit
 scikit-learn
+openai

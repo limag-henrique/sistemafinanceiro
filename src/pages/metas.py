@@ -109,7 +109,7 @@ else:
         montante_atual = float(m.get("valor_atual", 0.0))
         progresso = montante_atual / m["valor_alvo"] if m["valor_alvo"] > 0 else 0
 
-        col_info, col_btn_edit, col_btn_del = st.columns([5, 1, 1])
+        col_info, col_btn_aporte, col_btn_edit, col_btn_del = st.columns([5, 2, 1, 1])
         with col_info:
             st.markdown(f"**{m['nome']}** - Prazo: {m['prazo_meses']} meses")
             st.progress(min(progresso, 1.0), text=f"R$ {montante_atual:,.2f} / R$ {m['valor_alvo']:,.2f} ({progresso*100:.0f}%)")
@@ -123,13 +123,49 @@ else:
                 sugestao = "Carteira diversificada com ações, ETFs, FIIs e Tesouro IPCA."
             st.info(f"🎯 **Recomendação de Ativos:** {sugestao}")
 
+        # Instanciar a meta para calcular aporte e realizar operação
+        try:
+            meta_obj = Meta.from_dict(m)
+            aporte_sugerido = meta_obj.calcular_aporte_mensal()
+        except Exception:
+            aporte_sugerido = 0.0
+
+        with col_btn_aporte:
+            st.write("")  # espaçamento vertical para alinhar com o botão
+            if st.button(f"Fazer Aporte\n(R$ {aporte_sugerido:,.2f})", key=f"aporte_meta_{i}", use_container_width=True):
+                try:
+                    gerenciador = TransacaoService.gerar_fluxo_caixa()
+                    aporte_feito = gerenciador.investir_em_meta(meta_obj)
+
+                    # Adicionar como despesa no fluxo de caixa (salvando localmente)
+                    new_despesa = gerenciador._transacoes[-1]
+                    st.session_state.despesas = TransacaoService.adicionar(
+                        "despesas",
+                        descricao=new_despesa.descricao(),
+                        valor=new_despesa.valor(),
+                        data=new_despesa.data(),
+                        categoria=new_despesa.categoria()
+                    )
+
+                    # Atualizar valor da meta
+                    m["valor_atual"] = meta_obj.valor_atual
+                    st.session_state.metas[i] = m
+                    salvar_metas_atualizadas()
+
+                    st.success(f"Aporte de R$ {aporte_feito:,.2f} realizado com sucesso!")
+                    st.rerun()
+                except Exception as erro:
+                    exibir_erro_amigavel(erro, "aporte na meta")
+
         with col_btn_edit:
-            if st.button("Editar", key=f"edit_meta_{i}"):
+            st.write("")
+            if st.button("Editar", key=f"edit_meta_{i}", use_container_width=True):
                 st.session_state.meta_editando = i
                 st.rerun()
 
         with col_btn_del:
-            if st.button("Excluir", key=f"del_meta_{i}"):
+            st.write("")
+            if st.button("Excluir", key=f"del_meta_{i}", use_container_width=True):
                 try:
                     st.session_state.metas.pop(i)
                     salvar_metas_atualizadas()
