@@ -412,5 +412,5 @@ if __name__ == "__main__":
 
     print("\n=== buscar_precos_multiplos ===")
     precos = buscar_precos_multiplos(["PETR4", "HGLG11", "AAPL"])
-    for ticker, preco in precos.items():
+    for ticker, preco in preScos.items():
         print(f"  {ticker:15} -> {preco}")
