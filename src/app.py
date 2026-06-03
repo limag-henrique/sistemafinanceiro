@@ -16,6 +16,10 @@ st.markdown(
     <style>
         footer {visibility: hidden;}
         header [data-testid="stStatusWidget"] {display: none;}
+        /* Ocultar o link de âncora (ícone de cópia) nos títulos */
+        .stApp h1 a, .stApp h2 a, .stApp h3 a, .stApp h4 a, .stApp h5 a, .stApp h6 a {
+            display: none !important;
+        }
     </style>
     """,
     unsafe_allow_html=True,
@@ -34,7 +38,7 @@ def tela_login() -> None:
     tab_login, tab_cadastro = st.tabs(["Entrar", "Criar usuário"])
 
     with tab_login:
-        with st.form("form_login"):
+        with st.form("form_login", enter_to_submit=False):
             usuario = st.text_input("Usuário", value="demo")
             senha = st.text_input("Senha", type="password", value="demo123")
             entrar = st.form_submit_button("Entrar", type="primary")
@@ -50,7 +54,7 @@ def tela_login() -> None:
         st.info("Usuário de demonstração: **demo** / senha: **demo123**")
 
     with tab_cadastro:
-        with st.form("form_cadastro"):
+        with st.form("form_cadastro", enter_to_submit=False):
             novo_nome = st.text_input("Nome")
             novo_usuario = st.text_input("Novo usuário")
             nova_senha = st.text_input("Nova senha", type="password")
@@ -166,7 +170,7 @@ with st.sidebar:
 
 inicializar_dados_usuario()
 
-menu_page = st.Page(str(BASE_DIR / "pages" / "menu.py"), title="Menu")
+menu_page = st.Page(str(BASE_DIR / "pages" / "menu.py"), title="Principal")
 receitas = st.Page(str(BASE_DIR / "pages" / "receitas.py"), title="Receitas")
 despesas = st.Page(str(BASE_DIR / "pages" / "despesas.py"), title="Despesas")
 metas = st.Page(str(BASE_DIR / "pages" / "metas.py"), title="Metas")
@@ -175,7 +179,7 @@ portfolio = st.Page(str(BASE_DIR / "pages" / "portfolio.py"), title="Portfólio"
 
 pg = st.navigation(
     {
-        "Principal": [menu_page],
+        "": [menu_page],
         "Transações": [receitas, despesas, metas],
         "Investimentos": [investimentos, portfolio],
     }

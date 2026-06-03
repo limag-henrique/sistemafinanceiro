@@ -33,7 +33,7 @@ def normalizar_meta_dict(dados):
 
 
 st.subheader("Adicionar Nova Meta")
-with st.form("nova_meta_form", clear_on_submit=True):
+with st.form("nova_meta_form", clear_on_submit=True, enter_to_submit=False):
     col1, col2 = st.columns(2)
     with col1:
         nome = st.text_input("Nome da Meta")
@@ -62,7 +62,7 @@ if st.session_state.meta_editando is not None:
         st.write("---")
         st.subheader(f"Editar Meta: {meta['nome']}")
 
-        with st.form("editar_meta_form"):
+        with st.form("editar_meta_form", enter_to_submit=False):
             col1, col2 = st.columns(2)
             with col1:
                 nome_edit = st.text_input("Nome da Meta", value=meta["nome"])

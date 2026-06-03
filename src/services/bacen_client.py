@@ -4,6 +4,9 @@ src/services/bacen_client.py
 import requests
 from datetime import datetime, date
 
+import streamlit as st
+
+@st.cache_data(ttl=3600)
 def buscar_taxa_cdi() -> float:
     """Busca a taxa CDI anualizada atualizada do Banco Central (em decimal)."""
     try:
@@ -19,6 +22,25 @@ def buscar_taxa_cdi() -> float:
         print(f"[bacen_client] Erro ao buscar CDI no Bacen: {e}")
         
     return 0.105 # Fallback (10.5%)
+
+@st.cache_data(ttl=86400)
+def buscar_taxa_ipca() -> float:
+    """Busca a taxa IPCA acumulada dos últimos 12 meses."""
+    try:
+        # Série 433 = Índice nacional de preços ao consumidor-amplo (IPCA) (mensal)
+        url = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados/ultimos/12?formato=json"
+        resp = requests.get(url, timeout=3)
+        if resp.status_code == 200:
+            dados = resp.json()
+            if dados and len(dados) > 0:
+                acumulado = 1.0
+                for item in dados:
+                    acumulado *= (1 + float(item['valor'])/100.0)
+                return acumulado - 1.0
+    except Exception as e:
+        print(f"[bacen_client] Erro ao buscar IPCA no Bacen: {e}")
+        
+    return 0.045 # Fallback (4.5%)
 
 def calcular_rendimento_renda_fixa(data_compra_str: str, taxa_anual: float, valor_investido: float, percentual_cdi: float = 0.0) -> float:
     """

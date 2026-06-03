@@ -5,14 +5,14 @@ import plotly.graph_objects as go
 import datetime
 import os
 
-st.sidebar.header("Configurações Avançadas")
-calc_lucro_desde = st.sidebar.date_input("Calcular lucro a partir de (Opcional):", value=None)
-
-st.sidebar.markdown("---")
-openai_api_key = "wTRyN7jk0TocQwnOeuSRrTwwTgUW2M4M"
-
 st.title("Portfólio de Investimentos")
 st.caption("Acompanhe seus ativos e a distribuição da sua carteira")
+
+try:
+    from src.services.storage_service import carregar_dados
+    st.session_state.investimentos = carregar_dados("investimentos")
+except Exception:
+    pass
 
 investimentos = st.session_state.get("investimentos", [])
 
@@ -35,32 +35,64 @@ else:
     if "precos_atuais" not in st.session_state:
         with st.spinner("Buscando cotações atualizadas..."):
             from src.services.yfinance_client import buscar_precos_multiplos
-            tickers = []
+            from src.services.kraken_client import buscar_precos_kraken
+            tickers_yfinance = []
+            tickers_kraken = []
             for inv in investimentos_dicts:
                 if inv.get("is_custom"):
                     continue
+                
+                nome = inv["nome"]
+                is_crypto = inv.get("tipo", "").lower() == "criptomoeda" or "-USD" in nome
+                
                 if inv.get("operacao_usd"):
-                    tickers.append("BRL=X")
-                    if inv["nome"] != "USD":
-                        tickers.append(inv["nome"])
+                    tickers_yfinance.append("BRL=X")
+                    if nome != "USD":
+                        if is_crypto:
+                            tickers_kraken.append(nome)
+                        else:
+                            tickers_yfinance.append(nome)
                 else:
-                    tickers.append(inv["nome"])
-            st.session_state.precos_atuais = buscar_precos_multiplos(list(set(tickers)))
+                    if is_crypto:
+                        tickers_kraken.append(nome)
+                    else:
+                        tickers_yfinance.append(nome)
+                        
+            precos = buscar_precos_multiplos(list(set(tickers_yfinance)))
+            precos_kraken = buscar_precos_kraken(list(set(tickers_kraken)))
+            precos.update(precos_kraken)
+            st.session_state.precos_atuais = precos
 
-    if st.button("Atualizar Cotações Agora", icon="🔄"):
+    if st.button("Atualizar Cotações Agora"):
         from src.services.yfinance_client import buscar_precos_multiplos
-        tickers = []
+        from src.services.kraken_client import buscar_precos_kraken
+        tickers_yfinance = []
+        tickers_kraken = []
         for inv in investimentos_dicts:
             if inv.get("is_custom"):
                 continue
+            
+            nome = inv["nome"]
+            is_crypto = inv.get("tipo", "").lower() == "criptomoeda" or "-USD" in nome
+            
             if inv.get("operacao_usd"):
-                tickers.append("BRL=X")
-                if inv["nome"] != "USD":
-                    tickers.append(inv["nome"])
+                tickers_yfinance.append("BRL=X")
+                if nome != "USD":
+                    if is_crypto:
+                        tickers_kraken.append(nome)
+                    else:
+                        tickers_yfinance.append(nome)
             else:
-                tickers.append(inv["nome"])
+                if is_crypto:
+                    tickers_kraken.append(nome)
+                else:
+                    tickers_yfinance.append(nome)
+                    
         with st.spinner("Atualizando..."):
-            st.session_state.precos_atuais = buscar_precos_multiplos(list(set(tickers)))
+            precos = buscar_precos_multiplos(list(set(tickers_yfinance)))
+            precos_kraken = buscar_precos_kraken(list(set(tickers_kraken)))
+            precos.update(precos_kraken)
+            st.session_state.precos_atuais = precos
         st.rerun()
 
     precos = st.session_state.get("precos_atuais", {})
@@ -89,21 +121,6 @@ else:
         
         # Base é sempre o valor investido original
         valor_base = valor_inv_original
-        if calc_lucro_desde:
-            data_compra_str = row.get("data_compra", "")
-            try:
-                data_compra = datetime.datetime.strptime(data_compra_str, "%d/%m/%Y").date()
-            except:
-                data_compra = calc_lucro_desde # se não tem data, assume que foi na data
-                
-            if data_compra < calc_lucro_desde:
-                # O investimento já existia antes da data filtro. O "valor investido" (base) passa a ser o valor dele NA DATA FILTRO.
-                if is_usd:
-                    # Para moedas, o valor era a qtd * cotacao na data
-                    valor_base = qtd * cotacao_dolar_historico
-                else:
-                    preco_na_data = precos_historicos.get(nome) or row.get("preco_compra", 0)
-                    valor_base = qtd * preco_na_data
 
         if status == "Vendido":
             # Para ativos já vendidos
@@ -552,6 +569,7 @@ else:
 
     with tab_ia:
         st.markdown("Utilize a inteligência artificial para analisar seus dados e obter insights personalizados.")
+        openai_api_key = "aVV13EEvqe0n1VpDUpwX4XHFkXf9lPrO"
         if not openai_api_key:
             st.warning("⚠️ Chave da Mistral AI não configurada.")
         else:
