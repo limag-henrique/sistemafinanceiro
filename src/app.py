@@ -16,6 +16,10 @@ st.markdown(
     <style>
         footer {visibility: hidden;}
         header [data-testid="stStatusWidget"] {display: none;}
+        /* Ocultar o link de âncora (ícone de cópia) nos títulos */
+        .stApp h1 a, .stApp h2 a, .stApp h3 a, .stApp h4 a, .stApp h5 a, .stApp h6 a {
+            display: none !important;
+        }
     </style>
     """,
     unsafe_allow_html=True,
