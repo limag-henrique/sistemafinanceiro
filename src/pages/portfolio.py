@@ -569,7 +569,7 @@ else:
 
     with tab_ia:
         st.markdown("Utilize a inteligência artificial para analisar seus dados e obter insights personalizados.")
-        openai_api_key = os.environ.get("MISTRAL_API_KEY", "")\r
+        openai_api_key = "aVV13EEvqe0n1VpDUpwX4XHFkXf9lPrO"
         if not openai_api_key:
             st.warning("⚠️ Chave da Mistral AI não configurada.")
         else:

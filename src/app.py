@@ -175,7 +175,7 @@ portfolio = st.Page(str(BASE_DIR / "pages" / "portfolio.py"), title="Portfólio"
 
 pg = st.navigation(
     {
-        "Principal": [menu_page],
+        "": [menu_page],
         "Transações": [receitas, despesas, metas],
         "Investimentos": [investimentos, portfolio],
     }
