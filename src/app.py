@@ -38,7 +38,7 @@ def tela_login() -> None:
     tab_login, tab_cadastro = st.tabs(["Entrar", "Criar usuário"])
 
     with tab_login:
-        with st.form("form_login"):
+        with st.form("form_login", enter_to_submit=False):
             usuario = st.text_input("Usuário", value="demo")
             senha = st.text_input("Senha", type="password", value="demo123")
             entrar = st.form_submit_button("Entrar", type="primary")
@@ -54,7 +54,7 @@ def tela_login() -> None:
         st.info("Usuário de demonstração: **demo** / senha: **demo123**")
 
     with tab_cadastro:
-        with st.form("form_cadastro"):
+        with st.form("form_cadastro", enter_to_submit=False):
             novo_nome = st.text_input("Nome")
             novo_usuario = st.text_input("Novo usuário")
             nova_senha = st.text_input("Nova senha", type="password")

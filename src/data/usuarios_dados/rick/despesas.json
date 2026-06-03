@@ -1,1 +1,9 @@
-[]
+[
+    {
+        "descricao": "Alimentação UFMG",
+        "valor": 300.0,
+        "data": "2026-06-01",
+        "categoria": "essencial",
+        "repetir": true
+    }
+]

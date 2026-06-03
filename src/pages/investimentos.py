@@ -396,7 +396,7 @@ else:
         qtd = float(inv_dict.get("quantidade", 0) or 0)
 
         with st.expander(f"{nome} - {tipo} (Qtd: {qtd:.2f})"):
-            with st.form(f"form_edit_inv_{i}"):
+            with st.form(f"form_edit_inv_{i}", enter_to_submit=False):
                 novo_nome = st.text_input("Nome", value=nome)
                 novo_tipo = st.text_input("Tipo", value=tipo)
                 nova_qtd = st.number_input("Quantidade", value=float(qtd), min_value=0.0, step=0.01)

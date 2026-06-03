@@ -18,7 +18,7 @@ if "despesa_editando" not in st.session_state:
 CATEGORIAS = Despesa.CATEGORIAS_VALIDAS
 
 st.subheader("Adicionar Nova Despesa")
-with st.form("nova_despesa_form", clear_on_submit=True):
+with st.form("nova_despesa_form", clear_on_submit=True, enter_to_submit=False):
     col1, col2 = st.columns(2)
     with col1:
         valor = st.number_input("Valor (R$)", min_value=0.0, step=10.0, format="%.2f")
@@ -45,7 +45,7 @@ with st.form("nova_despesa_form", clear_on_submit=True):
                     "categoria": categoria,
                     "repetir": repetir
                 }
-                st.session_state.despesas.append(nova)
+                st.session_state.despesas = TransacaoService.adicionar("despesas", **nova)
                 st.success("Despesa adicionada com sucesso!")
                 st.rerun()
         except Exception as erro:
@@ -58,7 +58,7 @@ if st.session_state.despesa_editando is not None:
         st.write("---")
         st.subheader(f"Editar Despesa: {des['descricao']}")
 
-        with st.form("editar_despesa_form"):
+        with st.form("editar_despesa_form", enter_to_submit=False):
             col1, col2 = st.columns(2)
             with col1:
                 valor_edit = st.number_input("Valor (R$)", value=float(des["valor"]), min_value=0.0, step=10.0, format="%.2f")
@@ -91,13 +91,14 @@ if st.session_state.despesa_editando is not None:
                     elif valor_edit <= 0:
                         st.error("O valor precisa ser maior que zero!")
                     else:
-                        st.session_state.despesas[index_edit] = {
+                        dados_edit = {
                             "valor": valor_edit,
                             "descricao": desc_edit.strip(),
                             "data": data_edit.strftime("%d/%m/%Y"),
                             "categoria": categoria_edit,
                             "repetir": repetir_edit
                         }
+                        st.session_state.despesas = TransacaoService.atualizar("despesas", index_edit, **dados_edit)
                         st.session_state.despesa_editando = None
                         st.success("Alterações salvas!")
                         st.rerun()

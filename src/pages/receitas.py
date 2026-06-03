@@ -17,7 +17,7 @@ if "receita_editando" not in st.session_state:
 CATEGORIAS = ["geral", "salario", "trabalho", "freelance", "extra", "investimento", "outros"]
 
 st.subheader("Adicionar Nova Receita")
-with st.form("nova_receita_form", clear_on_submit=True):
+with st.form("nova_receita_form", clear_on_submit=True, enter_to_submit=False):
     col1, col2 = st.columns(2)
     with col1:
         valor = st.number_input("Valor (R$)", min_value=0.0, step=10.0, format="%.2f")
@@ -32,7 +32,7 @@ with st.form("nova_receita_form", clear_on_submit=True):
         try:
             if not descricao.strip():
                 st.error("Por favor, digite uma descrição!")
-            elif not data.strip():
+            elif not data:
                 st.error("Por favor, informe a data!")
             elif valor <= 0:
                 st.error("O valor precisa ser maior que zero!")
@@ -44,7 +44,7 @@ with st.form("nova_receita_form", clear_on_submit=True):
                     "fixa": fixa,
                     "repetir": repetir
                 }
-                st.session_state.receitas.append(nova)
+                st.session_state.receitas = TransacaoService.adicionar("receitas", **nova)
                 st.success("Receita adicionada com sucesso!")
                 st.rerun()
         except Exception as erro:
@@ -57,7 +57,7 @@ if st.session_state.receita_editando is not None:
         st.write("---")
         st.subheader(f"Editar Receita: {rec['descricao']}")
 
-        with st.form("editar_receita_form"):
+        with st.form("editar_receita_form", enter_to_submit=False):
             col1, col2 = st.columns(2)
             with col1:
                 valor_edit = st.number_input("Valor (R$)", value=float(rec["valor"]), min_value=0.0, step=10.0, format="%.2f")
@@ -84,13 +84,14 @@ if st.session_state.receita_editando is not None:
                     elif valor_edit <= 0:
                         st.error("O valor precisa ser maior que zero!")
                     else:
-                        st.session_state.receitas[index_edit] = {
+                        dados_edit = {
                             "valor": valor_edit,
                             "descricao": desc_edit.strip(),
                             "data": data_edit.strftime("%d/%m/%Y"),
                             "fixa": fixa_edit,
                             "repetir": repetir_edit
                         }
+                        st.session_state.receitas = TransacaoService.atualizar("receitas", index_edit, **dados_edit)
                         st.session_state.receita_editando = None
                         st.success("Alterações salvas!")
                         st.rerun()
