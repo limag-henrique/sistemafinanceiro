@@ -33,11 +33,21 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
     
     if termo_busca:
         from src.services.yfinance_client import buscar_ativos_por_nome
-        resultados = buscar_ativos_por_nome(termo_busca)
+        from src.data.renda_fixa_br import buscar_renda_fixa_local
         
+        resultados = buscar_ativos_por_nome(termo_busca)
+        resultados_rf = buscar_renda_fixa_local(termo_busca)
+        
+        mapa_rf = {}
         opcoes = ["Não encontrei meu ativo / Outro / Renda Fixa"]
+        
+        for rf in resultados_rf:
+            label = f"[Renda Fixa] {rf['nome']} ({rf['indexador']})"
+            opcoes.append(label)
+            mapa_rf[label] = rf
+            
         for r in resultados:
-            opcoes.append(f"{r['symbol']} - {r.get('longname', 'Desconhecido')} ({r.get('exchDisp', '')})")
+            opcoes.append(f"[Bolsa] {r['symbol']} - {r.get('longname', 'Desconhecido')} ({r.get('exchDisp', '')})")
             
         ativo_selecionado = st.selectbox("Selecione o Ativo", opcoes)
         

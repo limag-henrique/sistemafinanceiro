@@ -98,20 +98,26 @@ def inicializar_dados_usuario() -> None:
     try:
         receitas = carregar_dados("receitas")
         if not receitas:
-            receitas = [
-                {"valor": 6322.18, "descricao": "Depósito (BRL)", "data": "17/07/2023", "categoria": "geral", "fixa": False},
-                {"valor": 3495.00, "descricao": "Depósito (BRL)", "data": "04/05/2023", "categoria": "geral", "fixa": False},
-                {"valor": 3080.00, "descricao": "Depósito (BRL)", "data": "09/05/2023", "categoria": "geral", "fixa": False},
-                {"valor": 1343.45, "descricao": "Depósito (BRL)", "data": "14/05/2023", "categoria": "geral", "fixa": False},
-            ]
+            if usuario == "demo":
+                receitas = [
+                    {"valor": 6322.18, "descricao": "Depósito (BRL)", "data": "17/07/2023", "categoria": "geral", "fixa": False},
+                    {"valor": 3495.00, "descricao": "Depósito (BRL)", "data": "04/05/2023", "categoria": "geral", "fixa": False},
+                    {"valor": 3080.00, "descricao": "Depósito (BRL)", "data": "09/05/2023", "categoria": "geral", "fixa": False},
+                    {"valor": 1343.45, "descricao": "Depósito (BRL)", "data": "14/05/2023", "categoria": "geral", "fixa": False},
+                ]
+            else:
+                receitas = []
             salvar_dados("receitas", receitas)
         st.session_state.receitas = receitas
 
         despesas = carregar_dados("despesas")
         if not despesas:
-            despesas = [
-                {"valor": 1446.00, "descricao": "Retirada (BRL)", "data": "06/11/2023", "categoria": "transferência"},
-            ]
+            if usuario == "demo":
+                despesas = [
+                    {"valor": 1446.00, "descricao": "Retirada (BRL)", "data": "06/11/2023", "categoria": "transferência"},
+                ]
+            else:
+                despesas = []
             salvar_dados("despesas", despesas)
         st.session_state.despesas = despesas
 
@@ -119,7 +125,10 @@ def inicializar_dados_usuario() -> None:
 
         investimentos = carregar_dados("investimentos")
         if not investimentos:
-            investimentos = _dados_iniciais_investimentos()
+            if usuario == "demo":
+                investimentos = _dados_iniciais_investimentos()
+            else:
+                investimentos = []
             salvar_dados("investimentos", investimentos)
         st.session_state.investimentos = investimentos
 
