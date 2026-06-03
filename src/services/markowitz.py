@@ -1,95 +1,204 @@
-import pandas as pd
+from __future__ import annotations
+
 import numpy as np
+import pandas as pd
 import scipy.optimize as sco
 
-# Importa a função que já existe para buscar o histórico de preços
-from src.services.yfinance_client import buscar_ohlc
+from src.contratos.estrategia import EstrategiaInvestimento
+from src.exceptions import OtimizacaoError, ValidacaoError
+from src.services.validadores import lista_nao_vazia, ticker_valido, valor_nao_negativo
+from src.services.yfinance_client import buscar_fechamentos_multiplos
 
-def preparar_dados_retornos(tickers: list[str], periodo: str = "1y") -> pd.DataFrame:
-    df_precos = pd.DataFrame()
-    
-    for ticker in tickers:
-        df = buscar_ohlc(ticker, periodo=periodo, intervalo="1d")
-        if df is not None and not df.empty:
-            df_precos[ticker] = df["Close"]
-            
-    if df_precos.empty:
+DIAS_UTEIS_ANO = 252
+
+
+def preparar_dados_retornos(tickers: list[str], periodo: str = "1y") -> pd.DataFrame | None:
+    """Busca preços em lote e calcula retornos diários alinhados por data."""
+    tickers_validos = []
+    for ticker in lista_nao_vazia(tickers, "tickers"):
+        try:
+            ticker_ok = ticker_valido(ticker)
+            if ticker_ok not in tickers_validos:
+                tickers_validos.append(ticker_ok)
+        except ValidacaoError:
+            continue
+
+    if not tickers_validos:
         return None
-        
-    df_precos = df_precos.ffill().dropna()
-    
-    # Calcula os retornos diários usando pct_change (Variação Percentual)
-    df_retornos = df_precos.pct_change().dropna()
-    
+
+    df_precos = buscar_fechamentos_multiplos(tickers_validos, periodo=periodo, intervalo="1d")
+    if df_precos is None or df_precos.empty:
+        return None
+
+    # Remove colunas sem dados e alinha os fechamentos em uma única matriz.
+    df_precos = df_precos.dropna(axis=1, how="all").ffill().dropna()
+    if df_precos.empty or len(df_precos.columns) == 0:
+        return None
+
+    df_retornos = df_precos.pct_change().replace([np.inf, -np.inf], np.nan).dropna()
+    if df_retornos.empty:
+        return None
     return df_retornos
 
+
+def calcular_matriz_covariancia(df_retornos: pd.DataFrame) -> pd.DataFrame:
+    """Calcula matriz de covariância anualizada."""
+    if df_retornos is None or df_retornos.empty:
+        raise OtimizacaoError("Não há retornos suficientes para calcular a matriz de covariância.")
+    return df_retornos.cov() * DIAS_UTEIS_ANO
+
+
+def calcular_matriz_correlacao_retornos(df_retornos: pd.DataFrame) -> pd.DataFrame:
+    """Calcula matriz de correlação entre ativos."""
+    if df_retornos is None or df_retornos.empty:
+        raise OtimizacaoError("Não há retornos suficientes para calcular a matriz de correlação.")
+    return df_retornos.corr()
+
+
 def calcular_estatisticas(df_retornos: pd.DataFrame):
-    dias_uteis = 252
-    
-    retornos_medios_anuais = df_retornos.mean() * dias_uteis
-    
-    matriz_covariancia = df_retornos.cov() * dias_uteis
-    
+    retornos_medios_anuais = df_retornos.mean() * DIAS_UTEIS_ANO
+    matriz_covariancia = calcular_matriz_covariancia(df_retornos)
     return retornos_medios_anuais, matriz_covariancia
 
-def otimizar_portfolio(tickers: list[str], taxa_livre_risco: float = 0.10) -> dict:
 
-    df_retornos = preparar_dados_retornos(tickers)
+def calcular_performance_portfolio(pesos, retornos_medios, matriz_cov):
+    pesos = np.array(pesos, dtype=float)
+    retorno_port = float(np.sum(retornos_medios * pesos))
+    variancia = float(np.dot(pesos.T, np.dot(matriz_cov, pesos)))
+    risco_port = float(np.sqrt(max(0.0, variancia)))
+    return retorno_port, risco_port
+
+
+def _neg_sharpe(pesos, retornos_medios, matriz_cov, risk_free_rate):
+    retorno_port, risco_port = calcular_performance_portfolio(pesos, retornos_medios, matriz_cov)
+    if risco_port == 0:
+        return 1e6
+    sharpe_ratio = (retorno_port - risk_free_rate) / risco_port
+    return -sharpe_ratio
+
+
+def calcular_fronteira_eficiente(retornos_medios, matriz_cov, pontos: int = 25) -> list[dict]:
+    """Calcula pontos da fronteira eficiente usando scipy.optimize."""
+    num_ativos = len(retornos_medios)
+    if num_ativos < 2:
+        return []
+
+    limites = tuple((0.0, 1.0) for _ in range(num_ativos))
+    pesos_iniciais = np.array(num_ativos * [1.0 / num_ativos])
+    retorno_min = float(np.min(retornos_medios))
+    retorno_max = float(np.max(retornos_medios))
+    if np.isclose(retorno_min, retorno_max):
+        return []
+
+    fronteira = []
+    for retorno_alvo in np.linspace(retorno_min, retorno_max, pontos):
+        restricoes = (
+            {"type": "eq", "fun": lambda x: np.sum(x) - 1.0},
+            {"type": "eq", "fun": lambda x, alvo=retorno_alvo: np.sum(retornos_medios * x) - alvo},
+        )
+        resultado = sco.minimize(
+            lambda pesos: calcular_performance_portfolio(pesos, retornos_medios, matriz_cov)[1],
+            pesos_iniciais,
+            method="SLSQP",
+            bounds=limites,
+            constraints=restricoes,
+        )
+        if resultado.success:
+            retorno, risco = calcular_performance_portfolio(resultado.x, retornos_medios, matriz_cov)
+            fronteira.append({"retorno": float(retorno), "risco": float(risco)})
+    return fronteira
+
+
+def otimizar_portfolio(tickers: list[str], taxa_livre_risco: float = 0.10, periodo: str = "1y") -> dict:
+    """Otimiza a carteira maximizando o índice de Sharpe.
+
+    Retorna pesos, risco, retorno, Sharpe, matriz de covariância, matriz de
+    correlação e pontos da fronteira eficiente.
+    """
+    taxa_livre_risco = valor_nao_negativo(taxa_livre_risco, "taxa livre de risco")
+    df_retornos = preparar_dados_retornos(tickers, periodo=periodo)
     if df_retornos is None or df_retornos.empty:
-        raise ValueError("Não foi possível obter dados para realizar a otimização.")
-        
+        raise OtimizacaoError("Não foi possível obter dados suficientes para realizar a otimização.")
+
     tickers_validos = df_retornos.columns.tolist()
     num_ativos = len(tickers_validos)
-    
+    retornos_medios, matriz_cov = calcular_estatisticas(df_retornos)
+    matriz_corr = calcular_matriz_correlacao_retornos(df_retornos)
+
     if num_ativos < 2:
+        retorno = float(retornos_medios.iloc[0]) if num_ativos == 1 else 0.0
+        risco = float(np.sqrt(matriz_cov.iloc[0, 0])) if num_ativos == 1 else 0.0
         return {
             "pesos": {tickers_validos[0]: 1.0} if num_ativos == 1 else {},
-            "retorno_esperado": 0.0,
-            "risco_esperado": 0.0,
-            "sharpe_ratio": 0.0
+            "retorno_esperado": retorno,
+            "risco_esperado": risco,
+            "sharpe_ratio": ((retorno - taxa_livre_risco) / risco) if risco > 0 else 0.0,
+            "matriz_covariancia": matriz_cov,
+            "matriz_correlacao": matriz_corr,
+            "fronteira_eficiente": [],
         }
 
-    retornos_medios, matriz_cov = calcular_estatisticas(df_retornos)
-    
-    def calcular_performance_portfolio(pesos, retornos_medios, matriz_cov):
-        retorno_port = np.sum(retornos_medios * pesos)
-        
-        risco_port = np.sqrt(np.dot(pesos.T, np.dot(matriz_cov, pesos)))
-        return retorno_port, risco_port
-        
-    def funcao_minimizacao_sharpe(pesos, retornos_medios, matriz_cov, risk_free_rate):
-        retorno_port, risco_port = calcular_performance_portfolio(pesos, retornos_medios, matriz_cov)
-        sharpe_ratio = (retorno_port - risk_free_rate) / risco_port
-        return -sharpe_ratio
-        
-    restricoes = ({"type": "eq", "fun": lambda x: np.sum(x) - 1.0})
-    
+    restricoes = ({"type": "eq", "fun": lambda x: np.sum(x) - 1.0},)
     limites = tuple((0.0, 1.0) for _ in range(num_ativos))
-    
-    pesos_iniciais = num_ativos * [1.0 / num_ativos]
-    
+    pesos_iniciais = np.array(num_ativos * [1.0 / num_ativos])
+
     resultado_otimizacao = sco.minimize(
-        funcao_minimizacao_sharpe, 
-        pesos_iniciais, 
+        _neg_sharpe,
+        pesos_iniciais,
         args=(retornos_medios, matriz_cov, taxa_livre_risco),
-        method="SLSQP", 
-        bounds=limites, 
-        constraints=restricoes
+        method="SLSQP",
+        bounds=limites,
+        constraints=restricoes,
     )
-    
+
     if not resultado_otimizacao.success:
-        raise Exception("A otimização matemática falhou: " + resultado_otimizacao.message)
-        
-    pesos_ideais = resultado_otimizacao.x
-    
+        raise OtimizacaoError("A otimização matemática falhou: " + str(resultado_otimizacao.message))
+
+    pesos_ideais = np.clip(resultado_otimizacao.x, 0, 1)
+    pesos_ideais = pesos_ideais / pesos_ideais.sum()
+
     retorno_esperado, risco_esperado = calcular_performance_portfolio(pesos_ideais, retornos_medios, matriz_cov)
-    sharpe_esperado = (retorno_esperado - taxa_livre_risco) / risco_esperado
-    
+    sharpe_esperado = (retorno_esperado - taxa_livre_risco) / risco_esperado if risco_esperado > 0 else 0.0
     alocacao = {ticker: float(peso) for ticker, peso in zip(tickers_validos, pesos_ideais)}
-    
+
     return {
         "pesos": alocacao,
         "retorno_esperado": float(retorno_esperado),
         "risco_esperado": float(risco_esperado),
-        "sharpe_ratio": float(sharpe_esperado)
+        "sharpe_ratio": float(sharpe_esperado),
+        "matriz_covariancia": matriz_cov,
+        "matriz_correlacao": matriz_corr,
+        "fronteira_eficiente": calcular_fronteira_eficiente(retornos_medios, matriz_cov),
     }
+
+
+class EstrategiaMarkowitz(EstrategiaInvestimento):
+    """Implementação polimórfica de estratégia de investimento baseada em Markowitz."""
+
+    def get_nome(self) -> str:
+        return "Markowitz - máximo retorno ajustado ao risco"
+
+    def recomendar_alocacao(self, ativos, capital: float) -> dict[str, float]:
+        tickers = [ativo.get_ticker() for ativo in ativos]
+        return otimizar_portfolio(tickers)["pesos"]
+
+    def calcular_risco(self, ativos, pesos: dict[str, float]) -> float:
+        tickers = [ativo.get_ticker() for ativo in ativos]
+        resultado = otimizar_portfolio(tickers)
+        pesos_ordenados = [pesos.get(t, resultado["pesos"].get(t, 0.0)) for t in resultado["matriz_covariancia"].columns]
+        _, risco = calcular_performance_portfolio(
+            pesos_ordenados,
+            pd.Series(0, index=resultado["matriz_covariancia"].columns),
+            resultado["matriz_covariancia"],
+        )
+        return risco
+
+    def calcular_retorno_esperado(self, ativos, pesos: dict[str, float]) -> float:
+        tickers = [ativo.get_ticker() for ativo in ativos]
+        df_retornos = preparar_dados_retornos(tickers)
+        if df_retornos is None or df_retornos.empty:
+            raise OtimizacaoError("Não foi possível calcular retorno esperado.")
+        retornos_medios, matriz_cov = calcular_estatisticas(df_retornos)
+        pesos_ordenados = [pesos.get(t, 0.0) for t in retornos_medios.index]
+        retorno, _ = calcular_performance_portfolio(pesos_ordenados, retornos_medios, matriz_cov)
+        return retorno

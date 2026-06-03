@@ -9,4 +9,3 @@ plotly
 customtkinter
 streamlit
 scikit-learn
-websockets

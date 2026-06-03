@@ -10,7 +10,11 @@ Serve como camada de dados para as subclasses de Ativo:
   - buscar_precos_multiplos() -> Portfolio (atualiza carteira toda de uma vez)
 """
 
-import yfinance as yf
+try:
+    import yfinance as yf
+except ModuleNotFoundError:
+    yf = None
+
 import pandas as pd
 import requests
 from typing import Optional
@@ -83,6 +87,9 @@ def buscar_preco_atual(ticker: str) -> Optional[float]:
         34.52
     """
     ticker_norm = _normalizar_ticker(ticker)
+    if yf is None:
+        print("[yfinance] Biblioteca yfinance não instalada. Usando fallback.")
+        return None
     try:
         ativo = yf.Ticker(ticker_norm)
         preco = ativo.fast_info.last_price
@@ -133,6 +140,9 @@ def buscar_ohlc(
         'data'
     """
     ticker_norm = _normalizar_ticker(ticker)
+    if yf is None:
+        print("[yfinance] Biblioteca yfinance não instalada. Usando fallback.")
+        return None
     try:
         ativo = yf.Ticker(ticker_norm)
 
@@ -220,6 +230,9 @@ def buscar_fechamentos_multiplos(
         ['PETR4.SA', 'HGLG11.SA']
     """
     normalizados = [_normalizar_ticker(t) for t in tickers]
+    if yf is None:
+        print("[yfinance] Biblioteca yfinance não instalada. Download em lote indisponível.")
+        return None
     try:
         dados = yf.download(
             tickers=normalizados,
@@ -299,6 +312,9 @@ def buscar_info(ticker: str) -> Optional[dict]:
             p_vp           (float) — preço/valor patrimonial
     """
     ticker_norm = _normalizar_ticker(ticker)
+    if yf is None:
+        print("[yfinance] Biblioteca yfinance não instalada. Usando fallback.")
+        return None
     try:
         ativo = yf.Ticker(ticker_norm)
         info = ativo.info
@@ -412,5 +428,5 @@ if __name__ == "__main__":
 
     print("\n=== buscar_precos_multiplos ===")
     precos = buscar_precos_multiplos(["PETR4", "HGLG11", "AAPL"])
-    for ticker, preco in preScos.items():
+    for ticker, preco in precos.items():
         print(f"  {ticker:15} -> {preco}")

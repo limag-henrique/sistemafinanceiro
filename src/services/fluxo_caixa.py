@@ -1,25 +1,29 @@
+"""Compatibilidade com imports antigos do fluxo de caixa."""
+
+from src.fluxo_caixa import GerenciadorFinanceiro
+
+
 class FluxoCaixa:
+    """Funções estáticas para cálculos simples a partir de listas de objetos."""
+
+    @staticmethod
+    def _valor(item):
+        valor = getattr(item, "valor", 0)
+        return valor() if callable(valor) else float(valor)
 
     @staticmethod
     def calcular_total_receitas(receitas):
-        return sum(r.valor for r in receitas)
+        return round(sum(FluxoCaixa._valor(r) for r in receitas), 2)
 
     @staticmethod
     def calcular_total_despesas(despesas):
-        return sum(d.valor for d in despesas)
+        return round(sum(FluxoCaixa._valor(d) for d in despesas), 2)
 
     @staticmethod
     def calcular_balanco(receitas, despesas):
-        total_receitas = FluxoCaixa.calcular_total_receitas(receitas)
-        total_despesas = FluxoCaixa.calcular_total_despesas(despesas)
-
-        return total_receitas - total_despesas
+        return round(FluxoCaixa.calcular_total_receitas(receitas) - FluxoCaixa.calcular_total_despesas(despesas), 2)
 
     @staticmethod
     def saldo_disponivel_aporte(receitas, despesas):
         saldo = FluxoCaixa.calcular_balanco(receitas, despesas)
-
-        if saldo <= 0:
-            return 0
-
-        return saldo * 0.20 
+        return round(max(0.0, saldo) * 0.20, 2)
