@@ -47,8 +47,7 @@ def _caminho(chave: str, usuario: str | None = None) -> Path:
     return obter_diretorio_usuario(usuario) / f"{chave_segura}.json"
 
 
-def _caminho_legado(chave: str) -> Path:
-    return DATA_DIR / f"{chave}.json"
+
 
 
 def _serializar_item(item: Any) -> Any:
@@ -107,14 +106,11 @@ def _reconstruir_investimento(dados: dict) -> Any:
 
 
 def carregar_dados(chave: str, usuario: str | None = None) -> list:
-    """Carrega dados do usuário; se não existir, tenta os dados legados do projeto."""
+    """Carrega dados do usuário autenticado. Não faz fallback para dados legados para garantir isolamento."""
     caminho = _caminho(chave, usuario)
-    caminho_legado = _caminho_legado(chave)
 
     if caminho.exists():
         dados = _carregar_json(caminho)
-    elif caminho_legado.exists():
-        dados = _carregar_json(caminho_legado)
     else:
         return []
 

@@ -27,23 +27,24 @@ with st.form("nova_despesa_form", clear_on_submit=True):
 
     cadastrar = st.form_submit_button("Adicionar Despesa")
     if cadastrar:
-        if not descricao.strip():
-            st.error("Por favor, digite uma descrição!")
-        elif not data.strip():
-            st.error("Por favor, informe a data!")
-        elif valor <= 0:
-            st.error("O valor precisa ser maior que zero!")
-        else:
-            nova = {
-                "valor": valor,
-                "descricao": descricao.strip(),
-                "data": data.strip(),
-                "categoria": categoria,
-                "repetir": repetir
-            }
-            st.session_state.despesas.append(nova)
-            st.success("Despesa adicionada com sucesso!")
-            st.rerun()
+        try:
+            if not descricao.strip():
+                st.error("Por favor, digite uma descrição!")
+            elif not data.strip():
+                st.error("Por favor, informe a data!")
+            elif valor <= 0:
+                st.error("O valor precisa ser maior que zero!")
+            else:
+                nova = {
+                    "valor": valor,
+                    "descricao": descricao.strip(),
+                    "data": data.strip(),
+                    "categoria": categoria,
+                    "repetir": repetir
+                }
+                st.session_state.despesas.append(nova)
+                st.success("Despesa adicionada com sucesso!")
+                st.rerun()
         except Exception as erro:
             exibir_erro_amigavel(erro, "inclusão da despesa")
 
@@ -75,23 +76,24 @@ if st.session_state.despesa_editando is not None:
             cancelar = col_cancelar.form_submit_button("Cancelar Edição")
 
             if salvar:
-                if not desc_edit.strip():
-                    st.error("A descrição não pode ficar vazia!")
-                elif not data_edit.strip():
-                    st.error("A data não pode ficar vazia!")
-                elif valor_edit <= 0:
-                    st.error("O valor precisa ser maior que zero!")
-                else:
-                    st.session_state.despesas[index_edit] = {
-                        "valor": valor_edit,
-                        "descricao": desc_edit.strip(),
-                        "data": data_edit.strip(),
-                        "categoria": categoria_edit,
-                        "repetir": repetir_edit
-                    }
-                    st.session_state.despesa_editando = None
-                    st.success("Alterações salvas!")
-                    st.rerun()
+                try:
+                    if not desc_edit.strip():
+                        st.error("A descrição não pode ficar vazia!")
+                    elif not data_edit.strip():
+                        st.error("A data não pode ficar vazia!")
+                    elif valor_edit <= 0:
+                        st.error("O valor precisa ser maior que zero!")
+                    else:
+                        st.session_state.despesas[index_edit] = {
+                            "valor": valor_edit,
+                            "descricao": desc_edit.strip(),
+                            "data": data_edit.strip(),
+                            "categoria": categoria_edit,
+                            "repetir": repetir_edit
+                        }
+                        st.session_state.despesa_editando = None
+                        st.success("Alterações salvas!")
+                        st.rerun()
                 except Exception as erro:
                     exibir_erro_amigavel(erro, "edição da despesa")
 
