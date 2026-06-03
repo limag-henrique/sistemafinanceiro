@@ -2,34 +2,41 @@ import streamlit as st
 import plotly.express as px
 import plotly.graph_objects as go
 import pandas as pd
+from datetime import datetime
+from src.services.validadores import normalizar_data
 
 st.title("Menu Principal")
 st.caption("Visão geral e resumo financeiro do mês")
 
 # --- Função pra filtrar por mês ---
 def filtrar_por_mes(lista, mes, ano):
-    """Pega só os itens de um mês e ano específicos."""
+    """Pega só os itens de um mês e ano específicos, aceitando DD/MM/AAAA ou AAAA-MM-DD."""
     resultado = []
     for item in lista:
-        partes = item["data"].split("/")
-        if len(partes) == 3 and int(partes[1]) == mes and int(partes[2]) == ano:
-            resultado.append(item)
+        try:
+            data_dt = datetime.strptime(normalizar_data(item.get("data", "")), "%Y-%m-%d")
+            if data_dt.month == mes and data_dt.year == ano:
+                resultado.append(item)
+        except Exception:
+            continue
     return resultado
 
 # Mês atual e anterior pra comparar
-MES_ATUAL = 5
-ANO_ATUAL = 2026
-MES_ANTERIOR = 4
+HOJE = datetime.now()
+MES_ATUAL = HOJE.month
+ANO_ATUAL = HOJE.year
+MES_ANTERIOR = 12 if MES_ATUAL == 1 else MES_ATUAL - 1
+ANO_ANTERIOR = ANO_ATUAL - 1 if MES_ATUAL == 1 else ANO_ATUAL
 
 receitas_mes = filtrar_por_mes(st.session_state.receitas, MES_ATUAL, ANO_ATUAL)
 despesas_mes = filtrar_por_mes(st.session_state.despesas, MES_ATUAL, ANO_ATUAL)
-receitas_ant = filtrar_por_mes(st.session_state.receitas, MES_ANTERIOR, ANO_ATUAL)
-despesas_ant = filtrar_por_mes(st.session_state.despesas, MES_ANTERIOR, ANO_ATUAL)
+receitas_ant = filtrar_por_mes(st.session_state.receitas, MES_ANTERIOR, ANO_ANTERIOR)
+despesas_ant = filtrar_por_mes(st.session_state.despesas, MES_ANTERIOR, ANO_ANTERIOR)
 
 total_receitas = sum(r["valor"] for r in receitas_mes)
 total_despesas = sum(d["valor"] for d in despesas_mes)
 saldo = total_receitas - total_despesas
-saldo_aporte = max(saldo * 0.8, 0)  # 80% do saldo, guarda 20% de reserva
+saldo_aporte = max(saldo * 0.20, 0)  # 20% do saldo positivo como sugestão conservadora de aporte
 
 total_receitas_ant = sum(r["valor"] for r in receitas_ant)
 total_despesas_ant = sum(d["valor"] for d in despesas_ant)
@@ -57,7 +64,7 @@ col3.metric(
 col4.metric(
     label="Disponível p/ Aporte",
     value=f"R$ {saldo_aporte:,.2f}",
-    help="Saldo menos 20% de reserva de segurança"
+    help="Sugestão conservadora: 20% do saldo positivo"
 )
 
 # LINHA 2 - Gráficos
@@ -69,10 +76,10 @@ with col_graf1:
     st.subheader("Receitas vs Despesas")
 
     dados_barras = pd.DataFrame([
-        {"Mês": "Abril", "Tipo": "Receitas", "Valor": total_receitas_ant},
-        {"Mês": "Abril", "Tipo": "Despesas", "Valor": total_despesas_ant},
-        {"Mês": "Maio", "Tipo": "Receitas", "Valor": total_receitas},
-        {"Mês": "Maio", "Tipo": "Despesas", "Valor": total_despesas},
+        {"Mês": f"{MES_ANTERIOR:02d}/{ANO_ANTERIOR}", "Tipo": "Receitas", "Valor": total_receitas_ant},
+        {"Mês": f"{MES_ANTERIOR:02d}/{ANO_ANTERIOR}", "Tipo": "Despesas", "Valor": total_despesas_ant},
+        {"Mês": f"{MES_ATUAL:02d}/{ANO_ATUAL}", "Tipo": "Receitas", "Valor": total_receitas},
+        {"Mês": f"{MES_ATUAL:02d}/{ANO_ATUAL}", "Tipo": "Despesas", "Valor": total_despesas},
     ])
 
     fig_barras = px.bar(
