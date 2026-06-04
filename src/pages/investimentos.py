@@ -395,16 +395,40 @@ else:
 
         with st.expander(f"{nome} - {tipo} (Qtd: {qtd:.2f})"):
             with st.form(f"form_edit_inv_{i}", enter_to_submit=False):
-                novo_nome = st.text_input("Nome", value=nome)
-                novo_tipo = st.text_input("Tipo", value=tipo)
-                nova_qtd = st.number_input("Quantidade", value=float(qtd), min_value=0.0, step=0.01)
-                novo_preco = st.number_input("Preço de Compra", value=float(inv_dict.get("preco_compra", 0.0)), min_value=0.0, step=0.01)
-                nova_data = st.text_input("Data de Compra (DD/MM/YYYY)", value=inv_dict.get("data_compra", ""))
-                nova_plataforma = st.text_input("Plataforma", value=inv_dict.get("plataforma", ""))
+                st.markdown("**Dados Principais**")
+                col_nome, col_tipo = st.columns(2)
+                novo_nome = col_nome.text_input("Nome", value=nome)
+                novo_tipo = col_tipo.text_input("Tipo", value=tipo)
+                
+                col_qtd, col_preco = st.columns(2)
+                nova_qtd = col_qtd.number_input("Quantidade", value=float(qtd), min_value=0.0, step=0.01)
+                novo_preco = col_preco.number_input("Preço de Compra", value=float(inv_dict.get("preco_compra", 0.0)), min_value=0.0, step=0.01)
+                
+                col_data, col_plat = st.columns(2)
+                nova_data = col_data.text_input("Data de Compra (DD/MM/YYYY)", value=inv_dict.get("data_compra", ""))
+                nova_plataforma = col_plat.text_input("Plataforma", value=inv_dict.get("plataforma", ""))
 
-                col1, col2 = st.columns(2)
-                submit_edit = col1.form_submit_button("Salvar Alterações")
-                submit_delete = col2.form_submit_button("Excluir Investimento")
+                st.markdown("---")
+                st.markdown("**Status e Venda**")
+                status_atual = inv_dict.get("status", "Ativo")
+                novo_status = st.selectbox("Status", ["Ativo", "Vendido"], index=0 if status_atual == "Ativo" else 1)
+                
+                # Para sugerir o preço atual se estiver vendendo
+                preco_atual_sugerido = 0.0
+                if "precos_atuais" in st.session_state and novo_nome in st.session_state.precos_atuais:
+                    preco_atual_sugerido = st.session_state.precos_atuais[novo_nome]
+                    
+                preco_venda_default = float(inv_dict.get("preco_venda", preco_atual_sugerido if preco_atual_sugerido > 0 else inv_dict.get("preco_compra", 0)))
+                
+                col_venda1, col_venda2, col_venda3 = st.columns(3)
+                nova_data_venda = col_venda1.text_input("Data de Venda (DD/MM/YYYY)", value=inv_dict.get("data_venda", datetime.date.today().strftime("%d/%m/%Y")))
+                novo_preco_venda = col_venda2.number_input("Preço de Venda (Unitário)", value=preco_venda_default, min_value=0.0, step=0.01, help="Deixe o valor sugerido para usar o fechamento atual.")
+                novas_taxas_venda = col_venda3.number_input("Taxas de Venda (Total)", value=float(inv_dict.get("taxas_venda", 0.0)), min_value=0.0, step=1.0)
+
+                st.markdown("---")
+                col_btn1, col_btn2 = st.columns(2)
+                submit_edit = col_btn1.form_submit_button("Salvar Alterações", type="primary")
+                submit_delete = col_btn2.form_submit_button("Excluir Investimento")
 
                 if submit_edit:
                     try:
@@ -424,7 +448,20 @@ else:
                             "valor_investido": valor_investido,
                             "data_compra": data_ok,
                             "plataforma": nova_plataforma or "Não informada",
+                            "status": novo_status,
                         })
+                        
+                        if novo_status == "Vendido":
+                            inv_atualizado.update({
+                                "data_venda": normalizar_data(nova_data_venda, "data de venda"),
+                                "preco_venda": novo_preco_venda,
+                                "taxas_venda": novas_taxas_venda
+                            })
+                        else:
+                            inv_atualizado.pop("data_venda", None)
+                            inv_atualizado.pop("preco_venda", None)
+                            inv_atualizado.pop("taxas_venda", None)
+
                         st.session_state.investimentos[i] = inv_atualizado
                         salvar_dados("investimentos", st.session_state.investimentos)
                         st.session_state.pop("precos_atuais", None)

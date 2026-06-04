@@ -159,17 +159,17 @@ else:
 
         if status == "Vendido":
             # Para ativos já vendidos
+            preco_venda_unitario = float(row.get("preco_venda") or row.get("preco_compra", 0))
+            taxas_venda = float(row.get("taxas_venda") or 0)
+            
             if is_usd:
-                valor_atual = qtd * cotacao_dolar_atual
-                if row.get("preco_venda"):
-                    lucro_usd = row.get("preco_venda") - row.get("preco_compra", 0)
-                    lucro_brl = lucro_usd * cotacao_dolar_atual
-                    valor_atual = valor_inv_original + lucro_brl
-                else:
-                    lucro_brl = 0
-                    lucro_usd = 0
+                valor_venda_total_usd = (preco_venda_unitario * qtd) - taxas_venda
+                lucro_usd = valor_venda_total_usd - (float(row.get("preco_compra", 0)) * qtd)
+                lucro_brl = lucro_usd * cotacao_dolar_atual
+                valor_atual = valor_inv_original + lucro_brl
             else:
-                valor_atual = row.get("valor_venda", valor_inv_original)
+                valor_venda_total_brl = (preco_venda_unitario * qtd) - taxas_venda
+                valor_atual = valor_venda_total_brl
                 lucro_brl = valor_atual - valor_base
                 lucro_usd = 0
                 
@@ -269,9 +269,6 @@ else:
     rendimento_medio = ((total_atual_inv / total_investido) - 1) * 100 if total_investido > 0 else 0
     lucro_total = total_atual_inv - total_investido
     
-    # Totais gerais (incluindo saldo USD para posição geral)
-    total_geral_atual = df_inv["valor_atual"].sum()
-
     col1, col2, col3, col4 = st.columns(4)
     col1.metric("Total Investido", f"R$ {total_investido:,.2f}")
     col2.metric("Posição Atual (Investimentos)", f"R$ {total_atual_inv:,.2f}")
@@ -281,66 +278,53 @@ else:
         f"R$ {lucro_total:,.2f}",
         delta=f"{(lucro_total / total_investido * 100):.1f}%" if total_investido > 0 else "0%"
     )
-    
-    # Exibe saldo em dólar separado se existir
-    df_saldo_usd = df_inv[~mascara_investimentos]
-    if not df_saldo_usd.empty:
-        saldo_usd_atual = df_saldo_usd["valor_atual"].sum()
-        saldo_usd_lucro = df_saldo_usd["lucro_prejuizo"].sum()
-        st.markdown("---")
-        st.subheader("💵 Saldo em Dólar (não conta como investimento)")
-        col_usd1, col_usd2, col_usd3 = st.columns(3)
-        col_usd1.metric("Saldo Disponível em USD (convertido p/ R$)", f"R$ {saldo_usd_atual:,.2f}")
-        col_usd2.metric("Variação Cambial", f"R$ {saldo_usd_lucro:,.2f}")
-        col_usd3.metric("Patrimônio Total (Investimentos + Saldo USD)", f"R$ {total_geral_atual:,.2f}")
 
-    # Distribuição da Carteira
+    # Distribuição da Carteira e Plataformas
     st.markdown("---")
-    st.subheader("Distribuição da Carteira")
+    st.subheader("Distribuição do Capital e Ativos")
 
-    # Gráfico de rosca por tipo de ativo
-    df_tipo = df_inv.groupby("tipo")["valor_atual"].sum().reset_index()
-    fig_tipo = px.pie(
-        df_tipo,
+    # 1. Distribuição do Capital em Reais deve subir
+    df_plat = df_inv.groupby("plataforma")["valor_atual"].sum().reset_index()
+    fig_plat = px.pie(
+        df_plat,
         values="valor_atual",
-        names="tipo",
+        names="plataforma",
         hole=0.45,
-        title="Por Tipo de Ativo (Valor Atual em R$)",
-        color_discrete_sequence=["#3498db", "#2ecc71", "#e74c3c", "#f39c12", "#9b59b6"]
+        title="Distribuição do Capital por Plataforma (Valor Atual em R$)",
+        color_discrete_sequence=px.colors.qualitative.Pastel
     )
-    fig_tipo.update_layout(margin=dict(t=40, b=10), height=380)
-    fig_tipo.update_traces(
+    fig_plat.update_layout(margin=dict(t=40, b=10), height=380)
+    fig_plat.update_traces(
         textposition="inside",
         textinfo="percent+label",
         hovertemplate="%{label}: R$ %{value:,.2f}<extra></extra>"
     )
-    st.plotly_chart(fig_tipo, use_container_width=True)
+    st.plotly_chart(fig_plat, use_container_width=True)
 
-    # Distribuição por Plataforma
-    st.markdown("---")
-    st.subheader("Distribuição por Plataforma/Corretora")
-
-    col_plat1, col_plat2 = st.columns(2)
-
-    with col_plat1:
-        df_plat = df_inv.groupby("plataforma")["valor_atual"].sum().reset_index()
-        fig_plat = px.pie(
-            df_plat,
+    # 2. Distribuição da Carteira e Gráfico de Ativos por Plataforma Lado a Lado
+    col_dist1, col_dist2 = st.columns(2)
+    
+    with col_dist1:
+        # Gráfico de rosca por tipo de ativo
+        df_tipo = df_inv.groupby("tipo")["valor_atual"].sum().reset_index()
+        fig_tipo = px.pie(
+            df_tipo,
             values="valor_atual",
-            names="plataforma",
+            names="tipo",
             hole=0.45,
-            title="Distribuição do Capital (Valor Atual em R$)",
-            color_discrete_sequence=px.colors.qualitative.Pastel
+            title="Por Tipo de Ativo (Valor Atual em R$)",
+            color_discrete_sequence=["#3498db", "#2ecc71", "#e74c3c", "#f39c12", "#9b59b6"]
         )
-        fig_plat.update_layout(margin=dict(t=40, b=10), height=380)
-        fig_plat.update_traces(
+        fig_tipo.update_layout(margin=dict(t=40, b=10), height=380)
+        fig_tipo.update_traces(
             textposition="inside",
             textinfo="percent+label",
             hovertemplate="%{label}: R$ %{value:,.2f}<extra></extra>"
         )
-        st.plotly_chart(fig_plat, use_container_width=True)
+        st.plotly_chart(fig_tipo, use_container_width=True)
 
-    with col_plat2:
+    with col_dist2:
+        # Gráfico de barras: Tipos de Ativos por Plataforma
         df_plat_bar = df_inv.groupby(["plataforma", "tipo"])["valor_atual"].sum().reset_index()
         fig_plat_bar = px.bar(
             df_plat_bar,
@@ -389,30 +373,20 @@ else:
         st.plotly_chart(fig_rend, use_container_width=True)
 
     with col_rend2:
-        # Gráfico de barras: valor investido vs valor atual (tudo em BRL)
-        df_comp = pd.DataFrame({
-            "Ativo": list(df_inv["nome"]) * 2,
-            "Tipo": ["Investido"] * len(df_inv) + ["Atual"] * len(df_inv),
-            "Valor": list(df_inv["valor_investido_brl"]) + list(df_inv["valor_atual"])
-        })
-
-        fig_comp = px.bar(
-            df_comp,
-            x="Ativo",
-            y="Valor",
-            color="Tipo",
-            barmode="group",
-            title="Investido vs Posição Atual (R$)",
-            color_discrete_map={"Investido": "#95a5a6", "Atual": "#3498db"}
+        # Tabela: Valor Pago vs Valor Atual
+        st.markdown("**Posição Atualizada por Ativo**")
+        df_tabela_resumo = df_inv[["nome", "valor_investido_brl", "valor_atual"]].copy()
+        df_tabela_resumo.columns = ["Ativo", "Valor Pago (R$)", "Valor Atual (R$)"]
+        
+        st.dataframe(
+            df_tabela_resumo.style.format({
+                "Valor Pago (R$)": "R$ {:,.2f}",
+                "Valor Atual (R$)": "R$ {:,.2f}"
+            }),
+            use_container_width=True,
+            height=350,
+            hide_index=True
         )
-        fig_comp.update_layout(
-            xaxis_title="",
-            yaxis_title="R$",
-            legend_title_text="",
-            margin=dict(t=40, b=10),
-            height=350
-        )
-        st.plotly_chart(fig_comp, use_container_width=True)
 
     # Lista de Ativos
     st.markdown("---")

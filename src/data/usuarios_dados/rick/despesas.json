@@ -40,12 +40,5 @@
         "data": "2026-06-03",
         "categoria": "lazer",
         "repetir": false
-    },
-    {
-        "descricao": "Aporte para São Paulo",
-        "valor": 100.0,
-        "data": "2026-06-03",
-        "categoria": "outros",
-        "repetir": false
     }
 ]

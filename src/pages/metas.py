@@ -90,22 +90,27 @@ def normalizar_meta_dict(dados):
 
 
 st.subheader("Adicionar Nova Meta")
+
+ativo_vinculado_novo = st.selectbox("Vincular a um Investimento", opcoes_investimentos, key="novo_ativo_vinc")
+
 with st.form("nova_meta_form", clear_on_submit=True, enter_to_submit=False):
     col1, col2 = st.columns(2)
     with col1:
         nome = st.text_input("Nome da Meta")
         valor_alvo = st.number_input("Valor Alvo (R$)", min_value=0.0, step=100.0, format="%.2f")
     with col2:
-        montante_atual = st.number_input("Montante Atual (R$)", min_value=0.0, step=100.0, format="%.2f")
         prazo_meses = st.number_input("Prazo (Meses)", min_value=1, step=1)
-        ativo_vinculado = st.selectbox("Vincular a um Investimento", opcoes_investimentos)
+        if ativo_vinculado_novo == "Nenhum":
+            montante_atual = st.number_input("Montante Atual (R$)", min_value=0.0, step=100.0, format="%.2f")
+        else:
+            montante_atual = 0.0
 
     cadastrar = st.form_submit_button("Adicionar Meta")
     if cadastrar:
         try:
             if montante_atual > valor_alvo:
                 raise ValidacaoError("O montante atual não pode ser maior que o valor alvo.")
-            ativo_val = ativo_vinculado if ativo_vinculado != "Nenhum" else None
+            ativo_val = ativo_vinculado_novo if ativo_vinculado_novo != "Nenhum" else None
             nova = Meta(nome=nome, valor_alvo=valor_alvo, prazo_meses=prazo_meses, valor_atual=montante_atual, ativo_vinculado=ativo_val).to_dict()
             st.session_state.metas.append(nova)
             salvar_metas_atualizadas()
@@ -121,21 +126,24 @@ if st.session_state.meta_editando is not None:
         st.write("---")
         st.subheader(f"Editar Meta: {meta['nome']}")
 
+        idx_ativo = 0
+        ativo_atual = meta.get("ativo_vinculado")
+        if ativo_atual and ativo_atual in opcoes_investimentos:
+            idx_ativo = opcoes_investimentos.index(ativo_atual)
+        ativo_vinculado_edit = st.selectbox("Vincular a um Investimento", opcoes_investimentos, index=idx_ativo, key=f"edit_ativo_{index_edit}")
+
         with st.form("editar_meta_form", enter_to_submit=False):
             col1, col2 = st.columns(2)
             with col1:
                 nome_edit = st.text_input("Nome da Meta", value=meta["nome"])
                 valor_alvo_edit = st.number_input("Valor Alvo (R$)", value=float(meta["valor_alvo"]), min_value=0.0, step=100.0, format="%.2f")
             with col2:
-                montante_atual_edit = st.number_input("Montante Atual (R$)", value=float(meta.get("valor_atual", 0.0)), min_value=0.0, step=100.0, format="%.2f")
                 prazo_meses_edit = st.number_input("Prazo (Meses)", value=int(meta["prazo_meses"]), min_value=1, step=1)
+                if ativo_vinculado_edit == "Nenhum":
+                    montante_atual_edit = st.number_input("Montante Atual (R$)", value=float(meta.get("valor_atual", 0.0)), min_value=0.0, step=100.0, format="%.2f")
+                else:
+                    montante_atual_edit = 0.0
                 
-                idx_ativo = 0
-                ativo_atual = meta.get("ativo_vinculado")
-                if ativo_atual and ativo_atual in opcoes_investimentos:
-                    idx_ativo = opcoes_investimentos.index(ativo_atual)
-                ativo_vinculado_edit = st.selectbox("Vincular a um Investimento", opcoes_investimentos, index=idx_ativo)
-
             col_salvar, col_cancelar = st.columns(2)
             salvar = col_salvar.form_submit_button("Salvar Alterações")
             cancelar = col_cancelar.form_submit_button("Cancelar Edição")
