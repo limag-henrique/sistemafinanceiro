@@ -163,10 +163,12 @@ else:
             taxas_venda = float(row.get("taxas_venda") or 0)
             
             if is_usd:
+                valor_base = (float(row.get("preco_compra", 0)) * qtd) * cotacao_original_media
                 valor_venda_total_usd = (preco_venda_unitario * qtd) - taxas_venda
                 lucro_usd = valor_venda_total_usd - (float(row.get("preco_compra", 0)) * qtd)
-                lucro_brl = lucro_usd * cotacao_dolar_atual
-                valor_atual = valor_inv_original + lucro_brl
+                valor_venda_total_brl = valor_venda_total_usd * cotacao_dolar_atual
+                valor_atual = valor_venda_total_brl
+                lucro_brl = valor_atual - valor_base
             else:
                 valor_venda_total_brl = (preco_venda_unitario * qtd) - taxas_venda
                 valor_atual = valor_venda_total_brl
@@ -233,32 +235,10 @@ else:
         ir_status = f"{ir_info['status']} ({ir_info['aliquota']}%)" if ir_info['aliquota'] > 0 else ir_info['status']
         ir_devido = ir_info['valor_devido']
 
-        return pd.Series([valor_atual, lucro_brl, rendimento, lucro_usd, ir_status, ir_devido])
+        return pd.Series([valor_atual, lucro_brl, rendimento, lucro_usd, ir_status, ir_devido, valor_base])
 
     res = df_inv.apply(calcular_valores, axis=1)
-    df_inv[["valor_atual", "lucro_prejuizo", "rendimento", "lucro_usd", "ir_status", "ir_devido"]] = res
-
-    # Criar coluna com valor investido convertido para BRL (para ativos USD)
-    cotacao_dolar_display = precos.get("BRL=X") or precos.get("BRL=X.SA") or 5.0
-    if pd.isna(cotacao_dolar_display):
-        cotacao_dolar_display = 5.0
-
-    def _valor_investido_em_brl(row):
-        """Retorna o valor investido em BRL. Para ações USD, converte usando a cotação original da conversão."""
-        is_usd = row.get("operacao_usd", False)
-        tipo = row.get("tipo", "").lower()
-        nome = row.get("nome", "")
-        vi = row.get("valor_investido", 0)
-        if pd.isna(vi):
-            vi = 0
-        # Saldo em dólar (Moeda): já está em BRL (foi registrado como valor pago em BRL)
-        if is_usd and tipo != "moeda" and nome != "USD":
-            # Ações em dólar: valor_investido está em USD (qtd × preco_compra_usd)
-            # Converte para BRL usando a cotação ORIGINAL da conversão
-            return vi * cotacao_original_media
-        return vi
-
-    df_inv["valor_investido_brl"] = df_inv.apply(_valor_investido_em_brl, axis=1)
+    df_inv[["valor_atual", "lucro_prejuizo", "rendimento", "lucro_usd", "ir_status", "ir_devido", "valor_investido_brl"]] = res
 
     # Posição e Métricas Gerais (exclui "Saldo convertido em dólar" / tipo Moeda dos investimentos)
     mascara_investimentos = ~((df_inv["tipo"].str.lower() == "moeda") | ((df_inv["nome"] == "USD") & (df_inv["operacao_usd"] == True)))
@@ -283,30 +263,14 @@ else:
     st.markdown("---")
     st.subheader("Distribuição do Capital e Ativos")
 
-    # 1. Distribuição do Capital em Reais deve subir
-    df_plat = df_inv.groupby("plataforma")["valor_atual"].sum().reset_index()
-    fig_plat = px.pie(
-        df_plat,
-        values="valor_atual",
-        names="plataforma",
-        hole=0.45,
-        title="Distribuição do Capital por Plataforma (Valor Atual em R$)",
-        color_discrete_sequence=px.colors.qualitative.Pastel
-    )
-    fig_plat.update_layout(margin=dict(t=40, b=10), height=380)
-    fig_plat.update_traces(
-        textposition="inside",
-        textinfo="percent+label",
-        hovertemplate="%{label}: R$ %{value:,.2f}<extra></extra>"
-    )
-    st.plotly_chart(fig_plat, use_container_width=True)
+
 
     # 2. Distribuição da Carteira e Gráfico de Ativos por Plataforma Lado a Lado
     col_dist1, col_dist2 = st.columns(2)
     
     with col_dist1:
         # Gráfico de rosca por tipo de ativo
-        df_tipo = df_inv.groupby("tipo")["valor_atual"].sum().reset_index()
+        df_tipo = df_investimentos.groupby("tipo")["valor_atual"].sum().reset_index()
         fig_tipo = px.pie(
             df_tipo,
             values="valor_atual",
@@ -325,7 +289,7 @@ else:
 
     with col_dist2:
         # Gráfico de barras: Tipos de Ativos por Plataforma
-        df_plat_bar = df_inv.groupby(["plataforma", "tipo"])["valor_atual"].sum().reset_index()
+        df_plat_bar = df_investimentos.groupby(["plataforma", "tipo"])["valor_atual"].sum().reset_index()
         fig_plat_bar = px.bar(
             df_plat_bar,
             x="plataforma",
@@ -351,7 +315,7 @@ else:
 
     with col_rend1:
         # Barras horizontais comparando rendimento de cada ativo
-        df_rend = df_inv.sort_values("rendimento")
+        df_rend = df_investimentos.sort_values("rendimento")
         cores = ["#e74c3c" if r < 0 else "#2ecc71" for r in df_rend["rendimento"]]
 
         fig_rend = go.Figure(go.Bar(
@@ -375,7 +339,7 @@ else:
     with col_rend2:
         # Tabela: Valor Pago vs Valor Atual
         st.markdown("**Posição Atualizada por Ativo**")
-        df_tabela_resumo = df_inv[["nome", "valor_investido_brl", "valor_atual"]].copy()
+        df_tabela_resumo = df_investimentos[["nome", "valor_investido_brl", "valor_atual"]].copy()
         df_tabela_resumo.columns = ["Ativo", "Valor Pago (R$)", "Valor Atual (R$)"]
         
         st.dataframe(
@@ -392,7 +356,7 @@ else:
     st.markdown("---")
     st.subheader("Lista de Ativos e Transações")
 
-    df_exibicao = df_inv.copy()
+    df_exibicao = df_investimentos.copy()
     
     # Preparando as colunas solicitadas: Compra/Venda, Data Compra, Data Venda, Retorno Calculado, Retorno Real
     if "status" not in df_exibicao.columns:
@@ -513,7 +477,7 @@ else:
 
                                 st.markdown("---")
                                 st.markdown("### Alertas de Rebalanceamento")
-                                df_rv = df_inv[df_inv["nome"].isin(ativos_otimizaveis)]
+                                df_rv = df_investimentos[df_investimentos["nome"].isin(ativos_otimizaveis)]
                                 total_rv = df_rv["valor_atual"].sum()
                                 
                                 if total_rv > 0:
@@ -652,7 +616,7 @@ else:
                             base_url="https://api.mistral.ai/v1"
                         )
                         
-                        contexto_carteira = df_inv.to_dict(orient="records")
+                        contexto_carteira = df_investimentos.to_dict(orient="records")
                         
                         prompt_system = (
                             "Você é um consultor financeiro altamente qualificado. "
