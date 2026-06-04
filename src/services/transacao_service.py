@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from src.exceptions import DominioError
-from src.fluxo_caixa import GerenciadorFinanceiro
+from src.models.fluxo_caixa import GerenciadorFinanceiro
 from src.models.despesa import Despesa
 from src.models.receita import Receita
 from src.services.storage_service import carregar_dados, salvar_dados

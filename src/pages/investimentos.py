@@ -418,6 +418,9 @@ else:
                 if "precos_atuais" in st.session_state and novo_nome in st.session_state.precos_atuais:
                     preco_atual_sugerido = st.session_state.precos_atuais[novo_nome]
                     
+                if preco_atual_sugerido is None:
+                    preco_atual_sugerido = 0.0
+                    
                 preco_venda_default = float(inv_dict.get("preco_venda", preco_atual_sugerido if preco_atual_sugerido > 0 else inv_dict.get("preco_compra", 0)))
                 
                 col_venda1, col_venda2, col_venda3 = st.columns(3)

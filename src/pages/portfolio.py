@@ -371,7 +371,9 @@ else:
     df_exibicao["Retorno Calculado"] = df_exibicao["lucro_prejuizo"]
     
     # Retorno Real = Lucro - IR Devido - Taxas
-    df_exibicao["taxas_brl"] = df_exibicao.get("taxas_brl", 0).fillna(0)
+    if "taxas_brl" not in df_exibicao.columns:
+        df_exibicao["taxas_brl"] = 0
+    df_exibicao["taxas_brl"] = df_exibicao["taxas_brl"].fillna(0)
     df_exibicao["ir_devido"] = df_exibicao["ir_devido"].fillna(0)
     df_exibicao["Retorno Real"] = df_exibicao["lucro_prejuizo"] - df_exibicao["ir_devido"] - df_exibicao["taxas_brl"]
 

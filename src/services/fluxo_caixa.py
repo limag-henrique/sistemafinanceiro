@@ -1,6 +1,6 @@
 """Compatibilidade com imports antigos do fluxo de caixa."""
 
-from src.fluxo_caixa import GerenciadorFinanceiro
+from src.models.fluxo_caixa import GerenciadorFinanceiro
 
 
 class FluxoCaixa:
