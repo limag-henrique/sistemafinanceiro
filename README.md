@@ -1,81 +1,141 @@
-### Visão Geral do Sistema Financeiro
+# Sistema Financeiro e Gestão de Investimentos
 
-**1. Controle de Entradas e Saídas**
-
-- **Receitas:** Registro dos ganhos fixos e variáveis.
-- **Despesas:** Separação dos gastos por categoria (essenciais, lazer, etc.).
-- **Balanço:** O sistema calcula quanto sobra pra poder investir.
-
-**2. Carteira de Investimentos**
-
-- **Acompanhamento:** Veja os ativos que você tem e os que já vendeu.
-- **Cotações:** Preços atualizados pela API do Yahoo Finance.
-
-**3. Otimização de Carteira**
-
-- **Diversificação:** O sistema sugere ativos diferentes entre si pra diminuir o risco.
-- **Projeção:** Estimativa de crescimento baseada em dados do passado.
-
-**4. Cofrinhos (Metas)**
-
-- **Vários objetivos:** Crie caixas separadas (ex: "Carro", "Casa", "Reserva").
-- **Sugestão:** O sistema cruza o valor da meta, o prazo e o perfil de risco pra sugerir onde colocar o dinheiro.
-- **Viabilidade:** Calcula se dá pra bater a meta com os aportes mensais.
+[🎥 Link do Vídeo de Demonstração (≤ 5 min)](#)
 
 ---
 
-### Como foi feito
+## 1. Como compilar e executar
 
-**Arquitetura do Projeto**
+O projeto foi desenvolvido em Python utilizando Streamlit. Um `Makefile` foi configurado para simplificar os comandos e simular o fluxo de compilação clássico.
 
-- **Orientação a Objetos:** Classe base `Ativo` com subclasses `Acao`, `FII`, `RendaFixa`. Polimorfismo nos cálculos de rendimento.
-- **Modelagem:** User Stories e Cartões CRC pra definir as classes antes de programar.
-- **Tratamento de erros:** Blocos `try-except` nas chamadas de API pra lidar com falhas de rede.
-- **Organização:** GitHub com commits frequentes, além de scripts diretos e um Makefile pra rodar o projeto.
+**Pré-requisitos:** Python 3.10+ e `make` (ou utilizar os comandos do Python diretamente no Windows).
 
-**Tecnologias usadas**
+### Usando Make (Linux/macOS/Windows com Make)
 
-- **Dados:** `pandas` e `numpy` pra trabalhar com o histórico financeiro.
-- **Otimização:** `scikit-learn` ou `scipy.optimize` pra calcular a distribuição ideal da carteira (Markowitz).
-- **APIs:**
-    - **yfinance:** Dados de ações, FIIs, ETFs e Cripto da B3 (sufixo `.SA`).
-    - **API do Banco Central:** Taxa Selic, IPCA e CDI atuais.
-- **Interface:**
-    - **Streamlit:** Dashboard interativo que mostra gráficos e dados financeiros direto no navegador.
-
----
-
-### Como rodar o sistema
-
-Escolha a opção adequada para o seu sistema operacional:
-
-#### Opção 1: Windows (PowerShell ou Prompt de Comando - CMD)
-
-1. **Instale as dependências** (só precisa fazer na primeira vez):
-   ```powershell
-   python -m venv .venv
-   .venv\Scripts\python -m pip install --upgrade pip
-   .venv\Scripts\python -m pip install -r requirements.txt
-   ```
-
-2. **Rode o sistema**:
-   ```powershell
-   .venv\Scripts\python -m streamlit run src/app.py
-   ```
-
-#### Opção 2: Linux / macOS (ou Windows com suporte a Make)
-Se o seu terminal possuir suporte ao comando `make`:
-
-1. **Instale as dependências**:
+1. **Compilar/Instalar as dependências:**
    ```bash
    make install
    ```
-2. **Rode o sistema**:
+2. **Executar o sistema:**
    ```bash
    make run
    ```
 
+*(Alternativa sem Make no Windows)*
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m streamlit run src/app.py
+```
+
 ---
 
-Depois de rodar, o sistema vai abrir automaticamente no seu navegador. Se não abrir, é só acessar `http://localhost:8501`.
+## 2. Arquitetura e Organização
 
+O sistema foi estruturado aplicando os princípios de Orientação a Objetos (Classes, Herança, Polimorfismo) com uma separação clara de responsabilidades:
+
+- `/src/` (Equivalente ao `/src` para arquivos fonte e implementações)
+  - `app.py`: Ponto de entrada da aplicação Streamlit (View principal).
+  - `/pages/`: Telas e abas do dashboard (Dashboard, Carteira, Projeções).
+  - `/services/`: Módulos de integração e regras de negócio (API do Banco Central, Yahoo Finance, Cache, Otimização com Markowitz).
+  - `/factory/` e `/contratos/`: Definições abstratas (ABC) equivalentes ao que seria definido em uma pasta `/include/`. Contém implementações de design patterns (Factory Method, Registry) e interfaces para criação de ativos.
+- `/docs/` (Arquivos suplementares de documentação)
+  - Documentação do sistema, relatórios de Sprints e artefatos de engenharia (como User Stories).
+- `/tests/`: Testes automatizados da aplicação.
+
+> **Nota:** Por ser um projeto em Python, não se utiliza uma pasta fixa de `/include/` para arquivos `.h` de cabeçalho, sendo essas abstrações substituídas pelos pacotes de `/contratos/` (Abstrações) e geridas de forma nativa pelo Python, mas respeitando o mesmo princípio de separação entre Contrato e Implementação.
+
+---
+
+## 3. Funcionalidades Entregues e Fora do Escopo
+
+### Entregues:
+- **Gestão de Entradas e Saídas:** Registro de receitas e despesas com categorização, simulação e controle de saldo livre.
+- **Carteira de Investimentos:** Acompanhamento de múltiplos ativos (Ações, FIIs, Renda Fixa) com cotações atualizadas dinamicamente em tempo real via API.
+- **Otimização de Carteira (Markowitz):** Sugestão avançada de alocação visando a maximização do Índice de Sharpe para menor risco e maior retorno.
+- **Projeção e Metas (Cofrinhos):** Criação de objetivos financeiros e cálculo de viabilidade (aporte mensal vs. prazo estabelecido).
+- **Proventos e Dividendos:** Busca de histórico financeiro e cálculo automático de DY (Dividend Yield) dos últimos 12 meses.
+- **Cache Offline:** Persistência automática das cotações em base local para uso quando não houver conexão com a internet.
+
+### Fora do Escopo:
+- Sistema multi-usuário com permissões complexas e persistência remota em bancos de dados relacionais nas nuvens (sistema conta com login protegido na sessão local).
+- Integração direta via Open Finance com corretoras (importação de histórico de negociação requer input manual dos primeiros dados).
+- Emissão e cálculo oficial de guia de pagamento de imposto de renda (DARF/B3).
+
+---
+
+## 4. Instruções de Uso com Exemplos
+
+1. **Acesso:** Abra o navegador na URL `http://localhost:8501`.
+2. **Dashboard de Resumo:** Veja o seu saldo geral e controle finanças básicas.
+   - *Exemplo de entrada:* Adicione uma "Receita" de `R$ 5.000` e uma "Despesa" de `R$ 3.000`.
+   - *Saída:* O saldo disponível é atualizado e exibido no gráfico em `R$ 2.000`.
+3. **Gerenciamento de Ativos (Investimentos):**
+   - Acesse a aba "Portfolio".
+   - *Exemplo de entrada:* Selecione "Adicionar Ativo", Ticker: `PETR4.SA` (Ação), Quantidade: `100`, Preço Médio Pago: `R$ 35,00`.
+   - *Saída:* O sistema consome a API do Yahoo Finance para buscar a cotação exata atual, calcula o Lucro/Prejuízo da sua posição em tela e atualiza o gráfico de pizza de alocação financeira do patrimônio.
+4. **Metas Financeiras:**
+   - Crie uma meta: Nome "Trocar de Carro", Valor Alvo: `R$ 60.000`, Prazo: `24 meses`.
+   - *Saída:* O sistema simula a rentabilidade futura atrelada à taxa Selic e retorna quanto deverá ser poupado mensalmente, com alertas caso o valor mensal estoure a renda livre calculada.
+
+---
+
+## 5. Tratamento de Exceções e Programação Defensiva
+
+O sistema possui um modelo de tratamento de falhas contínuo em suas camadas críticas:
+- **Requisições de Rede e APIs (`src/services/`):** Utiliza blocos fechados de `try/except` que capturam as principais falhas da web (Ex: YFinance e Bacen).
+  - `Timeout`, `ConnectionError`, `gaierror`: Se a rede cair ou o serviço estiver instável, esses erros são engolidos no backend e acionam o **Cache Offline** fallback. O sistema continua rodando com a última cotação salva em disco (`cache_api.json`).
+  - `HTTPError`: Limitação de chamadas (Rate Limit/HTTP 429) tratada de forma silenciosa via Backoff Exponencial (tentativas de 2s, 4s, 8s de espera) sem que a View caia.
+- **Camada de Apresentação (View/Streamlit):** Os formulários possuem filtros severos de entrada. Em caso de tipos errados (ex: string onde seria valor), é levantada a classe `ValidacaoError` com emissão apenas de alertas amigáveis amarelos (`st.warning()`), blindando a execução de stack traces complexos para o usuário final.
+
+---
+
+## 6. Documentação (Doxygen)
+
+A documentação técnica avançada do código base (classes, atributos, métodos e contratos) pode ser gerada via Doxygen, de forma automatizada pelo fluxo configurado no Makefile.
+
+- **Como gerar:**
+  ```bash
+  make docs
+  ```
+  *(Obs: Requer que o `doxygen` esteja previamente instalado no path do seu sistema operacional).*
+- **Onde acessar:** Após gerar com o comando acima, um diretório `docs/html/` será criado. Abra em seu navegador:
+  - `docs/html/index.html`
+
+---
+
+## 7. Equipe e Contribuições
+
+- **Henrique Lima:**
+  - Arquitetura de base Orientada a Objetos, Contratos (`Ativo`) e Design Patterns (Factory/Registry).
+  - Desenvolvimento das integrações (Yahoo Finance, Banco Central) e Otimização com Markowitz.
+  - Implementação completa dos Tratamentos de Exceções e Sistema de Fallback Cache Offline.
+  - Programação do Dashboard UI em Streamlit, Lógicas de Cálculo (Dólar, Ações) e Correção de Bugs de Interface (Fix de cálculos em DataFrames e validações de NoneTypes).
+
+---
+
+## 8. Ciclo de Desenvolvimento (Sprints) e Aprendizados
+
+### Linha do Tempo das Sprints
+
+- **Sprint 1 (Fundação e Modelagem):**
+  - *Objetivos:* Modelagem Orientada a Objetos (UML/CRC), User Stories e estruturação do Git/Repositório.
+  - *Entregas:* Arquitetura principal, Classes abstratas criadas (`Ativo`) suportando o pilar do Polimorfismo de Rendimentos para futuros cálculos.
+- **Sprint 2 (Serviços e APIs):**
+  - *Objetivos:* Integração de ponta a ponta com sistemas externos financeiros.
+  - *Entregas:* Arquivo `yfinance_client.py` operante e download de séries históricas e cotações. Integração oficial com a API do Banco Central via `bacen_client.py` para as taxas de referência (Selic/CDI/IPCA).
+- **Sprint 3 (UI, Funcionalidades e Resiliência):**
+  - *Objetivos:* Lançamento da interface visual (Streamlit) e robustez do código.
+  - *Entregas:* Telas do Dashboard e Carteira implementadas, lógica de controle de despesas e sistema em cache offline funcionando com programação defensiva sólida.
+- **Sprint 4 (Refinamentos e Deploy Final):**
+  - *Objetivos:* Otimização estatística e correção dos problemas de negócio encontrados nos cenários reais de uso do usuário.
+  - *Entregas:* Integração da lib `scipy` para Markowitz (Cálculo de Covariância e Sharpe), resolução de bugs nas conversões da API e lançamento oficial Tag v1.0.0.
+
+### Planejado × Realizado
+- **Decisões/Impedimentos Relevantes:**
+  - *Desempenho e Assincronia:* No planejamento inicial, a intenção era realizar os downloads em fluxos paralelos nativos do Python para ganho de velocidade. Como a estrutura da biblioteca base YFinance possuía gargalos nativos em loteadas grandes e o Streamlit apresenta um ciclo de vida síncrono no seu loop principal de interface, isso causava travamentos. A decisão de desvio de rota foi fazer "batch requests" por blocos e centralizar as consultas no pacote de cache persistente.
+  - *Conflitos em Parsing Financeiro (SGS/Bacen):* Houve uma discrepância de *locale* (fuso/ponto flutuante) ao tratar números formatados em pt-BR versus cálculos do pandas, sendo corrigido em revisões focadas.
+
+### Evidências no GitHub
+- Os ciclos foram estritamente atrelados a fluxos de `issues`, `milestones` correspondentes com cada Sprint, além de processos de revisão em *Pull Requests*.
+- **Release/Tag Final:** Versão consolidada disponível na tag oficial **`v1.0.0`** no GitHub (Repositório -> Tags).
