@@ -24,7 +24,6 @@ with st.form("nova_receita_form", clear_on_submit=True, enter_to_submit=False):
         descricao = st.text_input("Descrição / Origem")
     with col2:
         data = st.date_input("Data", value=datetime.date.today(), format="DD/MM/YYYY")
-        fixa = st.selectbox("Tipo de Receita", options=[True, False], format_func=lambda x: "Fixa" if x else "Variável")
         repetir = st.checkbox("Repetir mês que vem?")
 
     cadastrar = st.form_submit_button("Adicionar Receita")
@@ -41,7 +40,7 @@ with st.form("nova_receita_form", clear_on_submit=True, enter_to_submit=False):
                     "valor": valor,
                     "descricao": descricao.strip(),
                     "data": data.strftime("%d/%m/%Y"),
-                    "fixa": fixa,
+                    "fixa": False,
                     "repetir": repetir
                 }
                 st.session_state.receitas = TransacaoService.adicionar("receitas", **nova)
@@ -68,7 +67,6 @@ if st.session_state.receita_editando is not None:
                 except Exception:
                     _data_edit_val = datetime.date.today()
                 data_edit = st.date_input("Data", value=_data_edit_val, format="DD/MM/YYYY")
-                fixa_edit = st.selectbox("Tipo de Receita", options=[True, False], index=0 if rec.get("fixa", False) else 1, format_func=lambda x: "Fixa" if x else "Variável")
                 repetir_edit = st.checkbox("Repetir mês que vem?", value=rec.get("repetir", False))
 
             col_salvar, col_cancelar = st.columns(2)
@@ -88,7 +86,7 @@ if st.session_state.receita_editando is not None:
                             "valor": valor_edit,
                             "descricao": desc_edit.strip(),
                             "data": data_edit.strftime("%d/%m/%Y"),
-                            "fixa": fixa_edit,
+                            "fixa": rec.get("fixa", False),
                             "repetir": repetir_edit
                         }
                         st.session_state.receitas = TransacaoService.atualizar("receitas", index_edit, **dados_edit)
@@ -114,13 +112,12 @@ else:
     st.markdown(f"**Total acumulado:** R$ {total_receitas:,.2f}")
 
     for i, r in enumerate(st.session_state.receitas):
-        tipo_str = "Fixa" if r.get("fixa", False) else "Variável"
         repetir_str = " *(Repete próximo mês)*" if r.get("repetir", False) else ""
         
         # Cria colunas para os dados e botoes de acao
         col_info, col_btn_edit, col_btn_del = st.columns([5, 1, 1])
         with col_info:
-            st.markdown(f"**{r['descricao']}** - R$ {r['valor']:,.2f} em {r.get('data', '')} ({tipo_str}){repetir_str}")
+            st.markdown(f"**{r['descricao']}** - R$ {r['valor']:,.2f} em {r.get('data', '')}{repetir_str}")
         with col_btn_edit:
             if st.button("Editar", key=f"edit_rec_{i}"):
                 st.session_state.receita_editando = i

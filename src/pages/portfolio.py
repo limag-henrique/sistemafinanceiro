@@ -461,11 +461,11 @@ else:
                                             alertas.append(f"**{ativo}**: Alvo {peso_ideal*100:.1f}% | Atual {peso_atual*100:.1f}%. Sugestão: **{acao}**.")
                                             
                                     if alertas:
-                                        st.warning("⚠️ **Alerta de Rebalanceamento:** Sua carteira de renda variável está fora das proporções ideais:")
+                                        st.warning("**Alerta de Rebalanceamento:** Sua carteira de renda variável está fora das proporções ideais:")
                                         for alerta in alertas:
                                             st.write(alerta)
                                     else:
-                                        st.success("✅ Sua carteira de renda variável está bem balanceada de acordo com a otimização!")
+                                        st.success("Sua carteira de renda variável está bem balanceada de acordo com a otimização!")
                                 else:
                                     st.info("Não há saldo em renda variável para rebalancear.")
                                     
@@ -571,7 +571,7 @@ else:
         st.markdown("Utilize a inteligência artificial para analisar seus dados e obter insights personalizados.")
         openai_api_key = "aVV13EEvqe0n1VpDUpwX4XHFkXf9lPrO"
         if not openai_api_key:
-            st.warning("⚠️ Chave da Mistral AI não configurada.")
+            st.warning("Chave da Mistral AI não configurada.")
         else:
             prompt_user = st.text_area("O que você deseja perguntar à IA sobre o seu portfólio?", placeholder="Ex: Calcule o lucro real considerando inflação e impostos. Avalie minha exposição ao dólar.")
             if st.button("Analisar com IA", type="primary"):

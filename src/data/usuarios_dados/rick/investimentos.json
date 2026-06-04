@@ -36,19 +36,20 @@
         "status": "Ativo"
     },
     {
-        "nome": "USD",
-        "tipo": "Moeda",
-        "valor_investido": 1343.45,
-        "preco_compra": 5.1,
-        "quantidade": 263.421568627451,
-        "rendimento": 0.0,
-        "data_compra": "2026-05-14",
-        "operacao_usd": true,
-        "taxas_brl": 0.0,
-        "valor_liquido_brl": 1343.45,
-        "dolares_obtidos": 263.421568627451,
-        "plataforma": "Inter International",
-        "status": "Ativo",
-        "is_custom": true
+        "nome": "CDB PÓS-FIXADO (% DO CDI)",
+        "tipo": "Renda Fixa",
+        "quantidade": 1.0,
+        "preco_compra": 800.0,
+        "valor_investido": 800.0,
+        "data_compra": "2026-06-02",
+        "taxa_anual": 0.1,
+        "plataforma": "Banco Inter",
+        "is_custom": false,
+        "percentual_cdi": 100.0,
+        "prazo_meses": 12,
+        "taxa_administracao": 1.0,
+        "dias_resgate": 0,
+        "banco": "",
+        "status": "Ativo"
     }
 ]

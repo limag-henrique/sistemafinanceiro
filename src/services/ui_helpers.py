@@ -54,24 +54,24 @@ def exibir_erro_amigavel(erro: Exception, contexto: str = "operação") -> None:
     """
     # Erros de validação — culpa do usuário, tom mais suave
     if isinstance(erro, ValidacaoError):
-        st.warning(f"⚠️ {erro}")
+        st.warning(f"{erro}")
         return
  
     # Erros de API — sistema funcionando, dado pode ser do cache
     if isinstance(erro, APIExternaError):
-        st.warning(f"📡 {_MENSAGENS[APIExternaError]}\n\nDetalhe: {erro}")
+        st.warning(f"{_MENSAGENS[APIExternaError]}\n\nDetalhe: {erro}")
         return
  
     # Demais erros de domínio conhecidos — mensagem específica por tipo
     for tipo_erro, mensagem in _MENSAGENS.items():
         if isinstance(erro, tipo_erro):
-            st.error(f"❌ {mensagem}")
+            st.error(mensagem)
             _exibir_detalhes_tecnicos(erro)
             return
  
     # Erro genérico inesperado — mensagem neutra + detalhes escondidos
     st.error(
-        f"❌ Não foi possível concluir a **{contexto}**. "
+        f"Não foi possível concluir a **{contexto}**. "
         "Tente novamente ou revise os dados informados."
     )
     _exibir_detalhes_tecnicos(erro)
@@ -89,7 +89,7 @@ def exibir_aviso_cache(endpoint: str, atualizado_em: str | None = None) -> None:
     Examples:
         >>> exibir_aviso_cache("Selic", "2025-06-02T14:30:00")
     """
-    msg = f"📦 Dado de **{endpoint}** obtido do cache local"
+    msg = f"Dado de **{endpoint}** obtido do cache local"
     if atualizado_em:
         # Formata "2025-06-02T14:30:00" → "02/06/2025 às 14:30"
         try:
@@ -108,13 +108,13 @@ def exibir_sucesso(mensagem: str) -> None:
     Args:
         mensagem: texto a exibir (ex: 'PETR4 adicionado com sucesso!').
     """
-    st.success(f"✅ {mensagem}")
+    st.success(mensagem)
  
  
 def exibir_info_offline() -> None:
     """Exibe banner de aviso quando o sistema detecta ausência de conexão."""
     st.info(
-        "🔌 **Modo offline detectado.** "
+        "**Modo offline detectado.** "
         "Os dados exibidos são os últimos valores conhecidos salvos localmente. "
         "Conecte-se à internet para obter cotações atualizadas."
     )

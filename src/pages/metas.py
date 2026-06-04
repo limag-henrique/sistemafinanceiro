@@ -123,7 +123,7 @@ else:
             col_header, col_actions = st.columns([5, 4])
             with col_header:
                 st.markdown(f"<h3 style='margin:0; padding:0; font-family:sans-serif;'>{m['nome']}</h3>", unsafe_allow_html=True)
-                st.markdown(f"<span style='color: gray; font-size: 14px; font-family:sans-serif;'>📅 Prazo: <b>{m['prazo_meses']}</b> meses</span>", unsafe_allow_html=True)
+                st.markdown(f"<span style='color: gray; font-size: 14px; font-family:sans-serif;'>Prazo: <b>{m['prazo_meses']}</b> meses</span>", unsafe_allow_html=True)
             
             with col_actions:
                 col_ap, col_ed, col_de = st.columns([2, 1, 1])
@@ -140,7 +140,7 @@ else:
             text_falta_title = "#f57c00" if falta > 0 else "#2e7d32"
             text_falta_val = "#e65100" if falta > 0 else "#1b5e20"
             label_falta = "Falta Conseguir" if falta > 0 else "Status"
-            val_falta_str = f"R$ {falta:,.2f}" if falta > 0 else "Meta Concluída! 🎉"
+            val_falta_str = f"R$ {falta:,.2f}" if falta > 0 else "Meta Concluída!"
             percent_restante_str = f"{(1 - progresso)*100:.0f}% restante" if falta > 0 else "Concluída!"
             
             # Cor do progresso (laranja se < 50%, verde se >= 50%)
@@ -178,7 +178,7 @@ else:
                 sugestao = "Carteira híbrida, combinando renda fixa e FIIs."
             else:
                 sugestao = "Carteira diversificada com ações, ETFs, FIIs e Tesouro IPCA."
-            st.info(f"💡 **Recomendação de Ativos:** {sugestao}")
+            st.info(f"**Recomendação de Ativos:** {sugestao}")
 
         # Ações dos botões
         if btn_aporte:

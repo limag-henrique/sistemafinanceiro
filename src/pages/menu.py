@@ -320,7 +320,7 @@ with col_metas:
             falta = max(0.0, meta["valor_alvo"] - montante_atual)
             
             # Mini card HTML
-            falta_text = f"Restam: R$ {falta:,.2f}" if falta > 0 else "Concluída! 🎉"
+            falta_text = f"Restam: R$ {falta:,.2f}" if falta > 0 else "Concluída!"
             color_progress = "#2e7d32" if progresso >= 1.0 else "#f57c00" if progresso < 0.5 else "#43a047"
             
             mini_card_html = f"""<div style="border: 1px solid var(--border-color, rgba(0,0,0,0.1)); border-radius: 8px; padding: 12px; margin-bottom: 12px; background-color: var(--secondary-background-color, rgba(0,0,0,0.02)); font-family: sans-serif;">

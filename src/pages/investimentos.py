@@ -154,11 +154,9 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                 col_rf1, col_rf2 = st.columns(2)
                 with col_rf1:
                     valor_aplicado = st.number_input("Valor Aplicado (R$)", min_value=0.01, step=100.0, value=1000.0, format="%.2f")
-                    banco = st.text_input("Banco / Instituição", placeholder="Ex: Nubank, XP, Inter, BTG").strip()
                 
                 with col_rf2:
                     plataforma = st.text_input("Plataforma/Corretora", placeholder="Ex: XP, App do Banco").strip()
-                    prazo_meses = st.number_input("Prazo (meses)", min_value=0, step=1, value=12)
                 
                 # Tipo de rendimento
                 taxa_fixa_adc = 0.10
@@ -208,13 +206,13 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                             preco_compra=valor_ok,
                             data_compra=data_compra.strftime("%d/%m/%Y"),
                             taxa_anual=taxa_fixa_adc,
-                            plataforma=plataforma or banco or "Não informada",
+                            plataforma=plataforma or "Não informada",
                             is_custom=is_custom,
                             percentual_cdi=percentual_cdi,
-                            prazo_meses=prazo_meses,
+                            prazo_meses=0,
                             taxa_administracao=taxa_administracao,
                             dias_resgate=dias_resgate,
-                            banco=banco
+                            banco=""
                         )
                         
                         st.session_state.investimentos.append(novo_inv)
