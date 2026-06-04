@@ -1,4 +1,5 @@
 import streamlit as st
+import pandas as pd
 
 from src.exceptions import ValidacaoError
 
@@ -6,6 +7,8 @@ from src.models.meta import Meta
 from src.services.storage_service import carregar_dados, salvar_dados
 from src.services.ui_helpers import exibir_erro_amigavel
 from src.services.transacao_service import TransacaoService
+from src.services.portfolio_service import PortfolioService
+from src.services.yfinance_client import buscar_precos_multiplos
 
 st.title("Metas")
 
@@ -18,6 +21,60 @@ except Exception as erro:
 
 if "meta_editando" not in st.session_state:
     st.session_state.meta_editando = None
+
+try:
+    if "investimentos" not in st.session_state:
+        st.session_state.investimentos = carregar_dados("investimentos")
+except Exception:
+    st.session_state.investimentos = []
+
+opcoes_investimentos = ["Nenhum"]
+for inv in st.session_state.investimentos:
+    inv_dict = PortfolioService.normalizar_investimento(inv)
+    if inv_dict.get("status", "Ativo") != "Vendido" and inv_dict.get("tipo", "").lower() != "moeda" and inv_dict.get("nome", "") != "USD":
+        nome_ativo = inv_dict.get("nome", "")
+        if nome_ativo and nome_ativo not in opcoes_investimentos:
+            opcoes_investimentos.append(nome_ativo)
+
+def calcular_valor_ativo_vinculado(nome_ativo):
+    precos = st.session_state.get("precos_atuais", {})
+    for inv in st.session_state.investimentos:
+        inv_dict = PortfolioService.normalizar_investimento(inv)
+        if inv_dict.get("nome", "") == nome_ativo:
+            qtd = float(inv_dict.get("quantidade", 0) or 0)
+            tipo = inv_dict.get("tipo", "").lower()
+            if "renda fixa" in tipo or (inv_dict.get("is_custom") and "renda" in tipo):
+                from src.services.bacen_client import calcular_rendimento_renda_fixa
+                import datetime
+                data_compra_str = inv_dict.get("data_compra", datetime.date.today().strftime("%d/%m/%Y"))
+                taxa = inv_dict.get("taxa_anual", 0.10)
+                pct_cdi = inv_dict.get("percentual_cdi", 0.0)
+                valor_base = inv_dict.get("valor_investido", 0)
+                if pd.isna(valor_base): valor_base = 0
+                return calcular_rendimento_renda_fixa(data_compra_str, taxa, valor_base, pct_cdi)
+            else:
+                is_usd = inv_dict.get("operacao_usd", False)
+                
+                if nome_ativo not in precos and not is_usd:
+                    try:
+                        novos = buscar_precos_multiplos([nome_ativo])
+                        if novos: precos.update(novos)
+                    except: pass
+                if is_usd and "BRL=X" not in precos:
+                    try:
+                        novos = buscar_precos_multiplos([nome_ativo, "BRL=X"])
+                        if novos: precos.update(novos)
+                    except: pass
+                    
+                preco_ativo = precos.get(nome_ativo) or precos.get(f"{nome_ativo}.SA") or float(inv_dict.get("preco_compra", 0))
+                
+                if is_usd:
+                    cotacao_dolar = precos.get("BRL=X") or precos.get("BRL=X.SA") or 5.0
+                    if pd.isna(cotacao_dolar): cotacao_dolar = 5.0
+                    return preco_ativo * qtd * cotacao_dolar
+                else:
+                    return preco_ativo * qtd
+    return 0.0
 
 
 def salvar_metas_atualizadas():
@@ -41,13 +98,15 @@ with st.form("nova_meta_form", clear_on_submit=True, enter_to_submit=False):
     with col2:
         montante_atual = st.number_input("Montante Atual (R$)", min_value=0.0, step=100.0, format="%.2f")
         prazo_meses = st.number_input("Prazo (Meses)", min_value=1, step=1)
+        ativo_vinculado = st.selectbox("Vincular a um Investimento", opcoes_investimentos)
 
     cadastrar = st.form_submit_button("Adicionar Meta")
     if cadastrar:
         try:
             if montante_atual > valor_alvo:
                 raise ValidacaoError("O montante atual não pode ser maior que o valor alvo.")
-            nova = Meta(nome=nome, valor_alvo=valor_alvo, prazo_meses=prazo_meses, valor_atual=montante_atual).to_dict()
+            ativo_val = ativo_vinculado if ativo_vinculado != "Nenhum" else None
+            nova = Meta(nome=nome, valor_alvo=valor_alvo, prazo_meses=prazo_meses, valor_atual=montante_atual, ativo_vinculado=ativo_val).to_dict()
             st.session_state.metas.append(nova)
             salvar_metas_atualizadas()
             st.success("Meta adicionada com sucesso!")
@@ -70,6 +129,12 @@ if st.session_state.meta_editando is not None:
             with col2:
                 montante_atual_edit = st.number_input("Montante Atual (R$)", value=float(meta.get("valor_atual", 0.0)), min_value=0.0, step=100.0, format="%.2f")
                 prazo_meses_edit = st.number_input("Prazo (Meses)", value=int(meta["prazo_meses"]), min_value=1, step=1)
+                
+                idx_ativo = 0
+                ativo_atual = meta.get("ativo_vinculado")
+                if ativo_atual and ativo_atual in opcoes_investimentos:
+                    idx_ativo = opcoes_investimentos.index(ativo_atual)
+                ativo_vinculado_edit = st.selectbox("Vincular a um Investimento", opcoes_investimentos, index=idx_ativo)
 
             col_salvar, col_cancelar = st.columns(2)
             salvar = col_salvar.form_submit_button("Salvar Alterações")
@@ -79,11 +144,13 @@ if st.session_state.meta_editando is not None:
                 try:
                     if montante_atual_edit > valor_alvo_edit:
                         raise ValidacaoError("O montante atual não pode ser maior que o valor alvo.")
+                    ativo_val_edit = ativo_vinculado_edit if ativo_vinculado_edit != "Nenhum" else None
                     st.session_state.metas[index_edit] = Meta(
                         nome=nome_edit,
                         valor_alvo=valor_alvo_edit,
                         prazo_meses=prazo_meses_edit,
                         valor_atual=montante_atual_edit,
+                        ativo_vinculado=ativo_val_edit
                     ).to_dict()
                     salvar_metas_atualizadas()
                     st.session_state.meta_editando = None
@@ -106,7 +173,13 @@ if not st.session_state.metas:
 else:
     for i, m_raw in enumerate(st.session_state.metas):
         m = normalizar_meta_dict(m_raw)
-        montante_atual = float(m.get("valor_atual", 0.0))
+        
+        ativo_vinculado = m.get("ativo_vinculado")
+        if ativo_vinculado:
+            montante_atual = calcular_valor_ativo_vinculado(ativo_vinculado)
+        else:
+            montante_atual = float(m.get("valor_atual", 0.0))
+            
         progresso = montante_atual / m["valor_alvo"] if m["valor_alvo"] > 0 else 0
         falta = max(0.0, m["valor_alvo"] - montante_atual)
 
@@ -128,7 +201,10 @@ else:
             with col_actions:
                 col_ap, col_ed, col_de = st.columns([2, 1, 1])
                 with col_ap:
-                    btn_aporte = st.button(f"Aporte\nR$ {aporte_sugerido:,.2f}", key=f"aporte_meta_{i}", use_container_width=True)
+                    if ativo_vinculado:
+                        btn_aporte = st.button("Ativo Vinculado", key=f"aporte_meta_{i}", use_container_width=True, disabled=True)
+                    else:
+                        btn_aporte = st.button(f"Aporte\nR$ {aporte_sugerido:,.2f}", key=f"aporte_meta_{i}", use_container_width=True)
                 with col_ed:
                     btn_edit = st.button("Editar", key=f"edit_meta_{i}", use_container_width=True)
                 with col_de:

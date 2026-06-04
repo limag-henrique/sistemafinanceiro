@@ -51,5 +51,22 @@
         "dias_resgate": 0,
         "banco": "",
         "status": "Ativo"
+    },
+    {
+        "nome": "USD",
+        "tipo": "Moeda",
+        "valor_investido": 12794.63,
+        "preco_compra": 5.3119,
+        "quantidade": 2408.6729795365122,
+        "rendimento": 0.0,
+        "data_compra": "2026-04-04",
+        "operacao_usd": true,
+        "taxas_brl": 0.0,
+        "valor_liquido_brl": 12794.63,
+        "dolares_obtidos": 2408.6729795365122,
+        "plataforma": "Kraken",
+        "status": "Ativo",
+        "is_custom": true,
+        "ticker": "USD"
     }
 ]

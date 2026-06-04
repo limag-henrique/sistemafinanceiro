@@ -100,6 +100,41 @@ else:
     from src.services.ir_service import calcular_imposto_renda
     from src.services.bacen_client import calcular_rendimento_renda_fixa
 
+    # Calcular total de dólares investidos em ações USD ATIVAS (para subtrair do saldo convertido)
+    total_dolares_em_acoes = 0.0
+    # Também calcula saldo líquido real considerando vendas (compras - vendas)
+    total_dolares_gastos_em_acoes = 0.0
+    total_dolares_recebidos_vendas = 0.0
+    for inv in investimentos_dicts:
+        if (inv.get("operacao_usd") and inv.get("tipo", "").lower() != "moeda" 
+                and inv.get("nome", "") != "USD"):
+            qtd = float(inv.get("quantidade", 0) or 0)
+            preco = float(inv.get("preco_compra", 0) or 0)
+            custo_usd = qtd * preco
+            total_dolares_gastos_em_acoes += custo_usd
+            if inv.get("status", "Ativo") != "Vendido":
+                total_dolares_em_acoes += custo_usd
+            else:
+                # Vendas devolvem USD ao saldo
+                preco_venda = float(inv.get("preco_venda", 0) or 0)
+                total_dolares_recebidos_vendas += preco_venda * qtd if preco_venda > 0 else 0
+
+    # Calcula a cotação média ponderada original das conversões USD (entradas Moeda)
+    _total_brl_conversoes = 0.0
+    _total_usd_conversoes = 0.0
+    for inv in investimentos_dicts:
+        if (inv.get("operacao_usd") and 
+                (inv.get("tipo", "").lower() == "moeda" or inv.get("nome", "") == "USD")):
+            vi = float(inv.get("valor_investido", 0) or 0)
+            qtd_usd = float(inv.get("quantidade", 0) or 0)
+            _total_brl_conversoes += vi
+            _total_usd_conversoes += qtd_usd
+    # Taxa média original: quanto custou cada dólar em BRL na conversão
+    _cotacao_fallback = precos.get("BRL=X") or precos.get("BRL=X.SA") or 5.0
+    if pd.isna(_cotacao_fallback):
+        _cotacao_fallback = 5.0
+    cotacao_original_media = (_total_brl_conversoes / _total_usd_conversoes) if _total_usd_conversoes > 0 else _cotacao_fallback
+
     def calcular_valores(row):
         nome = row["nome"]
         is_usd = row.get("operacao_usd", False)
@@ -143,16 +178,35 @@ else:
         else:
             # Ativos Ativos na Carteira
             if is_usd:
-                # O USD direto
-                if nome == "USD":
-                    valor_atual = qtd * cotacao_dolar_atual
-                    lucro_brl = valor_atual - valor_base
+                # Saldo convertido em dólar (tipo Moeda)
+                if tipo == "moeda" or nome == "USD":
+                    # Saldo líquido = conversões - custos ativos - (custos vendidos - receitas vendas)
+                    saldo_total_usd = _total_usd_conversoes - total_dolares_gastos_em_acoes + total_dolares_recebidos_vendas
+                    if saldo_total_usd < 0:
+                        saldo_total_usd = 0
+                    # Distribui o saldo proporcionalmente a cada entrada de Moeda
+                    proporcao = (qtd / _total_usd_conversoes) if _total_usd_conversoes > 0 else 0
+                    saldo_liquido_usd = saldo_total_usd * proporcao
+                    valor_atual = saldo_liquido_usd * cotacao_dolar_atual
+                    # Recalcula a base proporcional ao saldo líquido
+                    if qtd > 0:
+                        valor_base_liquido = valor_base * (saldo_liquido_usd / qtd)
+                    else:
+                        valor_base_liquido = 0
+                    lucro_brl = valor_atual - valor_base_liquido
                     lucro_usd = 0.0
+                    # Sobrescreve valor_base para que o rendimento % seja correto
+                    valor_base = valor_base_liquido
                 else:
+                    # Ações/ativos em dólar: valor atual em BRL e base original em BRL
                     preco_ativo = precos.get(nome) or row.get("preco_compra", 0)
-                    valor_atual_usd = qtd * preco_ativo
-                    valor_atual = valor_atual_usd * cotacao_dolar_atual
-                    lucro_usd = valor_atual_usd - (row.get("preco_compra", 0) * qtd)
+                    preco_compra_unit = row.get("preco_compra", 0)
+                    lucro_usd = (preco_ativo - preco_compra_unit) * qtd
+                    # Valor atual = preço atual em USD × quantidade × câmbio ATUAL
+                    valor_atual = preco_ativo * qtd * cotacao_dolar_atual
+                    # Base = custo original em USD × cotação ORIGINAL da conversão (o que foi pago em BRL)
+                    valor_base = preco_compra_unit * qtd * cotacao_original_media
+                    # Lucro em BRL = diferença entre valor atual e custo original (inclui ganho cambial)
                     lucro_brl = valor_atual - valor_base
                     
                 rendimento = (lucro_brl / valor_base) * 100 if valor_base > 0 else 0
@@ -184,34 +238,74 @@ else:
     res = df_inv.apply(calcular_valores, axis=1)
     df_inv[["valor_atual", "lucro_prejuizo", "rendimento", "lucro_usd", "ir_status", "ir_devido"]] = res
 
-    # Posição e Métricas Gerais
-    total_investido = df_inv["valor_investido"].sum()
-    total_atual = df_inv["valor_atual"].sum()
-    rendimento_medio = ((total_atual / total_investido) - 1) * 100 if total_investido > 0 else 0
-    lucro_total = total_atual - total_investido
+    # Criar coluna com valor investido convertido para BRL (para ativos USD)
+    cotacao_dolar_display = precos.get("BRL=X") or precos.get("BRL=X.SA") or 5.0
+    if pd.isna(cotacao_dolar_display):
+        cotacao_dolar_display = 5.0
+
+    def _valor_investido_em_brl(row):
+        """Retorna o valor investido em BRL. Para ações USD, converte usando a cotação original da conversão."""
+        is_usd = row.get("operacao_usd", False)
+        tipo = row.get("tipo", "").lower()
+        nome = row.get("nome", "")
+        vi = row.get("valor_investido", 0)
+        if pd.isna(vi):
+            vi = 0
+        # Saldo em dólar (Moeda): já está em BRL (foi registrado como valor pago em BRL)
+        if is_usd and tipo != "moeda" and nome != "USD":
+            # Ações em dólar: valor_investido está em USD (qtd × preco_compra_usd)
+            # Converte para BRL usando a cotação ORIGINAL da conversão
+            return vi * cotacao_original_media
+        return vi
+
+    df_inv["valor_investido_brl"] = df_inv.apply(_valor_investido_em_brl, axis=1)
+
+    # Posição e Métricas Gerais (exclui "Saldo convertido em dólar" / tipo Moeda dos investimentos)
+    mascara_investimentos = ~((df_inv["tipo"].str.lower() == "moeda") | ((df_inv["nome"] == "USD") & (df_inv["operacao_usd"] == True)))
+    df_investimentos = df_inv[mascara_investimentos]
+    
+    total_investido = df_investimentos["valor_investido_brl"].sum()
+    total_atual_inv = df_investimentos["valor_atual"].sum()
+    rendimento_medio = ((total_atual_inv / total_investido) - 1) * 100 if total_investido > 0 else 0
+    lucro_total = total_atual_inv - total_investido
+    
+    # Totais gerais (incluindo saldo USD para posição geral)
+    total_geral_atual = df_inv["valor_atual"].sum()
 
     col1, col2, col3, col4 = st.columns(4)
     col1.metric("Total Investido", f"R$ {total_investido:,.2f}")
-    col2.metric("Posição Atual", f"R$ {total_atual:,.2f}")
+    col2.metric("Posição Atual (Investimentos)", f"R$ {total_atual_inv:,.2f}")
     col3.metric("Rendimento Médio", f"{rendimento_medio:.2f}%")
     col4.metric(
         "Lucro / Prejuízo",
         f"R$ {lucro_total:,.2f}",
         delta=f"{(lucro_total / total_investido * 100):.1f}%" if total_investido > 0 else "0%"
     )
+    
+    # Exibe saldo em dólar separado se existir
+    df_saldo_usd = df_inv[~mascara_investimentos]
+    if not df_saldo_usd.empty:
+        saldo_usd_atual = df_saldo_usd["valor_atual"].sum()
+        saldo_usd_lucro = df_saldo_usd["lucro_prejuizo"].sum()
+        st.markdown("---")
+        st.subheader("💵 Saldo em Dólar (não conta como investimento)")
+        col_usd1, col_usd2, col_usd3 = st.columns(3)
+        col_usd1.metric("Saldo Disponível em USD (convertido p/ R$)", f"R$ {saldo_usd_atual:,.2f}")
+        col_usd2.metric("Variação Cambial", f"R$ {saldo_usd_lucro:,.2f}")
+        col_usd3.metric("Patrimônio Total (Investimentos + Saldo USD)", f"R$ {total_geral_atual:,.2f}")
 
     # Distribuição da Carteira
     st.markdown("---")
     st.subheader("Distribuição da Carteira")
 
     # Gráfico de rosca por tipo de ativo
-    df_tipo = df_inv.groupby("tipo")["valor_investido"].sum().reset_index()
+    df_tipo = df_inv.groupby("tipo")["valor_atual"].sum().reset_index()
     fig_tipo = px.pie(
         df_tipo,
-        values="valor_investido",
+        values="valor_atual",
         names="tipo",
         hole=0.45,
-        title="Por Tipo de Ativo",
+        title="Por Tipo de Ativo (Valor Atual em R$)",
         color_discrete_sequence=["#3498db", "#2ecc71", "#e74c3c", "#f39c12", "#9b59b6"]
     )
     fig_tipo.update_layout(margin=dict(t=40, b=10), height=380)
@@ -229,13 +323,13 @@ else:
     col_plat1, col_plat2 = st.columns(2)
 
     with col_plat1:
-        df_plat = df_inv.groupby("plataforma")["valor_investido"].sum().reset_index()
+        df_plat = df_inv.groupby("plataforma")["valor_atual"].sum().reset_index()
         fig_plat = px.pie(
             df_plat,
-            values="valor_investido",
+            values="valor_atual",
             names="plataforma",
             hole=0.45,
-            title="Distribuição do Capital",
+            title="Distribuição do Capital (Valor Atual em R$)",
             color_discrete_sequence=px.colors.qualitative.Pastel
         )
         fig_plat.update_layout(margin=dict(t=40, b=10), height=380)
@@ -247,13 +341,13 @@ else:
         st.plotly_chart(fig_plat, use_container_width=True)
 
     with col_plat2:
-        df_plat_bar = df_inv.groupby(["plataforma", "tipo"])["valor_investido"].sum().reset_index()
+        df_plat_bar = df_inv.groupby(["plataforma", "tipo"])["valor_atual"].sum().reset_index()
         fig_plat_bar = px.bar(
             df_plat_bar,
             x="plataforma",
-            y="valor_investido",
+            y="valor_atual",
             color="tipo",
-            title="Tipos de Ativos por Plataforma",
+            title="Tipos de Ativos por Plataforma (Valor Atual em R$)",
             barmode="stack",
             color_discrete_sequence=["#3498db", "#2ecc71", "#e74c3c", "#f39c12", "#9b59b6"]
         )
@@ -295,11 +389,11 @@ else:
         st.plotly_chart(fig_rend, use_container_width=True)
 
     with col_rend2:
-        # Gráfico de barras: valor investido vs valor atual
+        # Gráfico de barras: valor investido vs valor atual (tudo em BRL)
         df_comp = pd.DataFrame({
             "Ativo": list(df_inv["nome"]) * 2,
             "Tipo": ["Investido"] * len(df_inv) + ["Atual"] * len(df_inv),
-            "Valor": list(df_inv["valor_investido"]) + list(df_inv["valor_atual"])
+            "Valor": list(df_inv["valor_investido_brl"]) + list(df_inv["valor_atual"])
         })
 
         fig_comp = px.bar(
@@ -308,7 +402,7 @@ else:
             y="Valor",
             color="Tipo",
             barmode="group",
-            title="Investido vs Posição Atual",
+            title="Investido vs Posição Atual (R$)",
             color_discrete_map={"Investido": "#95a5a6", "Atual": "#3498db"}
         )
         fig_comp.update_layout(
@@ -343,7 +437,7 @@ else:
     df_exibicao["ir_devido"] = df_exibicao["ir_devido"].fillna(0)
     df_exibicao["Retorno Real"] = df_exibicao["lucro_prejuizo"] - df_exibicao["ir_devido"] - df_exibicao["taxas_brl"]
 
-    df_tabela = df_exibicao[["nome", "tipo", "Ação", "Data Compra", "Data Venda", "valor_investido", "Retorno Calculado", "Retorno Real", "ir_status"]].copy()
+    df_tabela = df_exibicao[["nome", "tipo", "Ação", "Data Compra", "Data Venda", "valor_investido_brl", "Retorno Calculado", "Retorno Real", "ir_status"]].copy()
     
     df_tabela.columns = ["Ativo", "Tipo", "Operação", "Data Compra", "Data Venda", "Valor Investido (R$)", "Retorno Bruto (R$)", "Retorno Real (R$)", "Status IR"]
 
@@ -501,7 +595,7 @@ else:
                         
                         if sugestoes:
                             df_sug = pd.DataFrame(sugestoes)
-                            df_sug.columns = ["Ativo de Diversificação", "Correlação Média"]
+                            df_sug.columns = ["Ativo de Diversificação", "Correlação Média", "Justificativa"]
                             
                             st.dataframe(df_sug, use_container_width=True, hide_index=True)
                             st.info("Ativos com correlação próxima de 0 ou negativa são excelentes para proteger a carteira contra volatilidades.")
@@ -527,7 +621,7 @@ else:
         aporte_anual = col_form2.number_input("Aporte Anual Estimado (R$)", min_value=0.0, value=0.0, step=1000.0, format="%.2f")
         
         if st.button("Projetar Crescimento", type="primary"):
-            df_proj = gerar_projecao_crescimento(total_atual, retorno_base, risco_base, anos_projecao, aporte_anual)
+            df_proj = gerar_projecao_crescimento(total_atual_inv, retorno_base, risco_base, anos_projecao, aporte_anual)
             
             # Plota as linhas de projeção
             fig_proj = go.Figure()

@@ -8,11 +8,12 @@ from src.services.yfinance_client import buscar_ohlc
 class Meta:
     """Meta financeira usada nos cofrinhos do sistema."""
 
-    def __init__(self, nome, valor_alvo, prazo_meses, taxa_anual=None, valor_atual=0):
+    def __init__(self, nome, valor_alvo, prazo_meses, taxa_anual=None, valor_atual=0, ativo_vinculado=None):
         self.nome = texto_obrigatorio(nome, "nome da meta")
         self.valor_alvo = valor_positivo(valor_alvo, "valor alvo")
         self.prazo_meses = inteiro_positivo(prazo_meses, "prazo em meses")
         self.valor_atual = valor_nao_negativo(valor_atual, "valor atual")
+        self.ativo_vinculado = ativo_vinculado
 
         if taxa_anual is None:
             taxa_anual = obter_taxa_selic_cdi()
@@ -65,6 +66,7 @@ class Meta:
             "prazo_meses": self.prazo_meses,
             "taxa_anual": self.taxa_anual,
             "valor_atual": self.valor_atual,
+            "ativo_vinculado": self.ativo_vinculado,
         }
 
     @classmethod
@@ -75,4 +77,5 @@ class Meta:
             prazo_meses=data.get("prazo_meses", 1),
             taxa_anual=data.get("taxa_anual"),
             valor_atual=data.get("valor_atual", 0),
+            ativo_vinculado=data.get("ativo_vinculado", None),
         )
