@@ -107,10 +107,27 @@ A documentação técnica avançada do código base (classes, atributos, método
 ## 7. Equipe e Contribuições
 
 - **Henrique Lima:**
-  - Arquitetura de base Orientada a Objetos, Contratos (`Ativo`) e Design Patterns (Factory/Registry).
-  - Desenvolvimento das integrações (Yahoo Finance, Banco Central) e Otimização com Markowitz.
-  - Implementação completa dos Tratamentos de Exceções e Sistema de Fallback Cache Offline.
-  - Programação do Dashboard UI em Streamlit, Lógicas de Cálculo (Dólar, Ações) e Correção de Bugs de Interface (Fix de cálculos em DataFrames e validações de NoneTypes).
+  - Arquitetura de base Orientada a Objetos e refatoração de heranças (`Transacao`).
+  - Criação da interface interativa em Streamlit (telas de Dashboard, Portfólio, Fluxo de Caixa, Evolução e CRUD de Receitas/Despesas).
+  - Implementação de recursos avançados: Otimização de Markowitz, dolarização de ativos, análise de correlação e integração de predição via IA (Mistral AI).
+  - Manutenção do ambiente (configurações do venv, dependências) e resolução de bugs de interface, cálculos cambiais e isolamento de usuários.
+
+- **Yasmim Pereira:**
+  - Arquitetura do `AtivoFactory` utilizando Design Patterns (Factory Method e Registry) para criação dinâmica de ativos.
+  - Integrações com APIs (YFinance e Bacen) orientadas à resiliência: programação defensiva com retry, rate limit e cache local (JSON) como fallback offline.
+  - Implementação do módulo de proventos (cálculo de Dividend Yield) e padronização do histórico OHLC com DataFrames.
+  - Criação do serviço de taxas (Selic/CDI/IPCA) e criação de mensagens de erro amigáveis para a UI sem stack trace.
+
+- **Luiza Regi:**
+  - Criação dos módulos e classes fundamentais de negócio (`cofrinho.py`, `fluxo_caixa.py`, `meta.py`, `despesa.py`, `receita.py`).
+  - Estruturação do banco de dados em arquivos JSON para persistência.
+  - Elaboração da documentação de User Stories, casos de testes End-to-End e criação do `Makefile` para automação do projeto.
+  - Implementação inicial do backend e testes base.
+
+- **Frederico Coelho:**
+  - Atualização dos modelos centrais e regras de negócio de `fluxo_caixa.py`, `cofrinho.py` e `transacao.py`.
+  - Refatoração de caminhos e organização de arquivos do repositório (ex: estruturação do diretório de dados em `src/data/`).
+  - Ajustes de inicialização do pacote (`__init__.py`).
 
 ---
 
