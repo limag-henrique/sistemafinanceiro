@@ -6,7 +6,6 @@ import datetime
 import os
 
 st.title("Portfólio de Investimentos")
-st.caption("Acompanhe seus ativos e a distribuição da sua carteira")
 
 try:
     from src.services.storage_service import carregar_dados

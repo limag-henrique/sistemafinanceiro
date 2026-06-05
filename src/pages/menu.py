@@ -6,7 +6,6 @@ from datetime import datetime
 from src.services.validadores import normalizar_data
 
 st.title("Principal")
-st.caption("Visão geral e resumo financeiro do mês")
 
 # --- Função pra filtrar por mês ---
 def filtrar_por_mes(lista, mes, ano):
@@ -160,54 +159,6 @@ with col_graf3:
         st.plotly_chart(fig_rosca_rec, width="stretch")
     else:
         st.info("Nenhuma receita para exibir.")
-
-# Gráfico extra: Destinos do Dinheiro (Fluxo)
-st.markdown("---")
-st.subheader("Fluxo de Receitas para Despesas e Metas")
-# Sankey Diagram
-if total_receitas > 0:
-    labels = ["Total Receitas"]
-    source = []
-    target = []
-    value = []
-    
-    # Índices
-    idx_receita_total = 0
-    current_idx = 1
-    
-    # Destinos
-    for cat, val in gastos_por_cat.items():
-        labels.append(f"Despesa: {cat.capitalize()}")
-        source.append(idx_receita_total)
-        target.append(current_idx)
-        value.append(val)
-        current_idx += 1
-        
-    saldo_restante = total_receitas - total_despesas
-    if saldo_restante > 0:
-        labels.append("Saldo Restante (Aportes/Metas)")
-        source.append(idx_receita_total)
-        target.append(current_idx)
-        value.append(saldo_restante)
-        
-    fig_sankey = go.Figure(data=[go.Sankey(
-        node = dict(
-          pad = 15,
-          thickness = 20,
-          line = dict(color = "black", width = 0.5),
-          label = labels,
-          color = "blue"
-        ),
-        link = dict(
-          source = source,
-          target = target,
-          value = value
-      ))])
-      
-    fig_sankey.update_layout(height=400, margin=dict(t=10, b=10))
-    st.plotly_chart(fig_sankey, use_container_width=True)
-else:
-    st.info("Adicione receitas para visualizar o fluxo do dinheiro.")
 
 # LINHA 3 - Evolução do Fluxo de Caixa
 st.markdown("---")

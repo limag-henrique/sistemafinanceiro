@@ -21,10 +21,14 @@ with st.form("nova_receita_form", clear_on_submit=True, enter_to_submit=False):
     col1, col2 = st.columns(2)
     with col1:
         valor = st.number_input("Valor (R$)", min_value=0.0, step=10.0, format="%.2f")
-        descricao = st.text_input("Descrição / Origem")
+        col_desc, col_rep = st.columns([3, 2])
+        with col_desc:
+            descricao = st.text_input("Descrição / Origem")
+        with col_rep:
+            st.markdown("<div style='margin-top: 35px;'></div>", unsafe_allow_html=True)
+            repetir = st.checkbox("Repetir mês que vem?")
     with col2:
         data = st.date_input("Data", value=datetime.date.today(), format="DD/MM/YYYY")
-        repetir = st.checkbox("Repetir mês que vem?")
 
     cadastrar = st.form_submit_button("Adicionar Receita")
     if cadastrar:

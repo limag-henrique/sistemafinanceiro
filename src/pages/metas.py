@@ -219,40 +219,17 @@ else:
                     btn_del = st.button("Excluir", key=f"del_meta_{i}", use_container_width=True)
             
             # Linha 2: Métricas e Progresso
-            bg_falta = "rgba(245, 124, 0, 0.08)" if falta > 0 else "rgba(46, 125, 50, 0.08)"
-            border_falta = "#f57c00" if falta > 0 else "#2e7d32"
-            text_falta_title = "#f57c00" if falta > 0 else "#2e7d32"
-            text_falta_val = "#e65100" if falta > 0 else "#1b5e20"
-            label_falta = "Falta Conseguir" if falta > 0 else "Status"
-            val_falta_str = f"R$ {falta:,.2f}" if falta > 0 else "Meta Concluída!"
-            percent_restante_str = f"{(1 - progresso)*100:.0f}% restante" if falta > 0 else "Concluída!"
+            col_m1, col_m2, col_m3 = st.columns(3)
+            col_m1.metric("Já Acumulado", f"R$ {montante_atual:,.2f}", f"{progresso*100:.1f}% da meta")
             
-            # Cor do progresso (laranja se < 50%, verde se >= 50%)
-            bar_color = "linear-gradient(90deg, #ffb74d 0%, #f57c00 100%)" if progresso < 0.5 else "linear-gradient(90deg, #66bb6a 0%, #43a047 100%)"
+            if falta > 0:
+                col_m2.metric("Falta Conseguir", f"R$ {falta:,.2f}", f"{(1 - progresso)*100:.1f}% restante", delta_color="inverse")
+            else:
+                col_m2.metric("Status", "Meta Concluída!", "100%", delta_color="normal")
+                
+            col_m3.metric("Objetivo Alvo", f"R$ {m['valor_alvo']:,.2f}")
             
-            metrics_html = f"""<div style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 15px; margin-bottom: 15px; font-family: sans-serif;">
-<div style="flex: 1; min-width: 150px; background: rgba(46, 125, 50, 0.08); padding: 12px; border-radius: 8px; border-left: 4px solid #2e7d32; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-<div style="font-size: 11px; color: #2e7d32; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;">Já Acumulado</div>
-<div style="font-size: 18px; font-weight: bold; color: var(--text-color, #111); margin-top: 4px;">R$ {montante_atual:,.2f}</div>
-<div style="font-size: 12px; color: #2e7d32; margin-top: 2px; font-weight: 600;">{progresso*100:.1f}% da meta</div>
-</div>
-<div style="flex: 1; min-width: 150px; background: {bg_falta}; padding: 12px; border-radius: 8px; border-left: 4px solid {border_falta}; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-<div style="font-size: 11px; color: {text_falta_title}; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;">{label_falta}</div>
-<div style="font-size: 18px; font-weight: bold; color: {text_falta_val}; margin-top: 4px;">{val_falta_str}</div>
-<div style="font-size: 12px; color: {text_falta_title}; margin-top: 2px; font-weight: 600;">{percent_restante_str}</div>
-</div>
-<div style="flex: 1; min-width: 150px; background: rgba(21, 101, 192, 0.08); padding: 12px; border-radius: 8px; border-left: 4px solid #1565c0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-<div style="font-size: 11px; color: #1565c0; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;">Objetivo Alvo</div>
-<div style="font-size: 18px; font-weight: bold; color: var(--text-color, #111); margin-top: 4px;">R$ {m['valor_alvo']:,.2f}</div>
-<div style="font-size: 12px; color: #1565c0; margin-top: 2px; font-weight: 600;">Valor final</div>
-</div>
-</div>
-<div style="margin: 15px 0 15px 0; font-family: sans-serif;">
-<div style="width: 100%; background-color: var(--secondary-background-color, #e0e0e0); height: 10px; border-radius: 5px; overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);">
-<div style="width: {min(progresso*100, 100.0)}%; background: {bar_color}; height: 100%; border-radius: 5px; box-shadow: 0 1px 2px rgba(0,0,0,0.15); transition: width 0.5s ease;"></div>
-</div>
-</div>"""
-            st.markdown(metrics_html, unsafe_allow_html=True)
+            st.progress(min(progresso, 1.0))
 
             # Recomendação de Ativos
             prazo = m["prazo_meses"]
