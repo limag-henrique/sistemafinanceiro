@@ -9,16 +9,14 @@ class Despesa(Transacao):
 
     CATEGORIAS_VALIDAS = [
         "essencial",
-        "alimentacao",
+        "alimentação",
         "transporte",
         "lazer",
         "moradia",
-        "educacao",
         "educação",
-        "saude",
         "saúde",
-        "transferencia",
         "transferência",
+        "investimento",
         "outros",
     ]
 
@@ -65,10 +63,20 @@ class Despesa(Transacao):
 
     @classmethod
     def from_dict(cls, dados: dict) -> "Despesa":
+        cat = dados.get("categoria", "outros")
+        mapa_legado = {
+            "alimentacao": "alimentação",
+            "educacao": "educação",
+            "saude": "saúde",
+            "transferencia": "transferência",
+        }
+        if cat in mapa_legado:
+            cat = mapa_legado[cat]
+            
         return cls(
             descricao=dados.get("descricao", ""),
             valor=dados.get("valor", 0),
             data=dados.get("data", ""),
-            categoria=dados.get("categoria", "outros"),
+            categoria=cat,
             repetir=dados.get("repetir", False),
         )

@@ -14,13 +14,5 @@
         "categoria": "geral",
         "fixa": true,
         "repetir": true
-    },
-    {
-        "descricao": "Freelancing",
-        "valor": 600.0,
-        "data": "2026-06-01",
-        "categoria": "geral",
-        "fixa": false,
-        "repetir": false
     }
 ]

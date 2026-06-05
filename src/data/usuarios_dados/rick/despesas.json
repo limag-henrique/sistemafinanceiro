@@ -21,9 +21,9 @@
         "repetir": true
     },
     {
-        "descricao": "Balada",
+        "descricao": "Bar",
         "valor": 150.0,
-        "data": "2026-06-02",
+        "data": "2026-06-05",
         "categoria": "lazer",
         "repetir": false
     },
@@ -39,6 +39,13 @@
         "valor": 80.0,
         "data": "2026-06-03",
         "categoria": "lazer",
+        "repetir": false
+    },
+    {
+        "descricao": "Cofrinho São Paulo",
+        "valor": 800.0,
+        "data": "2026-06-01",
+        "categoria": "investimento",
         "repetir": false
     }
 ]
