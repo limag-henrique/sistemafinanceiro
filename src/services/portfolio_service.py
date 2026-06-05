@@ -24,6 +24,7 @@ class PortfolioService:
         dados.setdefault("status", "Ativo")
         dados.setdefault("operacao_usd", False)
         dados.setdefault("is_custom", False)
+        dados.setdefault("aportes", [])
         return dados
 
     @staticmethod
@@ -69,3 +70,17 @@ class PortfolioService:
         qtd = valor_nao_negativo(quantidade, "quantidade")
         preco = valor_nao_negativo(preco_compra, "preço de compra")
         return round(qtd * preco, 2)
+
+    @staticmethod
+    def calcular_preco_medio_aportes(aportes: list) -> float:
+        """Calcula o preço médio ponderado pela quantidade dos aportes."""
+        if not aportes:
+            return 0.0
+        qtd_total = sum(float(a.get("quantidade", 0)) for a in aportes)
+        valor_total = sum(float(a.get("valor", 0)) for a in aportes)
+        return round(valor_total / qtd_total, 2) if qtd_total > 0 else 0.0
+
+    @staticmethod
+    def calcular_valor_total_aportes(aportes: list) -> float:
+        """Soma o valor de todos os aportes."""
+        return round(sum(float(a.get("valor", 0)) for a in aportes), 2)

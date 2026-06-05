@@ -159,11 +159,21 @@ else:
                 # Ativo Nacional / Cripto BRL
                 if "renda fixa" in tipo or (row.get("is_custom") and "renda" in tipo):
                     import datetime
-                    data_compra_str = row.get("data_compra", datetime.date.today().strftime("%d/%m/%Y"))
                     taxa = row.get("taxa_anual", 0.10)
                     pct_cdi = row.get("percentual_cdi", 0.0)
-                    
-                    valor_atual = calcular_rendimento_renda_fixa(data_compra_str, taxa, valor_base, pct_cdi)
+
+                    aportes = row.get("aportes", [])
+                    if aportes and len(aportes) > 0:
+                        # Calcula rendimento individual por aporte
+                        valor_atual = 0.0
+                        for aporte in aportes:
+                            aporte_data = aporte.get("data", row.get("data_compra", datetime.date.today().strftime("%d/%m/%Y")))
+                            aporte_valor = float(aporte.get("valor", 0))
+                            if aporte_valor > 0:
+                                valor_atual += calcular_rendimento_renda_fixa(aporte_data, taxa, aporte_valor, pct_cdi)
+                    else:
+                        data_compra_str = row.get("data_compra", datetime.date.today().strftime("%d/%m/%Y"))
+                        valor_atual = calcular_rendimento_renda_fixa(data_compra_str, taxa, valor_base, pct_cdi)
                     preco_ativo = valor_atual / qtd if qtd > 0 else 0
                 else:
                     preco_ativo = precos.get(nome) or precos.get(f"{nome}.SA") or row.get("preco_compra", 0)
@@ -332,12 +342,12 @@ else:
     # Inteligência e Predição
     st.markdown("---")
     st.subheader("Inteligência e Predição (Otimização de Carteira)")
-    st.markdown("Análise avançada: otimização de risco-retorno, correlação de ativos, projeções e inteligência artificial.")
+    st.markdown("Análise avançada: otimização de risco-retorno, correlação de ativos e projeções.")
     
     from src.services.markowitz import otimizar_portfolio
     from src.services.inteligencia import calcular_matriz_correlacao, sugerir_ativos_descorrelacionados, gerar_projecao_crescimento
 
-    tab_opt, tab_corr, tab_pred, tab_ia = st.tabs(["Otimização (Markowitz)", "Análise de Correlação", "Predição de Crescimento", "Análise com IA (Mistral)"])
+    tab_opt, tab_corr, tab_pred = st.tabs(["Otimização (Markowitz)", "Análise de Correlação", "Predição de Crescimento"])
 
     ativos_otimizaveis = [
         inv["nome"] for inv in investimentos_dicts 
@@ -543,43 +553,4 @@ else:
                 f"O aporte anual considerado foi de **R$ {aporte_anual:,.2f}**."
             )
 
-    with tab_ia:
-        st.markdown("Utilize a inteligência artificial para analisar seus dados e obter insights personalizados.")
-        openai_api_key = "aVV13EEvqe0n1VpDUpwX4XHFkXf9lPrO"
-        if not openai_api_key:
-            st.warning("Chave da Mistral AI não configurada.")
-        else:
-            prompt_user = st.text_area("O que você deseja perguntar à IA sobre o seu portfólio?", placeholder="Ex: Calcule o lucro real considerando inflação e impostos. Avalie minha exposição ao dólar.")
-            if st.button("Analisar com IA", type="primary"):
-                with st.spinner("Analisando seus investimentos..."):
-                    import json
-                    from openai import OpenAI
-                    try:
-                        client = OpenAI(
-                            api_key=openai_api_key,
-                            base_url="https://api.mistral.ai/v1"
-                        )
-                        
-                        contexto_carteira = df_investimentos.to_dict(orient="records")
-                        
-                        prompt_system = (
-                            "Você é um consultor financeiro altamente qualificado. "
-                            "Analise a carteira de investimentos do usuário, em formato JSON, "
-                            "e responda à pergunta dele. Baseie-se nos preços de compra, "
-                            "venda, taxas e datas."
-                        )
-                        
-                        response = client.chat.completions.create(
-                            model="mistral-large-latest",
-                            messages=[
-                                {"role": "system", "content": prompt_system},
-                                {"role": "user", "content": f"Minha carteira: {json.dumps(contexto_carteira)}\n\nMinha pergunta: {prompt_user}"}
-                            ],
-                            temperature=0.5
-                        )
-                        
-                        resposta_ia = response.choices[0].message.content
-                        st.markdown("### Resposta da Inteligência Artificial")
-                        st.write(resposta_ia)
-                    except Exception as e:
-                        st.error(f"Erro ao comunicar com a Mistral AI: {e}")
+

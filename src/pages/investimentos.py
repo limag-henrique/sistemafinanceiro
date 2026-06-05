@@ -331,8 +331,206 @@ else:
         nome = inv_dict.get("nome", "Desconhecido")
         tipo = inv_dict.get("tipo", "Outro")
         qtd = float(inv_dict.get("quantidade", 0) or 0)
+        aportes_list = inv_dict.get("aportes", [])
+        num_aportes = len(aportes_list)
+        label_aportes = f" | {num_aportes} aporte(s)" if num_aportes > 0 else ""
 
-        with st.expander(f"{nome} - {tipo} (Qtd: {qtd:.4f})"):
+        with st.expander(f"{nome} - {tipo} (Qtd: {qtd:.4f}{label_aportes})"):
+
+            # ─── Subseção: Histórico de Aportes ───
+            if aportes_list:
+                st.markdown("#### Histórico de Aportes")
+                import pandas as pd
+                dados_aportes = []
+                for idx_a, aporte in enumerate(aportes_list):
+                    dados_aportes.append({
+                        "#": idx_a + 1,
+                        "Data": aporte.get("data", "-"),
+                        "Valor (R$)": float(aporte.get("valor", 0)),
+                        "Preço Unitário": float(aporte.get("preco_unitario", 0)),
+                        "Quantidade": float(aporte.get("quantidade", 0)),
+                    })
+                df_aportes = pd.DataFrame(dados_aportes)
+                st.dataframe(
+                    df_aportes.style.format({
+                        "Valor (R$)": "R$ {:,.2f}",
+                        "Preço Unitário": "R$ {:,.2f}",
+                        "Quantidade": "{:,.4f}",
+                    }),
+                    use_container_width=True,
+                    hide_index=True,
+                    height=min(35 * (len(dados_aportes) + 1) + 10, 300)
+                )
+                
+                preco_medio = PortfolioService.calcular_preco_medio_aportes(aportes_list)
+                valor_total_ap = PortfolioService.calcular_valor_total_aportes(aportes_list)
+                col_res1, col_res2, col_res3 = st.columns(3)
+                col_res1.metric("Total Aportado", f"R$ {valor_total_ap:,.2f}")
+                col_res2.metric("Preço Médio", f"R$ {preco_medio:,.2f}")
+                col_res3.metric("Quantidade Total", f"{qtd:,.4f}")
+                st.markdown("---")
+
+            # ─── Subseção: Fazer Novo Aporte ───
+            with st.container():
+                st.markdown("#### Fazer Novo Aporte")
+                is_renda_fixa = "renda fixa" in tipo.lower()
+                is_usd = inv_dict.get("operacao_usd", False)
+
+                with st.form(f"form_aporte_{i}", enter_to_submit=False):
+                    col_ap1, col_ap2 = st.columns(2)
+                    aporte_data = col_ap1.date_input(
+                        "Data do Aporte",
+                        value=datetime.date.today(),
+                        format="DD/MM/YYYY",
+                        key=f"aporte_data_{i}"
+                    )
+
+                    if is_renda_fixa:
+                        aporte_valor = col_ap2.number_input(
+                            "Valor do Aporte (R$)",
+                            min_value=0.01, step=100.0, value=100.0,
+                            format="%.2f", key=f"aporte_valor_{i}"
+                        )
+                        aporte_qtd = 1.0
+                        aporte_preco = aporte_valor
+                    else:
+                        aporte_qtd = col_ap2.number_input(
+                            "Quantidade",
+                            min_value=0.0001, step=1.0, value=1.0,
+                            format="%.4f", key=f"aporte_qtd_{i}"
+                        )
+                        # Buscar preço sugerido
+                        preco_sugerido = 0.0
+                        if "precos_atuais" in st.session_state and nome in st.session_state.precos_atuais:
+                            preco_sugerido = st.session_state.precos_atuais.get(nome) or 0.0
+                        if preco_sugerido is None or preco_sugerido == 0:
+                            preco_sugerido = float(inv_dict.get("preco_compra", 0.0))
+
+                        col_ap3, col_ap4 = st.columns(2)
+                        aporte_preco = col_ap3.number_input(
+                            "Preço Unitário" + (" (US$)" if is_usd else " (R$)"),
+                            min_value=0.0, step=1.0, value=float(preco_sugerido),
+                            format="%.2f", key=f"aporte_preco_{i}"
+                        )
+                        if is_usd:
+                            aporte_cambio = col_ap4.number_input(
+                                "Taxa de Câmbio (R$/US$)",
+                                min_value=0.01, step=0.01, value=5.30,
+                                format="%.2f", key=f"aporte_cambio_{i}"
+                            )
+                        else:
+                            aporte_cambio = 1.0
+                        aporte_valor = aporte_qtd * aporte_preco
+
+                    modificar_anteriores = st.checkbox(
+                        "Desejo modificar valores dos aportes anteriores",
+                        key=f"mod_anteriores_{i}"
+                    )
+
+                    # Edição inline de aportes existentes
+                    aportes_editados = []
+                    if modificar_anteriores and aportes_list:
+                        st.markdown("**Editar Aportes Anteriores:**")
+                        for idx_a, aporte in enumerate(aportes_list):
+                            st.markdown(f"*Aporte #{idx_a + 1}*")
+                            col_ed1, col_ed2, col_ed3 = st.columns(3)
+                            ed_data = col_ed1.text_input(
+                                f"Data", value=aporte.get("data", ""),
+                                key=f"ed_data_{i}_{idx_a}"
+                            )
+                            ed_valor = col_ed2.number_input(
+                                f"Valor (R$)", value=float(aporte.get("valor", 0)),
+                                min_value=0.0, step=1.0, format="%.2f",
+                                key=f"ed_valor_{i}_{idx_a}"
+                            )
+                            ed_qtd = col_ed3.number_input(
+                                f"Quantidade", value=float(aporte.get("quantidade", 0)),
+                                min_value=0.0, step=0.01, format="%.4f",
+                                key=f"ed_qtd_{i}_{idx_a}"
+                            )
+                            aportes_editados.append({
+                                "valor": ed_valor,
+                                "data": ed_data,
+                                "preco_unitario": round(ed_valor / ed_qtd, 2) if ed_qtd > 0 else 0,
+                                "quantidade": ed_qtd,
+                                "valor_pago": aporte.get("valor_pago"),
+                            })
+
+                    submit_aporte = st.form_submit_button("Registrar Aporte", type="primary")
+
+                    if submit_aporte:
+                        try:
+                            inv_obj = st.session_state.investimentos[i]
+
+                            # Se modificou aportes anteriores, aplicar edições
+                            if modificar_anteriores and aportes_editados:
+                                if hasattr(inv_obj, "aportes"):
+                                    inv_obj.aportes = aportes_editados
+                                elif isinstance(inv_obj, dict):
+                                    inv_obj["aportes"] = aportes_editados
+                                # Recalcular totais dos aportes editados
+                                qtd_total = sum(a["quantidade"] for a in aportes_editados)
+                                valor_total = sum(a["valor"] for a in aportes_editados)
+                                if hasattr(inv_obj, "quantidade"):
+                                    inv_obj.quantidade = qtd_total
+                                    inv_obj.preco_compra = round(valor_total / qtd_total, 2) if qtd_total > 0 else 0
+                                elif isinstance(inv_obj, dict):
+                                    inv_obj["quantidade"] = qtd_total
+                                    inv_obj["preco_compra"] = round(valor_total / qtd_total, 2) if qtd_total > 0 else 0
+                                    inv_obj["valor_investido"] = valor_total
+
+                            # Adicionar o novo aporte
+                            if hasattr(inv_obj, "adicionar_aporte"):
+                                if is_renda_fixa:
+                                    inv_obj.adicionar_aporte(
+                                        valor=aporte_valor,
+                                        data=aporte_data.strftime("%d/%m/%Y"),
+                                        preco_unitario=aporte_preco,
+                                        quantidade=1
+                                    )
+                                else:
+                                    valor_pago_ap = aporte_qtd * aporte_preco * aporte_cambio if is_usd else None
+                                    inv_obj.adicionar_aporte(
+                                        valor=aporte_valor,
+                                        data=aporte_data.strftime("%d/%m/%Y"),
+                                        preco_unitario=aporte_preco,
+                                        quantidade=aporte_qtd,
+                                        valor_pago_aporte=valor_pago_ap
+                                    )
+                            else:
+                                # Investimento é dict (legado/custom) — manipulação manual
+                                if not inv_obj.get("aportes"):
+                                    inv_obj["aportes"] = [{
+                                        "valor": float(inv_obj.get("valor_investido", 0)),
+                                        "data": inv_obj.get("data_compra", ""),
+                                        "preco_unitario": float(inv_obj.get("preco_compra", 0)),
+                                        "quantidade": float(inv_obj.get("quantidade", 0)),
+                                    }]
+                                novo_ap = {
+                                    "valor": round(aporte_valor, 2),
+                                    "data": aporte_data.strftime("%d/%m/%Y") if hasattr(aporte_data, "strftime") else str(aporte_data),
+                                    "preco_unitario": aporte_preco,
+                                    "quantidade": aporte_qtd if not is_renda_fixa else 1,
+                                }
+                                inv_obj["aportes"].append(novo_ap)
+                                qtd_total = sum(a["quantidade"] for a in inv_obj["aportes"])
+                                valor_total = sum(a["valor"] for a in inv_obj["aportes"])
+                                inv_obj["quantidade"] = qtd_total
+                                inv_obj["preco_compra"] = round(valor_total / qtd_total, 2) if qtd_total > 0 else 0
+                                inv_obj["valor_investido"] = valor_total
+
+                            st.session_state.investimentos[i] = inv_obj
+                            salvar_dados("investimentos", st.session_state.investimentos)
+                            st.session_state.pop("precos_atuais", None)
+                            st.success(f"Aporte de R$ {aporte_valor:,.2f} registrado com sucesso!")
+                            st.rerun()
+                        except Exception as erro:
+                            exibir_erro_amigavel(erro, "registro do aporte")
+
+            st.markdown("---")
+
+            # ─── Subseção: Editar Dados do Investimento ───
+            st.markdown("#### Editar Investimento")
             with st.form(f"form_edit_inv_{i}", enter_to_submit=False):
                 st.markdown("**Dados Principais**")
                 col_nome, col_tipo = st.columns(2)
@@ -436,3 +634,4 @@ else:
                         st.rerun()
                     except Exception as erro:
                         exibir_erro_amigavel(erro, "exclusão do investimento")
+

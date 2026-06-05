@@ -20,6 +20,25 @@ st.markdown(
         .stApp h1 a, .stApp h2 a, .stApp h3 a, .stApp h4 a, .stApp h5 a, .stApp h6 a {
             display: none !important;
         }
+        /* Layout mais compacto: margens, paddings e botões menores */
+        .block-container {
+            padding-top: 1.5rem;
+            padding-bottom: 1rem;
+        }
+        .stButton > button {
+            padding: 0.2rem 0.5rem !important;
+            height: auto !important;
+            min-height: 2rem !important;
+            line-height: 1.2 !important;
+            font-size: 0.85rem !important;
+        }
+        div[data-testid="stForm"] {
+            padding: 1rem;
+            gap: 0.5rem;
+        }
+        div[data-testid="stVerticalBlock"] {
+            gap: 0.5rem !important;
+        }
     </style>
     """,
     unsafe_allow_html=True,

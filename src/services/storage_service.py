@@ -90,6 +90,8 @@ def _reconstruir_investimento(dados: dict) -> Any:
     # Registros vendidos ou operações especiais possuem campos extras que não
     # fazem parte das subclasses Ativo; por isso permanecem como dicionário.
     if status not in ["ativo", "concluída", "concluida"] or "preco_venda" in dados or dados.get("is_custom"):
+        # Garante que aportes é preservado mesmo em registros tipo dicionário
+        dados.setdefault("aportes", [])
         return dados
 
     try:
@@ -101,6 +103,7 @@ def _reconstruir_investimento(dados: dict) -> Any:
             return RendaFixa.from_dict(dados)
     except Exception:
         # Se um registro antigo estiver incompleto, mantém o dicionário para a UI não quebrar.
+        dados.setdefault("aportes", [])
         return dados
     return dados
 
