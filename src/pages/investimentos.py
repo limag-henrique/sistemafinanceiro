@@ -630,6 +630,27 @@ else:
                         st.session_state.investimentos.pop(i)
                         salvar_dados("investimentos", st.session_state.investimentos)
                         st.session_state.pop("precos_atuais", None)
+                        
+                        # Bugfix: Zerar e desvincular metas atreladas ao investimento removido
+                        if "metas" not in st.session_state:
+                            st.session_state.metas = carregar_dados("metas") or []
+                            
+                        if "metas" in st.session_state:
+                            metas_modificadas = False
+                            for meta in st.session_state.metas:
+                                m_dict = meta if isinstance(meta, dict) else meta.to_dict()
+                                if m_dict.get("ativo_vinculado") == nome:
+                                    if isinstance(meta, dict):
+                                        meta["valor_atual"] = 0.0
+                                        meta["ativo_vinculado"] = None
+                                    else:
+                                        meta.valor_atual = 0.0
+                                        meta.ativo_vinculado = None
+                                    metas_modificadas = True
+                            
+                            if metas_modificadas:
+                                salvar_dados("metas", st.session_state.metas)
+
                         st.success("Investimento removido!")
                         st.rerun()
                     except Exception as erro:
