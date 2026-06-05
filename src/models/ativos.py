@@ -13,7 +13,7 @@ class AtivoNegociavel(Ativo):
     TIPO = "Ativo"
     RETORNO_PADRAO = 0.10
 
-    def __init__(self, ticker, nome, quantidade, preco_compra, data_compra, plataforma="Não informada", operacao_usd=False):
+    def __init__(self, ticker, nome, quantidade, preco_compra, data_compra, plataforma="Não informada", operacao_usd=False, valor_pago=None):
         self.ticker = ticker_valido(ticker)
         self.nome = texto_obrigatorio(nome or self.ticker, "nome do ativo")
         self.quantidade = valor_positivo(quantidade, "quantidade")
@@ -21,6 +21,7 @@ class AtivoNegociavel(Ativo):
         self.data_compra = normalizar_data(data_compra, "data de compra")
         self.plataforma = plataforma or "Não informada"
         self.operacao_usd = bool(operacao_usd)
+        self.valor_pago = valor_pago
 
     def get_ticker(self) -> str:
         return self.ticker
@@ -51,7 +52,8 @@ class AtivoNegociavel(Ativo):
             "tipo": self.get_tipo(),
             "quantidade": self.quantidade,
             "preco_compra": self.preco_compra,
-            "valor_investido": round(self.quantidade * self.preco_compra, 2),
+            "valor_investido": self.valor_pago if self.operacao_usd and self.valor_pago is not None else round(self.quantidade * self.preco_compra, 2),
+            "valor_pago": self.valor_pago,
             "data_compra": self.data_compra,
             "plataforma": self.plataforma,
             "operacao_usd": self.operacao_usd,
@@ -68,6 +70,7 @@ class AtivoNegociavel(Ativo):
             data_compra=dados.get("data_compra", ""),
             plataforma=dados.get("plataforma", "Não informada"),
             operacao_usd=dados.get("operacao_usd", False),
+            valor_pago=dados.get("valor_pago")
         )
 
 

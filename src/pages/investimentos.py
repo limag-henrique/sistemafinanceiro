@@ -32,7 +32,7 @@ if "is_renda_fixa_selecionada" not in st.session_state:
 if "rf_data_selecionada" not in st.session_state:
     st.session_state.rf_data_selecionada = None
 
-tipo_operacao = st.radio("Tipo de Operação", ["Ativo em Real", "Ativo em Dólar", "Saldo convertido em dólar"])
+tipo_operacao = st.radio("Tipo de Operação", ["Ativo em Real", "Ativo em Dólar"])
 
 if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
     is_usd_asset = tipo_operacao == "Ativo em Dólar"
@@ -257,8 +257,12 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                         moeda = "US$" if is_usd_asset else "R$"
                         st.info(f"Preço histórico sugerido para o dia: {moeda} {preco_buscado:.2f}")
                         
-                preco_compra = st.number_input("Preço de Compra (Unidade)", min_value=0.0, step=1.0, value=float(preco_buscado), format="%.2f")
+                preco_compra = st.number_input("Preço de Compra (Unidade)" if not is_usd_asset else "Preço de Compra (Unidade em Dólar)", min_value=0.0, step=1.0, value=float(preco_buscado), format="%.2f")
                 quantidade = st.number_input("Quantidade Adquirida", min_value=0.01, step=1.0, value=1.0, format="%.4f")
+                
+                taxa_cambio = 0.0
+                if is_usd_asset:
+                    taxa_cambio = st.number_input("Taxa de Câmbio (R$ / US$)", min_value=0.0, step=0.01, value=5.30, format="%.2f", help="Cotação do dólar no momento da compra.")
                 
                 if st.button("Salvar Transação", type="primary"):
                     try:
@@ -272,6 +276,11 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                         preco_ok = valor_positivo(preco_compra, "preço de compra")
                         qtd_ok = valor_positivo(quantidade, "quantidade")
                         data_ok = normalizar_data(data_compra)
+                        
+                        valor_pago_ok = None
+                        if is_usd_asset:
+                            taxa_ok = valor_positivo(taxa_cambio, "taxa de câmbio")
+                            valor_pago_ok = taxa_ok * preco_ok * qtd_ok
 
                         from src.models.ativos import Acao, FII, RendaFixa
 
@@ -285,6 +294,7 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                                 data_compra=data_ok,
                                 plataforma=plataforma or "Não informada",
                                 operacao_usd=is_usd_asset,
+                                valor_pago=valor_pago_ok
                             )
                         elif "fii" in tipo_ativo_lower or "etf" in tipo_ativo_lower:
                             novo_inv = FII(
@@ -295,6 +305,7 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                                 data_compra=data_ok,
                                 plataforma=plataforma or "Não informada",
                                 operacao_usd=is_usd_asset,
+                                valor_pago=valor_pago_ok
                             )
                         else:
                             taxa = 0.10
@@ -308,78 +319,6 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                     except Exception as erro:
                         exibir_erro_amigavel(erro, "cadastro do investimento")
 
-elif tipo_operacao == "Saldo convertido em dólar":
-    st.subheader("Cadastro de Operação Cambial e Saldo em Dólar")
-
-    col_n1, col_n2 = st.columns(2)
-    nome_usd = col_n1.text_input("Ativo / Identificador", value="USD").strip().upper()
-    plataforma = col_n2.text_input("Plataforma/Corretora (USD)", placeholder="Ex: Avenue, Nomad, Wise").strip()
-    data_compra_usd = st.date_input("Data da Compra / Conversão", value=datetime.date.today(), format="DD/MM/YYYY")
-    
-    valor_pago_brl = st.number_input("Valor Bruto Pago em Real (R$)", min_value=0.0, step=100.0, value=1000.0, format="%.2f")
-    
-    cotacao_buscada = 5.0
-    from src.services.yfinance_client import buscar_historico_datas
-    historico = buscar_historico_datas("BRL=X", data_compra_usd.strftime("%Y-%m-%d"), (data_compra_usd + datetime.timedelta(days=5)).strftime("%Y-%m-%d"))
-    if historico:
-        cotacao_buscada = historico[0]["fechamento"]
-        st.info(f"Cotação automática encontrada para o dia da operação: R$ {cotacao_buscada:.4f}")
-        
-    cotacao_compra = st.number_input("Cotação Utilizada (R$)", min_value=0.1, step=0.01, value=float(cotacao_buscada), help="Modifique se houver spread ou IOF inclusos na sua cotação.", format="%.4f")
-    
-    st.markdown("---")
-    st.subheader("Taxas e Deduções Específicas")
-    tem_taxas = st.checkbox("Informar taxas que reduziram o montante")
-
-    taxa_perc = 0.0
-    taxa_fixa = 0.0
-    if tem_taxas:
-        col_t1, col_t2 = st.columns(2)
-        taxa_perc = col_t1.number_input("Impostos/Spread (%)", min_value=0.0, step=0.1, value=1.1)
-        taxa_fixa = col_t2.number_input("Taxa Fixa (R$)", min_value=0.0, step=1.0, value=0.0)
-        
-    valor_taxas_total_brl = (valor_pago_brl * (taxa_perc / 100)) + taxa_fixa
-    valor_liquido_brl = valor_pago_brl - valor_taxas_total_brl
-    dolares_obtidos = valor_liquido_brl / cotacao_compra if cotacao_compra > 0 else 0
-
-    st.info(
-        f"**Simulação da Conversão:**\n\n"
-        f"- Valor Bruto: R$ {valor_pago_brl:,.2f}\n"
-        f"- Total em Taxas/Deduções: R$ {valor_taxas_total_brl:,.2f}\n"
-        f"- Valor Líquido Efetivo: R$ {valor_liquido_brl:,.2f}\n"
-        f"- Dólares Obtidos: US$ {dolares_obtidos:,.2f}"
-    )
-
-    if st.button("Salvar Operação Cambial", type="primary"):
-        try:
-            valor_pago_ok = valor_positivo(valor_pago_brl, "valor pago em real")
-            cotacao_ok = valor_positivo(cotacao_compra, "cotação")
-            if valor_liquido_brl <= 0:
-                raise ValidacaoError("As taxas não podem ser maiores ou iguais ao valor bruto pago.")
-
-            novo_inv_usd = {
-                "nome": nome_usd or "USD",
-                "tipo": "Moeda",
-                "valor_investido": valor_pago_ok,
-                "preco_compra": cotacao_ok,
-                "quantidade": dolares_obtidos,
-                "rendimento": 0.0,
-                "data_compra": normalizar_data(data_compra_usd),
-                "operacao_usd": True,
-                "taxas_brl": valor_taxas_total_brl,
-                "valor_liquido_brl": valor_liquido_brl,
-                "dolares_obtidos": dolares_obtidos,
-                "plataforma": plataforma if plataforma else "Não informada",
-                "status": "Ativo",
-                "is_custom": True,
-            }
-            st.session_state.investimentos.append(novo_inv_usd)
-            salvar_dados("investimentos", st.session_state.investimentos)
-            st.session_state.pop("precos_atuais", None)
-            st.success("Operação salva com sucesso!")
-            st.switch_page("pages/portfolio.py")
-        except Exception as erro:
-            exibir_erro_amigavel(erro, "cadastro da operação cambial")
 
 st.markdown("---")
 st.subheader("Gerenciar Investimentos")
@@ -393,16 +332,27 @@ else:
         tipo = inv_dict.get("tipo", "Outro")
         qtd = float(inv_dict.get("quantidade", 0) or 0)
 
-        with st.expander(f"{nome} - {tipo} (Qtd: {qtd:.2f})"):
+        with st.expander(f"{nome} - {tipo} (Qtd: {qtd:.4f})"):
             with st.form(f"form_edit_inv_{i}", enter_to_submit=False):
                 st.markdown("**Dados Principais**")
                 col_nome, col_tipo = st.columns(2)
                 novo_nome = col_nome.text_input("Nome", value=nome)
                 novo_tipo = col_tipo.text_input("Tipo", value=tipo)
                 
-                col_qtd, col_preco = st.columns(2)
-                nova_qtd = col_qtd.number_input("Quantidade", value=float(qtd), min_value=0.0, step=0.01)
-                novo_preco = col_preco.number_input("Preço de Compra", value=float(inv_dict.get("preco_compra", 0.0)), min_value=0.0, step=0.01)
+                is_usd = inv_dict.get("operacao_usd", False)
+                if is_usd:
+                    taxa_antiga = 5.0
+                    if float(inv_dict.get("quantidade", 1) or 1) * float(inv_dict.get("preco_compra", 1) or 1) > 0:
+                        taxa_antiga = float(inv_dict.get("valor_investido", 0)) / (float(inv_dict.get("quantidade", 1)) * float(inv_dict.get("preco_compra", 1)))
+                    col_qtd, col_preco, col_taxa = st.columns(3)
+                    nova_qtd = col_qtd.number_input("Quantidade", value=float(qtd), min_value=0.0, step=0.01)
+                    novo_preco = col_preco.number_input("Preço de Compra", value=float(inv_dict.get("preco_compra", 0.0)), min_value=0.0, step=0.01)
+                    nova_taxa = col_taxa.number_input("Taxa Câmbio (R$/US$)", value=float(taxa_antiga), min_value=0.0, step=0.01)
+                else:
+                    col_qtd, col_preco = st.columns(2)
+                    nova_qtd = col_qtd.number_input("Quantidade", value=float(qtd), min_value=0.0, step=0.01)
+                    novo_preco = col_preco.number_input("Preço de Compra", value=float(inv_dict.get("preco_compra", 0.0)), min_value=0.0, step=0.01)
+                    nova_taxa = 1.0
                 
                 col_data, col_plat = st.columns(2)
                 nova_data = col_data.text_input("Data de Compra (DD/MM/YYYY)", value=inv_dict.get("data_compra", ""))
@@ -440,6 +390,9 @@ else:
                         data_ok = normalizar_data(nova_data, "data de compra")
                         novo_nome_ok = novo_nome.strip().upper() or nome
                         valor_investido = PortfolioService.calcular_valor_investido(quantidade_ok, preco_ok)
+                        if is_usd:
+                            taxa_ok = valor_positivo(nova_taxa, "taxa de câmbio")
+                            valor_investido = valor_investido * taxa_ok
 
                         inv_atualizado = dict(inv_dict)
                         inv_atualizado.update({
@@ -449,6 +402,7 @@ else:
                             "quantidade": quantidade_ok,
                             "preco_compra": preco_ok,
                             "valor_investido": valor_investido,
+                            "valor_pago": valor_investido if is_usd else None,
                             "data_compra": data_ok,
                             "plataforma": nova_plataforma or "Não informada",
                             "status": novo_status,

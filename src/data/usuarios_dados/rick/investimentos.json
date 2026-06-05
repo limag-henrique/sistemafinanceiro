@@ -1,41 +1,5 @@
 [
     {
-        "nome": "AMD",
-        "ticker": "AMD",
-        "tipo": "Ação",
-        "quantidade": 2.7171,
-        "preco_compra": 376.34,
-        "valor_investido": 1022.55,
-        "data_compra": "2026-05-04",
-        "plataforma": "Kraken",
-        "operacao_usd": true,
-        "status": "Ativo"
-    },
-    {
-        "nome": "MU",
-        "ticker": "MU",
-        "tipo": "Ação",
-        "quantidade": 0.825841,
-        "preco_compra": 799.67,
-        "valor_investido": 660.4,
-        "data_compra": "2026-05-11",
-        "plataforma": "Kraken",
-        "operacao_usd": true,
-        "status": "Ativo"
-    },
-    {
-        "nome": "SNDK",
-        "ticker": "SNDK",
-        "tipo": "Ação",
-        "quantidade": 0.307579,
-        "preco_compra": 1695.79,
-        "valor_investido": 521.59,
-        "data_compra": "2026-05-29",
-        "plataforma": "Kraken",
-        "operacao_usd": true,
-        "status": "Ativo"
-    },
-    {
         "nome": "CDB PÓS-FIXADO (% DO CDI)",
         "tipo": "Renda Fixa",
         "quantidade": 1.0,
@@ -50,6 +14,45 @@
         "taxa_administracao": 1.0,
         "dias_resgate": 0,
         "banco": "",
+        "status": "Ativo"
+    },
+    {
+        "nome": "AMD",
+        "ticker": "AMD",
+        "tipo": "Ação",
+        "quantidade": 2.7171,
+        "preco_compra": 376.34,
+        "valor_investido": 5429.76,
+        "valor_pago": 5429.76,
+        "data_compra": "2026-05-13",
+        "plataforma": "Kraken",
+        "operacao_usd": true,
+        "status": "Ativo"
+    },
+    {
+        "nome": "MU",
+        "ticker": "MU",
+        "tipo": "Ação",
+        "quantidade": 0.825841,
+        "preco_compra": 799.67,
+        "valor_investido": 3506.73,
+        "valor_pago": 3506.73,
+        "data_compra": "2026-05-11",
+        "plataforma": "Kraken",
+        "operacao_usd": true,
+        "status": "Ativo"
+    },
+    {
+        "nome": "SNDK",
+        "ticker": "SNDK",
+        "tipo": "Ação",
+        "quantidade": 0.30757,
+        "preco_compra": 1695.79,
+        "valor_investido": 2769.56,
+        "valor_pago": 2769.56,
+        "data_compra": "2026-05-29",
+        "plataforma": "Kraken",
+        "operacao_usd": true,
         "status": "Ativo"
     }
 ]
