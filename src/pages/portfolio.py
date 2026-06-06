@@ -346,7 +346,7 @@ else:
     from src.services.markowitz import otimizar_portfolio
     from src.services.inteligencia import calcular_matriz_correlacao, sugerir_ativos_descorrelacionados, gerar_projecao_crescimento
 
-    tab_opt, tab_corr, tab_pred = st.tabs(["Otimização (Markowitz)", "Análise de Correlação", "Predição de Crescimento"])
+    tab_opt, tab_corr, tab_pred, tab_ia = st.tabs(["Otimização (Markowitz)", "Análise de Correlação", "Predição de Crescimento", "Análise via IA (Mistral)"])
 
     ativos_otimizaveis = [
         inv["nome"] for inv in investimentos_dicts 
@@ -552,4 +552,21 @@ else:
                 f"O aporte anual considerado foi de **R$ {aporte_anual:,.2f}**."
             )
 
-
+    with tab_ia:
+        st.markdown("Obtenha uma análise completa da sua carteira gerada por Inteligência Artificial (Mistral AI).")
+        st.info("Para que a análise funcione, você deve informar uma Chave de API (API Key) do Mistral. [Crie a sua aqui](https://console.mistral.ai/).")
+        
+        api_key = st.text_input("Chave de API (Mistral API Key)", type="password", help="Sua chave não é salva, é usada apenas para esta requisição.")
+        
+        if st.button("Gerar Análise com IA", type="primary"):
+            if not api_key:
+                st.warning("Por favor, insira a Chave de API para continuar.")
+            else:
+                with st.spinner("A IA está analisando sua carteira. Isso pode levar alguns segundos..."):
+                    portfolio_dados = df_investimentos.to_dict(orient="records")
+                    from src.services.inteligencia import analisar_ativos_com_mistral
+                    resposta = analisar_ativos_com_mistral(portfolio_dados, api_key)
+                    
+                    st.markdown("---")
+                    st.markdown("### Análise da Carteira (Mistral AI)")
+                    st.write(resposta)

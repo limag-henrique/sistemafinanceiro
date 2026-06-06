@@ -2,8 +2,52 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+import requests
 
 from src.services.markowitz import preparar_dados_retornos
+
+def analisar_ativos_com_mistral(portfolio: list, api_key: str) -> str:
+    """Usa a API do Mistral para gerar uma análise da carteira de investimentos."""
+    if not api_key:
+        return "Por favor, forneça uma chave de API (API Key) do Mistral."
+
+    endpoint = "https://api.mistral.ai/v1/chat/completions"
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json"
+    }
+
+    # Preparar dados para o prompt
+    ativos_str = "\n".join(
+        [f"- {inv.get('nome', 'Desconhecido')}: Qtd {inv.get('quantidade', 0)}, Valor Atual: R$ {inv.get('valor_atual', 0):.2f}, Retorno: {inv.get('rendimento', 0):.2f}%" 
+         for inv in portfolio if inv.get('valor_atual', 0) > 0]
+    )
+    
+    if not ativos_str:
+         return "Sua carteira está vazia ou os ativos não possuem valor atual."
+
+    prompt = (
+        f"Você é um especialista financeiro e consultor de investimentos experiente. "
+        f"Analise a seguinte carteira de investimentos de um cliente e forneça "
+        f"insights, pontos fortes, pontos fracos, análise de risco e sugestões de rebalanceamento ou diversificação.\n\n"
+        f"Carteira:\n{ativos_str}\n\n"
+        f"Forneça a análise em português do Brasil de forma clara, objetiva e estruturada em tópicos curtos e diretos."
+    )
+
+    payload = {
+        "model": "mistral-large-latest",
+        "messages": [
+            {"role": "user", "content": prompt}
+        ]
+    }
+
+    try:
+        response = requests.post(endpoint, headers=headers, json=payload)
+        response.raise_for_status()
+        dados = response.json()
+        return dados["choices"][0]["message"]["content"]
+    except Exception as e:
+        return f"Erro ao acessar a API do Mistral: {e}"
 
 ATIVOS_DIVERSIFICACAO = ["IVVB11", "GOLD11", "BOVA11", "SMAL11", "WRLD11", "USDBRL=X"]
 

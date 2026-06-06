@@ -37,5 +37,22 @@
         "plataforma": "Kraken",
         "operacao_usd": true,
         "status": "Ativo"
+    },
+    {
+        "nome": "CDB PÓS-FIXADO (% DO CDI)",
+        "tipo": "Renda Fixa",
+        "quantidade": 1.0,
+        "preco_compra": 800.0,
+        "valor_investido": 800.0,
+        "data_compra": "2026-06-01",
+        "taxa_anual": 0.1,
+        "plataforma": "Banco Inter",
+        "is_custom": false,
+        "percentual_cdi": 100.0,
+        "prazo_meses": 0,
+        "taxa_administracao": 3.0,
+        "dias_resgate": 0,
+        "banco": "",
+        "status": "Ativo"
     }
 ]
