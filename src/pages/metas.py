@@ -38,43 +38,8 @@ for inv in st.session_state.investimentos:
 
 def calcular_valor_ativo_vinculado(nome_ativo):
     precos = st.session_state.get("precos_atuais", {})
-    for inv in st.session_state.investimentos:
-        inv_dict = PortfolioService.normalizar_investimento(inv)
-        if inv_dict.get("nome", "") == nome_ativo:
-            qtd = float(inv_dict.get("quantidade", 0) or 0)
-            tipo = inv_dict.get("tipo", "").lower()
-            if "renda fixa" in tipo or (inv_dict.get("is_custom") and "renda" in tipo):
-                from src.services.bacen_client import calcular_rendimento_renda_fixa
-                import datetime
-                data_compra_str = inv_dict.get("data_compra", datetime.date.today().strftime("%d/%m/%Y"))
-                taxa = inv_dict.get("taxa_anual", 0.10)
-                pct_cdi = inv_dict.get("percentual_cdi", 0.0)
-                valor_base = inv_dict.get("valor_investido", 0)
-                if pd.isna(valor_base): valor_base = 0
-                return calcular_rendimento_renda_fixa(data_compra_str, taxa, valor_base, pct_cdi)
-            else:
-                is_usd = inv_dict.get("operacao_usd", False)
-                
-                if nome_ativo not in precos and not is_usd:
-                    try:
-                        novos = buscar_precos_multiplos([nome_ativo])
-                        if novos: precos.update(novos)
-                    except: pass
-                if is_usd and "BRL=X" not in precos:
-                    try:
-                        novos = buscar_precos_multiplos([nome_ativo, "BRL=X"])
-                        if novos: precos.update(novos)
-                    except: pass
-                    
-                preco_ativo = precos.get(nome_ativo) or precos.get(f"{nome_ativo}.SA") or float(inv_dict.get("preco_compra", 0))
-                
-                if is_usd:
-                    cotacao_dolar = precos.get("BRL=X") or precos.get("BRL=X.SA") or 5.0
-                    if pd.isna(cotacao_dolar): cotacao_dolar = 5.0
-                    return preco_ativo * qtd * cotacao_dolar
-                else:
-                    return preco_ativo * qtd
-    return 0.0
+    from src.services.portfolio_service import PortfolioService
+    return PortfolioService.calcular_valor_ativo_vinculado(nome_ativo, st.session_state.investimentos, precos)
 
 
 def salvar_metas_atualizadas():

@@ -266,7 +266,14 @@ with col_metas:
         st.info("Nenhuma meta ativa no momento.")
     else:
         for meta in st.session_state.metas:
-            montante_atual = meta.get("montante_atual", meta.get("valor_atual", 0.0))
+            ativo_vinculado = meta.get("ativo_vinculado")
+            if ativo_vinculado:
+                from src.services.portfolio_service import PortfolioService
+                precos = st.session_state.get("precos_atuais", {})
+                montante_atual = PortfolioService.calcular_valor_ativo_vinculado(ativo_vinculado, st.session_state.investimentos, precos)
+            else:
+                montante_atual = meta.get("montante_atual", meta.get("valor_atual", 0.0))
+                
             progresso = montante_atual / meta["valor_alvo"] if meta["valor_alvo"] > 0 else 0
             falta = max(0.0, meta["valor_alvo"] - montante_atual)
             
