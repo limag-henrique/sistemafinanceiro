@@ -1,0 +1,15 @@
+[
+    {
+        "nome": "APPLE",
+        "ticker": "AAPL",
+        "tipo": "Ação",
+        "quantidade": 1.702,
+        "preco_compra": 150.0,
+        "valor_investido": 1353.09,
+        "valor_pago": 1353.09,
+        "data_compra": "2026-06-07",
+        "plataforma": "XP",
+        "operacao_usd": true,
+        "status": "Ativo"
+    }
+]

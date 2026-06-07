@@ -54,5 +54,23 @@
         "dias_resgate": 0,
         "banco": "",
         "status": "Ativo"
+    },
+    {
+        "nome": "GOOG",
+        "ticker": "GOOG",
+        "tipo": "Ação",
+        "quantidade": 1.702,
+        "preco_compra": 318.04,
+        "valor_investido": 2868.8683761629873,
+        "valor_pago": 2868.8683761629873,
+        "data_compra": "2025-11-24",
+        "plataforma": "Kraken",
+        "operacao_usd": true,
+        "status": "Vendido",
+        "is_custom": false,
+        "aportes": [],
+        "data_venda": "2026-05-13",
+        "preco_venda": 404.0,
+        "taxas_venda": 0.0
     }
 ]

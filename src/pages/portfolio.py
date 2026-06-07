@@ -194,8 +194,13 @@ else:
     res = df_inv.apply(calcular_valores, axis=1)
     df_inv[["valor_atual", "lucro_prejuizo", "rendimento", "lucro_usd", "ir_status", "ir_devido", "valor_investido_brl"]] = res
 
-    # Posição e Métricas Gerais
-    df_investimentos = df_inv
+    # Garante que status exista
+    if "status" not in df_inv.columns:
+        df_inv["status"] = "Ativo"
+    df_inv["status"] = df_inv["status"].fillna("Ativo")
+
+    # Posição e Métricas Gerais (apenas ativos não vendidos)
+    df_investimentos = df_inv[df_inv["status"] != "Vendido"].copy()
     
     total_investido = df_investimentos["valor_investido_brl"].sum()
     total_atual_inv = df_investimentos["valor_atual"].sum()
@@ -309,7 +314,7 @@ else:
     st.markdown("---")
     st.subheader("Lista de Ativos e Transações")
 
-    df_exibicao = df_investimentos.copy()
+    df_exibicao = df_inv.copy()
     
     # Preparando as colunas solicitadas: Compra/Venda, Data Compra, Data Venda, Retorno Calculado, Retorno Real
     if "status" not in df_exibicao.columns:
@@ -353,6 +358,7 @@ else:
     ativos_otimizaveis = [
         inv["nome"] for inv in investimentos_dicts 
         if inv["tipo"].lower() in ["ação", "acao", "fii", "etf", "bdr", "criptomoeda"]
+        and inv.get("status", "Ativo") != "Vendido"
     ]
 
     with tab_opt:

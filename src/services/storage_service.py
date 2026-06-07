@@ -64,9 +64,21 @@ def salvar_dados(chave: str, dados: list, usuario: str | None = None) -> None:
     try:
         with open(caminho_tmp, "w", encoding="utf-8") as f:
             json.dump(dados_para_salvar, f, indent=4, ensure_ascii=False)
-        os.replace(caminho_tmp, caminho)
+        
+        # Retry os.replace to handle Windows file locking issues (e.g. from antivirus)
+        import time
+        max_retries = 5
+        for attempt in range(max_retries):
+            try:
+                os.replace(caminho_tmp, caminho)
+                break
+            except OSError as e:
+                if attempt < max_retries - 1:
+                    time.sleep(0.1)
+                else:
+                    raise
     except OSError as exc:
-        raise PersistenciaError(f"Não foi possível salvar os dados de {chave}.") from exc
+        raise PersistenciaError(f"Não foi possível salvar os dados de {chave}. Detalhe: {str(exc)}") from exc
     finally:
         if caminho_tmp.exists():
             try:
