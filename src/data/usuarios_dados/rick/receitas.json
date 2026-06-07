@@ -5,15 +5,17 @@
         "data": "2026-05-01",
         "categoria": "geral",
         "fixa": false,
-        "repetir": true
+        "repetir": true,
+        "repeticoes": 1
     },
     {
         "descricao": "Freelancing",
         "valor": 500.0,
-        "data": "2026-06-06",
+        "data": "2026-05-01",
         "categoria": "extra",
         "fixa": false,
-        "repetir": false
+        "repetir": false,
+        "repeticoes": 1
     },
     {
         "descricao": "Freelancing",
@@ -21,6 +23,16 @@
         "data": "2026-06-06",
         "categoria": "freelance",
         "fixa": false,
-        "repetir": false
+        "repetir": false,
+        "repeticoes": 1
+    },
+    {
+        "descricao": "Bolsa Espaço de Inovação",
+        "valor": 700.0,
+        "data": "2026-05-01",
+        "categoria": "trabalho",
+        "fixa": false,
+        "repetir": true,
+        "repeticoes": 5
     }
 ]

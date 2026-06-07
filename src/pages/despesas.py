@@ -18,20 +18,34 @@ if "despesa_editando" not in st.session_state:
 CATEGORIAS = Despesa.CATEGORIAS_VALIDAS
 
 st.subheader("Adicionar Nova Despesa")
-with st.form("nova_despesa_form", clear_on_submit=True, enter_to_submit=False):
+if "form_key_despesa" not in st.session_state:
+    st.session_state.form_key_despesa = 0
+
+def clear_form_despesa():
+    st.session_state.form_key_despesa += 1
+
+key_prefix = f"des_{st.session_state.form_key_despesa}"
+
+with st.container():
     col1, col2 = st.columns(2)
     with col1:
-        valor = st.number_input("Valor (R$)", min_value=0.0, step=10.0, format="%.2f")
-        descricao = st.text_input("Descrição do gasto")
+        valor = st.number_input("Valor (R$)", min_value=0.0, step=10.0, format="%.2f", key=f"{key_prefix}_valor")
+        descricao = st.text_input("Descrição do gasto", key=f"{key_prefix}_desc")
     with col2:
-        data = st.date_input("Data", value=datetime.date.today(), format="DD/MM/YYYY")
-        categoria = st.selectbox("Categoria", options=CATEGORIAS, format_func=lambda x: x.capitalize())
-        repetir = st.checkbox("Repetir mês que vem?")
-        repeticoes = 1
+        data = st.date_input("Data", value=datetime.date.today(), format="DD/MM/YYYY", key=f"{key_prefix}_data")
+        categoria = st.selectbox("Categoria", options=CATEGORIAS, format_func=lambda x: x.capitalize(), key=f"{key_prefix}_cat")
+        
+    col_rep1, col_rep2, _ = st.columns([1, 1, 2])
+    with col_rep1:
+        st.markdown("<div style='margin-top: 35px;'></div>", unsafe_allow_html=True)
+        repetir = st.checkbox("Repetir lançamento?", key=f"{key_prefix}_repetir")
+    with col_rep2:
         if repetir:
-            repeticoes = st.number_input("Quantas vezes repetir?", min_value=1, step=1, value=1)
+            repeticoes = st.number_input("Quantas vezes repetir?", min_value=1, step=1, value=1, key=f"{key_prefix}_repeticoes")
+        else:
+            repeticoes = 1
 
-    cadastrar = st.form_submit_button("Adicionar Despesa")
+    cadastrar = st.button("Adicionar Despesa")
     if cadastrar:
         try:
             if not descricao.strip():
@@ -51,6 +65,7 @@ with st.form("nova_despesa_form", clear_on_submit=True, enter_to_submit=False):
                 }
                 st.session_state.despesas = TransacaoService.adicionar("despesas", **nova)
                 st.success("Despesa adicionada com sucesso!")
+                clear_form_despesa()
                 st.rerun()
         except Exception as erro:
             exibir_erro_amigavel(erro, "inclusão da despesa")
@@ -62,11 +77,11 @@ if st.session_state.despesa_editando is not None:
         st.write("---")
         st.subheader(f"Editar Despesa: {des['descricao']}")
 
-        with st.form("editar_despesa_form", enter_to_submit=False):
+        with st.container():
             col1, col2 = st.columns(2)
             with col1:
-                valor_edit = st.number_input("Valor (R$)", value=float(des["valor"]), min_value=0.0, step=10.0, format="%.2f")
-                desc_edit = st.text_input("Descrição do gasto", value=des["descricao"])
+                valor_edit = st.number_input("Valor (R$)", value=float(des["valor"]), min_value=0.0, step=10.0, format="%.2f", key="edit_valor_des")
+                desc_edit = st.text_input("Descrição do gasto", value=des["descricao"], key="edit_desc_des")
             with col2:
                 try:
                     if "-" in des["data"]:
@@ -75,22 +90,23 @@ if st.session_state.despesa_editando is not None:
                         _data_edit_val = datetime.datetime.strptime(des["data"], "%d/%m/%Y").date()
                 except Exception:
                     _data_edit_val = datetime.date.today()
-                data_edit = st.date_input("Data", value=_data_edit_val, format="DD/MM/YYYY")
+                data_edit = st.date_input("Data", value=_data_edit_val, format="DD/MM/YYYY", key="edit_data_des")
                 
                 # seleciona a categoria certa no selectbox
                 cat_atual = des["categoria"]
                 if cat_atual not in CATEGORIAS:
                     cat_atual = "outros"
                 idx_cat = CATEGORIAS.index(cat_atual)
-                categoria_edit = st.selectbox("Categoria", options=CATEGORIAS, index=idx_cat, format_func=lambda x: x.capitalize())
-                repetir_edit = st.checkbox("Repetir mês que vem?", value=des.get("repetir", False))
-                repeticoes_edit = 1
+                categoria_edit = st.selectbox("Categoria", options=CATEGORIAS, index=idx_cat, format_func=lambda x: x.capitalize(), key="edit_cat_des")
+                repetir_edit = st.checkbox("Repetir mês que vem?", value=des.get("repetir", False), key="edit_repetir_des")
                 if repetir_edit:
-                    repeticoes_edit = st.number_input("Quantas vezes repetir?", min_value=1, step=1, value=des.get("repeticoes", 1))
+                    repeticoes_edit = st.number_input("Quantas vezes repetir?", min_value=1, step=1, value=des.get("repeticoes", 1), key="edit_repeticoes_des")
+                else:
+                    repeticoes_edit = 1
 
             col_salvar, col_cancelar = st.columns(2)
-            salvar = col_salvar.form_submit_button("Salvar Alterações")
-            cancelar = col_cancelar.form_submit_button("Cancelar Edição")
+            salvar = col_salvar.button("Salvar Alterações", key="btn_salvar_edit_des")
+            cancelar = col_cancelar.button("Cancelar Edição", key="btn_cancelar_edit_des")
 
             if salvar:
                 try:

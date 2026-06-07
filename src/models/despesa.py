@@ -27,12 +27,14 @@ class Despesa(Transacao):
         data: str,
         categoria: str = "outros",
         repetir: bool = False,
+        repeticoes: int = 1,
     ):
         self._descricao = texto_obrigatorio(descricao, "descrição")
         self._valor = valor_positivo(valor, "valor da despesa")
         self._data = normalizar_data(data, "data da despesa")
         self._categoria = categoria_valida(categoria or "outros", self.CATEGORIAS_VALIDAS)
         self._repetir = bool(repetir)
+        self._repeticoes = max(1, int(repeticoes))
 
     def valor(self) -> float:
         return self._valor
@@ -49,6 +51,9 @@ class Despesa(Transacao):
     def repetir(self) -> bool:
         return self._repetir
 
+    def repeticoes(self) -> int:
+        return self._repeticoes
+
     def validar(self) -> bool:
         return self._valor > 0 and bool(self._descricao) and bool(self._data)
 
@@ -59,6 +64,7 @@ class Despesa(Transacao):
             "data": self._data,
             "categoria": self._categoria,
             "repetir": self._repetir,
+            "repeticoes": self._repeticoes,
         }
 
     @classmethod
@@ -79,4 +85,5 @@ class Despesa(Transacao):
             data=dados.get("data", ""),
             categoria=cat,
             repetir=dados.get("repetir", False),
+            repeticoes=dados.get("repeticoes", 1),
         )

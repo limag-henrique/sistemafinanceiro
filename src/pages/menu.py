@@ -299,11 +299,14 @@ with col_metas:
         st.info("Nenhuma meta ativa no momento.")
     else:
         for meta in st.session_state.metas:
-            ativo_vinculado = meta.get("ativo_vinculado")
-            if ativo_vinculado:
+            ativos_vinculados = meta.get("ativos_vinculados", [])
+            if not ativos_vinculados and meta.get("ativo_vinculado"):
+                ativos_vinculados = [meta.get("ativo_vinculado")]
+                
+            if ativos_vinculados:
                 from src.services.portfolio_service import PortfolioService
                 precos = st.session_state.get("precos_atuais", {})
-                montante_atual = PortfolioService.calcular_valor_ativo_vinculado(ativo_vinculado, st.session_state.investimentos, precos)
+                montante_atual = sum(PortfolioService.calcular_valor_ativo_vinculado(ativo, st.session_state.investimentos, precos) for ativo in ativos_vinculados)
             else:
                 montante_atual = meta.get("montante_atual", meta.get("valor_atual", 0.0))
                 

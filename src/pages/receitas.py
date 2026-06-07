@@ -17,24 +17,35 @@ if "receita_editando" not in st.session_state:
 CATEGORIAS = ["geral", "salario", "trabalho", "freelance", "extra", "investimento", "outros"]
 
 st.subheader("Adicionar Nova Receita")
-with st.form("nova_receita_form", clear_on_submit=True, enter_to_submit=False):
+if "form_key_receita" not in st.session_state:
+    st.session_state.form_key_receita = 0
+
+def clear_form_receita():
+    st.session_state.form_key_receita += 1
+
+key_prefix = f"rec_{st.session_state.form_key_receita}"
+
+with st.container():
     col1, col2 = st.columns(2)
     with col1:
-        valor = st.number_input("Valor (R$)", min_value=0.0, step=10.0, format="%.2f")
-        col_desc, col_rep = st.columns([3, 2])
-        with col_desc:
-            descricao = st.text_input("Descrição / Origem")
-        with col_rep:
-            st.markdown("<div style='margin-top: 35px;'></div>", unsafe_allow_html=True)
-            repetir = st.checkbox("Repetir mês que vem?")
-            repeticoes = 1
-            if repetir:
-                repeticoes = st.number_input("Quantas vezes repetir?", min_value=1, step=1, value=1)
+        valor = st.number_input("Valor (R$)", min_value=0.0, step=10.0, format="%.2f", key=f"{key_prefix}_valor")
+        descricao = st.text_input("Descrição / Origem", key=f"{key_prefix}_desc")
+        
     with col2:
-        data = st.date_input("Data", value=datetime.date.today(), format="DD/MM/YYYY")
-        categoria = st.selectbox("Categoria", options=CATEGORIAS, format_func=lambda x: x.capitalize())
+        data = st.date_input("Data", value=datetime.date.today(), format="DD/MM/YYYY", key=f"{key_prefix}_data")
+        categoria = st.selectbox("Categoria", options=CATEGORIAS, format_func=lambda x: x.capitalize(), key=f"{key_prefix}_cat")
+        
+    col_rep1, col_rep2, _ = st.columns([1, 1, 2])
+    with col_rep1:
+        st.markdown("<div style='margin-top: 35px;'></div>", unsafe_allow_html=True)
+        repetir = st.checkbox("Repetir lançamento?", key=f"{key_prefix}_repetir")
+    with col_rep2:
+        if repetir:
+            repeticoes = st.number_input("Quantas vezes repetir?", min_value=1, step=1, value=1, key=f"{key_prefix}_repeticoes")
+        else:
+            repeticoes = 1
 
-    cadastrar = st.form_submit_button("Adicionar Receita")
+    cadastrar = st.button("Adicionar Receita")
     if cadastrar:
         try:
             if not descricao.strip():
@@ -55,6 +66,7 @@ with st.form("nova_receita_form", clear_on_submit=True, enter_to_submit=False):
                 }
                 st.session_state.receitas = TransacaoService.adicionar("receitas", **nova)
                 st.success("Receita adicionada com sucesso!")
+                clear_form_receita()
                 st.rerun()
         except Exception as erro:
             exibir_erro_amigavel(erro, "inclusão da receita")
@@ -66,11 +78,11 @@ if st.session_state.receita_editando is not None:
         st.write("---")
         st.subheader(f"Editar Receita: {rec['descricao']}")
 
-        with st.form("editar_receita_form", enter_to_submit=False):
+        with st.container():
             col1, col2 = st.columns(2)
             with col1:
-                valor_edit = st.number_input("Valor (R$)", value=float(rec["valor"]), min_value=0.0, step=10.0, format="%.2f")
-                desc_edit = st.text_input("Descrição / Origem", value=rec["descricao"])
+                valor_edit = st.number_input("Valor (R$)", value=float(rec["valor"]), min_value=0.0, step=10.0, format="%.2f", key="edit_valor_rec")
+                desc_edit = st.text_input("Descrição / Origem", value=rec["descricao"], key="edit_desc_rec")
             with col2:
                 try:
                     if "-" in rec["data"]:
@@ -79,22 +91,23 @@ if st.session_state.receita_editando is not None:
                         _data_edit_val = datetime.datetime.strptime(rec["data"], "%d/%m/%Y").date()
                 except Exception:
                     _data_edit_val = datetime.date.today()
-                data_edit = st.date_input("Data", value=_data_edit_val, format="DD/MM/YYYY")
+                data_edit = st.date_input("Data", value=_data_edit_val, format="DD/MM/YYYY", key="edit_data_rec")
                 
                 cat_atual = rec.get("categoria", "geral")
                 if cat_atual not in CATEGORIAS:
                     cat_atual = "outros"
                 idx_cat = CATEGORIAS.index(cat_atual)
-                categoria_edit = st.selectbox("Categoria", options=CATEGORIAS, index=idx_cat, format_func=lambda x: x.capitalize())
+                categoria_edit = st.selectbox("Categoria", options=CATEGORIAS, index=idx_cat, format_func=lambda x: x.capitalize(), key="edit_cat_rec")
                 
-                repetir_edit = st.checkbox("Repetir mês que vem?", value=rec.get("repetir", False))
-                repeticoes_edit = 1
+                repetir_edit = st.checkbox("Repetir mês que vem?", value=rec.get("repetir", False), key="edit_repetir_rec")
                 if repetir_edit:
-                    repeticoes_edit = st.number_input("Quantas vezes repetir?", min_value=1, step=1, value=rec.get("repeticoes", 1))
+                    repeticoes_edit = st.number_input("Quantas vezes repetir?", min_value=1, step=1, value=rec.get("repeticoes", 1), key="edit_repeticoes_rec")
+                else:
+                    repeticoes_edit = 1
 
             col_salvar, col_cancelar = st.columns(2)
-            salvar = col_salvar.form_submit_button("Salvar Alterações")
-            cancelar = col_cancelar.form_submit_button("Cancelar Edição")
+            salvar = col_salvar.button("Salvar Alterações", key="btn_salvar_edit_rec")
+            cancelar = col_cancelar.button("Cancelar Edição", key="btn_cancelar_edit_rec")
 
             if salvar:
                 try:

@@ -29,6 +29,7 @@ class Receita(Transacao):
         categoria: str = "geral",
         fixa: bool = False,
         repetir: bool = False,
+        repeticoes: int = 1,
     ):
         self._descricao = texto_obrigatorio(descricao, "descrição")
         self._valor = valor_positivo(valor, "valor da receita")
@@ -36,6 +37,7 @@ class Receita(Transacao):
         self._categoria = self._normalizar_categoria(categoria)
         self._fixa = bool(fixa)
         self._repetir = bool(repetir)
+        self._repeticoes = max(1, int(repeticoes))
 
     @staticmethod
     def _normalizar_categoria(categoria: str) -> str:
@@ -60,6 +62,9 @@ class Receita(Transacao):
     def repetir(self) -> bool:
         return self._repetir
 
+    def repeticoes(self) -> int:
+        return self._repeticoes
+
     def validar(self) -> bool:
         return self._valor > 0 and bool(self._descricao) and bool(self._data)
 
@@ -71,6 +76,7 @@ class Receita(Transacao):
             "categoria": self._categoria,
             "fixa": self._fixa,
             "repetir": self._repetir,
+            "repeticoes": self._repeticoes,
         }
 
     @classmethod
@@ -82,4 +88,5 @@ class Receita(Transacao):
             categoria=dados.get("categoria", "geral"),
             fixa=dados.get("fixa", False),
             repetir=dados.get("repetir", False),
+            repeticoes=dados.get("repeticoes", 1),
         )
