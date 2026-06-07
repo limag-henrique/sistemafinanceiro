@@ -210,6 +210,51 @@ else:
         delta=f"{(lucro_total / total_investido * 100):.1f}%" if total_investido > 0 else "0%"
     )
 
+    # Rendimento por Ativo
+    st.markdown("---")
+    st.subheader("Rendimento por Ativo")
+
+    col_rend1, col_rend2 = st.columns(2)
+
+    with col_rend1:
+        # Barras horizontais comparando rendimento de cada ativo
+        df_rend = df_investimentos.sort_values("rendimento")
+        cores = ["#e74c3c" if r < 0 else "#2ecc71" for r in df_rend["rendimento"]]
+
+        fig_rend = go.Figure(go.Bar(
+            x=df_rend["rendimento"],
+            y=df_rend["nome"],
+            orientation="h",
+            marker_color=cores,
+            text=[f"{r:+.2f}%" for r in df_rend["rendimento"]],
+            textposition="outside",
+            hovertemplate="<b>%{y}</b><br>Rendimento: %{x:.2f}%<extra></extra>"
+        ))
+        fig_rend.update_layout(
+            title="Comparação de Rendimento",
+            xaxis_title="Rendimento (%)",
+            yaxis_title="",
+            margin=dict(t=40, b=10, l=10),
+            height=350
+        )
+        st.plotly_chart(fig_rend, use_container_width=True)
+
+    with col_rend2:
+        # Tabela: Valor Pago vs Valor Atual
+        st.markdown("**Posição Atualizada por Ativo**")
+        df_tabela_resumo = df_investimentos[["nome", "valor_investido_brl", "valor_atual"]].copy()
+        df_tabela_resumo.columns = ["Ativo", "Valor Pago (R$)", "Valor Atual (R$)"]
+        
+        st.dataframe(
+            df_tabela_resumo.style.format({
+                "Valor Pago (R$)": "R$ {:,.2f}",
+                "Valor Atual (R$)": "R$ {:,.2f}"
+            }),
+            use_container_width=True,
+            height=350,
+            hide_index=True
+        )
+
     # Distribuição da Carteira e Plataformas
     st.markdown("---")
     st.subheader("Distribuição do Capital e Ativos")
@@ -257,51 +302,6 @@ else:
             height=380
         )
         st.plotly_chart(fig_plat_bar, use_container_width=True)
-
-    # Rendimento por Ativo
-    st.markdown("---")
-    st.subheader("Rendimento por Ativo")
-
-    col_rend1, col_rend2 = st.columns(2)
-
-    with col_rend1:
-        # Barras horizontais comparando rendimento de cada ativo
-        df_rend = df_investimentos.sort_values("rendimento")
-        cores = ["#e74c3c" if r < 0 else "#2ecc71" for r in df_rend["rendimento"]]
-
-        fig_rend = go.Figure(go.Bar(
-            x=df_rend["rendimento"],
-            y=df_rend["nome"],
-            orientation="h",
-            marker_color=cores,
-            text=[f"{r:+.2f}%" for r in df_rend["rendimento"]],
-            textposition="outside",
-            hovertemplate="<b>%{y}</b><br>Rendimento: %{x:.2f}%<extra></extra>"
-        ))
-        fig_rend.update_layout(
-            title="Comparação de Rendimento",
-            xaxis_title="Rendimento (%)",
-            yaxis_title="",
-            margin=dict(t=40, b=10, l=10),
-            height=350
-        )
-        st.plotly_chart(fig_rend, use_container_width=True)
-
-    with col_rend2:
-        # Tabela: Valor Pago vs Valor Atual
-        st.markdown("**Posição Atualizada por Ativo**")
-        df_tabela_resumo = df_investimentos[["nome", "valor_investido_brl", "valor_atual"]].copy()
-        df_tabela_resumo.columns = ["Ativo", "Valor Pago (R$)", "Valor Atual (R$)"]
-        
-        st.dataframe(
-            df_tabela_resumo.style.format({
-                "Valor Pago (R$)": "R$ {:,.2f}",
-                "Valor Atual (R$)": "R$ {:,.2f}"
-            }),
-            use_container_width=True,
-            height=350,
-            hide_index=True
-        )
 
     # Lista de Ativos
     st.markdown("---")
