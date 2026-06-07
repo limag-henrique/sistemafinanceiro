@@ -1,5 +1,7 @@
-"""Validadores reutilizáveis da camada de serviço.
+"""@file src/services/validadores.py
+Validações reutilizáveis de dados financeiros e entradas do usuário.
 
+Validadores reutilizáveis da camada de serviço.
 As páginas Streamlit usam estes validadores indiretamente por meio dos modelos e
 serviços. Isso evita duplicação de regras e garante programação defensiva para
 valores negativos, datas inconsistentes, campos obrigatórios e tickers inválidos.

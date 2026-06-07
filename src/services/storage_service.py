@@ -24,6 +24,10 @@ def _usuario_seguro(usuario: str | None) -> str:
 
 
 def obter_usuario_ativo() -> str:
+    """@brief Obtém o usuário autenticado no Streamlit com fallback seguro.
+
+    @return Nome do usuário ativo normalizado.
+    """
     """Obtém o usuário autenticado no Streamlit, com fallback seguro."""
     try:
         import streamlit as st
@@ -34,6 +38,11 @@ def obter_usuario_ativo() -> str:
 
 
 def obter_diretorio_usuario(usuario: str | None = None) -> Path:
+    """@brief Retorna o diretório de dados do usuário informado.
+
+    @param usuario Nome do usuário opcional.
+    @return Caminho do diretório do usuário.
+    """
     usuario_ok = _usuario_seguro(usuario or obter_usuario_ativo())
     caminho = USERS_DATA_DIR / usuario_ok
     caminho.mkdir(parents=True, exist_ok=True)
@@ -57,6 +66,13 @@ def _serializar_item(item: Any) -> Any:
 
 
 def salvar_dados(chave: str, dados: list, usuario: str | None = None) -> None:
+    """@brief Salva uma lista em JSON no espaço do usuário autenticado.
+
+    @param chave Nome do conjunto de dados a persistir.
+    @param dados Lista de itens a ser armazenada.
+    @param usuario Usuário opcional para isolamento de dados.
+    @return None.
+    """
     """Salva uma lista em JSON no espaço do usuário autenticado com escrita atômica."""
     caminho = _caminho(chave, usuario)
     caminho_tmp = caminho.with_suffix(".tmp")
@@ -129,6 +145,12 @@ def _reconstruir_investimento(dados: dict) -> Any:
 
 
 def carregar_dados(chave: str, usuario: str | None = None) -> list:
+    """@brief Carrega os dados persistidos de um usuário.
+
+    @param chave Nome do conjunto de dados a ler.
+    @param usuario Usuário opcional para isolamento de dados.
+    @return Lista com os registros carregados.
+    """
     """Carrega dados do usuário autenticado. Não faz fallback para dados legados para garantir isolamento."""
     caminho = _caminho(chave, usuario)
 
@@ -143,4 +165,10 @@ def carregar_dados(chave: str, usuario: str | None = None) -> list:
 
 
 def dados_usuario_existem(chave: str, usuario: str | None = None) -> bool:
+    """@brief Verifica se existe um arquivo de dados para a chave informada.
+
+    @param chave Nome do conjunto de dados.
+    @param usuario Usuário opcional para isolamento de dados.
+    @return True quando o arquivo existe.
+    """
     return _caminho(chave, usuario).exists()

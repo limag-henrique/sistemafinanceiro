@@ -77,6 +77,13 @@ def _salvar_cache(cache: dict) -> None:
 # ---------------------------------------------------------------------------
  
 def salvar_valor(chave: str, valor: Any, data_referencia: Optional[str] = None) -> None:
+    """@brief Salva o último valor conhecido de um endpoint no cache.
+
+    @param chave Identificador único do endpoint.
+    @param valor Valor a ser armazenado.
+    @param data_referencia Data de referência opcional do valor.
+    @return None.
+    """
     """Salva o último valor conhecido de um endpoint no cache.
  
     Chamado sempre que uma requisição à API for bem-sucedida.
@@ -102,6 +109,11 @@ def salvar_valor(chave: str, valor: Any, data_referencia: Optional[str] = None) 
  
  
 def obter_valor(chave: str) -> Optional[Any]:
+    """@brief Retorna o último valor conhecido de um endpoint.
+
+    @param chave Identificador único do endpoint.
+    @return Valor cacheado, ou None se não existir.
+    """
     """Retorna o último valor conhecido de um endpoint, ou None se não houver cache.
  
     Chamado quando a requisição à API falha, como fallback offline.
@@ -126,6 +138,11 @@ def obter_valor(chave: str) -> Optional[Any]:
  
  
 def obter_entrada_completa(chave: str) -> Optional[dict]:
+    """@brief Retorna a entrada completa do cache com metadados.
+
+    @param chave Identificador único do endpoint.
+    @return Dicionário com valor e metadados, ou None.
+    """
     """Retorna a entrada completa do cache (valor + metadados).
  
     Útil para exibir no Streamlit quando os dados forem do cache:
@@ -147,6 +164,10 @@ def obter_entrada_completa(chave: str) -> Optional[dict]:
  
  
 def limpar_cache() -> None:
+    """@brief Remove todo o cache local.
+
+    @return None.
+    """
     """Remove todo o cache. Útil para testes e reset manual.
  
     Examples:

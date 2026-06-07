@@ -1,3 +1,7 @@
+"""@file src/services/fluxo_caixa.py
+Compatibilidade e utilidades para cálculo de fluxo de caixa no sistema.
+"""
+
 """Compatibilidade com imports antigos do fluxo de caixa."""
 
 from src.models.fluxo_caixa import GerenciadorFinanceiro

@@ -8,12 +8,26 @@ from src.services.yfinance_client import buscar_historico_datas, buscar_preco_at
 
 
 class AtivoNegociavel(Ativo):
-    """Base reutilizável para ativos com ticker e marcação a mercado."""
+    """
+    @brief Base reutilizável para ativos negociáveis com cotação e ticker.
+    """
 
     TIPO = "Ativo"
     RETORNO_PADRAO = 0.10
 
     def __init__(self, ticker, nome, quantidade, preco_compra, data_compra, plataforma="Não informada", operacao_usd=False, valor_pago=None, aportes=None):
+        """
+        @brief Cria uma representação de ativo negociável.
+        @param ticker Código do ativo na bolsa.
+        @param nome Nome exibido do ativo.
+        @param quantidade Quantidade adquirida.
+        @param preco_compra Preço unitário de compra.
+        @param data_compra Data da aquisição.
+        @param plataforma Corretora ou plataforma de negociação.
+        @param operacao_usd Indica se a operação foi realizada em dólar.
+        @param valor_pago Valor total pago, quando houver.
+        @param aportes Aportes já registrados para o ativo.
+        """
         self.ticker = ticker_valido(ticker)
         self.nome = texto_obrigatorio(nome or self.ticker, "nome do ativo")
         self.quantidade = valor_positivo(quantidade, "quantidade")
@@ -25,15 +39,27 @@ class AtivoNegociavel(Ativo):
         self.aportes = aportes if aportes is not None else []
 
     def get_ticker(self) -> str:
+        """
+        @brief Retorna o ticker do ativo.
+        @return Código de negociação do ativo.
+        """
         return self.ticker
 
     def get_nome(self) -> str:
         return self.nome
 
     def get_tipo(self) -> str:
+        """
+        @brief Retorna a categoria do ativo.
+        @return Tipo do ativo em uso.
+        """
         return self.TIPO
 
     def preco_atual(self) -> float:
+        """
+        @brief Obtém o preço atual do ativo.
+        @return Preço mais recente disponível.
+        """
         preco = buscar_preco_atual(self.ticker)
         return preco if preco is not None and preco > 0 else self.preco_compra
 
@@ -41,13 +67,31 @@ class AtivoNegociavel(Ativo):
         return round(self.preco_atual() * self.quantidade, 2)
 
     def retorno_estimado(self, dias: int) -> float:
+        """
+        @brief Estima o retorno esperado para um horizonte de dias.
+        @param dias Número de dias para a projeção.
+        @return Taxa de retorno estimada.
+        """
         return self.RETORNO_PADRAO
 
     def historico_precos(self, inicio: str, fim: str) -> list[dict]:
+        """
+        @brief Recupera o histórico de preços do ativo.
+        @param inicio Data inicial do intervalo.
+        @param fim Data final do intervalo.
+        @return Lista de registros históricos.
+        """
         return buscar_historico_datas(self.ticker, inicio, fim)
 
     def adicionar_aporte(self, valor, data, preco_unitario, quantidade, valor_pago_aporte=None):
-        """Adiciona um aporte ao ativo, recalculando quantidade, preço médio e valor investido."""
+        """
+        @brief Adiciona um aporte ao ativo e recalcula os totais.
+        @param valor Valor do aporte.
+        @param data Data do aporte.
+        @param preco_unitario Preço unitário no momento do aporte.
+        @param quantidade Quantidade adquirida no aporte.
+        @param valor_pago_aporte Valor pago no aporte, quando informado.
+        """
         # Se não há aportes anteriores, cria o aporte inicial a partir dos dados atuais
         if not self.aportes:
             self.aportes.append({
@@ -95,6 +139,11 @@ class AtivoNegociavel(Ativo):
 
     @classmethod
     def from_dict(cls, dados: dict):
+        """
+        @brief Reconstrói um ativo a partir de dados persistidos.
+        @param dados Dicionário serializado do ativo.
+        @return Instância reconstruída do ativo.
+        """
         return cls(
             ticker=dados.get("ticker", dados.get("nome", "")),
             nome=dados.get("nome", dados.get("ticker", "")),
@@ -109,21 +158,45 @@ class AtivoNegociavel(Ativo):
 
 
 class Acao(AtivoNegociavel):
+    """
+    @brief Representa uma ação negociável na carteira.
+    """
     TIPO = "Ação"
     RETORNO_PADRAO = 0.10
 
 
 class FII(AtivoNegociavel):
+    """
+    @brief Representa um fundo imobiliário negociável.
+    """
     TIPO = "FII"
     RETORNO_PADRAO = 0.08
 
 
 class RendaFixa(Ativo):
-    """Ativo de renda fixa com marcação por juros compostos."""
+    """
+    @brief Representa um investimento de renda fixa com projeção por juros compostos.
+    """
 
     def __init__(self, nome, quantidade, preco_compra, data_compra, taxa_anual=0.10,
                  plataforma="Não informada", is_custom=False, percentual_cdi=100.0,
                  prazo_meses=0, taxa_administracao=0.0, dias_resgate=0, banco="", aportes=None):
+        """
+        @brief Cria um ativo de renda fixa.
+        @param nome Nome do título ou investimento.
+        @param quantidade Quantidade do investimento.
+        @param preco_compra Preço unitário de aquisição.
+        @param data_compra Data da compra.
+        @param taxa_anual Taxa anual de rendimento.
+        @param plataforma Banco ou corretora responsável.
+        @param is_custom Indica se o ativo foi cadastrado manualmente.
+        @param percentual_cdi Percentual do CDI aplicado.
+        @param prazo_meses Prazo em meses do investimento.
+        @param taxa_administracao Taxa de administração aplicada.
+        @param dias_resgate Prazo de resgate em dias.
+        @param banco Emissor ou instituição financeira.
+        @param aportes Aportes já registrados.
+        """
         self.nome = texto_obrigatorio(nome, "nome do ativo")
         self.quantidade = valor_positivo(quantidade, "quantidade")
         self.preco_compra = valor_positivo(preco_compra, "preço de compra")
@@ -140,15 +213,31 @@ class RendaFixa(Ativo):
         self.banco = banco
         self.aportes = aportes if aportes is not None else []
     def get_ticker(self) -> str:
+        """
+        @brief Retorna o identificador do investimento de renda fixa.
+        @return Nome do título como identificador.
+        """
         return self.nome
 
     def get_nome(self) -> str:
+        """
+        @brief Retorna o nome do investimento.
+        @return Nome do título de renda fixa.
+        """
         return self.nome
 
     def get_tipo(self) -> str:
+        """
+        @brief Retorna o tipo do ativo.
+        @return Categoria fixa como 'Renda Fixa'.
+        """
         return "Renda Fixa"
 
     def preco_atual(self) -> float:
+        """
+        @brief Calcula o valor atual do investimento com juros compostos.
+        @return Preço atualizado do título.
+        """
         try:
             data_c = datetime.strptime(self.data_compra, "%Y-%m-%d")
             dias_passados = (datetime.now() - data_c).days
@@ -166,16 +255,37 @@ class RendaFixa(Ativo):
         return round(self.preco_compra * ((1 + taxa_diaria) ** dias_passados), 2)
 
     def valor_mercado(self) -> float:
+        """
+        @brief Calcula o valor total do investimento de renda fixa.
+        @return Valor de mercado do investimento.
+        """
         return round(self.preco_atual() * self.quantidade, 2)
 
     def retorno_estimado(self, dias: int) -> float:
+        """
+        @brief Estima o retorno anual do investimento.
+        @param dias Horizonte de projeção em dias.
+        @return Taxa anual estimada.
+        """
         return self.taxa_anual
 
     def historico_precos(self, inicio: str, fim: str) -> list[dict]:
+        """
+        @brief Retorna o histórico de preços da renda fixa.
+        @param inicio Data inicial da consulta.
+        @param fim Data final da consulta.
+        @return Lista vazia, pois não há cotação externa.
+        """
         return []
 
     def adicionar_aporte(self, valor, data, preco_unitario=None, quantidade=1):
-        """Adiciona um aporte à renda fixa, recalculando quantidade, preço médio e valor investido."""
+        """
+        @brief Adiciona um aporte à renda fixa e recalcula o custo médio.
+        @param valor Valor aplicado no aporte.
+        @param data Data do aporte.
+        @param preco_unitario Preço unitário do investimento.
+        @param quantidade Quantidade adicionada.
+        """
         if not self.aportes:
             self.aportes.append({
                 "valor": round(self.quantidade * self.preco_compra, 2),
@@ -199,6 +309,10 @@ class RendaFixa(Ativo):
         self.preco_compra = round(valor_total / qtd_total, 2) if qtd_total > 0 else 0
 
     def to_dict(self) -> dict:
+        """
+        @brief Serializa a renda fixa para persistência.
+        @return Dicionário com os dados do investimento.
+        """
         d = {
             "nome": self.nome,
             "tipo": self.get_tipo(),
@@ -222,6 +336,11 @@ class RendaFixa(Ativo):
 
     @classmethod
     def from_dict(cls, dados: dict) -> "RendaFixa":
+        """
+        @brief Reconstrói um investimento de renda fixa a partir de dados persistidos.
+        @param dados Dicionário serializado do investimento.
+        @return Instância restaurada de renda fixa.
+        """
         return cls(
             nome=dados.get("nome", "Renda Fixa"),
             quantidade=dados.get("quantidade", 1),

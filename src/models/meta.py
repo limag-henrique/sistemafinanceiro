@@ -6,9 +6,20 @@ from src.services.yfinance_client import buscar_ohlc
 
 
 class Meta:
-    """Meta financeira usada nos cofrinhos do sistema."""
+    """
+    @brief Representa uma meta financeira usada nos cofrinhos do sistema.
+    """
 
     def __init__(self, nome, valor_alvo, prazo_meses, taxa_anual=None, valor_atual=0, ativos_vinculados=None):
+        """
+        @brief Cria uma nova meta financeira.
+        @param nome Nome da meta.
+        @param valor_alvo Valor desejado da meta.
+        @param prazo_meses Prazo em meses para atingir a meta.
+        @param taxa_anual Taxa anual aplicada na projeção.
+        @param valor_atual Valor já acumulado na meta.
+        @param ativos_vinculados Ativos associados à meta.
+        """
         self.nome = texto_obrigatorio(nome, "nome da meta")
         self.valor_alvo = valor_positivo(valor_alvo, "valor alvo")
         self.prazo_meses = inteiro_positivo(prazo_meses, "prazo em meses")
@@ -20,12 +31,20 @@ class Meta:
         self.taxa_anual = float(taxa_anual)
 
     def progresso(self):
+        """
+        @brief Calcula o percentual de avanço da meta.
+        @return Percentual concluído da meta.
+        """
         return round((self.valor_atual / self.valor_alvo) * 100, 2)
 
     def _taxa_mensal(self):
         return (1 + self.taxa_anual) ** (1 / 12) - 1
 
     def calcular_aporte_mensal(self):
+        """
+        @brief Calcula o aporte mensal necessário para concluir a meta.
+        @return Valor mensal recomendado.
+        """
         valor_restante = max(0.0, self.valor_alvo - self.valor_atual)
         if valor_restante == 0:
             return 0.0
@@ -37,6 +56,11 @@ class Meta:
         return round((valor_restante * i) / ((1 + i) ** n - 1), 2)
 
     def taxa_media_ativo(self, ticker: str):
+        """
+        @brief Estima a taxa média de um ativo vinculado à meta.
+        @param ticker Código do ativo consultado.
+        @return Taxa anual média estimada do ativo.
+        """
         df = buscar_ohlc(ticker, periodo="6mo", intervalo="1d")
         if df is None or len(df) < 2:
             return self.taxa_anual
@@ -48,6 +72,11 @@ class Meta:
         return retorno_mensal * 12
 
     def calcular_aporte_com_ativo(self, ticker: str):
+        """
+        @brief Calcula o aporte mensal considerando um ativo específico.
+        @param ticker Código do ativo usado na projeção.
+        @return Valor mensal recomendado com o ativo.
+        """
         taxa_anual = self.taxa_media_ativo(ticker)
         valor_restante = max(0.0, self.valor_alvo - self.valor_atual)
         if valor_restante == 0:
@@ -60,6 +89,10 @@ class Meta:
         return round((valor_restante * i) / ((1 + i) ** n - 1), 2)
 
     def to_dict(self):
+        """
+        @brief Serializa a meta para persistência.
+        @return Dicionário com os dados da meta.
+        """
         return {
             "nome": self.nome,
             "valor_alvo": self.valor_alvo,
@@ -71,6 +104,11 @@ class Meta:
 
     @classmethod
     def from_dict(cls, data):
+        """
+        @brief Reconstrói uma meta a partir de dados persistidos.
+        @param data Dicionário serializado da meta.
+        @return Instância restaurada da meta.
+        """
         ativos = data.get("ativos_vinculados", [])
         if not ativos and "ativo_vinculado" in data and data["ativo_vinculado"]:
             ativos = [data["ativo_vinculado"]]

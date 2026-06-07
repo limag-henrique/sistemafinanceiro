@@ -1,3 +1,7 @@
+"""@file src/services/markowitz.py
+Implementação de otimização de carteira com base em Markowitz.
+"""
+
 from __future__ import annotations
 
 import numpy as np

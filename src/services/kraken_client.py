@@ -1,3 +1,7 @@
+"""@file src/services/kraken_client.py
+Cliente para consulta de preços de criptomoedas via Kraken.
+"""
+
 """
 src/services/kraken_client.py
 """

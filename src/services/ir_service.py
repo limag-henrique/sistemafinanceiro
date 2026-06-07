@@ -1,4 +1,10 @@
 def calcular_imposto_renda(ativo: dict, lucro: float) -> dict:
+    """@brief Simula o cálculo de Imposto de Renda para um ativo financeiro.
+
+    @param ativo Dicionário com informações do ativo e sua classificação.
+    @param lucro Lucro obtido sobre a operação ou posição.
+    @return Dicionário com status de tributação, alíquota e valor devido.
+    """
     """
     Simula o cálculo de Imposto de Renda.
     Verifica se a venda/posse do ativo está sujeita a imposto de renda e qual a alíquota aplicável.

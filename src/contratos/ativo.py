@@ -2,90 +2,74 @@ from abc import ABC, abstractmethod
 
 
 class Ativo(ABC):
-    """Classe base pra qualquer ativo financeiro.
-
-    Ações, FIIs, Renda Fixa, etc. precisam seguir essa interface.
+    """
+    @brief Define a interface comum para ativos financeiros do sistema.
     """
 
     @abstractmethod
     def get_ticker(self) -> str:
-        """Retorna o código do ativo na bolsa.
-
-        Returns:
-            str: O código (ex: 'PETR4.SA').
+        """
+        @brief Retorna o código de negociação do ativo.
+        @return Código do ativo no mercado.
         """
 
     @abstractmethod
     def get_nome(self) -> str:
-        """Retorna o nome do ativo.
-
-        Returns:
-            str: O nome completo (ex: 'Petrobras PN').
+        """
+        @brief Retorna o nome descritivo do ativo.
+        @return Nome do ativo financeiro.
         """
 
     @abstractmethod
     def get_tipo(self) -> str:
-        """Retorna o tipo do ativo.
-
-        Returns:
-            str: O tipo ('acao', 'fii' ou 'renda_fixa').
+        """
+        @brief Identifica a categoria do ativo.
+        @return Tipo do ativo, como ação, FII ou renda fixa.
         """
 
     @abstractmethod
     def preco_atual(self) -> float:
-        """Retorna o preço atual do ativo.
-
-        Returns:
-            float: O preço mais recente.
+        """
+        @brief Obtém o preço atual do ativo.
+        @return Valor de mercado mais recente.
         """
 
     @abstractmethod
     def valor_mercado(self) -> float:
-        """Calcula quanto vale a posição toda na carteira.
-
-        Returns:
-            float: Preço vezes a quantidade.
+        """
+        @brief Calcula o valor total da posição na carteira.
+        @return Valor total da quantidade multiplicada pelo preço atual.
         """
 
     @abstractmethod
     def retorno_estimado(self, dias: int) -> float:
-        """Faz uma estimativa de retorno pra um período.
-
-        Args:
-            dias (int): Quantos dias pra frente quer projetar.
-
-        Returns:
-            float: Retorno em decimal (ex: 0.05 = 5%).
+        """
+        @brief Estima o retorno esperado para um horizonte de tempo.
+        @param dias Número de dias para a projeção.
+        @return Retorno estimado em formato decimal.
         """
 
     @abstractmethod
     def historico_precos(self, inicio: str, fim: str) -> list[dict]:
-        """Retorna o histórico de preços entre duas datas.
-
-        Args:
-            inicio (str): Data inicial ('AAAA-MM-DD').
-            fim (str): Data final ('AAAA-MM-DD').
-
-        Returns:
-            list[dict]: Lista com dicionários contendo 'data' e 'fechamento'.
+        """
+        @brief Recupera o histórico de preços em um intervalo de datas.
+        @param inicio Data inicial da consulta.
+        @param fim Data final da consulta.
+        @return Lista com registros de preço do período.
         """
 
     @abstractmethod
     def to_dict(self) -> dict:
-        """Transforma o ativo num dicionário pra salvar.
-
-        Returns:
-            dict: Os dados do ativo em formato de dicionário.
+        """
+        @brief Serializa o ativo para armazenamento.
+        @return Dicionário com os dados do ativo.
         """
 
     @classmethod
     @abstractmethod
     def from_dict(cls, dados: dict) -> "Ativo":
-        """Cria o ativo de volta a partir de um dicionário salvo.
-
-        Args:
-            dados (dict): Os dados que foram salvos.
-
-        Returns:
-            Ativo: O ativo recriado.
+        """
+        @brief Reconstrói um ativo a partir de um dicionário serializado.
+        @param dados Dados salvos do ativo.
+        @return Instância reconstruída do ativo.
         """

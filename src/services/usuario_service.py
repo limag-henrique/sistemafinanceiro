@@ -52,10 +52,14 @@ def _salvar_usuarios(usuarios: dict) -> None:
 
 
 class UsuarioService:
-    """Serviço de autenticação local para separar dados por perfil."""
+    """@brief Serviço de autenticação local para separar dados por perfil."""
 
     @staticmethod
     def garantir_usuario_demo() -> None:
+        """@brief Garante a existência do usuário de demonstração.
+
+        @return None.
+        """
         usuarios = _carregar_usuarios()
         if "demo" not in usuarios:
             usuarios["demo"] = {
@@ -67,6 +71,13 @@ class UsuarioService:
 
     @staticmethod
     def cadastrar(login: str, senha: str, nome: str | None = None) -> str:
+        """@brief Cadastra um novo usuário local.
+
+        @param login Login do usuário.
+        @param senha Senha em texto puro.
+        @param nome Nome exibido opcional.
+        @return Login normalizado do usuário criado.
+        """
         login_ok = _normalizar_login(login)
         senha_hash = _hash_senha(senha)
         nome_ok = (nome or login_ok).strip() or login_ok
@@ -82,6 +93,12 @@ class UsuarioService:
 
     @staticmethod
     def autenticar(login: str, senha: str) -> str:
+        """@brief Autentica um usuário local com senha hash.
+
+        @param login Login do usuário.
+        @param senha Senha em texto puro.
+        @return Login autenticado.
+        """
         UsuarioService.garantir_usuario_demo()
         login_ok = _normalizar_login(login)
         senha_hash = _hash_senha(senha)
@@ -94,5 +111,10 @@ class UsuarioService:
 
     @staticmethod
     def obter_nome(login: str) -> str:
+        """@brief Retorna o nome cadastrado de um usuário.
+
+        @param login Login do usuário.
+        @return Nome exibido ou o próprio login quando não houver cadastro.
+        """
         usuarios = _carregar_usuarios()
         return usuarios.get(login, {}).get("nome", login)

@@ -1,3 +1,7 @@
+"""@file src/services/portfolio_service.py
+Serviço de normalização e cálculo de posições e rendimentos do portfólio.
+"""
+
 from __future__ import annotations
 
 from datetime import datetime, timedelta

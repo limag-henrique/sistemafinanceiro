@@ -2,60 +2,51 @@ from abc import ABC, abstractmethod
 
 
 class MetaFinanceira(ABC):
-    """Interface pros cofrinhos (metas de economia).
-
-    Define o que toda meta financeira precisa ter.
+    """
+    @brief Define a interface para metas financeiras do sistema.
     """
 
     @abstractmethod
     def __init__(self, nome: str, valor_alvo: float, prazo_meses: int) -> None:
-        """Cria uma nova meta.
-
-        Args:
-            nome (str): Nome da meta (ex: 'Viagem').
-            valor_alvo (float): Quanto quer juntar.
-            prazo_meses (int): Em quantos meses quer chegar lá.
+        """
+        @brief Cria uma nova meta financeira.
+        @param nome Nome da meta.
+        @param valor_alvo Valor desejado para a meta.
+        @param prazo_meses Prazo em meses para atingir a meta.
         """
 
     @abstractmethod
     def adicionar_aporte(self, valor: float) -> None:
-        """Coloca dinheiro na meta.
-
-        Args:
-            valor (float): Quanto vai depositar.
+        """
+        @brief Adiciona um aporte à meta financeira.
+        @param valor Valor depositado na meta.
         """
 
     @abstractmethod
     def calcular_viabilidade(self, taxa_selic: float) -> float:
-        """Calcula se dá pra bater a meta no prazo, considerando os juros.
-
-        Args:
-            taxa_selic (float): A taxa de juros atual.
-
-        Returns:
-            float: Tempo que falta ou chance de conseguir.
+        """
+        @brief Avalia a viabilidade da meta com base em uma taxa de juros.
+        @param taxa_selic Taxa Selic usada no cálculo.
+        @return Indicador de viabilidade calculado.
         """
 
     @abstractmethod
     def calcular_aporte_mensal(self) -> float:
-        """Calcula quanto precisa depositar por mês.
-
-        Returns:
-            float: O valor mensal necessário.
+        """
+        @brief Calcula o valor mensal necessário para atingir a meta.
+        @return Valor recomendado por mês.
         """
 
     @abstractmethod
     def obter_taxa_com_fallback(self) -> float:
-        """Pega a taxa usada no cálculo da meta.
-
-        Returns:
-            float: A taxa financeira.
+        """
+        @brief Obtém a taxa utilizada no cálculo da meta.
+        @return Taxa financeira aplicada.
         """
 
     @abstractmethod
     def get_progresso(self) -> float:
-        """Retorna quanto já completou da meta, em porcentagem.
-
-        Returns:
-            float: O percentual de conclusão.
+        """
+        @brief Retorna o percentual de conclusão da meta.
+        @return Progresso da meta em porcentagem.
         """

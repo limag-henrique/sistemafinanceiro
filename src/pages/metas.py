@@ -1,3 +1,7 @@
+"""@file src/pages/metas.py
+Interface Streamlit para criação, acompanhamento e gestão de metas financeiras.
+"""
+
 import streamlit as st
 import pandas as pd
 

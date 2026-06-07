@@ -1,3 +1,7 @@
+"""@file src/pages/despesas.py
+Interface Streamlit para cadastro, edição e visualização de despesas.
+"""
+
 import datetime
 import streamlit as st
 from src.services.ui_helpers import exibir_erro_amigavel

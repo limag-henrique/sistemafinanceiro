@@ -1,3 +1,7 @@
+"""@file src/services/inteligencia.py
+Análise de carteira e sugestões geradas com apoio de IA e estatística.
+"""
+
 from __future__ import annotations
 
 import numpy as np

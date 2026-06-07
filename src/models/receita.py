@@ -5,7 +5,8 @@ from src.services.validadores import normalizar_data, texto_obrigatorio, valor_p
 
 
 class Receita(Transacao):
-    """Representa uma entrada financeira do usuário.
+    """
+    @brief Representa uma entrada financeira do usuário.
 
     A classe implementa o contrato ``Transacao`` e é usada tanto pelo motor de
     fluxo de caixa quanto pelas operações CRUD da interface.
@@ -45,30 +46,66 @@ class Receita(Transacao):
         return texto if texto else "geral"
 
     def valor(self) -> float:
+        """
+        @brief Retorna o valor da receita.
+        @return Montante monetário da receita.
+        """
         return self._valor
 
     def data(self) -> str:
+        """
+        @brief Retorna a data da receita.
+        @return Data da movimentação.
+        """
         return self._data
 
     def descricao(self) -> str:
+        """
+        @brief Retorna a descrição da receita.
+        @return Texto descritivo da entrada.
+        """
         return self._descricao
 
     def categoria(self) -> str:
+        """
+        @brief Retorna a categoria da receita.
+        @return Categoria da movimentação.
+        """
         return self._categoria
 
     def fixa(self) -> bool:
+        """
+        @brief Indica se a receita é fixa.
+        @return True para receita recorrente fixa.
+        """
         return self._fixa
 
     def repetir(self) -> bool:
+        """
+        @brief Indica se a receita deve se repetir.
+        @return True quando a receita é recorrente.
+        """
         return self._repetir
 
     def repeticoes(self) -> int:
+        """
+        @brief Retorna a quantidade de repetições da receita.
+        @return Número de recorrências da receita.
+        """
         return self._repeticoes
 
     def validar(self) -> bool:
+        """
+        @brief Verifica se a receita é válida.
+        @return True quando os dados da receita estão consistentes.
+        """
         return self._valor > 0 and bool(self._descricao) and bool(self._data)
 
     def to_dict(self) -> dict:
+        """
+        @brief Serializa a receita para persistência.
+        @return Dicionário com os dados da receita.
+        """
         return {
             "descricao": self._descricao,
             "valor": self._valor,

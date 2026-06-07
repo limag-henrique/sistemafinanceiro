@@ -1,3 +1,7 @@
+"""@file src/pages/investimentos.py
+Interface Streamlit para cadastro e gestão de investimentos e aportes.
+"""
+
 import datetime
 
 import streamlit as st

@@ -1,9 +1,9 @@
-"""
-src/services/proventos_service.py
- 
+"""@file src/services/proventos_service.py
+Processamento de proventos e rendimentos distribuídos aos ativos.
+
 Extrai e processa dividendos/proventos via yfinance.
 Calcula Dividend Yield atualizado para Acao e FII.
- 
+
 Funções principais:
     buscar_proventos(ticker)           → DataFrame com histórico de proventos
     calcular_dy_12m(ticker, preco)     → DY dos últimos 12 meses em decimal

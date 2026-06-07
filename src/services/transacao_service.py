@@ -1,3 +1,7 @@
+"""@file src/services/transacao_service.py
+Camada de operações CRUD e agregação de receitas, despesas e metas.
+"""
+
 from __future__ import annotations
 
 from src.exceptions import DominioError

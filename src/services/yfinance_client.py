@@ -68,6 +68,11 @@ def _e_falha_dns(e: Exception) -> bool:
 # ---------------------------------------------------------------------------
  
 def buscar_preco_atual(ticker: str) -> Optional[float]:
+    """@brief Retorna o preço mais recente de um ativo.
+
+    @param ticker Ticker do ativo a consultar.
+    @return Preço atual em ponto flutuante, ou None quando indisponível.
+    """
     """Retorna preço mais recente. Retry em rate limit. Fallback: cache → None."""
     if not _yfinance_disponivel():
         return None
@@ -125,6 +130,15 @@ def buscar_ohlc(
     periodo: Optional[str] = "1y",
     intervalo: str = "1d",
 ) -> Optional[pd.DataFrame]:
+    """@brief Retorna o histórico OHLCV de um ativo.
+
+    @param ticker Ticker do ativo.
+    @param inicio Data inicial opcional.
+    @param fim Data final opcional.
+    @param periodo Período de histórico quando não houver datas explícitas.
+    @param intervalo Intervalo de candlestick.
+    @return DataFrame com colunas OHLCV, ou None quando indisponível.
+    """
     """Retorna histórico OHLCV. Retry em rate limit. Sem cache (dados grandes)."""
     if not _yfinance_disponivel():
         return None
@@ -177,6 +191,13 @@ def buscar_ohlc(
  
  
 def buscar_historico_datas(ticker: str, inicio: str, fim: str) -> list[dict]:
+    """@brief Retorna o histórico de fechamentos em formato de lista de dicionários.
+
+    @param ticker Ticker do ativo.
+    @param inicio Data inicial do intervalo.
+    @param fim Data final do intervalo.
+    @return Lista com datas e fechamento diário.
+    """
     df = buscar_ohlc(ticker, inicio=inicio, fim=fim)
     if df is None:
         return []
@@ -197,6 +218,13 @@ def buscar_fechamentos_multiplos(
     periodo: str = "1y",
     intervalo: str = "1d",
 ) -> Optional[pd.DataFrame]:
+    """@brief Busca fechamentos de múltiplos tickers em lote.
+
+    @param tickers Lista de tickers a consultar.
+    @param periodo Período de histórico.
+    @param intervalo Intervalo dos candles.
+    @return DataFrame com os fechamentos, ou None quando indisponível.
+    """
     if not _yfinance_disponivel() or not tickers:
         return None
  
@@ -241,6 +269,11 @@ def buscar_fechamentos_multiplos(
  
  
 def buscar_precos_multiplos(tickers: list[str]) -> dict[str, Optional[float]]:
+    """@brief Retorna preços atuais para múltiplos tickers.
+
+    @param tickers Lista de tickers a consultar.
+    @return Dicionário com os preços encontrados.
+    """
     df = buscar_fechamentos_multiplos(tickers, periodo="2d")
     if df is None:
         return {_normalizar_ticker(t): buscar_preco_atual(t) for t in tickers}
@@ -264,6 +297,11 @@ def buscar_precos_multiplos(tickers: list[str]) -> dict[str, Optional[float]]:
  
  
 def buscar_info(ticker: str) -> Optional[dict]:
+    """@brief Busca metadados resumidos de um ativo.
+
+    @param ticker Ticker do ativo.
+    @return Dicionário com nome, tipo, setor, moeda e preço atual, ou None.
+    """
     if not _yfinance_disponivel():
         return None
  
@@ -318,6 +356,12 @@ def buscar_info(ticker: str) -> Optional[dict]:
  
  
 def buscar_ativos_por_nome(query: str, filtro: str = "todos") -> list[dict]:
+    """@brief Busca ativos por nome ou símbolo no serviço Yahoo Finance.
+
+    @param query Termo de busca.
+    @param filtro Filtro de categoria de ativos.
+    @return Lista de resultados encontrados.
+    """
     url      = f"https://query2.finance.yahoo.com/v1/finance/search?q={query}"
     headers  = {"User-Agent": "Mozilla/5.0"}
     delay    = _RETRY_DELAY

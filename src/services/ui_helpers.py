@@ -1,6 +1,6 @@
-"""
-src/services/ui_helpers.py
- 
+"""@file src/services/ui_helpers.py
+Funções utilitárias de mensagens e tratamento amigável de erros na UI.
+
 Funções auxiliares para mensagens amigáveis na interface Streamlit.
 Nenhum stack trace chega ao usuário final — erros técnicos ficam
 escondidos em expanders opcionais, visíveis só para debug.

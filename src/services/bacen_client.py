@@ -1,3 +1,7 @@
+"""@file src/services/bacen_client.py
+Consulta de rendimento e taxas de renda fixa através do Banco Central.
+"""
+
 """
 src/services/bacen_client.py
  
@@ -87,6 +91,10 @@ def _get_com_retry(url: str) -> Optional[requests.Response]:
  
 @st.cache_data(ttl=3600)
 def buscar_taxa_cdi() -> float:
+    """@brief Busca a taxa CDI/Selic anualizada atualizada do Banco Central.
+
+    @return Taxa CDI anual em decimal.
+    """
     """Busca a taxa CDI/Selic anualizada atualizada do Banco Central (em decimal).
  
     Série 4389 — Taxa Selic anualizada base 252 (proxy do CDI).
@@ -127,6 +135,10 @@ def buscar_taxa_cdi() -> float:
  
 @st.cache_data(ttl=86400)
 def buscar_taxa_ipca() -> float:
+    """@brief Busca o IPCA acumulado dos últimos 12 meses.
+
+    @return IPCA acumulado em decimal.
+    """
     """Busca o IPCA acumulado dos últimos 12 meses (em decimal).
  
     Série 433 — IPCA variação mensal. Acumula 12 meses com juros compostos.
@@ -174,6 +186,14 @@ def calcular_rendimento_renda_fixa(
     valor_investido: float,
     percentual_cdi: float = 0.0,
 ) -> float:
+    """@brief Calcula o valor atual aproximado de um investimento de renda fixa.
+
+    @param data_compra_str Data da compra no formato DD/MM/YYYY ou YYYY-MM-DD.
+    @param taxa_anual Taxa anual em decimal.
+    @param valor_investido Valor inicial investido em reais.
+    @param percentual_cdi Percentual do CDI aplicado ao investimento.
+    @return Valor atual estimado em reais.
+    """
     """Calcula o valor atual aproximado de um investimento de renda fixa.
  
     Args:

@@ -1,3 +1,7 @@
+"""@file src/pages/menu.py
+Painel principal com métricas, gráficos e visão consolidada do fluxo de caixa.
+"""
+
 import streamlit as st
 import plotly.express as px
 import plotly.graph_objects as go

@@ -1,3 +1,7 @@
+"""@file src/services/persistencia.py
+Persistência local simples de dados financeiros usados pelo sistema.
+"""
+
 import json
 import os
 

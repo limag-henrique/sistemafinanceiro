@@ -4,9 +4,20 @@
 
 ---
 
+## Descrição
+
+Este projeto consiste em uma aplicação em Python com Streamlit para gestão financeira pessoal, incluindo controle de receitas, despesas, metas e investimentos. A arquitetura foi organizada em módulos separados para interface, regras de negócio, persistência local e testes automatizados, com foco em clareza, manutenção e integração com fontes financeiras externas.
+
+---
+
 ## 1. Como compilar e executar
 
-O projeto foi desenvolvido em Python utilizando Streamlit. Um `Makefile` foi configurado para simplificar os comandos e simular o fluxo de compilação clássico.
+O projeto utiliza um `Makefile` com os alvos principais para instalação, execução e geração de documentação. Os comandos disponíveis no repositório são:
+
+- `make install`
+- `make run`
+- `make test`
+- `make docs`
 
 **Pré-requisitos:** Python 3.10+ e `make` (ou utilizar os comandos do Python diretamente no Windows).
 
@@ -20,8 +31,17 @@ O projeto foi desenvolvido em Python utilizando Streamlit. Um `Makefile` foi con
    ```bash
    make run
    ```
+3. Executar testes:
+   ```bash
+   make test
+   ```
+4. Gerar documentação com Doxygen:
+   ```bash
+   make docs
+   ```
 
-*(Alternativa sem Make no Windows)*
+### Alternativa sem Make
+
 ```powershell
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt

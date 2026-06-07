@@ -127,21 +127,37 @@ def _buscar_serie(serie: int, fallback: float) -> tuple[Optional[datetime], floa
  
  
 def obter_taxa_selic_cdi() -> float:
+    """@brief Retorna a taxa Selic/CDI em decimal.
+
+    @return Taxa Selic/CDI anualizada em decimal.
+    """
     _, taxa_pct, _ = _buscar_serie(serie=432, fallback=10.0)
     return taxa_pct / 100.0
  
  
 def obter_cdi() -> float:
+    """@brief Retorna a taxa CDI em decimal.
+
+    @return Taxa CDI anualizada em decimal.
+    """
     _, taxa_pct, _ = _buscar_serie(serie=12, fallback=10.0)
     return taxa_pct / 100.0
  
  
 def obter_ipca() -> float:
+    """@brief Retorna o IPCA acumulado em 12 meses em decimal.
+
+    @return Taxa IPCA acumulada em decimal.
+    """
     _, taxa_mensal_pct, _ = _buscar_serie(serie=433, fallback=0.375)
     return (1 + taxa_mensal_pct / 100.0) ** 12 - 1
  
  
 def obter_taxas() -> dict:
+    """@brief Retorna as principais taxas econômicas em formato consolidado.
+
+    @return Dicionário com selic, cdi, ipca, datas e origem do cache.
+    """
     data_selic, selic_pct,   cache_selic = _buscar_serie(432, 10.0)
     data_cdi,   cdi_pct,     cache_cdi   = _buscar_serie(12,  10.0)
     data_ipca,  ipca_pct_am, cache_ipca  = _buscar_serie(433, 0.375)

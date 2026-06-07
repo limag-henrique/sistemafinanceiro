@@ -1,3 +1,8 @@
+"""@file src/services/cofrinho.py
+Auxílio para cálculos de cofrinho e aporte mensal em metas financeiras.
+"""
+
+
 class Cofrinho:
 
     @staticmethod
