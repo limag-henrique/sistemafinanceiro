@@ -26,6 +26,8 @@ _RETRY_DELAY = 2.0  # segundos (dobra a cada tentativa)
  
  
 def _normalizar_ticker(ticker: str) -> str:
+    if '%' in ticker or '(' in ticker or ' ' in ticker:
+        return 'INVALIDO_NAO_BUSCAR'
     ticker = ticker.upper().strip()
     if "." in ticker or "-" in ticker:
         return ticker
@@ -71,6 +73,8 @@ def buscar_preco_atual(ticker: str) -> Optional[float]:
         return None
  
     ticker_norm = _normalizar_ticker(ticker)
+    if ticker_norm == 'INVALIDO_NAO_BUSCAR':
+        return None
     chave       = f"yfinance_preco_{ticker_norm}"
     delay       = _RETRY_DELAY
  
@@ -126,6 +130,8 @@ def buscar_ohlc(
         return None
  
     ticker_norm = _normalizar_ticker(ticker)
+    if ticker_norm == 'INVALIDO_NAO_BUSCAR':
+        return None
     delay       = _RETRY_DELAY
  
     for tentativa in range(1, _MAX_RETRIES + 1):
@@ -194,7 +200,9 @@ def buscar_fechamentos_multiplos(
     if not _yfinance_disponivel() or not tickers:
         return None
  
-    normalizados = [_normalizar_ticker(t) for t in tickers]
+    normalizados = [t for t in [_normalizar_ticker(tick) for tick in tickers] if t != 'INVALIDO_NAO_BUSCAR']
+    if not normalizados:
+        return None
     delay        = _RETRY_DELAY
  
     for tentativa in range(1, _MAX_RETRIES + 1):
@@ -241,6 +249,8 @@ def buscar_precos_multiplos(tickers: list[str]) -> dict[str, Optional[float]]:
     ultima_linha = df.iloc[-1]
     for ticker in tickers:
         ticker_norm = _normalizar_ticker(ticker)
+    if ticker_norm == 'INVALIDO_NAO_BUSCAR':
+        return None
         try:
             preco = float(ultima_linha[ticker_norm])
             if pd.notna(preco):
@@ -258,6 +268,8 @@ def buscar_info(ticker: str) -> Optional[dict]:
         return None
  
     ticker_norm = _normalizar_ticker(ticker)
+    if ticker_norm == 'INVALIDO_NAO_BUSCAR':
+        return None
     delay       = _RETRY_DELAY
  
     for tentativa in range(1, _MAX_RETRIES + 1):

@@ -421,10 +421,10 @@ else:
                                     fronteira = resultado_markowitz.get("fronteira_eficiente", [])
                                     if matriz_cov is not None:
                                         st.markdown("**Matriz de Covariância Anualizada**")
-                                        st.dataframe(matriz_cov.round(4), use_container_width=True)
+                                        st.dataframe(matriz_cov.round(4), width='stretch')
                                     if matriz_corr is not None:
                                         st.markdown("**Matriz de Correlação**")
-                                        st.dataframe(matriz_corr.round(4), use_container_width=True)
+                                        st.dataframe(matriz_corr.round(4), width='stretch')
                                     if fronteira:
                                         df_fronteira = pd.DataFrame(fronteira)
                                         fig_front = px.line(
@@ -498,7 +498,7 @@ else:
                             df_sug = pd.DataFrame(sugestoes)
                             df_sug.columns = ["Ativo de Diversificação", "Correlação Média", "Justificativa"]
                             
-                            st.dataframe(df_sug, use_container_width=True, hide_index=True)
+                            st.dataframe(df_sug, width='stretch', hide_index=True)
                             st.info("Ativos com correlação próxima de 0 ou negativa são excelentes para proteger a carteira contra volatilidades.")
                         else:
                             st.warning("Não foi possível gerar sugestões neste momento.")
