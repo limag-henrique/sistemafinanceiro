@@ -3,7 +3,9 @@ Base de dados local de investimentos de renda fixa brasileiros.
 Usada para autocomplete instantâneo na busca inteligente de ativos.
 """
 
-RENDA_FIXA_BR = [
+from typing import Any
+
+RENDA_FIXA_BR: list[dict[str, Any]] = [
     # Poupança
     {"nome": "Poupança", "categoria": "Poupança", "indexador": "TR + 6,17% a.a. (ou 70% Selic)", "solicita_percentual": False, "taxa_padrao": 0.0617},
 
@@ -45,7 +47,7 @@ RENDA_FIXA_BR = [
 ]
 
 
-def buscar_renda_fixa_local(termo: str) -> list[dict]:
+def buscar_renda_fixa_local(termo: str) -> list[dict[str, Any]]:
     """Busca na base local de renda fixa por substring (case-insensitive).
     
     Args:
@@ -62,9 +64,9 @@ def buscar_renda_fixa_local(termo: str) -> list[dict]:
     
     for item in RENDA_FIXA_BR:
         # Busca por nome ou categoria
-        if (termo_lower in item["nome"].lower() or 
-            termo_lower in item["categoria"].lower() or
-            termo_lower in item["indexador"].lower()):
+        if (termo_lower in str(item.get("nome", "")).lower() or 
+            termo_lower in str(item.get("categoria", "")).lower() or
+            termo_lower in str(item.get("indexador", "")).lower()):
             resultados.append(item)
     
     return resultados

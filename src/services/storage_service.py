@@ -29,7 +29,7 @@ def obter_usuario_ativo() -> str:
         import streamlit as st
 
         return _usuario_seguro(st.session_state.get("usuario_atual", "default"))
-    except Exception:
+    except (ImportError, AttributeError, KeyError):
         return _usuario_seguro(os.environ.get("SISTEMA_FINANCEIRO_USUARIO", "default"))
 
 
@@ -57,14 +57,22 @@ def _serializar_item(item: Any) -> Any:
 
 
 def salvar_dados(chave: str, dados: list, usuario: str | None = None) -> None:
-    """Salva uma lista em JSON no espaço do usuário autenticado."""
+    """Salva uma lista em JSON no espaço do usuário autenticado com escrita atômica."""
     caminho = _caminho(chave, usuario)
+    caminho_tmp = caminho.with_suffix(".tmp")
     dados_para_salvar = [_serializar_item(item) for item in dados]
     try:
-        with open(caminho, "w", encoding="utf-8") as f:
+        with open(caminho_tmp, "w", encoding="utf-8") as f:
             json.dump(dados_para_salvar, f, indent=4, ensure_ascii=False)
+        os.replace(caminho_tmp, caminho)
     except OSError as exc:
         raise PersistenciaError(f"Não foi possível salvar os dados de {chave}.") from exc
+    finally:
+        if caminho_tmp.exists():
+            try:
+                caminho_tmp.unlink()
+            except OSError:
+                pass
 
 
 def _carregar_json(caminho: Path) -> list:
@@ -101,7 +109,7 @@ def _reconstruir_investimento(dados: dict) -> Any:
             return FII.from_dict(dados)
         if tipo == "renda fixa":
             return RendaFixa.from_dict(dados)
-    except Exception:
+    except (ValueError, KeyError, TypeError, ValidacaoError):
         # Se um registro antigo estiver incompleto, mantém o dicionário para a UI não quebrar.
         dados.setdefault("aportes", [])
         return dados

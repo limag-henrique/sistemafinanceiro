@@ -46,7 +46,7 @@ def analisar_ativos_com_mistral(portfolio: list, api_key: str) -> str:
         response.raise_for_status()
         dados = response.json()
         return dados["choices"][0]["message"]["content"]
-    except Exception as e:
+    except (requests.exceptions.RequestException, ValueError, KeyError) as e:
         return f"Erro ao acessar a API do Mistral: {e}"
 
 ATIVOS_DIVERSIFICACAO = ["IVVB11", "GOLD11", "BOVA11", "SMAL11", "WRLD11", "USDBRL=X"]
@@ -96,7 +96,7 @@ def sugerir_ativos_descorrelacionados(tickers_atuais: list[str], periodo: str = 
                 "justificativa": "menor correlação média com a carteira atual",
             })
 
-    sugestoes.sort(key=lambda x: x["correlacao_media"])
+    sugestoes.sort(key=lambda x: float(str(x.get("correlacao_media", 0))))
     return sugestoes
 
 

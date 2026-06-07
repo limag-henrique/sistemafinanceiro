@@ -8,6 +8,8 @@ st.title("Gerenciamento de Receitas")
 try:
     st.session_state.receitas = TransacaoService.listar_dicts("receitas")
 except Exception as erro:
+    import traceback
+    traceback.print_exc()
     exibir_erro_amigavel(erro, "carga de receitas")
     st.session_state.receitas = st.session_state.get("receitas", [])
 
@@ -69,6 +71,8 @@ with st.container():
                 clear_form_receita()
                 st.rerun()
         except Exception as erro:
+            import traceback
+            traceback.print_exc()
             exibir_erro_amigavel(erro, "inclusão da receita")
 
 if st.session_state.receita_editando is not None:
@@ -89,7 +93,7 @@ if st.session_state.receita_editando is not None:
                         _data_edit_val = datetime.datetime.strptime(rec["data"], "%Y-%m-%d").date()
                     else:
                         _data_edit_val = datetime.datetime.strptime(rec["data"], "%d/%m/%Y").date()
-                except Exception:
+                except (ValueError, TypeError):
                     _data_edit_val = datetime.date.today()
                 data_edit = st.date_input("Data", value=_data_edit_val, format="DD/MM/YYYY", key="edit_data_rec")
                 
@@ -132,6 +136,8 @@ if st.session_state.receita_editando is not None:
                         st.success("Alterações salvas!")
                         st.rerun()
                 except Exception as erro:
+                    import traceback
+                    traceback.print_exc()
                     exibir_erro_amigavel(erro, "edição da receita")
 
             if cancelar:
@@ -169,7 +175,7 @@ else:
                     ano += 1
             chave_mes = f"{mes:02d}/{ano}"
             ordem_mes = (ano, mes)
-        except Exception:
+        except (ValueError, TypeError, IndexError):
             chave_mes = "Sem Data"
             ordem_mes = (0, 0)
             
@@ -231,4 +237,6 @@ else:
                                 st.success("Receita excluída.")
                                 st.rerun()
                             except Exception as erro:
+                                import traceback
+                                traceback.print_exc()
                                 exibir_erro_amigavel(erro, "exclusão da receita")

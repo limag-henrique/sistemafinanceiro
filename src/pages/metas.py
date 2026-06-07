@@ -16,6 +16,8 @@ st.title("Metas")
 try:
     st.session_state.metas = carregar_dados("metas")
 except Exception as erro:
+    import traceback
+    traceback.print_exc()
     exibir_erro_amigavel(erro, "carga de metas")
     st.session_state.metas = st.session_state.get("metas", [])
 
@@ -26,6 +28,8 @@ try:
     if "investimentos" not in st.session_state:
         st.session_state.investimentos = carregar_dados("investimentos")
 except Exception:
+    import traceback
+    traceback.print_exc()
     st.session_state.investimentos = []
 
 opcoes_investimentos = []
@@ -81,6 +85,8 @@ with st.form("nova_meta_form", clear_on_submit=True, enter_to_submit=False):
             st.success("Meta adicionada com sucesso!")
             st.rerun()
         except Exception as erro:
+            import traceback
+            traceback.print_exc()
             exibir_erro_amigavel(erro, "cadastro da meta")
 
 if st.session_state.meta_editando is not None:
@@ -129,6 +135,8 @@ if st.session_state.meta_editando is not None:
                     st.success("Alterações salvas!")
                     st.rerun()
                 except Exception as erro:
+                    import traceback
+                    traceback.print_exc()
                     exibir_erro_amigavel(erro, "edição da meta")
 
             if cancelar:
@@ -162,7 +170,7 @@ else:
         try:
             meta_obj = Meta.from_dict(m)
             aporte_sugerido = meta_obj.calcular_aporte_mensal()
-        except Exception:
+        except (ValueError, TypeError, KeyError, AttributeError):
             aporte_sugerido = 0.0
             meta_obj = None
 
@@ -234,6 +242,8 @@ else:
                 st.success(f"Aporte de R$ {aporte_feito:,.2f} realizado com sucesso!")
                 st.rerun()
             except Exception as erro:
+                import traceback
+                traceback.print_exc()
                 exibir_erro_amigavel(erro, "aporte na meta")
 
         if btn_edit:
@@ -249,6 +259,8 @@ else:
                 st.success("Meta excluída.")
                 st.rerun()
             except Exception as erro:
+                import traceback
+                traceback.print_exc()
                 exibir_erro_amigavel(erro, "exclusão da meta")
 
 st.write("---")
@@ -257,7 +269,7 @@ st.subheader("Previsão de Conclusão")
 try:
     fluxo = TransacaoService.gerar_fluxo_caixa()
     saldo_aporte = fluxo.saldo_disponivel_aporte()
-except Exception:
+except (ValueError, TypeError, KeyError):
     saldo_aporte = 0.0
 
 total_restante = sum(

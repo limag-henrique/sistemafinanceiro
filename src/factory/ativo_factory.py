@@ -29,7 +29,7 @@ from src.exceptions import ValidacaoError
 # ---------------------------------------------------------------------------
  
 # Preenchido após importar as classes concretas (evita import circular)
-_REGISTRY: dict[str, type] = {}
+_REGISTRY: dict[str, type[Ativo]] = {}
  
  
 def _normalizar_tipo(tipo: str) -> str:
@@ -198,7 +198,7 @@ class AtivoFactory:
         from src.models.ativos import Acao
         return Acao(
             ticker=ticker,
-            nome=nome or ticker,
+            nome=nome if nome is not None else ticker,
             quantidade=quantidade,
             preco_compra=preco_compra,
             data_compra=data_compra,
@@ -239,7 +239,7 @@ class AtivoFactory:
         from src.models.ativos import FII
         return FII(
             ticker=ticker,
-            nome=nome or ticker,
+            nome=nome if nome is not None else ticker,
             quantidade=quantidade,
             preco_compra=preco_compra,
             data_compra=data_compra,
@@ -312,7 +312,7 @@ class AtivoFactory:
     # ------------------------------------------------------------------
  
     @staticmethod
-    def registrar(tipo: str, cls: type) -> None:
+    def registrar(tipo: str, cls: type[Ativo]) -> None:
         """Registra um novo tipo de ativo na factory.
  
         Permite adicionar novos tipos sem modificar o código da factory.

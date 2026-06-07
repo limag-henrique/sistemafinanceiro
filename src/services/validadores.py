@@ -9,14 +9,14 @@ from __future__ import annotations
 
 import re
 from datetime import date, datetime
-from typing import Iterable, Sequence
+from typing import Any, Iterable, Sequence
 
 from src.exceptions import ValidacaoError
 
 _FORMATOS_DATA = ("%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y")
 
 
-def texto_obrigatorio(valor: object, nome_campo: str) -> str:
+def texto_obrigatorio(valor: Any, nome_campo: str) -> str:
     """Valida e normaliza um campo textual obrigatório."""
     texto = "" if valor is None else str(valor).strip()
     if not texto:
@@ -24,7 +24,7 @@ def texto_obrigatorio(valor: object, nome_campo: str) -> str:
     return texto
 
 
-def valor_positivo(valor: object, nome_campo: str = "valor") -> float:
+def valor_positivo(valor: Any, nome_campo: str = "valor") -> float:
     """Converte um valor numérico e exige que seja maior que zero."""
     try:
         numero = float(valor)
@@ -36,7 +36,7 @@ def valor_positivo(valor: object, nome_campo: str = "valor") -> float:
     return numero
 
 
-def valor_nao_negativo(valor: object, nome_campo: str = "valor") -> float:
+def valor_nao_negativo(valor: Any, nome_campo: str = "valor") -> float:
     """Converte um valor numérico e exige que não seja negativo."""
     try:
         numero = float(valor)
@@ -48,7 +48,7 @@ def valor_nao_negativo(valor: object, nome_campo: str = "valor") -> float:
     return numero
 
 
-def inteiro_positivo(valor: object, nome_campo: str = "valor") -> int:
+def inteiro_positivo(valor: Any, nome_campo: str = "valor") -> int:
     """Converte um valor para inteiro positivo."""
     try:
         numero = int(valor)
@@ -60,7 +60,7 @@ def inteiro_positivo(valor: object, nome_campo: str = "valor") -> int:
     return numero
 
 
-def normalizar_data(valor: object, nome_campo: str = "data") -> str:
+def normalizar_data(valor: Any, nome_campo: str = "data") -> str:
     """Normaliza datas para o formato ISO ``AAAA-MM-DD``.
 
     Aceita objetos ``date``/``datetime`` e textos nos formatos ``AAAA-MM-DD``,
@@ -83,15 +83,26 @@ def normalizar_data(valor: object, nome_campo: str = "data") -> str:
     )
 
 
-def formatar_data_br(valor: object) -> str:
+def formatar_data_br(valor: Any) -> str:
     """Converte uma data aceita pelo sistema para ``DD/MM/AAAA``."""
     iso = normalizar_data(valor)
     return datetime.strptime(iso, "%Y-%m-%d").strftime("%d/%m/%Y")
 
 
-def categoria_valida(categoria: object, categorias_validas: Sequence[str], nome_campo: str = "categoria") -> str:
+def categoria_valida(categoria: Any, categorias_validas: Sequence[str], nome_campo: str = "categoria") -> str:
     """Valida categoria contra uma lista permitida de valores."""
     categoria_norm = texto_obrigatorio(categoria, nome_campo).lower().strip()
+    
+    mapa_legado = {
+        "alimentacao": "alimentação",
+        "educacao": "educação",
+        "saude": "saúde",
+        "transferencia": "transferência",
+        "acao": "ação",
+        "acoes": "ações",
+    }
+    categoria_norm = mapa_legado.get(categoria_norm, categoria_norm)
+
     mapa = {c.lower().strip(): c for c in categorias_validas}
     if categoria_norm not in mapa:
         permitidas = ", ".join(categorias_validas)
@@ -99,7 +110,7 @@ def categoria_valida(categoria: object, categorias_validas: Sequence[str], nome_
     return mapa[categoria_norm]
 
 
-def ticker_valido(ticker: object, obrigatorio: bool = True) -> str:
+def ticker_valido(ticker: Any, obrigatorio: bool = True) -> str:
     """Valida tickers financeiros usados nas integrações de mercado."""
     texto = "" if ticker is None else str(ticker).strip().upper()
     if not texto:
@@ -112,7 +123,7 @@ def ticker_valido(ticker: object, obrigatorio: bool = True) -> str:
     return texto
 
 
-def lista_nao_vazia(valores: Iterable[object], nome_campo: str = "lista") -> list[object]:
+def lista_nao_vazia(valores: Iterable[Any], nome_campo: str = "lista") -> list[Any]:
     """Garante que uma coleção tenha ao menos um item."""
     lista = list(valores or [])
     if not lista:

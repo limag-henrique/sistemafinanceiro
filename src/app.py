@@ -65,6 +65,8 @@ def tela_login() -> None:
                     st.success("Login realizado com sucesso!")
                     st.rerun()
                 except Exception as erro:
+                    import traceback
+                    traceback.print_exc()
                     exibir_erro_amigavel(erro, "login")
         st.info("Usuário de demonstração: **demo** / senha: **demo123**")
 
@@ -82,6 +84,8 @@ def tela_login() -> None:
                     st.success("Usuário criado com sucesso!")
                     st.rerun()
                 except Exception as erro:
+                    import traceback
+                    traceback.print_exc()
                     exibir_erro_amigavel(erro, "cadastro")
 
 
@@ -155,6 +159,8 @@ def inicializar_dados_usuario() -> None:
         st.session_state.pop("precos_atualizados_em", None)
         st.session_state.usuario_dados_carregados = usuario
     except Exception as erro:
+        import traceback
+        traceback.print_exc()
         exibir_erro_amigavel(erro, "carga dos dados do usuário")
 
 

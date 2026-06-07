@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta
-from typing import Iterable
+from typing import Iterable, Any
 
 from src.exceptions import ValidacaoError
 from src.services.validadores import ticker_valido, valor_nao_negativo, valor_positivo
@@ -12,7 +12,7 @@ class PortfolioService:
     """Serviço de carteira para marcação a mercado e saneamento de registros."""
 
     @staticmethod
-    def normalizar_investimento(item) -> dict:
+    def normalizar_investimento(item) -> dict[str, Any]:
         dados = item.to_dict() if hasattr(item, "to_dict") else dict(item)
         dados.setdefault("nome", dados.get("ticker", "Ativo"))
         dados.setdefault("tipo", "Outro")
@@ -28,7 +28,7 @@ class PortfolioService:
         return dados
 
     @staticmethod
-    def extrair_tickers_cotacao(investimentos: Iterable[dict]) -> list[str]:
+    def extrair_tickers_cotacao(investimentos: Iterable[dict[str, Any]]) -> list[str]:
         tickers: list[str] = []
         for inv in investimentos:
             if inv.get("is_custom"):
@@ -48,7 +48,7 @@ class PortfolioService:
         return list(dict.fromkeys(tickers))
 
     @staticmethod
-    def atualizar_precos(investimentos: Iterable[dict]) -> dict:
+    def atualizar_precos(investimentos: Iterable[dict[str, Any]]) -> dict[str, Any]:
         tickers = PortfolioService.extrair_tickers_cotacao(investimentos)
         if not tickers:
             return {}
@@ -72,7 +72,7 @@ class PortfolioService:
         return round(qtd * preco, 2)
 
     @staticmethod
-    def calcular_preco_medio_aportes(aportes: list) -> float:
+    def calcular_preco_medio_aportes(aportes: list[dict[str, Any]]) -> float:
         """Calcula o preço médio ponderado pela quantidade dos aportes."""
         if not aportes:
             return 0.0
@@ -81,12 +81,12 @@ class PortfolioService:
         return round(valor_total / qtd_total, 2) if qtd_total > 0 else 0.0
 
     @staticmethod
-    def calcular_valor_total_aportes(aportes: list) -> float:
+    def calcular_valor_total_aportes(aportes: list[dict[str, Any]]) -> float:
         """Soma o valor de todos os aportes."""
         return round(sum(float(a.get("valor", 0)) for a in aportes), 2)
 
     @staticmethod
-    def calcular_valor_ativo_vinculado(nome_ativo: str, investimentos: list, precos: dict) -> float:
+    def calcular_valor_ativo_vinculado(nome_ativo: str, investimentos: list[dict[str, Any]], precos: dict[str, Any]) -> float:
         import pandas as pd
         from src.services.yfinance_client import buscar_precos_multiplos
         from src.services.bacen_client import calcular_rendimento_renda_fixa

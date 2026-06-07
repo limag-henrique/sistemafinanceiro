@@ -87,7 +87,7 @@ def buscar_preco_atual(ticker: str) -> Optional[float]:
             print(f"[yfinance] Dado inválido '{ticker_norm}': {e}")
             break
  
-        except Exception as e:
+        except (ValueError, KeyError, TypeError, IOError, RuntimeError) as e:
             if _e_rate_limit(e):
                 print(f"[yfinance] Rate limit '{ticker_norm}'. Aguardando {delay}s "
                       f"(tentativa {tentativa}/{_MAX_RETRIES}).")
@@ -107,8 +107,9 @@ def buscar_preco_atual(ticker: str) -> Optional[float]:
     valor_cache = obter_valor(chave)
     if valor_cache is not None:
         entrada = obter_entrada_completa(chave)
+        atualizado = entrada.get('atualizado_em') if entrada else 'desconhecido'
         print(f"[yfinance] Cache '{ticker_norm}': {valor_cache} "
-              f"(salvo em {entrada.get('atualizado_em')})")
+              f"(salvo em {atualizado})")
         return float(valor_cache)
     return None
  
@@ -149,7 +150,7 @@ def buscar_ohlc(
             print(f"[yfinance] Dado inválido OHLC '{ticker_norm}': {e}")
             break
  
-        except Exception as e:
+        except (ValueError, KeyError, TypeError, IOError, RuntimeError) as e:
             if _e_rate_limit(e):
                 print(f"[yfinance] Rate limit OHLC '{ticker_norm}'. Aguardando {delay}s "
                       f"(tentativa {tentativa}/{_MAX_RETRIES}).")
@@ -178,8 +179,10 @@ def buscar_historico_datas(ticker: str, inicio: str, fim: str) -> list[dict]:
             {"data": d.strftime("%Y-%m-%d"), "fechamento": round(float(c), 2)}
             for d, c in zip(df.index, df["Close"])
         ]
-    except Exception as e:
+    except (ValueError, KeyError, TypeError) as e:
+        import traceback
         print(f"[yfinance] Erro ao converter histórico: {e}")
+        traceback.print_exc()
         return []
  
  
@@ -209,7 +212,7 @@ def buscar_fechamentos_multiplos(
             print(f"[yfinance] Dado inválido lote: {e}")
             break
  
-        except Exception as e:
+        except (ValueError, KeyError, TypeError, IOError, RuntimeError) as e:
             if _e_rate_limit(e):
                 print(f"[yfinance] Rate limit lote. Aguardando {delay}s "
                       f"(tentativa {tentativa}/{_MAX_RETRIES}).")
@@ -283,7 +286,7 @@ def buscar_info(ticker: str) -> Optional[dict]:
             print(f"[yfinance] Info inválida '{ticker_norm}': {e}")
             break
  
-        except Exception as e:
+        except (ValueError, KeyError, TypeError, IOError, RuntimeError) as e:
             if _e_rate_limit(e):
                 print(f"[yfinance] Rate limit info '{ticker_norm}'. Aguardando {delay}s.")
                 time.sleep(delay)
@@ -374,8 +377,10 @@ def buscar_ativos_por_nome(query: str, filtro: str = "todos") -> list[dict]:
         except ValueError as e:
             print(f"[yfinance] Formato inesperado busca '{query}': {e}.")
             break
-        except Exception as e:
+        except (KeyError, TypeError) as e:
+            import traceback
             print(f"[yfinance] Erro inesperado busca '{query}': {type(e).__name__}: {e}.")
+            traceback.print_exc()
             break
         finally:
             if response is not None:

@@ -11,7 +11,7 @@ async def _fetch_kraken_prices_ws(tickers: list[str]) -> dict[str, float]:
         return {}
         
     url = "wss://ws.kraken.com/v2"
-    resultados = {}
+    resultados: dict[str, float] = {}
     
     # Formata os tickers para o padrão Kraken (adicionando /USD se não tiver)
     simbolos_kraken = []
@@ -71,7 +71,7 @@ async def _fetch_kraken_prices_ws(tickers: list[str]) -> dict[str, float]:
             except Exception:
                 pass
             
-    except Exception as e:
+    except (websockets.exceptions.WebSocketException, OSError, ValueError, KeyError, TypeError) as e:
         print(f"[kraken_client] Erro no WebSocket: {e}")
         
     return resultados

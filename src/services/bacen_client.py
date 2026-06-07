@@ -66,8 +66,10 @@ def _get_com_retry(url: str) -> Optional[requests.Response]:
             print("[bacen_client] Resposta não é JSON válido.")
             return None
  
-        except Exception as e:
+        except (ValueError, KeyError, TypeError, OSError) as e:
+            import traceback
             print(f"[bacen_client] Erro inesperado: {type(e).__name__}: {e}.")
+            traceback.print_exc()
             return None
  
         finally:
@@ -105,8 +107,10 @@ def buscar_taxa_cdi() -> float:
                 taxa = float(dados[0]["valor"]) / 100.0
                 salvar_valor(chave, taxa)
                 return taxa
-        except Exception as e:
+        except (ValueError, KeyError, TypeError) as e:
+            import traceback
             print(f"[bacen_client] Erro ao parsear CDI: {e}")
+            traceback.print_exc()
         finally:
             response.close()
  
@@ -114,7 +118,8 @@ def buscar_taxa_cdi() -> float:
     valor_cache = obter_valor(chave)
     if valor_cache is not None:
         entrada = obter_entrada_completa(chave)
-        print(f"[bacen_client] Cache CDI: {valor_cache} (salvo em {entrada.get('atualizado_em')})")
+        atualizado = entrada.get('atualizado_em') if entrada else 'desconhecido'
+        print(f"[bacen_client] Cache CDI: {valor_cache} (salvo em {atualizado})")
         return float(valor_cache)
  
     return 0.105  # fallback hardcoded
@@ -145,8 +150,10 @@ def buscar_taxa_ipca() -> float:
                 taxa = acumulado - 1.0
                 salvar_valor(chave, taxa)
                 return taxa
-        except Exception as e:
+        except (ValueError, KeyError, TypeError) as e:
+            import traceback
             print(f"[bacen_client] Erro ao parsear IPCA: {e}")
+            traceback.print_exc()
         finally:
             response.close()
  
@@ -154,7 +161,8 @@ def buscar_taxa_ipca() -> float:
     valor_cache = obter_valor(chave)
     if valor_cache is not None:
         entrada = obter_entrada_completa(chave)
-        print(f"[bacen_client] Cache IPCA: {valor_cache} (salvo em {entrada.get('atualizado_em')})")
+        atualizado = entrada.get('atualizado_em') if entrada else 'desconhecido'
+        print(f"[bacen_client] Cache IPCA: {valor_cache} (salvo em {atualizado})")
         return float(valor_cache)
  
     return 0.045  # fallback hardcoded

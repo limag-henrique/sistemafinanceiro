@@ -15,6 +15,8 @@ st.caption("Registre compras de ativos e operações cambiais com validação de
 try:
     st.session_state.investimentos = carregar_dados("investimentos")
 except Exception as erro:
+    import traceback
+    traceback.print_exc()
     exibir_erro_amigavel(erro, "carga de investimentos")
     st.session_state.investimentos = st.session_state.get("investimentos", [])
 
@@ -221,6 +223,8 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                         st.success(f"{nome_validado} adicionado com sucesso!")
                         st.switch_page("pages/portfolio.py")
                     except Exception as erro:
+                        import traceback
+                        traceback.print_exc()
                         exibir_erro_amigavel(erro, "cadastro do investimento")
             
             else:
@@ -317,6 +321,8 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                         st.success(f"{nome_validado} adicionado com sucesso!")
                         st.switch_page("pages/portfolio.py")
                     except Exception as erro:
+                        import traceback
+                        traceback.print_exc()
                         exibir_erro_amigavel(erro, "cadastro do investimento")
 
 
@@ -525,6 +531,8 @@ else:
                             st.success(f"Aporte de R$ {aporte_valor:,.2f} registrado com sucesso!")
                             st.rerun()
                         except Exception as erro:
+                            import traceback
+                            traceback.print_exc()
                             exibir_erro_amigavel(erro, "registro do aporte")
 
             st.markdown("---")
@@ -623,6 +631,8 @@ else:
                         st.success("Investimento atualizado!")
                         st.rerun()
                     except Exception as erro:
+                        import traceback
+                        traceback.print_exc()
                         exibir_erro_amigavel(erro, "edição do investimento")
 
                 if submit_delete:
@@ -654,5 +664,7 @@ else:
                         st.success("Investimento removido!")
                         st.rerun()
                     except Exception as erro:
+                        import traceback
+                        traceback.print_exc()
                         exibir_erro_amigavel(erro, "exclusão do investimento")
 

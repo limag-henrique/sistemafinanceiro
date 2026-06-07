@@ -9,6 +9,8 @@ st.title("Gerenciamento de Despesas")
 try:
     st.session_state.despesas = TransacaoService.listar_dicts("despesas")
 except Exception as erro:
+    import traceback
+    traceback.print_exc()
     exibir_erro_amigavel(erro, "carga de despesas")
     st.session_state.despesas = st.session_state.get("despesas", [])
 
@@ -68,6 +70,8 @@ with st.container():
                 clear_form_despesa()
                 st.rerun()
         except Exception as erro:
+            import traceback
+            traceback.print_exc()
             exibir_erro_amigavel(erro, "inclusão da despesa")
 
 if st.session_state.despesa_editando is not None:
@@ -88,7 +92,7 @@ if st.session_state.despesa_editando is not None:
                         _data_edit_val = datetime.datetime.strptime(des["data"], "%Y-%m-%d").date()
                     else:
                         _data_edit_val = datetime.datetime.strptime(des["data"], "%d/%m/%Y").date()
-                except Exception:
+                except (ValueError, TypeError):
                     _data_edit_val = datetime.date.today()
                 data_edit = st.date_input("Data", value=_data_edit_val, format="DD/MM/YYYY", key="edit_data_des")
                 
@@ -130,6 +134,8 @@ if st.session_state.despesa_editando is not None:
                         st.success("Alterações salvas!")
                         st.rerun()
                 except Exception as erro:
+                    import traceback
+                    traceback.print_exc()
                     exibir_erro_amigavel(erro, "edição da despesa")
 
             if cancelar:
@@ -167,7 +173,7 @@ else:
                     ano += 1
             chave_mes = f"{mes:02d}/{ano}"
             ordem_mes = (ano, mes)
-        except Exception:
+        except (ValueError, TypeError, IndexError):
             chave_mes = "Sem Data"
             ordem_mes = (0, 0)
             
@@ -229,4 +235,6 @@ else:
                                 st.success("Despesa excluída.")
                                 st.rerun()
                             except Exception as erro:
+                                import traceback
+                                traceback.print_exc()
                                 exibir_erro_amigavel(erro, "exclusão da despesa")

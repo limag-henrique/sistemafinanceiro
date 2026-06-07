@@ -100,7 +100,7 @@ def _buscar_serie(serie: int, fallback: float) -> tuple[Optional[datetime], floa
             print(f"[taxa_service] Dado inválido série {serie}: {e}.")
             break
  
-        except Exception as e:
+        except (ValueError, KeyError, TypeError, OSError) as e:
             print(f"[taxa_service] Erro inesperado série {serie}: {type(e).__name__}: {e}.")
             break
  
@@ -116,8 +116,9 @@ def _buscar_serie(serie: int, fallback: float) -> tuple[Optional[datetime], floa
     valor_cache = obter_valor(chave)
     if valor_cache is not None:
         entrada = obter_entrada_completa(chave)
+        atualizado = entrada.get('atualizado_em') if entrada else 'desconhecido'
         print(f"[taxa_service] Cache para série {serie}: {valor_cache} "
-              f"(salvo em {entrada.get('atualizado_em')})")
+              f"(salvo em {atualizado})")
         return None, float(valor_cache), True
  
     # Fallback 2: valor hardcoded

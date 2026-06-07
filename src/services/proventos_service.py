@@ -110,7 +110,7 @@ def buscar_proventos(ticker: str) -> Optional[pd.DataFrame]:
             df = df.sort_values("data", ascending=False).reset_index(drop=True)
             return df
  
-        except Exception as e:
+        except (ValueError, KeyError, TypeError, OSError) as e:
             if _e_rate_limit(e):
                 print(f"[proventos] Rate limit '{ticker_norm}'. Aguardando {delay}s "
                       f"(tentativa {tentativa}/{_MAX_RETRIES}).")
@@ -177,8 +177,9 @@ def calcular_dy_12m(ticker: str, preco_atual: Optional[float] = None) -> dict:
         valor_cache = obter_valor(chave_cache)
         if valor_cache is not None:
             entrada = obter_entrada_completa(chave_cache)
+            atualizado = entrada.get('atualizado_em') if entrada else 'desconhecido'
             print(f"[proventos] Cache DY '{ticker_norm}': {valor_cache} "
-                  f"(salvo em {entrada.get('atualizado_em')})")
+                  f"(salvo em {atualizado})")
             resultado_vazio.update({"dy_12m": float(valor_cache), "do_cache": True})
         return resultado_vazio
  

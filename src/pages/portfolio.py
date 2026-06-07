@@ -10,8 +10,10 @@ st.title("Portfólio de Investimentos")
 try:
     from src.services.storage_service import carregar_dados
     st.session_state.investimentos = carregar_dados("investimentos")
-except Exception:
-    pass
+except Exception as erro:
+    import traceback
+    traceback.print_exc()
+    st.session_state.investimentos = []
 
 investimentos = st.session_state.get("investimentos", [])
 
@@ -459,6 +461,8 @@ else:
                                         "Quanto maior, melhor é o retorno para cada unidade de risco assumida."
                                     )
                         except Exception as e:
+                            import traceback
+                            traceback.print_exc()
                             st.error(f"Erro durante a otimização: {str(e)}")
 
     with tab_corr:

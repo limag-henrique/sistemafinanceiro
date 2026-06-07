@@ -24,7 +24,7 @@ def filtrar_por_mes(lista, mes, ano):
                     ano_alvo += 1
                 if mes_alvo == mes and ano_alvo == ano:
                     resultado.append(item)
-        except Exception:
+        except (ValueError, TypeError, KeyError):
             continue
     return resultado
 
@@ -186,7 +186,7 @@ for r in st.session_state.receitas:
                 y += 1
             nova_data = f"{d_dt.day:02d}/{m:02d}/{y}"
             movimentacoes.append({"data": nova_data, "valor": r["valor"], "tipo": "Receita", "descricao": r["descricao"] + " (Repetido)"})
-        except Exception:
+        except (ValueError, TypeError, KeyError):
             pass
 
 for d in st.session_state.despesas:
@@ -201,7 +201,7 @@ for d in st.session_state.despesas:
                 y += 1
             nova_data = f"{d_dt.day:02d}/{m:02d}/{y}"
             movimentacoes.append({"data": nova_data, "valor": -d["valor"], "tipo": "Despesa", "descricao": d["descricao"] + " (Repetido)"})
-        except Exception:
+        except (ValueError, TypeError, KeyError):
             pass
 
 if movimentacoes:
