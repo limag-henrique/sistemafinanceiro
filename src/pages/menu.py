@@ -49,7 +49,6 @@ total_receitas_ant = sum(r["valor"] for r in receitas_ant)
 total_despesas_ant = sum(d["valor"] for d in despesas_ant)
 
 # LINHA 1 - Números principais
-st.markdown("---")
 col1, col2, col3, col4 = st.columns(4)
 
 col1.metric(

@@ -39,7 +39,6 @@ with st.container():
         
     col_rep1, col_rep2, _ = st.columns([1, 1, 2])
     with col_rep1:
-        st.markdown("<div style='margin-top: 35px;'></div>", unsafe_allow_html=True)
         repetir = st.checkbox("Repetir lançamento?", key=f"{key_prefix}_repetir")
     with col_rep2:
         if repetir:
