@@ -10,5 +10,9 @@
     "e2etestuser": {
         "senha_hash": "e9182ba0003addaad2f5e6fc5152a9eaa0b95bf846ad54f7125b1deda372874f",
         "nome": "E2E Test User"
+    },
+    "video": {
+        "senha_hash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+        "nome": "video"
     }
 }

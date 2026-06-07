@@ -363,7 +363,7 @@ else:
                         "Preço Unitário": "R$ {:,.2f}",
                         "Quantidade": "{:,.4f}",
                     }),
-                    use_container_width=True,
+                    width="stretch",
                     hide_index=True,
                     height=min(35 * (len(dados_aportes) + 1) + 10, 300)
                 )

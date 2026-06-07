@@ -185,13 +185,13 @@ else:
                 col_ap, col_ed, col_de = st.columns([2, 1, 1])
                 with col_ap:
                     if ativos_vinculados:
-                        btn_aporte = st.button("Ativos Vinculados", key=f"aporte_meta_{i}", use_container_width=True, disabled=True)
+                        btn_aporte = st.button("Ativos Vinculados", key=f"aporte_meta_{i}", width="stretch", disabled=True)
                     else:
-                        btn_aporte = st.button(f"Aporte\nR$ {aporte_sugerido:,.2f}", key=f"aporte_meta_{i}", use_container_width=True)
+                        btn_aporte = st.button(f"Aporte\nR$ {aporte_sugerido:,.2f}", key=f"aporte_meta_{i}", width="stretch")
                 with col_ed:
-                    btn_edit = st.button("Editar", key=f"edit_meta_{i}", use_container_width=True)
+                    btn_edit = st.button("Editar", key=f"edit_meta_{i}", width="stretch")
                 with col_de:
-                    btn_del = st.button("Excluir", key=f"del_meta_{i}", use_container_width=True)
+                    btn_del = st.button("Excluir", key=f"del_meta_{i}", width="stretch")
             
             # Linha 2: Métricas e Progresso
             col_m1, col_m2, col_m3 = st.columns(3)

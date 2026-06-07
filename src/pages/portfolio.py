@@ -135,13 +135,16 @@ else:
                 valor_venda_total_brl = valor_venda_total_usd * cotacao_dolar_atual
                 valor_atual = valor_venda_total_brl
                 lucro_brl = valor_atual - valor_base
+                
+                valor_base_usd = float(row.get("preco_compra", 0)) * qtd
+                rendimento = (lucro_usd / valor_base_usd) * 100 if valor_base_usd > 0 else 0
             else:
                 valor_venda_total_brl = (preco_venda_unitario * qtd) - taxas_venda
                 valor_atual = valor_venda_total_brl
                 lucro_brl = valor_atual - valor_base
                 lucro_usd = 0
                 
-            rendimento = (lucro_brl / valor_base) * 100 if valor_base > 0 else 0
+                rendimento = (lucro_brl / valor_base) * 100 if valor_base > 0 else 0
             
         else:
             # Ativos Ativos na Carteira
@@ -155,7 +158,8 @@ else:
                 # Lucro em BRL = diferença entre valor atual e custo original (inclui ganho cambial)
                 lucro_brl = valor_atual - valor_base
                     
-                rendimento = (lucro_brl / valor_base) * 100 if valor_base > 0 else 0
+                valor_base_usd = preco_compra_unit * qtd
+                rendimento = (lucro_usd / valor_base_usd) * 100 if valor_base_usd > 0 else 0
             else:
                 # Ativo Nacional / Cripto BRL
                 if "renda fixa" in tipo or (row.get("is_custom") and "renda" in tipo):
@@ -244,20 +248,22 @@ else:
             margin=dict(t=40, b=10, l=10),
             height=350
         )
-        st.plotly_chart(fig_rend, use_container_width=True)
+        st.plotly_chart(fig_rend, width="stretch")
 
     with col_rend2:
         # Tabela: Valor Pago vs Valor Atual
         st.markdown("**Posição Atualizada por Ativo**")
-        df_tabela_resumo = df_investimentos[["nome", "valor_investido_brl", "valor_atual"]].copy()
-        df_tabela_resumo.columns = ["Ativo", "Valor Pago (R$)", "Valor Atual (R$)"]
+        df_tabela_resumo = df_investimentos[["nome", "valor_investido_brl", "valor_atual", "rendimento", "lucro_usd"]].copy()
+        df_tabela_resumo.columns = ["Ativo", "Valor Pago (R$)", "Valor Atual (R$)", "Rendimento (%)", "Lucro (US$)"]
         
         st.dataframe(
             df_tabela_resumo.style.format({
                 "Valor Pago (R$)": "R$ {:,.2f}",
-                "Valor Atual (R$)": "R$ {:,.2f}"
+                "Valor Atual (R$)": "R$ {:,.2f}",
+                "Rendimento (%)": "{:+.2f}%",
+                "Lucro (US$)": "US$ {:+.2f}"
             }),
-            use_container_width=True,
+            width="stretch",
             height=350,
             hide_index=True
         )
@@ -288,7 +294,7 @@ else:
             textinfo="percent+label",
             hovertemplate="%{label}: R$ %{value:,.2f}<extra></extra>"
         )
-        st.plotly_chart(fig_tipo, use_container_width=True)
+        st.plotly_chart(fig_tipo, width="stretch")
 
     with col_dist2:
         # Gráfico de barras: Tipos de Ativos por Plataforma
@@ -308,7 +314,7 @@ else:
             margin=dict(t=40, b=10),
             height=380
         )
-        st.plotly_chart(fig_plat_bar, use_container_width=True)
+        st.plotly_chart(fig_plat_bar, width="stretch")
 
     # Lista de Ativos
     st.markdown("---")
@@ -335,13 +341,13 @@ else:
     df_exibicao["ir_devido"] = df_exibicao["ir_devido"].fillna(0)
     df_exibicao["Retorno Real"] = df_exibicao["lucro_prejuizo"] - df_exibicao["ir_devido"] - df_exibicao["taxas_brl"]
 
-    df_tabela = df_exibicao[["nome", "tipo", "Ação", "quantidade", "Data Compra", "Data Venda", "valor_investido_brl", "Retorno Calculado", "Retorno Real", "ir_status"]].copy()
+    df_tabela = df_exibicao[["nome", "tipo", "Ação", "quantidade", "Data Compra", "Data Venda", "valor_investido_brl", "Retorno Calculado", "Retorno Real", "lucro_usd", "ir_status"]].copy()
     
-    df_tabela.columns = ["Ativo", "Tipo", "Operação", "Quantidade", "Data Compra", "Data Venda", "Valor Investido (R$)", "Retorno Bruto (R$)", "Retorno Real (R$)", "Status IR"]
+    df_tabela.columns = ["Ativo", "Tipo", "Operação", "Quantidade", "Data Compra", "Data Venda", "Valor Investido (R$)", "Retorno Bruto (R$)", "Retorno Real (R$)", "Retorno (US$)", "Status IR"]
 
     st.dataframe(
         df_tabela,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -400,7 +406,7 @@ else:
                                     )
                                     fig_mark.update_traces(textinfo="percent+label")
                                     fig_mark.update_layout(margin=dict(t=10, b=10, l=10, r=10))
-                                    st.plotly_chart(fig_mark, use_container_width=True)
+                                    st.plotly_chart(fig_mark, width="stretch")
                                     
                                 with c2:
                                     st.markdown("### Expectativas da Carteira Otimizada")
@@ -434,7 +440,7 @@ else:
                                             markers=True,
                                             title="Fronteira Eficiente"
                                         )
-                                        st.plotly_chart(fig_front, use_container_width=True)
+                                        st.plotly_chart(fig_front, width="stretch")
 
                                 st.markdown("---")
                                 st.markdown("### Alertas de Rebalanceamento")
@@ -488,7 +494,7 @@ else:
                             color_continuous_scale="RdBu_r",
                             title="Matriz de Correlação (1 ano)"
                         )
-                        st.plotly_chart(fig_corr, use_container_width=True)
+                        st.plotly_chart(fig_corr, width="stretch")
                         
                         st.markdown("### Sugestões de Diversificação")
                         st.markdown("Ativos descorrelacionados com sua carteira atual para garantir estabilidade:")
@@ -554,7 +560,7 @@ else:
                 hovermode="x unified"
             )
             
-            st.plotly_chart(fig_proj, use_container_width=True)
+            st.plotly_chart(fig_proj, width="stretch")
             
             st.markdown(
                 f"**Resumo:** O modelo estima um retorno anual de **{retorno_base*100:.2f}%** "

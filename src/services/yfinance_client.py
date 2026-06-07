@@ -249,8 +249,8 @@ def buscar_precos_multiplos(tickers: list[str]) -> dict[str, Optional[float]]:
     ultima_linha = df.iloc[-1]
     for ticker in tickers:
         ticker_norm = _normalizar_ticker(ticker)
-    if ticker_norm == 'INVALIDO_NAO_BUSCAR':
-        return None
+        if ticker_norm == 'INVALIDO_NAO_BUSCAR':
+            continue
         try:
             preco = float(ultima_linha[ticker_norm])
             if pd.notna(preco):

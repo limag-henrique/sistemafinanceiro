@@ -241,7 +241,7 @@ if movimentacoes:
             line=dict(width=2.5),
             hovertemplate="R$ %{y:,.2f}<extra></extra>"
         )
-        st.plotly_chart(fig_fluxo, use_container_width=True)
+        st.plotly_chart(fig_fluxo, width="stretch")
 
     with col_fluxo2:
         # Gráfico de barras - movimentações diárias
@@ -265,7 +265,7 @@ if movimentacoes:
             height=350,
             hovermode="x unified"
         )
-        st.plotly_chart(fig_diario, use_container_width=True)
+        st.plotly_chart(fig_diario, width="stretch")
 else:
     st.info("Nenhuma movimentação registrada pra gerar o gráfico.")
 
