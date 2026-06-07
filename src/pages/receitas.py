@@ -184,7 +184,7 @@ else:
     for idx_chave, chave_mes in enumerate(chaves_ordenadas):
         grupo_mes = grupos_receitas[chave_mes]
         expandir_mes = True if idx_chave == 0 else False
-        with st.expander(f"Mês/Ano: {chave_mes} - Total do mês: R$ {grupo_mes['total']:,.2f}", expanded=expandir_mes):
+        with st.expander(f"{chave_mes} - R$ {grupo_mes['total']:,.2f}", expanded=expandir_mes):
             
             cats_ordenadas = sorted(grupo_mes["categorias"].keys())
             for cat in cats_ordenadas:

@@ -1,13 +1,5 @@
 [
     {
-        "descricao": "Bolsa Espaço de Inovação",
-        "valor": 700.0,
-        "data": "2026-06-06",
-        "categoria": "trabalho",
-        "fixa": false,
-        "repetir": true
-    },
-    {
         "descricao": "Pensão",
         "valor": 1000.0,
         "data": "2026-05-01",
