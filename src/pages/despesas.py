@@ -27,6 +27,9 @@ with st.form("nova_despesa_form", clear_on_submit=True, enter_to_submit=False):
         data = st.date_input("Data", value=datetime.date.today(), format="DD/MM/YYYY")
         categoria = st.selectbox("Categoria", options=CATEGORIAS, format_func=lambda x: x.capitalize())
         repetir = st.checkbox("Repetir mês que vem?")
+        repeticoes = 1
+        if repetir:
+            repeticoes = st.number_input("Quantas vezes repetir?", min_value=1, step=1, value=1)
 
     cadastrar = st.form_submit_button("Adicionar Despesa")
     if cadastrar:
@@ -43,7 +46,8 @@ with st.form("nova_despesa_form", clear_on_submit=True, enter_to_submit=False):
                     "descricao": descricao.strip(),
                     "data": data.strftime("%d/%m/%Y"),
                     "categoria": categoria,
-                    "repetir": repetir
+                    "repetir": repetir,
+                    "repeticoes": repeticoes
                 }
                 st.session_state.despesas = TransacaoService.adicionar("despesas", **nova)
                 st.success("Despesa adicionada com sucesso!")
@@ -80,6 +84,9 @@ if st.session_state.despesa_editando is not None:
                 idx_cat = CATEGORIAS.index(cat_atual)
                 categoria_edit = st.selectbox("Categoria", options=CATEGORIAS, index=idx_cat, format_func=lambda x: x.capitalize())
                 repetir_edit = st.checkbox("Repetir mês que vem?", value=des.get("repetir", False))
+                repeticoes_edit = 1
+                if repetir_edit:
+                    repeticoes_edit = st.number_input("Quantas vezes repetir?", min_value=1, step=1, value=des.get("repeticoes", 1))
 
             col_salvar, col_cancelar = st.columns(2)
             salvar = col_salvar.form_submit_button("Salvar Alterações")
@@ -99,7 +106,8 @@ if st.session_state.despesa_editando is not None:
                             "descricao": desc_edit.strip(),
                             "data": data_edit.strftime("%d/%m/%Y"),
                             "categoria": categoria_edit,
-                            "repetir": repetir_edit
+                            "repetir": repetir_edit,
+                            "repeticoes": repeticoes_edit
                         }
                         st.session_state.despesas = TransacaoService.atualizar("despesas", index_edit, **dados_edit)
                         st.session_state.despesa_editando = None
@@ -124,7 +132,7 @@ else:
     st.markdown(f"**Total acumulado:** R$ {total_despesas:,.2f}")
 
     grupos_despesas = {}
-    def processar_item(d, index, is_duplicate=False):
+    def processar_item(d, index, meses_add=0):
         try:
             data_str = d.get("data", "")
             if "-" in data_str:
@@ -136,10 +144,10 @@ else:
                 mes = int(partes[1])
                 ano = int(partes[2])
                 
-            if is_duplicate:
-                mes += 1
-                if mes > 12:
-                    mes = 1
+            if meses_add > 0:
+                mes += meses_add
+                while mes > 12:
+                    mes -= 12
                     ano += 1
             chave_mes = f"{mes:02d}/{ano}"
             ordem_mes = (ano, mes)
@@ -155,14 +163,16 @@ else:
         if cat not in grupos_despesas[chave_mes]["categorias"]:
             grupos_despesas[chave_mes]["categorias"][cat] = {"total": 0.0, "itens": []}
             
-        grupos_despesas[chave_mes]["categorias"][cat]["itens"].append((index, d, is_duplicate))
+        grupos_despesas[chave_mes]["categorias"][cat]["itens"].append((index, d, meses_add))
         grupos_despesas[chave_mes]["categorias"][cat]["total"] += float(d["valor"])
         grupos_despesas[chave_mes]["total"] += float(d["valor"])
 
     for i, d in enumerate(st.session_state.despesas):
-        processar_item(d, i, is_duplicate=False)
+        processar_item(d, i, meses_add=0)
         if d.get("repetir", False):
-            processar_item(d, i, is_duplicate=True)
+            qtd_rep = d.get("repeticoes", 1)
+            for m in range(1, qtd_rep + 1):
+                processar_item(d, i, meses_add=m)
 
     chaves_ordenadas = sorted(grupos_despesas.keys(), key=lambda k: grupos_despesas[k]["ordem"], reverse=True)
 
@@ -176,11 +186,13 @@ else:
                 grupo_cat = grupo_mes["categorias"][cat]
                 st.markdown(f"**Categoria: {cat}** - Subtotal: R$ {grupo_cat['total']:,.2f}")
                 
-                for i, d, is_dup in grupo_cat["itens"]:
-                    if is_dup:
-                        repetir_str = " *(Repetido do mês anterior)*"
+                for i, d, meses_add in grupo_cat["itens"]:
+                    if meses_add > 0:
+                        qtd_rep = d.get('repeticoes', 1)
+                        repetir_str = f" *(Repetição {meses_add}/{qtd_rep})*"
                     else:
-                        repetir_str = " *(Repete próximo mês)*" if d.get("repetir", False) else ""
+                        qtd = d.get("repeticoes", 1) if d.get("repetir", False) else 0
+                        repetir_str = f" *(Repete por {qtd} meses)*" if qtd > 0 else ""
                     
                     col_info, col_btn_edit, col_btn_del = st.columns([5, 1, 1])
                     with col_info:
@@ -189,11 +201,11 @@ else:
                             data_exibicao = f"{data_exibicao[8:10]}/{data_exibicao[5:7]}/{data_exibicao[0:4]}"
                         st.markdown(f"↳ {d['descricao']} - R$ {d['valor']:,.2f} em {data_exibicao}{repetir_str}")
                     with col_btn_edit:
-                        if st.button("Editar", key=f"edit_des_{i}_{is_dup}"):
+                        if st.button("Editar", key=f"edit_des_{i}_{meses_add}"):
                             st.session_state.despesa_editando = i
                             st.rerun()
                     with col_btn_del:
-                        if st.button("Excluir", key=f"del_des_{i}_{is_dup}"):
+                        if st.button("Excluir", key=f"del_des_{i}_{meses_add}"):
                             try:
                                 st.session_state.despesas = TransacaoService.excluir("despesas", i)
                                 if st.session_state.despesa_editando == i:

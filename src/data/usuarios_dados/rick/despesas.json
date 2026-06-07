@@ -47,5 +47,12 @@
         "data": "2026-06-06",
         "categoria": "investimento",
         "repetir": false
+    },
+    {
+        "descricao": "Manuntenção de amizade",
+        "valor": 78.0,
+        "data": "2026-06-07",
+        "categoria": "lazer",
+        "repetir": false
     }
 ]

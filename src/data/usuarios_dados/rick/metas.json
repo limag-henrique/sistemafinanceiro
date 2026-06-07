@@ -13,6 +13,10 @@
         "prazo_meses": 13,
         "taxa_anual": 0.145,
         "valor_atual": 0.0,
-        "ativo_vinculado": "AMD"
+        "ativos_vinculados": [
+            "AMD",
+            "MU",
+            "SNDK"
+        ]
     }
 ]
