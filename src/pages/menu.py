@@ -16,6 +16,14 @@ def filtrar_por_mes(lista, mes, ano):
             data_dt = datetime.strptime(normalizar_data(item.get("data", "")), "%Y-%m-%d")
             if data_dt.month == mes and data_dt.year == ano:
                 resultado.append(item)
+            elif item.get("repetir", False):
+                mes_alvo = data_dt.month + 1
+                ano_alvo = data_dt.year
+                if mes_alvo > 12:
+                    mes_alvo = 1
+                    ano_alvo += 1
+                if mes_alvo == mes and ano_alvo == ano:
+                    resultado.append(item)
         except Exception:
             continue
     return resultado
@@ -168,8 +176,33 @@ st.subheader("Evolução do Fluxo de Caixa")
 movimentacoes = []
 for r in st.session_state.receitas:
     movimentacoes.append({"data": r["data"], "valor": r["valor"], "tipo": "Receita", "descricao": r["descricao"]})
+    if r.get("repetir", False):
+        try:
+            d_dt = datetime.strptime(normalizar_data(r.get("data", "")), "%Y-%m-%d")
+            m = d_dt.month + 1
+            y = d_dt.year
+            if m > 12:
+                m = 1
+                y += 1
+            nova_data = f"{d_dt.day:02d}/{m:02d}/{y}"
+            movimentacoes.append({"data": nova_data, "valor": r["valor"], "tipo": "Receita", "descricao": r["descricao"] + " (Repetido)"})
+        except Exception:
+            pass
+
 for d in st.session_state.despesas:
     movimentacoes.append({"data": d["data"], "valor": -d["valor"], "tipo": "Despesa", "descricao": d["descricao"]})
+    if d.get("repetir", False):
+        try:
+            d_dt = datetime.strptime(normalizar_data(d.get("data", "")), "%Y-%m-%d")
+            m = d_dt.month + 1
+            y = d_dt.year
+            if m > 12:
+                m = 1
+                y += 1
+            nova_data = f"{d_dt.day:02d}/{m:02d}/{y}"
+            movimentacoes.append({"data": nova_data, "valor": -d["valor"], "tipo": "Despesa", "descricao": d["descricao"] + " (Repetido)"})
+        except Exception:
+            pass
 
 if movimentacoes:
     df_fluxo = pd.DataFrame(movimentacoes)

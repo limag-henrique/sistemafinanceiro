@@ -65,7 +65,10 @@ if st.session_state.despesa_editando is not None:
                 desc_edit = st.text_input("Descrição do gasto", value=des["descricao"])
             with col2:
                 try:
-                    _data_edit_val = datetime.datetime.strptime(des["data"], "%d/%m/%Y").date()
+                    if "-" in des["data"]:
+                        _data_edit_val = datetime.datetime.strptime(des["data"], "%Y-%m-%d").date()
+                    else:
+                        _data_edit_val = datetime.datetime.strptime(des["data"], "%d/%m/%Y").date()
                 except Exception:
                     _data_edit_val = datetime.date.today()
                 data_edit = st.date_input("Data", value=_data_edit_val, format="DD/MM/YYYY")
@@ -120,24 +123,82 @@ else:
     total_despesas = sum(float(d["valor"]) for d in st.session_state.despesas)
     st.markdown(f"**Total acumulado:** R$ {total_despesas:,.2f}")
 
-    for i, d in enumerate(st.session_state.despesas):
-        repetir_str = " *(Repete próximo mês)*" if d.get("repetir", False) else ""
+    grupos_despesas = {}
+    def processar_item(d, index, is_duplicate=False):
+        try:
+            data_str = d.get("data", "")
+            if "-" in data_str:
+                partes = data_str.split("-")
+                ano = int(partes[0])
+                mes = int(partes[1])
+            else:
+                partes = data_str.split("/")
+                mes = int(partes[1])
+                ano = int(partes[2])
+                
+            if is_duplicate:
+                mes += 1
+                if mes > 12:
+                    mes = 1
+                    ano += 1
+            chave_mes = f"{mes:02d}/{ano}"
+            ordem_mes = (ano, mes)
+        except Exception:
+            chave_mes = "Sem Data"
+            ordem_mes = (0, 0)
+            
+        cat = d.get("categoria", "Outros").capitalize()
+
+        if chave_mes not in grupos_despesas:
+            grupos_despesas[chave_mes] = {"ordem": ordem_mes, "total": 0.0, "categorias": {}}
         
-        # Cria colunas para os dados e botoes de acao
-        col_info, col_btn_edit, col_btn_del = st.columns([5, 1, 1])
-        with col_info:
-            st.markdown(f"**{d['descricao']}** - R$ {d['valor']:,.2f} em {d.get('data', '')} ({d['categoria'].capitalize()}){repetir_str}")
-        with col_btn_edit:
-            if st.button("Editar", key=f"edit_des_{i}"):
-                st.session_state.despesa_editando = i
-                st.rerun()
-        with col_btn_del:
-            if st.button("Excluir", key=f"del_des_{i}"):
-                try:
-                    st.session_state.despesas = TransacaoService.excluir("despesas", i)
-                    if st.session_state.despesa_editando == i:
-                        st.session_state.despesa_editando = None
-                    st.success("Despesa excluída.")
-                    st.rerun()
-                except Exception as erro:
-                    exibir_erro_amigavel(erro, "exclusão da despesa")
+        if cat not in grupos_despesas[chave_mes]["categorias"]:
+            grupos_despesas[chave_mes]["categorias"][cat] = {"total": 0.0, "itens": []}
+            
+        grupos_despesas[chave_mes]["categorias"][cat]["itens"].append((index, d, is_duplicate))
+        grupos_despesas[chave_mes]["categorias"][cat]["total"] += float(d["valor"])
+        grupos_despesas[chave_mes]["total"] += float(d["valor"])
+
+    for i, d in enumerate(st.session_state.despesas):
+        processar_item(d, i, is_duplicate=False)
+        if d.get("repetir", False):
+            processar_item(d, i, is_duplicate=True)
+
+    chaves_ordenadas = sorted(grupos_despesas.keys(), key=lambda k: grupos_despesas[k]["ordem"], reverse=True)
+
+    for idx_chave, chave_mes in enumerate(chaves_ordenadas):
+        grupo_mes = grupos_despesas[chave_mes]
+        expandir_mes = True if idx_chave == 0 else False
+        with st.expander(f"Mês/Ano: {chave_mes} - Total do mês: R$ {grupo_mes['total']:,.2f}", expanded=expandir_mes):
+            
+            cats_ordenadas = sorted(grupo_mes["categorias"].keys())
+            for cat in cats_ordenadas:
+                grupo_cat = grupo_mes["categorias"][cat]
+                st.markdown(f"**Categoria: {cat}** - Subtotal: R$ {grupo_cat['total']:,.2f}")
+                
+                for i, d, is_dup in grupo_cat["itens"]:
+                    if is_dup:
+                        repetir_str = " *(Repetido do mês anterior)*"
+                    else:
+                        repetir_str = " *(Repete próximo mês)*" if d.get("repetir", False) else ""
+                    
+                    col_info, col_btn_edit, col_btn_del = st.columns([5, 1, 1])
+                    with col_info:
+                        data_exibicao = d.get('data', '')
+                        if "-" in data_exibicao and len(data_exibicao) >= 10:
+                            data_exibicao = f"{data_exibicao[8:10]}/{data_exibicao[5:7]}/{data_exibicao[0:4]}"
+                        st.markdown(f"↳ {d['descricao']} - R$ {d['valor']:,.2f} em {data_exibicao}{repetir_str}")
+                    with col_btn_edit:
+                        if st.button("Editar", key=f"edit_des_{i}_{is_dup}"):
+                            st.session_state.despesa_editando = i
+                            st.rerun()
+                    with col_btn_del:
+                        if st.button("Excluir", key=f"del_des_{i}_{is_dup}"):
+                            try:
+                                st.session_state.despesas = TransacaoService.excluir("despesas", i)
+                                if st.session_state.despesa_editando == i:
+                                    st.session_state.despesa_editando = None
+                                st.success("Despesa excluída.")
+                                st.rerun()
+                            except Exception as erro:
+                                exibir_erro_amigavel(erro, "exclusão da despesa")

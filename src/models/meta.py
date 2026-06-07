@@ -8,12 +8,12 @@ from src.services.yfinance_client import buscar_ohlc
 class Meta:
     """Meta financeira usada nos cofrinhos do sistema."""
 
-    def __init__(self, nome, valor_alvo, prazo_meses, taxa_anual=None, valor_atual=0, ativo_vinculado=None):
+    def __init__(self, nome, valor_alvo, prazo_meses, taxa_anual=None, valor_atual=0, ativos_vinculados=None):
         self.nome = texto_obrigatorio(nome, "nome da meta")
         self.valor_alvo = valor_positivo(valor_alvo, "valor alvo")
         self.prazo_meses = inteiro_positivo(prazo_meses, "prazo em meses")
         self.valor_atual = valor_nao_negativo(valor_atual, "valor atual")
-        self.ativo_vinculado = ativo_vinculado
+        self.ativos_vinculados = ativos_vinculados if ativos_vinculados is not None else []
 
         if taxa_anual is None:
             taxa_anual = obter_taxa_selic_cdi()
@@ -66,16 +66,20 @@ class Meta:
             "prazo_meses": self.prazo_meses,
             "taxa_anual": self.taxa_anual,
             "valor_atual": self.valor_atual,
-            "ativo_vinculado": self.ativo_vinculado,
+            "ativos_vinculados": self.ativos_vinculados,
         }
 
     @classmethod
     def from_dict(cls, data):
+        ativos = data.get("ativos_vinculados", [])
+        if not ativos and "ativo_vinculado" in data and data["ativo_vinculado"]:
+            ativos = [data["ativo_vinculado"]]
+            
         return cls(
             nome=data.get("nome", "Meta"),
             valor_alvo=data.get("valor_alvo", 0),
             prazo_meses=data.get("prazo_meses", 1),
             taxa_anual=data.get("taxa_anual"),
             valor_atual=data.get("valor_atual", 0),
-            ativo_vinculado=data.get("ativo_vinculado", None),
+            ativos_vinculados=ativos,
         )

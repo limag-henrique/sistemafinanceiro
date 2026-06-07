@@ -28,7 +28,7 @@ try:
 except Exception:
     st.session_state.investimentos = []
 
-opcoes_investimentos = ["Nenhum"]
+opcoes_investimentos = []
 for inv in st.session_state.investimentos:
     inv_dict = PortfolioService.normalizar_investimento(inv)
     if inv_dict.get("status", "Ativo") != "Vendido" and inv_dict.get("tipo", "").lower() != "moeda" and inv_dict.get("nome", "") != "USD":
@@ -56,7 +56,7 @@ def normalizar_meta_dict(dados):
 
 st.subheader("Adicionar Nova Meta")
 
-ativo_vinculado_novo = st.selectbox("Vincular a um Investimento", opcoes_investimentos, key="novo_ativo_vinc")
+ativos_vinculados_novos = st.multiselect("Vincular a Investimentos", opcoes_investimentos, key="novo_ativo_vinc")
 
 with st.form("nova_meta_form", clear_on_submit=True, enter_to_submit=False):
     col1, col2 = st.columns(2)
@@ -65,7 +65,7 @@ with st.form("nova_meta_form", clear_on_submit=True, enter_to_submit=False):
         valor_alvo = st.number_input("Valor Alvo (R$)", min_value=0.0, step=100.0, format="%.2f")
     with col2:
         prazo_meses = st.number_input("Prazo (Meses)", min_value=1, step=1)
-        if ativo_vinculado_novo == "Nenhum":
+        if not ativos_vinculados_novos:
             montante_atual = st.number_input("Montante Atual (R$)", min_value=0.0, step=100.0, format="%.2f")
         else:
             montante_atual = 0.0
@@ -75,8 +75,7 @@ with st.form("nova_meta_form", clear_on_submit=True, enter_to_submit=False):
         try:
             if montante_atual > valor_alvo:
                 raise ValidacaoError("O montante atual não pode ser maior que o valor alvo.")
-            ativo_val = ativo_vinculado_novo if ativo_vinculado_novo != "Nenhum" else None
-            nova = Meta(nome=nome, valor_alvo=valor_alvo, prazo_meses=prazo_meses, valor_atual=montante_atual, ativo_vinculado=ativo_val).to_dict()
+            nova = Meta(nome=nome, valor_alvo=valor_alvo, prazo_meses=prazo_meses, valor_atual=montante_atual, ativos_vinculados=ativos_vinculados_novos).to_dict()
             st.session_state.metas.append(nova)
             salvar_metas_atualizadas()
             st.success("Meta adicionada com sucesso!")
@@ -91,11 +90,12 @@ if st.session_state.meta_editando is not None:
         st.write("---")
         st.subheader(f"Editar Meta: {meta['nome']}")
 
-        idx_ativo = 0
-        ativo_atual = meta.get("ativo_vinculado")
-        if ativo_atual and ativo_atual in opcoes_investimentos:
-            idx_ativo = opcoes_investimentos.index(ativo_atual)
-        ativo_vinculado_edit = st.selectbox("Vincular a um Investimento", opcoes_investimentos, index=idx_ativo, key=f"edit_ativo_{index_edit}")
+        ativos_atuais = meta.get("ativos_vinculados", [])
+        if not ativos_atuais and meta.get("ativo_vinculado"):
+            ativos_atuais = [meta.get("ativo_vinculado")]
+            
+        ativos_validos = [a for a in ativos_atuais if a in opcoes_investimentos]
+        ativos_vinculados_edit = st.multiselect("Vincular a Investimentos", opcoes_investimentos, default=ativos_validos, key=f"edit_ativo_{index_edit}")
 
         with st.form("editar_meta_form", enter_to_submit=False):
             col1, col2 = st.columns(2)
@@ -104,7 +104,7 @@ if st.session_state.meta_editando is not None:
                 valor_alvo_edit = st.number_input("Valor Alvo (R$)", value=float(meta["valor_alvo"]), min_value=0.0, step=100.0, format="%.2f")
             with col2:
                 prazo_meses_edit = st.number_input("Prazo (Meses)", value=int(meta["prazo_meses"]), min_value=1, step=1)
-                if ativo_vinculado_edit == "Nenhum":
+                if not ativos_vinculados_edit:
                     montante_atual_edit = st.number_input("Montante Atual (R$)", value=float(meta.get("valor_atual", 0.0)), min_value=0.0, step=100.0, format="%.2f")
                 else:
                     montante_atual_edit = 0.0
@@ -117,13 +117,12 @@ if st.session_state.meta_editando is not None:
                 try:
                     if montante_atual_edit > valor_alvo_edit:
                         raise ValidacaoError("O montante atual não pode ser maior que o valor alvo.")
-                    ativo_val_edit = ativo_vinculado_edit if ativo_vinculado_edit != "Nenhum" else None
                     st.session_state.metas[index_edit] = Meta(
                         nome=nome_edit,
                         valor_alvo=valor_alvo_edit,
                         prazo_meses=prazo_meses_edit,
                         valor_atual=montante_atual_edit,
-                        ativo_vinculado=ativo_val_edit
+                        ativos_vinculados=ativos_vinculados_edit
                     ).to_dict()
                     salvar_metas_atualizadas()
                     st.session_state.meta_editando = None
@@ -147,9 +146,12 @@ else:
     for i, m_raw in enumerate(st.session_state.metas):
         m = normalizar_meta_dict(m_raw)
         
-        ativo_vinculado = m.get("ativo_vinculado")
-        if ativo_vinculado:
-            montante_atual = calcular_valor_ativo_vinculado(ativo_vinculado)
+        ativos_vinculados = m.get("ativos_vinculados", [])
+        if not ativos_vinculados and m.get("ativo_vinculado"):
+            ativos_vinculados = [m.get("ativo_vinculado")]
+            
+        if ativos_vinculados:
+            montante_atual = sum(calcular_valor_ativo_vinculado(ativo) for ativo in ativos_vinculados)
         else:
             montante_atual = float(m.get("valor_atual", 0.0))
             
@@ -174,8 +176,8 @@ else:
             with col_actions:
                 col_ap, col_ed, col_de = st.columns([2, 1, 1])
                 with col_ap:
-                    if ativo_vinculado:
-                        btn_aporte = st.button("Ativo Vinculado", key=f"aporte_meta_{i}", use_container_width=True, disabled=True)
+                    if ativos_vinculados:
+                        btn_aporte = st.button("Ativos Vinculados", key=f"aporte_meta_{i}", use_container_width=True, disabled=True)
                     else:
                         btn_aporte = st.button(f"Aporte\nR$ {aporte_sugerido:,.2f}", key=f"aporte_meta_{i}", use_container_width=True)
                 with col_ed:

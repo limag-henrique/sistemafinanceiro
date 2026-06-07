@@ -34,10 +34,6 @@ st.markdown(
         }
         div[data-testid="stForm"] {
             padding: 1rem;
-            gap: 0.5rem;
-        }
-        div[data-testid="stVerticalBlock"] {
-            gap: 0.5rem !important;
         }
     </style>
     """,

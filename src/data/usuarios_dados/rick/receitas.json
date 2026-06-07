@@ -2,17 +2,33 @@
     {
         "descricao": "Bolsa Espaço de Inovação",
         "valor": 700.0,
-        "data": "2026-06-01",
-        "categoria": "geral",
-        "fixa": true,
+        "data": "2026-06-06",
+        "categoria": "trabalho",
+        "fixa": false,
         "repetir": true
     },
     {
         "descricao": "Pensão",
         "valor": 1000.0,
-        "data": "2026-06-03",
+        "data": "2026-05-01",
         "categoria": "geral",
-        "fixa": true,
+        "fixa": false,
         "repetir": true
+    },
+    {
+        "descricao": "Freelancing",
+        "valor": 500.0,
+        "data": "2026-06-06",
+        "categoria": "extra",
+        "fixa": false,
+        "repetir": false
+    },
+    {
+        "descricao": "Freelancing",
+        "valor": 70.0,
+        "data": "2026-06-06",
+        "categoria": "freelance",
+        "fixa": false,
+        "repetir": false
     }
 ]

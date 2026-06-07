@@ -1,50 +1,50 @@
 [
     {
-        "descricao": "UFMG Alimentação",
-        "valor": 350.0,
-        "data": "2026-06-03",
-        "categoria": "educação",
-        "repetir": true
+        "descricao": "Saidinhas e Dates",
+        "valor": 361.0,
+        "data": "2026-05-13",
+        "categoria": "lazer",
+        "repetir": false
     },
     {
-        "descricao": "UFMG Transporte",
-        "valor": 300.0,
-        "data": "2026-06-01",
-        "categoria": "educação",
-        "repetir": true
-    },
-    {
-        "descricao": "Spotify",
-        "valor": 13.0,
-        "data": "2026-06-01",
+        "descricao": "Araujo",
+        "valor": 144.0,
+        "data": "2026-05-14",
         "categoria": "essencial",
-        "repetir": true
+        "repetir": false
     },
     {
-        "descricao": "Bar",
-        "valor": 150.0,
-        "data": "2026-06-05",
+        "descricao": "Alimentação e transporte UFMG",
+        "valor": 705.0,
+        "data": "2026-05-14",
+        "categoria": "educação",
+        "repetir": false
+    },
+    {
+        "descricao": "Transporte Público",
+        "valor": 226.0,
+        "data": "2026-05-13",
+        "categoria": "transporte",
+        "repetir": false
+    },
+    {
+        "descricao": "Saidinhas e Dates",
+        "valor": 170.0,
+        "data": "2026-06-06",
         "categoria": "lazer",
         "repetir": false
     },
     {
-        "descricao": "Date",
+        "descricao": "Alimentação e Faculdade",
         "valor": 85.0,
-        "data": "2026-06-03",
-        "categoria": "lazer",
+        "data": "2026-06-06",
+        "categoria": "educação",
         "repetir": false
     },
     {
-        "descricao": "Cinema",
-        "valor": 80.0,
-        "data": "2026-06-03",
-        "categoria": "lazer",
-        "repetir": false
-    },
-    {
-        "descricao": "Cofrinho São Paulo",
+        "descricao": "Aplicação CDB - São Paulo",
         "valor": 800.0,
-        "data": "2026-06-01",
+        "data": "2026-06-06",
         "categoria": "investimento",
         "repetir": false
     }
