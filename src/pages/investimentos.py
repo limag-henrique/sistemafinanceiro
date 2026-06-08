@@ -10,11 +10,10 @@ from src.exceptions import ValidacaoError
 
 from src.services.portfolio_service import PortfolioService
 from src.services.storage_service import salvar_dados, carregar_dados
-from src.services.ui_helpers import exibir_erro_amigavel
+from src.services.ui_helpers import exibir_erro_amigavel, feedback_sucesso
 from src.services.validadores import normalizar_data, ticker_valido, valor_positivo
 
-st.title("Investimentos")
-st.caption("Registre compras de ativos e operações cambiais com validação defensiva.")
+st.title("Gerenciamento de Investimentos")
 
 try:
     st.session_state.investimentos = carregar_dados("investimentos")
@@ -42,7 +41,7 @@ tipo_operacao = st.radio("Tipo de Operação", ["Ativo em Real", "Ativo em Dóla
 
 if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
     is_usd_asset = tipo_operacao == "Ativo em Dólar"
-    st.subheader("Busca Inteligente de Ativos")
+    st.markdown("## Adicionar novo investimento")
     
     termo_busca = st.text_input(
         "Pesquisar Ativo (Nome ou Ticker)",
@@ -152,17 +151,18 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
             data_compra = st.date_input("Data da Compra / Aplicação", value=datetime.date.today(), format="DD/MM/YYYY")
             
             # --- Formulário adaptado para Renda Fixa ---
-            if is_renda_fixa_local or (is_custom and not is_usd_asset):
-                # Renda Fixa: pedir valor aplicado, banco, taxa, etc.
-                st.markdown("---")
-                st.markdown("### Dados do Investimento de Renda Fixa")
-                
-                col_rf1, col_rf2 = st.columns(2)
-                with col_rf1:
-                    valor_aplicado = st.number_input("Valor Aplicado (R$)", min_value=0.01, step=100.0, value=1000.0, format="%.2f")
-                
-                with col_rf2:
-                    plataforma = st.text_input("Plataforma/Corretora", placeholder="Ex: XP, App do Banco").strip()
+            if data_compra:
+                if is_renda_fixa_local or (is_custom and not is_usd_asset):
+                    st.markdown("---")
+                    col_rf1, col_rf2, col_adm1, col_adm2 = st.columns(4)
+                    with col_rf1:
+                        valor_aplicado = st.number_input("Valor Aplicado (R$)", min_value=0.01, step=100.0, value=1000.0, format="%.2f")
+                    with col_rf2:
+                        plataforma = st.text_input("Plataforma/Corretora", placeholder="Ex: XP, App").strip()
+                    with col_adm1:
+                        taxa_administracao = st.number_input("Taxa de ADM (% a.a.)", min_value=0.0, step=0.1, value=0.0)
+                    with col_adm2:
+                        dias_resgate = st.number_input("Dias para Resgate (D+)", min_value=0, step=1, value=0)
                 
                 # Tipo de rendimento
                 taxa_fixa_adc = 0.10
@@ -186,14 +186,6 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                         taxa_fixa_adc = taxa_fixa_adc / 100.0
                 else:
                     taxa_fixa_adc = rf_data.get("taxa_padrao", 0.10) if rf_data else 0.10
-                
-                # Taxa de administração e dias para resgate
-                col_adm1, col_adm2 = st.columns(2)
-                with col_adm1:
-                    taxa_administracao = st.number_input("Taxa de Administração (% a.a.)", min_value=0.0, step=0.1, value=0.0)
-                with col_adm2:
-                    dias_resgate = st.number_input("Dias para Resgate (D+)", min_value=0, step=1, value=0,
-                                                    help="Ex: D+0 para liquidez diária, D+30 para 30 dias")
                 
                 if st.button("Salvar Investimento", type="primary"):
                     try:
@@ -224,7 +216,7 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                         st.session_state.investimentos.append(novo_inv)
                         salvar_dados("investimentos", st.session_state.investimentos)
                         st.session_state.pop("precos_atuais", None)
-                        st.success(f"{nome_validado} adicionado com sucesso!")
+                        feedback_sucesso(f"{nome_validado} adicionado com sucesso!")
                         st.switch_page("pages/portfolio.py")
                     except Exception as erro:
                         import traceback
@@ -232,14 +224,15 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                         exibir_erro_amigavel(erro, "cadastro do investimento")
             
             else:
-                # --- Formulário para Ações, FIIs, ETFs, Cripto, etc. ---
-                tipo_sugerido = "Ação"
-                if not is_custom and resultados:
-                    for r in resultados:
-                        if r['symbol'] == nome_final:
-                            if r.get('typeDisp') == 'ETF': tipo_sugerido = "ETF"
-                            elif r.get('typeDisp') == 'Cryptocurrency': tipo_sugerido = "Criptomoeda"
-                            elif 'FII' in r.get('longname', '').upper() or 'FUNDO' in r.get('longname', '').upper(): tipo_sugerido = "FII"
+                if not is_renda_fixa_local and not (is_custom and not is_usd_asset):
+                    # --- Formulário para Ações, FIIs, ETFs, Cripto, etc. ---
+                    tipo_sugerido = "Ação"
+                    if not is_custom and resultados:
+                        for r in resultados:
+                            if r['symbol'] == nome_final:
+                                if r.get('typeDisp') == 'ETF': tipo_sugerido = "ETF"
+                                elif r.get('typeDisp') == 'Cryptocurrency': tipo_sugerido = "Criptomoeda"
+                                elif 'FII' in r.get('longname', '').upper() or 'FUNDO' in r.get('longname', '').upper(): tipo_sugerido = "FII"
                             
                 tipos_disponiveis = ["Ação", "FII", "ETF", "Renda Fixa", "BDR", "Criptomoeda", "Outro"]
                 idx_sugerido = tipos_disponiveis.index(tipo_sugerido) if tipo_sugerido in tipos_disponiveis else 0
@@ -322,7 +315,7 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                         st.session_state.investimentos.append(novo_inv)
                         salvar_dados("investimentos", st.session_state.investimentos)
                         st.session_state.pop("precos_atuais", None)
-                        st.success(f"{nome_validado} adicionado com sucesso!")
+                        feedback_sucesso(f"{nome_validado} adicionado com sucesso!")
                         st.switch_page("pages/portfolio.py")
                     except Exception as erro:
                         import traceback
@@ -345,7 +338,8 @@ else:
         num_aportes = len(aportes_list)
         label_aportes = f" | {num_aportes} aporte(s)" if num_aportes > 0 else ""
 
-        with st.expander(f"{nome} - {tipo} (Qtd: {qtd:.4f}{label_aportes})"):
+        is_expanded = st.session_state.get("expander_aberto_inv") == nome
+        with st.expander(f"{nome} - {tipo} (Qtd: {qtd:.4f}{label_aportes})", expanded=is_expanded):
 
             # ─── Subseção: Histórico de Aportes ───
             if aportes_list:
@@ -380,8 +374,25 @@ else:
                 col_res3.metric("Quantidade Total", f"{qtd:,.4f}")
                 st.markdown("---")
 
+            # ─── Botões de Ação ───
+            col_b1, col_b2, col_b3 = st.columns(3)
+            with col_b1:
+                if st.button("Fazer novo aporte", key=f"btn_ap_{i}", use_container_width=True):
+                    st.session_state[f"acao_inv_{i}"] = "aporte"
+                    st.rerun()
+            with col_b2:
+                if st.button("Editar Investimento", key=f"btn_ed_{i}", use_container_width=True):
+                    st.session_state[f"acao_inv_{i}"] = "editar"
+                    st.rerun()
+            with col_b3:
+                if st.button("Vender", key=f"btn_vd_{i}", use_container_width=True):
+                    st.session_state[f"acao_inv_{i}"] = "vender"
+                    st.rerun()
+
+            acao_atual = st.session_state.get(f"acao_inv_{i}", None)
+
             # ─── Subseção: Fazer Novo Aporte ───
-            with st.container():
+            if acao_atual == "aporte":
                 st.markdown("#### Fazer Novo Aporte")
                 is_renda_fixa = "renda fixa" in tipo.lower()
                 is_usd = inv_dict.get("operacao_usd", False)
@@ -541,134 +552,170 @@ else:
 
             st.markdown("---")
 
-            # ─── Subseção: Editar Dados do Investimento ───
-            st.markdown("#### Editar Investimento")
-            with st.form(f"form_edit_inv_{i}", enter_to_submit=False):
-                st.markdown("**Dados Principais**")
-                col_nome, col_tipo = st.columns(2)
-                novo_nome = col_nome.text_input("Nome", value=nome)
-                novo_tipo = col_tipo.text_input("Tipo", value=tipo)
+            # ─── Subseção: Editar Investimento ───
+            if acao_atual == "editar":
+                st.markdown("#### Editar Investimento")
+                with st.form(f"form_edit_inv_{i}", enter_to_submit=False):
+                    st.markdown("**Dados Principais**")
+                    col_nome, col_tipo = st.columns(2)
+                    novo_nome = col_nome.text_input("Nome", value=nome)
+                    novo_tipo = col_tipo.text_input("Tipo", value=tipo)
                 
-                is_usd = inv_dict.get("operacao_usd", False)
-                if is_usd:
-                    taxa_antiga = 5.0
-                    if float(inv_dict.get("quantidade", 1) or 1) * float(inv_dict.get("preco_compra", 1) or 1) > 0:
-                        taxa_antiga = float(inv_dict.get("valor_investido", 0)) / (float(inv_dict.get("quantidade", 1)) * float(inv_dict.get("preco_compra", 1)))
-                    col_qtd, col_preco, col_taxa = st.columns(3)
-                    nova_qtd = col_qtd.number_input("Quantidade", value=float(qtd), min_value=0.0, step=0.01)
-                    novo_preco = col_preco.number_input("Preço de Compra", value=float(inv_dict.get("preco_compra", 0.0)), min_value=0.0, step=0.01)
-                    nova_taxa = col_taxa.number_input("Taxa Câmbio (R$/US$)", value=float(taxa_antiga), min_value=0.0, step=0.01)
-                else:
-                    col_qtd, col_preco = st.columns(2)
-                    nova_qtd = col_qtd.number_input("Quantidade", value=float(qtd), min_value=0.0, step=0.01)
-                    novo_preco = col_preco.number_input("Preço de Compra", value=float(inv_dict.get("preco_compra", 0.0)), min_value=0.0, step=0.01)
-                    nova_taxa = 1.0
+                    is_usd = inv_dict.get("operacao_usd", False)
+                    if is_usd:
+                        taxa_antiga = 5.0
+                        if float(inv_dict.get("quantidade", 1) or 1) * float(inv_dict.get("preco_compra", 1) or 1) > 0:
+                            taxa_antiga = float(inv_dict.get("valor_investido", 0)) / (float(inv_dict.get("quantidade", 1)) * float(inv_dict.get("preco_compra", 1)))
+                        col_qtd, col_preco, col_taxa = st.columns(3)
+                        nova_qtd = col_qtd.number_input("Quantidade", value=float(qtd), min_value=0.0, step=0.01)
+                        novo_preco = col_preco.number_input("Preço de Compra", value=float(inv_dict.get("preco_compra", 0.0)), min_value=0.0, step=0.01)
+                        nova_taxa = col_taxa.number_input("Taxa Câmbio (R$/US$)", value=float(taxa_antiga), min_value=0.0, step=0.01)
+                    else:
+                        col_qtd, col_preco = st.columns(2)
+                        nova_qtd = col_qtd.number_input("Quantidade", value=float(qtd), min_value=0.0, step=0.01)
+                        novo_preco = col_preco.number_input("Preço de Compra", value=float(inv_dict.get("preco_compra", 0.0)), min_value=0.0, step=0.01)
+                        nova_taxa = 1.0
                 
-                col_data, col_plat = st.columns(2)
-                nova_data = col_data.text_input("Data de Compra (DD/MM/YYYY)", value=inv_dict.get("data_compra", ""))
-                nova_plataforma = col_plat.text_input("Plataforma", value=inv_dict.get("plataforma", ""))
-
-                st.markdown("---")
-                st.markdown("**Status e Venda**")
-                status_atual = inv_dict.get("status", "Ativo")
-                novo_status = st.selectbox("Status", ["Ativo", "Vendido"], index=0 if status_atual == "Ativo" else 1)
-                
-                # Para sugerir o preço atual se estiver vendendo
-                preco_atual_sugerido = 0.0
-                if "precos_atuais" in st.session_state and novo_nome in st.session_state.precos_atuais:
-                    preco_atual_sugerido = st.session_state.precos_atuais[novo_nome]
-                    
-                if preco_atual_sugerido is None:
-                    preco_atual_sugerido = 0.0
-                    
-                preco_venda_default = float(inv_dict.get("preco_venda", preco_atual_sugerido if preco_atual_sugerido > 0 else inv_dict.get("preco_compra", 0)))
-                
-                col_venda1, col_venda2, col_venda3 = st.columns(3)
-                nova_data_venda = col_venda1.text_input("Data de Venda (DD/MM/YYYY)", value=inv_dict.get("data_venda", datetime.date.today().strftime("%d/%m/%Y")))
-                novo_preco_venda = col_venda2.number_input("Preço de Venda (Unitário)", value=preco_venda_default, min_value=0.0, step=0.01, help="Deixe o valor sugerido para usar o fechamento atual.")
-                novas_taxas_venda = col_venda3.number_input("Taxas de Venda (Total)", value=float(inv_dict.get("taxas_venda", 0.0)), min_value=0.0, step=1.0)
-
-                st.markdown("---")
-                col_btn1, col_btn2 = st.columns(2)
-                submit_edit = col_btn1.form_submit_button("Salvar Alterações", type="primary")
-                submit_delete = col_btn2.form_submit_button("Excluir Investimento")
-
-                if submit_edit:
+                    col_data, col_plat = st.columns(2)
                     try:
-                        quantidade_ok = valor_positivo(nova_qtd, "quantidade")
-                        preco_ok = valor_positivo(novo_preco, "preço de compra")
-                        data_ok = normalizar_data(nova_data, "data de compra")
-                        novo_nome_ok = novo_nome.strip().upper() or nome
-                        valor_investido = PortfolioService.calcular_valor_investido(quantidade_ok, preco_ok)
-                        if is_usd:
-                            taxa_ok = valor_positivo(nova_taxa, "taxa de câmbio")
-                            valor_investido = valor_investido * taxa_ok
+                        if "-" in inv_dict.get("data_compra", ""):
+                            _dt_compra = datetime.datetime.strptime(inv_dict.get("data_compra", ""), "%Y-%m-%d").date()
+                        else:
+                            _dt_compra = datetime.datetime.strptime(inv_dict.get("data_compra", ""), "%d/%m/%Y").date()
+                    except (ValueError, TypeError):
+                        _dt_compra = datetime.date.today()
+                    nova_data = col_data.date_input("Data de Compra", value=_dt_compra, format="DD/MM/YYYY", key=f"edit_data_{i}")
+                    nova_plataforma = col_plat.text_input("Plataforma", value=inv_dict.get("plataforma", ""))
 
-                        inv_atualizado = dict(inv_dict)
-                        inv_atualizado.update({
-                            "nome": novo_nome_ok,
-                            "ticker": novo_nome_ok if novo_tipo in ["Ação", "FII", "ETF", "BDR", "Criptomoeda"] else inv_dict.get("ticker", novo_nome_ok),
-                            "tipo": novo_tipo,
-                            "quantidade": quantidade_ok,
-                            "preco_compra": preco_ok,
-                            "valor_investido": valor_investido,
-                            "valor_pago": valor_investido if is_usd else None,
-                            "data_compra": data_ok,
-                            "plataforma": nova_plataforma or "Não informada",
-                            "status": novo_status,
-                        })
-                        
-                        if novo_status == "Vendido":
+                    st.markdown("---")
+                    status_atual = inv_dict.get("status", "Ativo")
+                    reverter_venda = False
+                    if status_atual == "Vendido":
+                        reverter_venda = st.checkbox("Reverter Venda (Voltar para Ativo)", value=False)
+
+                    col_btn1, col_btn2 = st.columns(2)
+                    submit_edit = col_btn1.form_submit_button("Salvar Alterações", type="primary")
+                    submit_delete = col_btn2.form_submit_button("Excluir Investimento")
+
+                    if submit_edit:
+                        try:
+                            quantidade_ok = valor_positivo(nova_qtd, "quantidade")
+                            preco_ok = valor_positivo(novo_preco, "preço de compra")
+                            data_ok = normalizar_data(nova_data, "data de compra")
+                            novo_nome_ok = novo_nome.strip().upper() or nome
+                            valor_investido = PortfolioService.calcular_valor_investido(quantidade_ok, preco_ok)
+                            if is_usd:
+                                taxa_ok = valor_positivo(nova_taxa, "taxa de câmbio")
+                                valor_investido = valor_investido * taxa_ok
+
+                            inv_atualizado = dict(inv_dict)
                             inv_atualizado.update({
+                                "nome": novo_nome_ok,
+                                "ticker": novo_nome_ok if novo_tipo in ["Ação", "FII", "ETF", "BDR", "Criptomoeda"] else inv_dict.get("ticker", novo_nome_ok),
+                                "tipo": novo_tipo,
+                                "quantidade": quantidade_ok,
+                                "preco_compra": preco_ok,
+                                "valor_investido": valor_investido,
+                                "valor_pago": valor_investido if is_usd else None,
+                                "data_compra": data_ok,
+                                "plataforma": nova_plataforma or "Não informada",
+                            })
+                        
+                            if reverter_venda:
+                                inv_atualizado["status"] = "Ativo"
+                                inv_atualizado.pop("data_venda", None)
+                                inv_atualizado.pop("preco_venda", None)
+                                inv_atualizado.pop("taxas_venda", None)
+
+                            st.session_state.investimentos[i] = inv_atualizado
+                            salvar_dados("investimentos", st.session_state.investimentos)
+                            st.session_state.pop("precos_atuais", None)
+                            st.success("Investimento atualizado!")
+                            st.rerun()
+                        except Exception as erro:
+                            import traceback
+                            traceback.print_exc()
+                            exibir_erro_amigavel(erro, "edição do investimento")
+
+                    if submit_delete:
+                        try:
+                            st.session_state.investimentos.pop(i)
+                            salvar_dados("investimentos", st.session_state.investimentos)
+                            st.session_state.pop("precos_atuais", None)
+                        
+                            # Bugfix: Zerar e desvincular metas atreladas ao investimento removido
+                            if "metas" not in st.session_state:
+                                st.session_state.metas = carregar_dados("metas") or []
+                            
+                            if "metas" in st.session_state:
+                                metas_modificadas = False
+                                for meta in st.session_state.metas:
+                                    m_dict = meta if isinstance(meta, dict) else meta.to_dict()
+                                    if m_dict.get("ativo_vinculado") == nome:
+                                        if isinstance(meta, dict):
+                                            meta["valor_atual"] = 0.0
+                                            meta["ativo_vinculado"] = None
+                                        else:
+                                            meta.valor_atual = 0.0
+                                            meta.ativo_vinculado = None
+                                        metas_modificadas = True
+                            
+                                if metas_modificadas:
+                                    salvar_dados("metas", st.session_state.metas)
+
+                            st.success("Investimento removido!")
+                            st.rerun()
+                        except Exception as erro:
+                            import traceback
+                            traceback.print_exc()
+                            exibir_erro_amigavel(erro, "exclusão do investimento")
+
+            # ─── Subseção: Vender Investimento ───
+            elif acao_atual == "vender":
+                st.markdown("#### Vender Investimento")
+                with st.form(f"form_venda_inv_{i}", enter_to_submit=False):
+                    st.markdown(f"**Vender {nome}**")
+                    
+                    preco_atual_sugerido = 0.0
+                    if "precos_atuais" in st.session_state and nome in st.session_state.precos_atuais:
+                        preco_atual_sugerido = st.session_state.precos_atuais[nome]
+                    
+                    if preco_atual_sugerido is None:
+                        preco_atual_sugerido = 0.0
+                    
+                    preco_venda_default = float(inv_dict.get("preco_venda", preco_atual_sugerido if preco_atual_sugerido > 0 else inv_dict.get("preco_compra", 0)))
+                
+                    col_venda1, col_venda2, col_venda3 = st.columns(3)
+                    try:
+                        dt_v_str = inv_dict.get("data_venda", datetime.date.today().strftime("%d/%m/%Y"))
+                        if "-" in dt_v_str:
+                            _dt_venda = datetime.datetime.strptime(dt_v_str, "%Y-%m-%d").date()
+                        else:
+                            _dt_venda = datetime.datetime.strptime(dt_v_str, "%d/%m/%Y").date()
+                    except (ValueError, TypeError):
+                        _dt_venda = datetime.date.today()
+                    nova_data_venda = col_venda1.date_input("Data de Venda", value=_dt_venda, format="DD/MM/YYYY", key=f"edit_venda_{i}")
+                    novo_preco_venda = col_venda2.number_input("Preço de Venda (Unitário)", value=preco_venda_default, min_value=0.0, step=0.01, help="Deixe o valor sugerido para usar o fechamento atual.")
+                    novas_taxas_venda = col_venda3.number_input("Taxas de Venda (Total)", value=float(inv_dict.get("taxas_venda", 0.0)), min_value=0.0, step=1.0)
+
+                    submit_venda = st.form_submit_button("Confirmar Venda", type="primary")
+                    
+                    if submit_venda:
+                        try:
+                            inv_atualizado = dict(inv_dict)
+                            inv_atualizado.update({
+                                "status": "Vendido",
                                 "data_venda": normalizar_data(nova_data_venda, "data de venda"),
                                 "preco_venda": novo_preco_venda,
                                 "taxas_venda": novas_taxas_venda
                             })
-                        else:
-                            inv_atualizado.pop("data_venda", None)
-                            inv_atualizado.pop("preco_venda", None)
-                            inv_atualizado.pop("taxas_venda", None)
-
-                        st.session_state.investimentos[i] = inv_atualizado
-                        salvar_dados("investimentos", st.session_state.investimentos)
-                        st.session_state.pop("precos_atuais", None)
-                        st.success("Investimento atualizado!")
-                        st.rerun()
-                    except Exception as erro:
-                        import traceback
-                        traceback.print_exc()
-                        exibir_erro_amigavel(erro, "edição do investimento")
-
-                if submit_delete:
-                    try:
-                        st.session_state.investimentos.pop(i)
-                        salvar_dados("investimentos", st.session_state.investimentos)
-                        st.session_state.pop("precos_atuais", None)
-                        
-                        # Bugfix: Zerar e desvincular metas atreladas ao investimento removido
-                        if "metas" not in st.session_state:
-                            st.session_state.metas = carregar_dados("metas") or []
-                            
-                        if "metas" in st.session_state:
-                            metas_modificadas = False
-                            for meta in st.session_state.metas:
-                                m_dict = meta if isinstance(meta, dict) else meta.to_dict()
-                                if m_dict.get("ativo_vinculado") == nome:
-                                    if isinstance(meta, dict):
-                                        meta["valor_atual"] = 0.0
-                                        meta["ativo_vinculado"] = None
-                                    else:
-                                        meta.valor_atual = 0.0
-                                        meta.ativo_vinculado = None
-                                    metas_modificadas = True
-                            
-                            if metas_modificadas:
-                                salvar_dados("metas", st.session_state.metas)
-
-                        st.success("Investimento removido!")
-                        st.rerun()
-                    except Exception as erro:
-                        import traceback
-                        traceback.print_exc()
-                        exibir_erro_amigavel(erro, "exclusão do investimento")
+                            st.session_state.investimentos[i] = inv_atualizado
+                            salvar_dados("investimentos", st.session_state.investimentos)
+                            st.session_state.pop("precos_atuais", None)
+                            st.success("Investimento marcado como vendido!")
+                            st.rerun()
+                        except Exception as erro:
+                            import traceback
+                            traceback.print_exc()
+                            exibir_erro_amigavel(erro, "venda do investimento")
 

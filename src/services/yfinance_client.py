@@ -29,9 +29,15 @@ def _normalizar_ticker(ticker: str) -> str:
     if '%' in ticker or '(' in ticker or ' ' in ticker:
         return 'INVALIDO_NAO_BUSCAR'
     ticker = ticker.upper().strip()
+    import re
+    if "." not in ticker and "-" not in ticker:
+        match = re.match(r"^([A-Z]{4}[0-9]{1,2})F$", ticker)
+        if match:
+            ticker = match.group(1)
+            
     if "." in ticker or "-" in ticker:
         return ticker
-    if len(ticker) >= 5 and ticker[-1].isdigit():
+    if len(ticker) >= 4 and ticker[-1].isdigit():
         return f"{ticker}.SA"
     return ticker
  

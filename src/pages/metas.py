@@ -64,8 +64,6 @@ def normalizar_meta_dict(dados):
 
 st.subheader("Adicionar Nova Meta")
 
-ativos_vinculados_novos = st.multiselect("Vincular a Investimentos", opcoes_investimentos, key="novo_ativo_vinc", placeholder="Escolha uma opção")
-
 with st.form("nova_meta_form", clear_on_submit=True, enter_to_submit=False):
     col1, col2 = st.columns(2)
     with col1:
@@ -73,13 +71,14 @@ with st.form("nova_meta_form", clear_on_submit=True, enter_to_submit=False):
         valor_alvo = st.number_input("Valor Alvo (R$)", min_value=0.0, step=100.0, format="%.2f")
     with col2:
         prazo_meses = st.number_input("Prazo (Meses)", min_value=1, step=1)
-        if not ativos_vinculados_novos:
-            montante_atual = st.number_input("Montante Atual (R$)", min_value=0.0, step=100.0, format="%.2f")
-        else:
-            montante_atual = 0.0
+        montante_atual = st.number_input("Montante Atual (R$)", min_value=0.0, step=100.0, format="%.2f")
+
+    ativos_vinculados_novos = st.multiselect("Vincular a Investimentos", opcoes_investimentos, key="novo_ativo_vinc", placeholder="Escolha uma opção")
 
     cadastrar = st.form_submit_button("Adicionar Meta")
     if cadastrar:
+        if ativos_vinculados_novos:
+            montante_atual = 0.0
         try:
             if montante_atual > valor_alvo:
                 raise ValidacaoError("O montante atual não pode ser maior que o valor alvo.")

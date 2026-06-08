@@ -35,6 +35,24 @@ st.markdown(
         div[data-testid="stForm"] {
             padding: 1rem;
         }
+        /* Tema Verde Global */
+        .stButton > button[kind="primary"] {
+            background-color: #1B5E20 !important;
+            border-color: #1B5E20 !important;
+            color: white !important;
+        }
+        .stButton > button[kind="primary"]:hover {
+            background-color: #2E7D32 !important;
+            border-color: #2E7D32 !important;
+        }
+        div[data-testid="stToast"] {
+            background-color: #1B5E20 !important;
+            color: white !important;
+            border-color: #2E7D32 !important;
+        }
+        div[data-testid="stToast"] * {
+            color: white !important;
+        }
     </style>
     """,
     unsafe_allow_html=True,
@@ -195,8 +213,8 @@ menu_page = st.Page(str(BASE_DIR / "pages" / "menu.py"), title="Principal")
 receitas = st.Page(str(BASE_DIR / "pages" / "receitas.py"), title="Receitas")
 despesas = st.Page(str(BASE_DIR / "pages" / "despesas.py"), title="Despesas")
 metas = st.Page(str(BASE_DIR / "pages" / "metas.py"), title="Metas")
-investimentos = st.Page(str(BASE_DIR / "pages" / "investimentos.py"), title="Investimentos")
-portfolio = st.Page(str(BASE_DIR / "pages" / "portfolio.py"), title="Portfólio")
+investimentos = st.Page(str(BASE_DIR / "pages" / "investimentos.py"), title="Gerenciar")
+portfolio = st.Page(str(BASE_DIR / "pages" / "portfolio.py"), title="Relatório")
 
 pg = st.navigation(
     {

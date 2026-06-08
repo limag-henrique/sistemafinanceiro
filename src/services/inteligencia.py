@@ -10,7 +10,7 @@ import requests
 
 from src.services.markowitz import preparar_dados_retornos
 
-def analisar_ativos_com_mistral(portfolio: list, api_key: str) -> str:
+def analisar_ativos_com_mistral(portfolio: list, api_key: str, pesos_otimos: dict = None) -> str:
     """Usa a API do Mistral para gerar uma análise da carteira de investimentos."""
     if not api_key:
         return "Por favor, forneça uma chave de API (API Key) do Mistral."
@@ -34,9 +34,14 @@ def analisar_ativos_com_mistral(portfolio: list, api_key: str) -> str:
         f"Você é um especialista financeiro e consultor de investimentos experiente. "
         f"Analise a seguinte carteira de investimentos de um cliente e forneça "
         f"insights, pontos fortes, pontos fracos, análise de risco e sugestões de rebalanceamento ou diversificação.\n\n"
-        f"Carteira:\n{ativos_str}\n\n"
-        f"Forneça a análise em português do Brasil de forma clara, objetiva e estruturada em tópicos curtos e diretos."
+        f"Carteira:\n{ativos_str}\n"
     )
+
+    if pesos_otimos:
+        pesos_str = "\n".join([f"- {ativo}: {peso*100:.1f}%" for ativo, peso in pesos_otimos.items() if peso > 0.01])
+        prompt += f"\nAlocação Ideal (Markowitz):\n{pesos_str}\n"
+
+    prompt += "\nForneça a análise em português do Brasil de forma clara, objetiva e estruturada em tópicos curtos e diretos."
 
     payload = {
         "model": "mistral-large-latest",

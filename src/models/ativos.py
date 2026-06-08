@@ -235,24 +235,40 @@ class RendaFixa(Ativo):
 
     def preco_atual(self) -> float:
         """
-        @brief Calcula o valor atual do investimento com juros compostos.
+        @brief Calcula o valor atual do investimento com juros compostos ou via CDI Bacen.
         @return Preço atualizado do título.
         """
+        from src.services.bacen_client import calcular_rendimento_renda_fixa
         try:
             data_c = datetime.strptime(self.data_compra, "%Y-%m-%d")
             dias_passados = (datetime.now() - data_c).days
         except ValueError:
-            dias_passados = 0
+            try:
+                data_c = datetime.strptime(self.data_compra, "%d/%m/%Y")
+                dias_passados = (datetime.now() - data_c).days
+            except ValueError:
+                dias_passados = 0
 
         dias_passados = max(0, dias_passados)
 
-        # Desconta taxa de administração da taxa efetiva
-        taxa_efetiva = self.taxa_anual - (self.taxa_administracao / 100.0)
-        if taxa_efetiva < 0:
-            taxa_efetiva = 0
-            
-        taxa_diaria = (1 + taxa_efetiva) ** (1/365) - 1
-        return round(self.preco_compra * ((1 + taxa_diaria) ** dias_passados), 2)
+        if getattr(self, "percentual_cdi", 0.0) > 0:
+            valor_atual = calcular_rendimento_renda_fixa(
+                self.data_compra, 
+                self.taxa_anual, 
+                self.preco_compra, 
+                self.percentual_cdi
+            )
+            if self.taxa_administracao > 0 and dias_passados > 0:
+                desconto = self.preco_compra * (self.taxa_administracao / 100.0) * (dias_passados / 365.25)
+                valor_atual -= desconto
+            return round(max(valor_atual, 0), 2)
+        else:
+            taxa_efetiva = self.taxa_anual - (self.taxa_administracao / 100.0)
+            if taxa_efetiva < 0:
+                taxa_efetiva = 0
+                
+            taxa_diaria = (1 + taxa_efetiva) ** (1/365) - 1
+            return round(self.preco_compra * ((1 + taxa_diaria) ** dias_passados), 2)
 
     def valor_mercado(self) -> float:
         """

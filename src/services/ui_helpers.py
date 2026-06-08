@@ -109,6 +109,14 @@ def exibir_sucesso(mensagem: str) -> None:
         mensagem: texto a exibir (ex: 'PETR4 adicionado com sucesso!').
     """
     st.success(mensagem)
+
+def feedback_sucesso(mensagem: str) -> None:
+    """Exibe feedback de sucesso temporário (toast).
+
+    Args:
+        mensagem: texto a exibir.
+    """
+    st.toast(mensagem, icon="✅")
  
  
 def exibir_info_offline() -> None:

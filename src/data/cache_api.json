@@ -13,7 +13,7 @@
     },
     "yfinance_preco_BRL=X": {
         "valor": 5.151199817657471,
-        "atualizado_em": "2026-06-07T16:29:45"
+        "atualizado_em": "2026-06-07T20:56:16"
     },
     "yfinance_preco_GOOGL": {
         "valor": 358.989990234375,
@@ -30,6 +30,6 @@
     },
     "bacen_4389": {
         "valor": 0.14400000000000002,
-        "atualizado_em": "2026-06-07T16:11:56"
+        "atualizado_em": "2026-06-07T21:36:11"
     }
 }

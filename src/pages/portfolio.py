@@ -126,7 +126,12 @@ else:
         preco_venda = row.get("preco_venda", 0)
         
         # Base é sempre o valor investido original
-        valor_base = valor_inv_original
+        if is_usd:
+            valor_base = row.get("valor_pago", valor_inv_original)
+            if pd.isna(valor_base) or valor_base == 0:
+                valor_base = valor_inv_original
+        else:
+            valor_base = row.get("preco_compra", 0) * qtd
 
         if status == "Vendido":
             # Para ativos já vendidos
@@ -272,6 +277,47 @@ else:
             hide_index=True
         )
 
+    # Lista de Ativos
+    st.markdown("---")
+    st.subheader("Lista de Ativos e Transações")
+
+    df_exibicao = df_inv.copy()
+    
+    # Preparando as colunas solicitadas: Compra/Venda, Data Compra, Data Venda, Retorno Calculado, Retorno Real
+    if "status" not in df_exibicao.columns:
+        df_exibicao["status"] = "Ativo"
+    df_exibicao["status"] = df_exibicao["status"].fillna("Ativo")
+    df_exibicao["Ação"] = df_exibicao["status"].apply(lambda s: "Venda" if s == "Vendido" else "Compra/Hold")
+    df_exibicao["Data Compra"] = df_exibicao.get("data_compra", "-")
+    df_exibicao["Data Venda"] = df_exibicao.get("data_venda", "-")
+    df_exibicao["Data Venda"] = df_exibicao["Data Venda"].fillna("-")
+    
+    # Retorno Calculado = Lucro/Prejuízo Bruto
+    df_exibicao["Retorno Calculado"] = df_exibicao["lucro_prejuizo"]
+    
+    # Retorno Real = Lucro - IR Devido - Taxas
+    if "taxas_brl" not in df_exibicao.columns:
+        df_exibicao["taxas_brl"] = 0
+    df_exibicao["taxas_brl"] = df_exibicao["taxas_brl"].fillna(0)
+    df_exibicao["ir_devido"] = df_exibicao["ir_devido"].fillna(0)
+    df_exibicao["Retorno Real"] = df_exibicao["lucro_prejuizo"] - df_exibicao["ir_devido"] - df_exibicao["taxas_brl"]
+
+    df_tabela = df_exibicao[["nome", "tipo", "Ação", "quantidade", "Data Compra", "Data Venda", "valor_investido_brl", "Retorno Calculado", "Retorno Real", "lucro_usd", "ir_status"]].copy()
+    
+    df_tabela.columns = ["Ativo", "Tipo", "Operação", "Quantidade", "Data Compra", "Data Venda", "Valor Investido (R$)", "Retorno Bruto (R$)", "Retorno Real (R$)", "Retorno (US$)", "Status IR"]
+
+    event = st.dataframe(
+        df_tabela,
+        width="stretch",
+        hide_index=True,
+        on_select="rerun",
+        selection_mode="single-row"
+    )
+    if event.selection.rows:
+        st.session_state["expander_aberto_inv"] = df_tabela.iloc[event.selection.rows[0]]["Ativo"]
+        st.switch_page("pages/investimentos.py")
+
+
     # Distribuição da Carteira e Plataformas
     st.markdown("---")
     st.subheader("Distribuição do Capital e Ativos")
@@ -319,41 +365,6 @@ else:
             height=380
         )
         st.plotly_chart(fig_plat_bar, width="stretch")
-
-    # Lista de Ativos
-    st.markdown("---")
-    st.subheader("Lista de Ativos e Transações")
-
-    df_exibicao = df_inv.copy()
-    
-    # Preparando as colunas solicitadas: Compra/Venda, Data Compra, Data Venda, Retorno Calculado, Retorno Real
-    if "status" not in df_exibicao.columns:
-        df_exibicao["status"] = "Ativo"
-    df_exibicao["status"] = df_exibicao["status"].fillna("Ativo")
-    df_exibicao["Ação"] = df_exibicao["status"].apply(lambda s: "Venda" if s == "Vendido" else "Compra/Hold")
-    df_exibicao["Data Compra"] = df_exibicao.get("data_compra", "-")
-    df_exibicao["Data Venda"] = df_exibicao.get("data_venda", "-")
-    df_exibicao["Data Venda"] = df_exibicao["Data Venda"].fillna("-")
-    
-    # Retorno Calculado = Lucro/Prejuízo Bruto
-    df_exibicao["Retorno Calculado"] = df_exibicao["lucro_prejuizo"]
-    
-    # Retorno Real = Lucro - IR Devido - Taxas
-    if "taxas_brl" not in df_exibicao.columns:
-        df_exibicao["taxas_brl"] = 0
-    df_exibicao["taxas_brl"] = df_exibicao["taxas_brl"].fillna(0)
-    df_exibicao["ir_devido"] = df_exibicao["ir_devido"].fillna(0)
-    df_exibicao["Retorno Real"] = df_exibicao["lucro_prejuizo"] - df_exibicao["ir_devido"] - df_exibicao["taxas_brl"]
-
-    df_tabela = df_exibicao[["nome", "tipo", "Ação", "quantidade", "Data Compra", "Data Venda", "valor_investido_brl", "Retorno Calculado", "Retorno Real", "lucro_usd", "ir_status"]].copy()
-    
-    df_tabela.columns = ["Ativo", "Tipo", "Operação", "Quantidade", "Data Compra", "Data Venda", "Valor Investido (R$)", "Retorno Bruto (R$)", "Retorno Real (R$)", "Retorno (US$)", "Status IR"]
-
-    st.dataframe(
-        df_tabela,
-        width="stretch",
-        hide_index=True
-    )
 
     # Inteligência e Predição
     st.markdown("---")
@@ -424,6 +435,7 @@ else:
 
                                     st.session_state["retorno_esp"] = resultado_markowitz["retorno_esperado"]
                                     st.session_state["risco_esp"] = resultado_markowitz["risco_esperado"]
+                                    st.session_state["pesos_otimizados"] = pesos
 
                                 with st.expander("Ver matrizes e fronteira eficiente"):
                                     matriz_cov = resultado_markowitz.get("matriz_covariancia")
@@ -585,7 +597,7 @@ else:
                 with st.spinner("A IA está analisando sua carteira. Isso pode levar alguns segundos..."):
                     portfolio_dados = df_investimentos.to_dict(orient="records")
                     from src.services.inteligencia import analisar_ativos_com_mistral
-                    resposta = analisar_ativos_com_mistral(portfolio_dados, api_key)
+                    resposta = analisar_ativos_com_mistral(portfolio_dados, api_key, st.session_state.get("pesos_otimizados"))
                     
                     st.markdown("---")
                     st.markdown("### Análise da Carteira (Mistral AI)")

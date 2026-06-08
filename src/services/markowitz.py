@@ -31,8 +31,17 @@ def preparar_dados_retornos(tickers: list[str], periodo: str = "1y") -> pd.DataF
         return None
 
     df_precos = buscar_fechamentos_multiplos(tickers_validos, periodo=periodo, intervalo="1d")
+    
     if df_precos is None or df_precos.empty:
-        return None
+        from src.services.yfinance_client import buscar_ohlc
+        series_precos = {}
+        for t in tickers_validos:
+            hist = buscar_ohlc(t, periodo=periodo, intervalo="1d")
+            if hist is not None and not hist.empty:
+                series_precos[t] = hist["Close"]
+        if not series_precos:
+            return None
+        df_precos = pd.DataFrame(series_precos)
 
     # Remove colunas sem dados e alinha os fechamentos em uma única matriz.
     df_precos = df_precos.dropna(axis=1, how="all").ffill().dropna()

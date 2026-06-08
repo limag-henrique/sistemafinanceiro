@@ -4,7 +4,7 @@ Interface Streamlit para cadastro, edição e visualização de despesas.
 
 import datetime
 import streamlit as st
-from src.services.ui_helpers import exibir_erro_amigavel
+from src.services.ui_helpers import exibir_erro_amigavel, feedback_sucesso
 from src.services.transacao_service import TransacaoService
 from src.models.despesa import Despesa
 st.title("Gerenciamento de Despesas")
@@ -69,7 +69,7 @@ with st.container():
                     "repeticoes": repeticoes
                 }
                 st.session_state.despesas = TransacaoService.adicionar("despesas", **nova)
-                st.success("Despesa adicionada com sucesso!")
+                feedback_sucesso("Despesa adicionada com sucesso!")
                 clear_form_despesa()
                 st.rerun()
         except Exception as erro:
@@ -134,7 +134,7 @@ if st.session_state.despesa_editando is not None:
                         }
                         st.session_state.despesas = TransacaoService.atualizar("despesas", index_edit, **dados_edit)
                         st.session_state.despesa_editando = None
-                        st.success("Alterações salvas!")
+                        feedback_sucesso("Alterações salvas!")
                         st.rerun()
                 except Exception as erro:
                     import traceback
@@ -174,7 +174,9 @@ else:
                 while mes > 12:
                     mes -= 12
                     ano += 1
-            chave_mes = f"{mes:02d}/{ano}"
+            meses_nomes = {1: "Janeiro", 2: "Fevereiro", 3: "Março", 4: "Abril", 5: "Maio", 6: "Junho", 7: "Julho", 8: "Agosto", 9: "Setembro", 10: "Outubro", 11: "Novembro", 12: "Dezembro"}
+            nome_mes = meses_nomes.get(mes, str(mes).zfill(2))
+            chave_mes = f"{nome_mes}/{ano}"
             ordem_mes = (ano, mes)
         except (ValueError, TypeError, IndexError):
             chave_mes = "Sem Data"
@@ -235,7 +237,7 @@ else:
                                 st.session_state.despesas = TransacaoService.excluir("despesas", i)
                                 if st.session_state.despesa_editando == i:
                                     st.session_state.despesa_editando = None
-                                st.success("Despesa excluída.")
+                                feedback_sucesso("Despesa excluída.")
                                 st.rerun()
                             except Exception as erro:
                                 import traceback
