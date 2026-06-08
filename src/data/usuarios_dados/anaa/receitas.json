@@ -1,0 +1,11 @@
+[
+    {
+        "descricao": "trabalho",
+        "valor": 1000.0,
+        "data": "2026-06-07",
+        "categoria": "geral",
+        "fixa": false,
+        "repetir": false,
+        "repeticoes": 1
+    }
+]

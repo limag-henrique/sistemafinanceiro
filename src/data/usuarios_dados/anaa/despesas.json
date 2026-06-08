@@ -1,0 +1,10 @@
+[
+    {
+        "descricao": "roupa",
+        "valor": 200.0,
+        "data": "2026-06-07",
+        "categoria": "essencial",
+        "repetir": false,
+        "repeticoes": 1
+    }
+]
