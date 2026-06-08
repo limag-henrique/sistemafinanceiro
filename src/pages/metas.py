@@ -275,23 +275,84 @@ try:
 except (ValueError, TypeError, KeyError):
     saldo_aporte = 0.0
 
-total_restante = sum(
-    max(0.0, normalizar_meta_dict(m)["valor_alvo"] - normalizar_meta_dict(m).get("valor_atual", 0.0))
-    for m in st.session_state.metas
-)
+import math
+
+maior_tempo_meses = 0.0
+total_restante = 0.0
+metas_ativas = []
+
+for m_raw in st.session_state.metas:
+    m = normalizar_meta_dict(m_raw)
+    ativos_vinculados = m.get("ativos_vinculados", [])
+    if not ativos_vinculados and m.get("ativo_vinculado"):
+        ativos_vinculados = [m.get("ativo_vinculado")]
+        
+    if ativos_vinculados:
+        montante_atual = sum(calcular_valor_ativo_vinculado(ativo) for ativo in ativos_vinculados)
+    else:
+        montante_atual = float(m.get("valor_atual", 0.0))
+        
+    falta = max(0.0, m["valor_alvo"] - montante_atual)
+    if falta > 0:
+        total_restante += falta
+        try:
+            meta_obj = Meta.from_dict(m)
+            if ativos_vinculados:
+                taxas = [meta_obj.taxa_media_ativo(a) for a in ativos_vinculados]
+                taxa_anual_media = sum(taxas) / len(taxas) if taxas else meta_obj.taxa_anual
+                i_rate = (1 + taxa_anual_media) ** (1 / 12) - 1
+            else:
+                i_rate = meta_obj._taxa_mensal()
+        except Exception:
+            i_rate = 0.0
+            
+        metas_ativas.append({
+            "falta": falta,
+            "valor_alvo": float(m["valor_alvo"]),
+            "montante_atual": float(montante_atual),
+            "taxa_mensal": float(i_rate)
+        })
+
+alcançavel = True
 
 if st.session_state.metas and total_restante <= 0:
     st.success("Parabéns! Você já atingiu todas as metas atuais!")
 elif not st.session_state.metas:
     st.success("Nenhuma meta cadastrada no momento.")
-elif saldo_aporte > 0:
-    meses_necessarios = total_restante / saldo_aporte
-    if meses_necessarios < 12:
-        tempo_str = f"**{meses_necessarios:.1f} meses**"
-    else:
-        anos = int(meses_necessarios // 12)
-        meses = int(meses_necessarios % 12)
-        tempo_str = f"**{anos} anos e {meses} meses**" if meses > 0 else f"**{anos} anos**"
-    st.success(f"Se continuar assim (aportando R$ {saldo_aporte:,.2f} por mês), chegará lá em {tempo_str}.")
 else:
-    st.warning("Atualmente seu saldo para aporte está zerado ou negativo. Revise suas despesas para conseguir atingir suas metas!")
+    for meta_ativa in metas_ativas:
+        prop = meta_ativa["falta"] / total_restante if total_restante > 0 else 0
+        pmt = max(0.0, saldo_aporte) * prop
+        
+        fv = meta_ativa["valor_alvo"]
+        pv = meta_ativa["montante_atual"]
+        i = meta_ativa["taxa_mensal"]
+        
+        if i <= 0.0:
+            if pmt > 0:
+                meses = (fv - pv) / pmt
+            else:
+                alcançavel = False
+                break
+        else:
+            numerador = fv * i + pmt
+            denominador = pv * i + pmt
+            if denominador > 0 and numerador / denominador > 0:
+                meses = math.log(numerador / denominador) / math.log(1 + i)
+            else:
+                alcançavel = False
+                break
+                
+        if meses > maior_tempo_meses:
+            maior_tempo_meses = meses
+
+    if alcançavel and maior_tempo_meses < float('inf'):
+        if maior_tempo_meses < 12:
+            tempo_str = f"**{maior_tempo_meses:.1f} meses**"
+        else:
+            anos = int(maior_tempo_meses // 12)
+            meses = int(maior_tempo_meses % 12)
+            tempo_str = f"**{anos} anos e {meses} meses**" if meses > 0 else f"**{anos} anos**"
+        st.success(f"Se continuar assim (aportando R$ {max(0.0, saldo_aporte):,.2f} por mês e considerando os rendimentos dos ativos), chegará lá em {tempo_str}.")
+    else:
+        st.warning("Atualmente seu saldo para aporte e os rendimentos não são suficientes para atingir suas metas. Revise suas despesas ou busque ativos com maior rentabilidade!")

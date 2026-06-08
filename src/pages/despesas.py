@@ -33,13 +33,14 @@ def clear_form_despesa():
 key_prefix = f"des_{st.session_state.form_key_despesa}"
 
 with st.container():
-    col_desc, col_rep = st.columns([3, 1])
+    col_desc, col_rep, col_qtd = st.columns([2, 1, 1])
     with col_desc:
         descricao = st.text_input("Descrição do gasto", key=f"{key_prefix}_desc")
     with col_rep:
         repetir = st.checkbox("Repetir lançamento?", key=f"{key_prefix}_repetir")
+    with col_qtd:
         if repetir:
-            repeticoes = st.number_input("Quantas vezes repetir?", min_value=1, step=1, value=1, key=f"{key_prefix}_repeticoes")
+            repeticoes = st.number_input("Quantas vezes?", min_value=1, step=1, value=1, key=f"{key_prefix}_repeticoes")
         else:
             repeticoes = 1
 
@@ -86,13 +87,14 @@ if st.session_state.despesa_editando is not None:
         st.subheader(f"Editar Despesa: {des['descricao']}")
 
         with st.container():
-            col_desc, col_rep = st.columns([3, 1])
+            col_desc, col_rep, col_qtd = st.columns([2, 1, 1])
             with col_desc:
                 desc_edit = st.text_input("Descrição do gasto", value=des["descricao"], key="edit_desc_des")
             with col_rep:
                 repetir_edit = st.checkbox("Repetir mês que vem?", value=des.get("repetir", False), key="edit_repetir_des")
+            with col_qtd:
                 if repetir_edit:
-                    repeticoes_edit = st.number_input("Quantas vezes repetir?", min_value=1, step=1, value=des.get("repeticoes", 1), key="edit_repeticoes_des")
+                    repeticoes_edit = st.number_input("Quantas vezes?", min_value=1, step=1, value=des.get("repeticoes", 1), key="edit_repeticoes_des")
                 else:
                     repeticoes_edit = 1
 
