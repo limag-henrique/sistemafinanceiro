@@ -261,14 +261,14 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                         if historico:
                             preco_buscado = historico[0]["fechamento"]
                             moeda = "US$" if is_usd_asset else "R$"
-                            historico_text = f"Preço histórico sugerido para o dia: {moeda} {preco_buscado:.2f}"
+                            historico_text = f"Preço sugerido para o dia: {moeda} {preco_buscado:.2f}"
 
                     taxa_administracao = 0.0
                     dias_resgate = 0
                     taxa_cambio = 0.0
                     
                     if is_usd_asset:
-                        col_tipo, col_plat, col_sug, col_vazia = st.columns([1, 1, 1, 3])
+                        col_tipo, col_plat, col_vazia, col_sug = st.columns([1, 1, 1, 2])
                         with col_tipo:
                             tipo_ativo = st.selectbox("Tipo de Ativo", tipos_disponiveis, index=idx_sugerido)
                         with col_plat:
@@ -286,7 +286,7 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                         with col_cambio:
                             taxa_cambio = st.number_input("Taxa de Câmbio (R$ / US$)", min_value=0.0, step=0.01, value=5.30, format="%.2f", help="Cotação do dólar no momento da compra.")
                     else:
-                        col_tipo, col_plat, col_sug, col_vazia = st.columns([1, 1, 1, 3])
+                        col_tipo, col_plat, col_vazia, col_sug = st.columns([1, 1, 1, 2])
                         with col_tipo:
                             tipo_ativo = st.selectbox("Tipo de Ativo", tipos_disponiveis, index=idx_sugerido)
                         with col_plat:

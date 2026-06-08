@@ -12,7 +12,8 @@
         "dolares_obtidos": 1110.49,
         "plataforma": "Kraken/Revolut",
         "status": "Concluída",
-        "is_custom": true
+        "is_custom": true,
+        "aportes": []
     },
     {
         "nome": "USD",
@@ -27,7 +28,8 @@
         "dolares_obtidos": 690.69,
         "plataforma": "Kraken/Revolut",
         "status": "Concluída",
-        "is_custom": true
+        "is_custom": true,
+        "aportes": []
     },
     {
         "nome": "USD",
@@ -42,7 +44,8 @@
         "dolares_obtidos": 619.52,
         "plataforma": "Kraken/Revolut",
         "status": "Concluída",
-        "is_custom": true
+        "is_custom": true,
+        "aportes": []
     },
     {
         "nome": "USD",
@@ -57,7 +60,8 @@
         "dolares_obtidos": 263.82,
         "plataforma": "Kraken/Revolut",
         "status": "Concluída",
-        "is_custom": true
+        "is_custom": true,
+        "aportes": []
     },
     {
         "nome": "REV",
@@ -70,7 +74,8 @@
         "preco_venda": 1110.19,
         "data_venda": "09/07/2023",
         "status": "Vendido",
-        "plataforma": "Kraken"
+        "plataforma": "Kraken",
+        "aportes": []
     },
     {
         "nome": "XRP-USD",
@@ -83,7 +88,8 @@
         "preco_venda": 540.0,
         "data_venda": "17/07/2023",
         "status": "Vendido",
-        "plataforma": "Revolut"
+        "plataforma": "Revolut",
+        "aportes": []
     },
     {
         "nome": "DOGE-USD",
@@ -96,7 +102,8 @@
         "preco_venda": 239.9,
         "data_venda": "18/07/2023",
         "status": "Vendido",
-        "plataforma": "Revolut"
+        "plataforma": "Revolut",
+        "aportes": []
     },
     {
         "nome": "XLM-USD",
@@ -109,7 +116,8 @@
         "preco_venda": 247.18,
         "data_venda": "19/07/2023",
         "status": "Vendido",
-        "plataforma": "Revolut"
+        "plataforma": "Revolut",
+        "aportes": []
     },
     {
         "nome": "LINK-USD",
@@ -122,7 +130,8 @@
         "preco_venda": 253.42,
         "data_venda": "20/07/2023",
         "status": "Vendido",
-        "plataforma": "Revolut"
+        "plataforma": "Revolut",
+        "aportes": []
     },
     {
         "nome": "DOGE-USD",
@@ -135,7 +144,8 @@
         "preco_venda": 274.68,
         "data_venda": "09/08/2023",
         "status": "Vendido",
-        "plataforma": "Revolut"
+        "plataforma": "Revolut",
+        "aportes": []
     },
     {
         "nome": "GOOGL",
@@ -148,7 +158,8 @@
         "preco_venda": 688.89,
         "data_venda": "24/11/2023",
         "status": "Vendido",
-        "plataforma": "Kraken"
+        "plataforma": "Kraken",
+        "aportes": []
     },
     {
         "nome": "SNDK",
@@ -161,7 +172,8 @@
         "preco_venda": 290.14,
         "data_venda": "11/05/2023",
         "status": "Vendido",
-        "plataforma": "Kraken"
+        "plataforma": "Kraken",
+        "aportes": []
     },
     {
         "nome": "NVDA",
@@ -174,7 +186,8 @@
         "preco_venda": 521.54,
         "data_venda": "12/05/2023",
         "status": "Vendido",
-        "plataforma": "Kraken"
+        "plataforma": "Kraken",
+        "aportes": []
     },
     {
         "nome": "AMD",
@@ -183,33 +196,11 @@
         "quantidade": 10.21,
         "preco_compra": 100.0,
         "valor_investido": 1021.0,
+        "valor_pago": null,
         "data_compra": "2023-05-04",
         "plataforma": "Kraken",
         "operacao_usd": true,
-        "status": "Ativo"
-    },
-    {
-        "nome": "MU",
-        "ticker": "MU",
-        "tipo": "Ação",
-        "quantidade": 6.4,
-        "preco_compra": 100.0,
-        "valor_investido": 640.0,
-        "data_compra": "2023-05-11",
-        "plataforma": "Kraken",
-        "operacao_usd": true,
-        "status": "Ativo"
-    },
-    {
-        "nome": "SNDK",
-        "ticker": "SNDK",
-        "tipo": "Ação",
-        "quantidade": 5.21,
-        "preco_compra": 100.0,
-        "valor_investido": 521.0,
-        "data_compra": "2023-05-29",
-        "plataforma": "Kraken",
-        "operacao_usd": true,
+        "is_custom": false,
         "status": "Ativo"
     }
 ]

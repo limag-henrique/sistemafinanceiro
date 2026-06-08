@@ -1,43 +1,47 @@
 {
     "yfinance_preco_SNDK": {
-        "valor": 1650.7149658203125,
-        "atualizado_em": "2026-06-08T11:34:41"
+        "valor": 1636.9150390625,
+        "atualizado_em": "2026-06-08T15:59:50"
     },
     "yfinance_preco_AMD": {
-        "valor": 487.35009765625,
-        "atualizado_em": "2026-06-08T11:34:41"
+        "valor": 491.70001220703125,
+        "atualizado_em": "2026-06-08T15:59:50"
     },
     "yfinance_preco_NVDA": {
-        "valor": 214.75,
-        "atualizado_em": "2026-06-03T17:56:16"
+        "valor": 208.77999877929688,
+        "atualizado_em": "2026-06-08T12:15:34"
     },
     "yfinance_preco_BRL=X": {
-        "valor": 5.182000160217285,
-        "atualizado_em": "2026-06-08T11:34:41"
+        "valor": 5.182600021362305,
+        "atualizado_em": "2026-06-08T15:59:50"
     },
     "yfinance_preco_GOOGL": {
-        "valor": 358.989990234375,
-        "atualizado_em": "2026-06-03T17:56:16"
+        "valor": 363.8349914550781,
+        "atualizado_em": "2026-06-08T12:15:34"
     },
     "yfinance_preco_MU": {
-        "valor": 942.260009765625,
-        "atualizado_em": "2026-06-08T11:34:41"
+        "valor": 945.0800170898438,
+        "atualizado_em": "2026-06-08T15:59:50"
     },
     "bcb_432": {
         "valor": 14.5,
-        "atualizado_em": "2026-06-08T10:29:08",
+        "atualizado_em": "2026-06-08T13:36:58",
         "data_referencia": "17/06/2026"
     },
     "bacen_4389": {
         "valor": 0.14400000000000002,
-        "atualizado_em": "2026-06-08T11:34:11"
+        "atualizado_em": "2026-06-08T15:49:20"
     },
     "yfinance_preco_GOOG": {
-        "valor": 359.1300048828125,
-        "atualizado_em": "2026-06-08T11:34:41"
+        "valor": 361.05999755859375,
+        "atualizado_em": "2026-06-08T15:59:50"
     },
     "yfinance_preco_AAPL": {
-        "valor": 312.2073974609375,
-        "atualizado_em": "2026-06-08T11:34:41"
+        "valor": 303.85009765625,
+        "atualizado_em": "2026-06-08T15:59:50"
+    },
+    "yfinance_preco_MGLU3.SA": {
+        "valor": 5.440000057220459,
+        "atualizado_em": "2026-06-08T13:33:29"
     }
 }
