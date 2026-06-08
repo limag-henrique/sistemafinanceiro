@@ -224,25 +224,13 @@ else:
             try:
                 if meta_obj is None:
                     raise ValueError("Não foi possível carregar a meta.")
-                gerenciador = TransacaoService.gerar_fluxo_caixa()
-                aporte_feito = gerenciador.investir_em_meta(meta_obj)
 
-                # Adicionar como despesa no fluxo de caixa (salvando localmente)
-                new_despesa = gerenciador._transacoes[-1]
-                st.session_state.despesas = TransacaoService.adicionar(
-                    "despesas",
-                    descricao=new_despesa.descricao(),
-                    valor=new_despesa.valor(),
-                    data=new_despesa.data(),
-                    categoria=new_despesa.categoria()
-                )
-
-                # Atualizar valor da meta
-                m["valor_atual"] = meta_obj.valor_atual
+                resultado = TransacaoService.aplicar_aporte_em_meta(meta_obj)
+                m["valor_atual"] = resultado["meta"]["valor_atual"]
                 st.session_state.metas[i] = m
                 salvar_metas_atualizadas()
 
-                feedback_sucesso(f"Aporte de R$ {aporte_feito:,.2f} realizado com sucesso!")
+                st.success(f"Aporte de R$ {resultado['aporte']:,.2f} realizado com sucesso!")
                 st.rerun()
             except Exception as erro:
                 import traceback

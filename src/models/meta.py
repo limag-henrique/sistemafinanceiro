@@ -37,6 +37,20 @@ class Meta:
         """
         return round((self.valor_atual / self.valor_alvo) * 100, 2)
 
+    @staticmethod
+    def calcular_aporte_mensal_necessario(valor_alvo, prazo_meses, taxa_anual, valor_atual=0.0):
+        """Calcula o aporte mensal necessário usando a mesma fórmula do cofrinho."""
+        valor_restante = max(0.0, float(valor_alvo) - float(valor_atual))
+        if valor_restante == 0:
+            return 0.0
+
+        prazo = inteiro_positivo(int(prazo_meses), "prazo em meses")
+        taxa = float(taxa_anual if taxa_anual is not None else obter_taxa_selic_cdi())
+        i = (1 + taxa) ** (1 / 12) - 1
+        if i == 0:
+            return round(valor_restante / prazo, 2)
+        return round((valor_restante * i) / ((1 + i) ** prazo - 1), 2)
+
     def _taxa_mensal(self):
         return (1 + self.taxa_anual) ** (1 / 12) - 1
 
@@ -45,15 +59,12 @@ class Meta:
         @brief Calcula o aporte mensal necessário para concluir a meta.
         @return Valor mensal recomendado.
         """
-        valor_restante = max(0.0, self.valor_alvo - self.valor_atual)
-        if valor_restante == 0:
-            return 0.0
-
-        i = self._taxa_mensal()
-        n = self.prazo_meses
-        if i == 0:
-            return round(valor_restante / n, 2)
-        return round((valor_restante * i) / ((1 + i) ** n - 1), 2)
+        return self.calcular_aporte_mensal_necessario(
+            self.valor_alvo,
+            self.prazo_meses,
+            self.taxa_anual,
+            self.valor_atual,
+        )
 
     def taxa_media_ativo(self, ticker: str):
         """
