@@ -180,4 +180,4 @@ A documentação técnica avançada do código base (classes, atributos, método
 
 ### Evidências no GitHub
 - Os ciclos foram estritamente atrelados a fluxos de `issues`, `milestones` correspondentes com cada Sprint, além de processos de revisão em *Pull Requests*.
-- **Release/Tag Final:** Versão consolidada disponível na tag oficial **`v1.0.0`** no GitHub (Repositório -> Tags).
+- **Release/Tag Final:** Versão consolidada disponível na tag oficial **`v1.1.0`** no GitHub (Repositório -> Tags).
