@@ -32,7 +32,7 @@ def clear_form_receita():
 key_prefix = f"rec_{st.session_state.form_key_receita}"
 
 with st.container():
-    col_desc, col_rep, col_qtd = st.columns([2, 1, 1])
+    col_desc, col_rep, col_qtd = st.columns([2, 1, 1], vertical_alignment="center")
     with col_desc:
         descricao = st.text_input("Descrição / Origem", key=f"{key_prefix}_desc")
     with col_rep:
@@ -87,7 +87,7 @@ if st.session_state.receita_editando is not None:
         st.subheader(f"Editar Receita: {rec['descricao']}")
 
         with st.container():
-            col_desc, col_rep, col_qtd = st.columns([2, 1, 1])
+            col_desc, col_rep, col_qtd = st.columns([2, 1, 1], vertical_alignment="center")
             with col_desc:
                 desc_edit = st.text_input("Descrição / Origem", value=rec["descricao"], key="edit_desc_rec")
             with col_rep:

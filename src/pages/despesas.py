@@ -33,7 +33,7 @@ def clear_form_despesa():
 key_prefix = f"des_{st.session_state.form_key_despesa}"
 
 with st.container():
-    col_desc, col_rep, col_qtd = st.columns([2, 1, 1])
+    col_desc, col_rep, col_qtd = st.columns([2, 1, 1], vertical_alignment="center")
     with col_desc:
         descricao = st.text_input("Descrição do gasto", key=f"{key_prefix}_desc")
     with col_rep:
@@ -87,7 +87,7 @@ if st.session_state.despesa_editando is not None:
         st.subheader(f"Editar Despesa: {des['descricao']}")
 
         with st.container():
-            col_desc, col_rep, col_qtd = st.columns([2, 1, 1])
+            col_desc, col_rep, col_qtd = st.columns([2, 1, 1], vertical_alignment="center")
             with col_desc:
                 desc_edit = st.text_input("Descrição do gasto", value=des["descricao"], key="edit_desc_des")
             with col_rep:

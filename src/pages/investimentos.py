@@ -37,19 +37,25 @@ if "is_renda_fixa_selecionada" not in st.session_state:
 if "rf_data_selecionada" not in st.session_state:
     st.session_state.rf_data_selecionada = None
 
+st.subheader("Adicionar novo investimento")
 tipo_operacao = st.radio("Tipo de Operação", ["Ativo em Real", "Ativo em Dólar"])
 
 if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
     is_usd_asset = tipo_operacao == "Ativo em Dólar"
-    st.subheader("Adicionar novo investimento")
     
-    col_busca, col_selecao = st.columns(2)
-    with col_busca:
-        termo_busca = st.text_input(
-            "Pesquisar Ativo (Nome ou Ticker)",
-            placeholder="Ex: Apple, PETR4, Tesouro, CDB, Poupança" if not is_usd_asset else "Ex: Apple, AMD, Bitcoin",
-            key="termo_busca_investimento"
-        )
+    col_data, col_busca, col_selecao = st.columns(3)
+    
+    with col_data:
+        data_compra = st.date_input("Data da Compra / Aplicação", value=None, format="DD/MM/YYYY")
+        
+    termo_busca = ""
+    if data_compra:
+        with col_busca:
+            termo_busca = st.text_input(
+                "Pesquisar Ativo (Nome ou Ticker)",
+                placeholder="Ex: PETR4, Tesouro, CDB, LCI" if not is_usd_asset else "Ex: Apple, AMD, Bitcoin",
+                key="termo_busca_investimento"
+            )
     
     if termo_busca:
         from src.services.yfinance_client import buscar_ativos_por_nome
@@ -119,8 +125,9 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
         for r in etfs:
             opcoes.append(f"[ETF Internacional] {r['symbol']} - {r.get('longname', 'Desconhecido')} ({r.get('exchDisp', '')})")
             
+        idx_default = 1 if len(opcoes) > 1 else 0
         with col_selecao:
-            ativo_selecionado = st.selectbox("Selecione um Ativo", opcoes, key="selectbox_ativo")
+            ativo_selecionado = st.selectbox("Selecione um Ativo", opcoes, key="selectbox_ativo", index=idx_default)
         
         nome_final = ""
         is_custom = False
@@ -149,7 +156,6 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
         st.session_state.rf_data_selecionada = rf_data
             
         if is_custom or nome_final:
-            data_compra = st.date_input("Data da Compra / Aplicação", value=None, format="DD/MM/YYYY")
             
             # --- Formulário adaptado para Renda Fixa ---
             if data_compra:
@@ -237,16 +243,22 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                     tipos_disponiveis = ["Ação", "FII", "ETF", "Renda Fixa", "BDR", "Criptomoeda", "Outro"]
                     idx_sugerido = tipos_disponiveis.index(tipo_sugerido) if tipo_sugerido in tipos_disponiveis else 0
 
-                    tipo_ativo = st.selectbox("Tipo de Ativo", tipos_disponiveis, index=idx_sugerido)
-                    plataforma = st.text_input("Plataforma/Corretora", placeholder="Ex: XP, Binance, B3").strip()
+                    col_tipo, col_plat = st.columns(2)
+                    with col_tipo:
+                        tipo_ativo = st.selectbox("Tipo de Ativo", tipos_disponiveis, index=idx_sugerido)
+                    with col_plat:
+                        plataforma = st.text_input("Plataforma/Corretora", placeholder="Ex: XP, Binance, B3").strip()
                     
-                    # Taxa de administração e dias para resgate (para qualquer ativo)
-                    with st.expander("Taxa de Administração e Resgate (Opcional)"):
-                        col_adm1, col_adm2 = st.columns(2)
-                        with col_adm1:
-                            taxa_administracao = st.number_input("Taxa de Administração (% a.a.)", min_value=0.0, step=0.1, value=0.0, key="taxa_adm_acao")
-                        with col_adm2:
-                            dias_resgate = st.number_input("Dias para Resgate (D+)", min_value=0, step=1, value=0, key="dias_resgate_acao")
+                    # Taxa de administração e dias para resgate (apenas para ativos em real)
+                    taxa_administracao = 0.0
+                    dias_resgate = 0
+                    if not is_usd_asset:
+                        with st.expander("Taxa de Administração e Resgate (Opcional)"):
+                            col_adm1, col_adm2 = st.columns(2)
+                            with col_adm1:
+                                taxa_administracao = st.number_input("Taxa de Administração (% a.a.)", min_value=0.0, step=0.1, value=0.0, key="taxa_adm_acao")
+                            with col_adm2:
+                                dias_resgate = st.number_input("Dias para Resgate (D+)", min_value=0, step=1, value=0, key="dias_resgate_acao")
                     
                     preco_buscado = 0.0
                     if not is_custom and nome_final:
@@ -258,12 +270,21 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                             moeda = "US$" if is_usd_asset else "R$"
                             st.success(f"Preço histórico sugerido para o dia: {moeda} {preco_buscado:.2f}")
                             
-                    preco_compra = st.number_input("Preço de Compra (Unidade)" if not is_usd_asset else "Preço de Compra (Unidade em Dólar)", min_value=0.0, step=1.0, value=float(preco_buscado), format="%.2f")
-                    quantidade = st.number_input("Quantidade Adquirida", min_value=0.01, step=1.0, value=1.0, format="%.4f")
-                    
                     taxa_cambio = 0.0
                     if is_usd_asset:
-                        taxa_cambio = st.number_input("Taxa de Câmbio (R$ / US$)", min_value=0.0, step=0.01, value=5.30, format="%.2f", help="Cotação do dólar no momento da compra.")
+                        col_preco, col_qtd, col_cambio = st.columns(3)
+                        with col_preco:
+                            preco_compra = st.number_input("Preço de Compra (Unidade em Dólar)", min_value=0.0, step=1.0, value=float(preco_buscado), format="%.2f")
+                        with col_qtd:
+                            quantidade = st.number_input("Quantidade Adquirida", min_value=0.0001, step=0.0001, value=1.0, format="%.4f")
+                        with col_cambio:
+                            taxa_cambio = st.number_input("Taxa de Câmbio (R$ / US$)", min_value=0.0, step=0.01, value=5.30, format="%.2f", help="Cotação do dólar no momento da compra.")
+                    else:
+                        col_preco, col_qtd = st.columns(2)
+                        with col_preco:
+                            preco_compra = st.number_input("Preço de Compra (Unidade)", min_value=0.0, step=1.0, value=float(preco_buscado), format="%.2f")
+                        with col_qtd:
+                            quantidade = st.number_input("Quantidade Adquirida", min_value=0.0001, step=0.0001, value=1.0, format="%.4f")
                     
                     if st.button("Salvar Transação", type="primary"):
                         try:
@@ -417,7 +438,7 @@ else:
                     else:
                         aporte_qtd = col_ap2.number_input(
                             "Quantidade",
-                            min_value=0.0001, step=1.0, value=1.0,
+                            min_value=0.0001, step=0.0001, value=1.0,
                             format="%.4f", key=f"aporte_qtd_{i}"
                         )
                         # Buscar preço sugerido
@@ -466,7 +487,7 @@ else:
                             )
                             ed_qtd = col_ed3.number_input(
                                 f"Quantidade", value=float(aporte.get("quantidade", 0)),
-                                min_value=0.0, step=0.01, format="%.4f",
+                                min_value=0.0001, step=0.0001, format="%.4f",
                                 key=f"ed_qtd_{i}_{idx_a}"
                             )
                             aportes_editados.append({
@@ -565,12 +586,12 @@ else:
                         if float(inv_dict.get("quantidade", 1) or 1) * float(inv_dict.get("preco_compra", 1) or 1) > 0:
                             taxa_antiga = float(inv_dict.get("valor_investido", 0)) / (float(inv_dict.get("quantidade", 1)) * float(inv_dict.get("preco_compra", 1)))
                         col_qtd, col_preco, col_taxa = st.columns(3)
-                        nova_qtd = col_qtd.number_input("Quantidade", value=float(qtd), min_value=0.0, step=0.01)
+                        nova_qtd = col_qtd.number_input("Quantidade", value=float(qtd), min_value=0.0001, step=0.0001, format="%.4f")
                         novo_preco = col_preco.number_input("Preço de Compra", value=float(inv_dict.get("preco_compra", 0.0)), min_value=0.0, step=0.01)
                         nova_taxa = col_taxa.number_input("Taxa Câmbio (R$/US$)", value=float(taxa_antiga), min_value=0.0, step=0.01)
                     else:
                         col_qtd, col_preco = st.columns(2)
-                        nova_qtd = col_qtd.number_input("Quantidade", value=float(qtd), min_value=0.0, step=0.01)
+                        nova_qtd = col_qtd.number_input("Quantidade", value=float(qtd), min_value=0.0001, step=0.0001, format="%.4f")
                         novo_preco = col_preco.number_input("Preço de Compra", value=float(inv_dict.get("preco_compra", 0.0)), min_value=0.0, step=0.01)
                         nova_taxa = 1.0
                 
