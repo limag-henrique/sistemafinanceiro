@@ -68,7 +68,7 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
     
     if termo_busca:
         from src.services.yfinance_client import buscar_ativos_por_nome
-        from src.data.renda_fixa_br import buscar_renda_fixa_local
+        from src.services.renda_fixa_br import buscar_renda_fixa_local
         
         # Filtrar resultados conforme tipo de operação
         if is_usd_asset:
