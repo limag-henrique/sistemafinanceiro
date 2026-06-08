@@ -66,7 +66,7 @@ def tela_login() -> None:
     UsuarioService.garantir_usuario_demo()
 
     st.title("Sistema Financeiro")
-    st.caption("Entre para acessar suas receitas, despesas, metas e carteira separadas por usuário.")
+
 
     tab_login, tab_cadastro = st.tabs(["Entrar", "Criar usuário"])
 
