@@ -136,7 +136,7 @@ with col_graf2:
         )
         st.plotly_chart(fig_rosca_desp, width="stretch")
     else:
-        st.info("Nenhuma despesa para exibir.")
+        st.success("Nenhuma despesa para exibir.")
 
 with col_graf3:
     st.subheader("Receitas por Categoria")
@@ -169,7 +169,7 @@ with col_graf3:
         )
         st.plotly_chart(fig_rosca_rec, width="stretch")
     else:
-        st.info("Nenhuma receita para exibir.")
+        st.success("Nenhuma receita para exibir.")
 
 # LINHA 3 - Evolução do Fluxo de Caixa
 st.markdown("---")
@@ -271,7 +271,7 @@ if movimentacoes:
         )
         st.plotly_chart(fig_diario, width="stretch")
 else:
-    st.info("Nenhuma movimentação registrada pra gerar o gráfico.")
+    st.success("Nenhuma movimentação registrada pra gerar o gráfico.")
 
 # LINHA 4 - Indicadores e Metas
 st.markdown("---")
@@ -299,7 +299,7 @@ with col_metas:
     st.subheader("Metas (Cofrinhos)")
     
     if len(st.session_state.metas) == 0:
-        st.info("Nenhuma meta ativa no momento.")
+        st.success("Nenhuma meta ativa no momento.")
     else:
         for meta in st.session_state.metas:
             ativos_vinculados = meta.get("ativos_vinculados", [])

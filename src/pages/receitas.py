@@ -156,7 +156,7 @@ st.write("---")
 st.subheader("Lista de Receitas")
 
 if not st.session_state.receitas:
-    st.info("Nenhuma receita cadastrada.")
+    st.success("Nenhuma receita cadastrada.")
 else:
     total_receitas = sum(float(r["valor"]) for r in st.session_state.receitas)
     st.markdown(f"**Total acumulado:** R$ {total_receitas:,.2f}")

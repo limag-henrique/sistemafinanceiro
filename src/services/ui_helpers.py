@@ -130,7 +130,7 @@ def mostrar_feedbacks_pendentes() -> None:
  
 def exibir_info_offline() -> None:
     """Exibe banner de aviso quando o sistema detecta ausência de conexão."""
-    st.info(
+    st.success(
         "**Modo offline detectado.** "
         "Os dados exibidos são os últimos valores conhecidos salvos localmente. "
         "Conecte-se à internet para obter cotações atualizadas."

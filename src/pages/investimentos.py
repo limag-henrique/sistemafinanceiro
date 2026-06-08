@@ -41,7 +41,7 @@ tipo_operacao = st.radio("Tipo de Operação", ["Ativo em Real", "Ativo em Dóla
 
 if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
     is_usd_asset = tipo_operacao == "Ativo em Dólar"
-    st.markdown("## Adicionar novo investimento")
+    st.subheader("Adicionar novo investimento")
     
     col_busca, col_selecao = st.columns(2)
     with col_busca:
@@ -173,7 +173,7 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                         if "CDI" in rf_data.get("indexador", ""):
                             percentual_cdi = st.number_input("Percentual do CDI (%)", min_value=0.0, step=1.0, value=100.0,
                                                               help="Ex: 110 para 110% do CDI")
-                            st.info("O sistema usará a taxa CDI do Banco Central para calcular seu rendimento automaticamente.")
+                            st.success("O sistema usará a taxa CDI do Banco Central para calcular seu rendimento automaticamente.")
                         else:
                             taxa_fixa_adc = st.number_input("Taxa Fixa (% a.a.)", min_value=-100.0, step=0.1, 
                                                              value=rf_data.get("taxa_padrao", 0.10) * 100)
@@ -256,7 +256,7 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                         if historico:
                             preco_buscado = historico[0]["fechamento"]
                             moeda = "US$" if is_usd_asset else "R$"
-                            st.info(f"Preço histórico sugerido para o dia: {moeda} {preco_buscado:.2f}")
+                            st.success(f"Preço histórico sugerido para o dia: {moeda} {preco_buscado:.2f}")
                             
                     preco_compra = st.number_input("Preço de Compra (Unidade)" if not is_usd_asset else "Preço de Compra (Unidade em Dólar)", min_value=0.0, step=1.0, value=float(preco_buscado), format="%.2f")
                     quantidade = st.number_input("Quantidade Adquirida", min_value=0.01, step=1.0, value=1.0, format="%.4f")
@@ -327,7 +327,7 @@ st.markdown("---")
 st.subheader("Gerenciar Investimentos")
 
 if not st.session_state.investimentos:
-    st.info("Nenhum investimento cadastrado.")
+    st.success("Nenhum investimento cadastrado.")
 else:
     for i, inv in enumerate(st.session_state.investimentos):
         inv_dict = PortfolioService.normalizar_investimento(inv)

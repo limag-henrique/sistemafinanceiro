@@ -203,7 +203,7 @@ with st.sidebar:
             "risco_esp",
         ]:
             st.session_state.pop(chave, None)
-        st.info(f"Sessão de {usuario_anterior} encerrada.")
+        st.success(f"Sessão de {usuario_anterior} encerrada.")
         st.rerun()
 
 inicializar_dados_usuario()

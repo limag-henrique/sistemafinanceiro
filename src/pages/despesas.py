@@ -156,7 +156,7 @@ st.write("---")
 st.subheader("Lista de Despesas")
 
 if not st.session_state.despesas:
-    st.info("Nenhuma despesa cadastrada.")
+    st.success("Nenhuma despesa cadastrada.")
 else:
     total_despesas = sum(float(d["valor"]) for d in st.session_state.despesas)
     st.markdown(f"**Total acumulado:** R$ {total_despesas:,.2f}")

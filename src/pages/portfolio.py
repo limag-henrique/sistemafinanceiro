@@ -22,7 +22,7 @@ except Exception as erro:
 investimentos = st.session_state.get("investimentos", [])
 
 if not investimentos:
-    st.info("Nenhum investimento registrado no momento.")
+    st.success("Nenhum investimento registrado no momento.")
 else:
     from src.services.portfolio_service import PortfolioService
     from src.services.ui_helpers import exibir_erro_amigavel
@@ -482,9 +482,9 @@ else:
                                     else:
                                         st.success("Sua carteira de renda variável está bem balanceada de acordo com a otimização!")
                                 else:
-                                    st.info("Não há saldo em renda variável para rebalancear.")
+                                    st.success("Não há saldo em renda variável para rebalancear.")
                                     
-                                    st.info(
+                                    st.success(
                                         "O **Índice de Sharpe** mede a relação risco/retorno. "
                                         "Quanto maior, melhor é o retorno para cada unidade de risco assumida."
                                     )
@@ -521,7 +521,7 @@ else:
                             df_sug.columns = ["Ativo de Diversificação", "Correlação Média", "Justificativa"]
                             
                             st.dataframe(df_sug, width='stretch', hide_index=True)
-                            st.info("Ativos com correlação próxima de 0 ou negativa são excelentes para proteger a carteira contra volatilidades.")
+                            st.success("Ativos com correlação próxima de 0 ou negativa são excelentes para proteger a carteira contra volatilidades.")
                         else:
                             st.warning("Não foi possível gerar sugestões neste momento.")
                     else:
@@ -586,7 +586,7 @@ else:
 
     with tab_ia:
         st.markdown("Obtenha uma análise completa da sua carteira gerada por Inteligência Artificial (Mistral AI).")
-        st.info("Para que a análise funcione, você deve informar uma Chave de API (API Key) do Mistral. [Crie a sua aqui](https://console.mistral.ai/).")
+        st.success("Para que a análise funcione, você deve informar uma Chave de API (API Key) do Mistral. [Crie a sua aqui](https://console.mistral.ai/).")
         
         api_key = st.text_input("Chave de API (Mistral API Key)", type="password", help="Sua chave não é salva, é usada apenas para esta requisição.")
         
