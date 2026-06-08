@@ -1,4 +1,5 @@
 [theme]
+primaryColor = "#1B5E20"
 base = "light"
 
 [server]

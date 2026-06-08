@@ -43,11 +43,13 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
     is_usd_asset = tipo_operacao == "Ativo em Dólar"
     st.markdown("## Adicionar novo investimento")
     
-    termo_busca = st.text_input(
-        "Pesquisar Ativo (Nome ou Ticker)",
-        placeholder="Ex: Apple, PETR4, Tesouro, CDB, Poupança" if not is_usd_asset else "Ex: Apple, AMD, Bitcoin",
-        key="termo_busca_investimento"
-    )
+    col_busca, col_selecao = st.columns(2)
+    with col_busca:
+        termo_busca = st.text_input(
+            "Pesquisar Ativo (Nome ou Ticker)",
+            placeholder="Ex: Apple, PETR4, Tesouro, CDB, Poupança" if not is_usd_asset else "Ex: Apple, AMD, Bitcoin",
+            key="termo_busca_investimento"
+        )
     
     if termo_busca:
         from src.services.yfinance_client import buscar_ativos_por_nome
@@ -117,7 +119,8 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
         for r in etfs:
             opcoes.append(f"[ETF Internacional] {r['symbol']} - {r.get('longname', 'Desconhecido')} ({r.get('exchDisp', '')})")
             
-        ativo_selecionado = st.selectbox("Selecione um Ativo", opcoes, key="selectbox_ativo")
+        with col_selecao:
+            ativo_selecionado = st.selectbox("Selecione um Ativo", opcoes, key="selectbox_ativo")
         
         nome_final = ""
         is_custom = False
@@ -132,7 +135,6 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
             is_renda_fixa_local = True
             rf_data = mapa_rf[ativo_selecionado]
             nome_final = rf_data["nome"].upper()
-            st.success(f"Ativo de Renda Fixa selecionado: **{rf_data['nome']}** ({rf_data['indexador']})")
         else:
             # Selecionou um ativo da API Yahoo
             try:
@@ -140,7 +142,6 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                 nome_final = parte_apos_tag.split(" - ")[0].strip().upper()
             except (IndexError, ValueError):
                 nome_final = ativo_selecionado.strip().upper()
-            st.success(f"Ativo selecionado: {nome_final}")
         
         # Persistir seleção no session_state para evitar perda
         st.session_state.nome_final_investimento = nome_final
@@ -148,7 +149,7 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
         st.session_state.rf_data_selecionada = rf_data
             
         if is_custom or nome_final:
-            data_compra = st.date_input("Data da Compra / Aplicação", value=datetime.date.today(), format="DD/MM/YYYY")
+            data_compra = st.date_input("Data da Compra / Aplicação", value=None, format="DD/MM/YYYY")
             
             # --- Formulário adaptado para Renda Fixa ---
             if data_compra:
@@ -164,67 +165,66 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                     with col_adm2:
                         dias_resgate = st.number_input("Dias para Resgate (D+)", min_value=0, step=1, value=0)
                 
-                # Tipo de rendimento
-                taxa_fixa_adc = 0.10
-                percentual_cdi = 0.0
+                    # Tipo de rendimento
+                    taxa_fixa_adc = 0.10
+                    percentual_cdi = 0.0
+                    
+                    if rf_data and rf_data.get("solicita_percentual"):
+                        if "CDI" in rf_data.get("indexador", ""):
+                            percentual_cdi = st.number_input("Percentual do CDI (%)", min_value=0.0, step=1.0, value=100.0,
+                                                              help="Ex: 110 para 110% do CDI")
+                            st.info("O sistema usará a taxa CDI do Banco Central para calcular seu rendimento automaticamente.")
+                        else:
+                            taxa_fixa_adc = st.number_input("Taxa Fixa (% a.a.)", min_value=-100.0, step=0.1, 
+                                                             value=rf_data.get("taxa_padrao", 0.10) * 100)
+                            taxa_fixa_adc = taxa_fixa_adc / 100.0
+                    elif is_custom:
+                        modo_taxa = st.radio("Tipo de Rendimento", ["% do CDI", "Taxa Fixa (% a.a.)"])
+                        if modo_taxa == "% do CDI":
+                            percentual_cdi = st.number_input("Percentual do CDI (%)", min_value=0.0, step=1.0, value=100.0)
+                        else:
+                            taxa_fixa_adc = st.number_input("Rentabilidade Fixa (% a.a.)", min_value=-100.0, step=0.1, value=10.0)
+                            taxa_fixa_adc = taxa_fixa_adc / 100.0
+                    else:
+                        taxa_fixa_adc = rf_data.get("taxa_padrao", 0.10) if rf_data else 0.10
+                    
+                    if st.button("Salvar Investimento", type="primary"):
+                        try:
+                            nome_validado = nome_final.strip().upper()
+                            if not nome_validado:
+                                raise ValidacaoError("Informe o nome do ativo.")
+                            
+                            valor_ok = valor_positivo(valor_aplicado, "valor aplicado")
+                            data_ok = normalizar_data(data_compra)
+                            
+                            from src.models.ativos import RendaFixa
+                            
+                            novo_inv = RendaFixa(
+                                nome=nome_validado,
+                                quantidade=1,
+                                preco_compra=valor_ok,
+                                data_compra=data_compra.strftime("%d/%m/%Y"),
+                                taxa_anual=taxa_fixa_adc,
+                                plataforma=plataforma or "Não informada",
+                                is_custom=is_custom,
+                                percentual_cdi=percentual_cdi,
+                                prazo_meses=0,
+                                taxa_administracao=taxa_administracao,
+                                dias_resgate=dias_resgate,
+                                banco=""
+                            )
+                            
+                            st.session_state.investimentos.append(novo_inv)
+                            salvar_dados("investimentos", st.session_state.investimentos)
+                            st.session_state.pop("precos_atuais", None)
+                            feedback_sucesso(f"{nome_validado} adicionado com sucesso!")
+                            st.switch_page("pages/portfolio.py")
+                        except Exception as erro:
+                            import traceback
+                            traceback.print_exc()
+                            exibir_erro_amigavel(erro, "cadastro do investimento")
                 
-                if rf_data and rf_data.get("solicita_percentual"):
-                    if "CDI" in rf_data.get("indexador", ""):
-                        percentual_cdi = st.number_input("Percentual do CDI (%)", min_value=0.0, step=1.0, value=100.0,
-                                                          help="Ex: 110 para 110% do CDI")
-                        st.info("O sistema usará a taxa CDI do Banco Central para calcular seu rendimento automaticamente.")
-                    else:
-                        taxa_fixa_adc = st.number_input("Taxa Fixa (% a.a.)", min_value=-100.0, step=0.1, 
-                                                         value=rf_data.get("taxa_padrao", 0.10) * 100)
-                        taxa_fixa_adc = taxa_fixa_adc / 100.0
-                elif is_custom:
-                    modo_taxa = st.radio("Tipo de Rendimento", ["% do CDI", "Taxa Fixa (% a.a.)"])
-                    if modo_taxa == "% do CDI":
-                        percentual_cdi = st.number_input("Percentual do CDI (%)", min_value=0.0, step=1.0, value=100.0)
-                    else:
-                        taxa_fixa_adc = st.number_input("Rentabilidade Fixa (% a.a.)", min_value=-100.0, step=0.1, value=10.0)
-                        taxa_fixa_adc = taxa_fixa_adc / 100.0
                 else:
-                    taxa_fixa_adc = rf_data.get("taxa_padrao", 0.10) if rf_data else 0.10
-                
-                if st.button("Salvar Investimento", type="primary"):
-                    try:
-                        nome_validado = nome_final.strip().upper()
-                        if not nome_validado:
-                            raise ValidacaoError("Informe o nome do ativo.")
-                        
-                        valor_ok = valor_positivo(valor_aplicado, "valor aplicado")
-                        data_ok = normalizar_data(data_compra)
-                        
-                        from src.models.ativos import RendaFixa
-                        
-                        novo_inv = RendaFixa(
-                            nome=nome_validado,
-                            quantidade=1,
-                            preco_compra=valor_ok,
-                            data_compra=data_compra.strftime("%d/%m/%Y"),
-                            taxa_anual=taxa_fixa_adc,
-                            plataforma=plataforma or "Não informada",
-                            is_custom=is_custom,
-                            percentual_cdi=percentual_cdi,
-                            prazo_meses=0,
-                            taxa_administracao=taxa_administracao,
-                            dias_resgate=dias_resgate,
-                            banco=""
-                        )
-                        
-                        st.session_state.investimentos.append(novo_inv)
-                        salvar_dados("investimentos", st.session_state.investimentos)
-                        st.session_state.pop("precos_atuais", None)
-                        feedback_sucesso(f"{nome_validado} adicionado com sucesso!")
-                        st.switch_page("pages/portfolio.py")
-                    except Exception as erro:
-                        import traceback
-                        traceback.print_exc()
-                        exibir_erro_amigavel(erro, "cadastro do investimento")
-            
-            else:
-                if not is_renda_fixa_local and not (is_custom and not is_usd_asset):
                     # --- Formulário para Ações, FIIs, ETFs, Cripto, etc. ---
                     tipo_sugerido = "Ação"
                     if not is_custom and resultados:
@@ -233,94 +233,94 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                                 if r.get('typeDisp') == 'ETF': tipo_sugerido = "ETF"
                                 elif r.get('typeDisp') == 'Cryptocurrency': tipo_sugerido = "Criptomoeda"
                                 elif 'FII' in r.get('longname', '').upper() or 'FUNDO' in r.get('longname', '').upper(): tipo_sugerido = "FII"
+                                
+                    tipos_disponiveis = ["Ação", "FII", "ETF", "Renda Fixa", "BDR", "Criptomoeda", "Outro"]
+                    idx_sugerido = tipos_disponiveis.index(tipo_sugerido) if tipo_sugerido in tipos_disponiveis else 0
+
+                    tipo_ativo = st.selectbox("Tipo de Ativo", tipos_disponiveis, index=idx_sugerido)
+                    plataforma = st.text_input("Plataforma/Corretora", placeholder="Ex: XP, Binance, B3").strip()
+                    
+                    # Taxa de administração e dias para resgate (para qualquer ativo)
+                    with st.expander("Taxa de Administração e Resgate (Opcional)"):
+                        col_adm1, col_adm2 = st.columns(2)
+                        with col_adm1:
+                            taxa_administracao = st.number_input("Taxa de Administração (% a.a.)", min_value=0.0, step=0.1, value=0.0, key="taxa_adm_acao")
+                        with col_adm2:
+                            dias_resgate = st.number_input("Dias para Resgate (D+)", min_value=0, step=1, value=0, key="dias_resgate_acao")
+                    
+                    preco_buscado = 0.0
+                    if not is_custom and nome_final:
+                        from src.services.yfinance_client import buscar_historico_datas
+                        data_fim = data_compra + datetime.timedelta(days=5)
+                        historico = buscar_historico_datas(nome_final, data_compra.strftime("%Y-%m-%d"), data_fim.strftime("%Y-%m-%d"))
+                        if historico:
+                            preco_buscado = historico[0]["fechamento"]
+                            moeda = "US$" if is_usd_asset else "R$"
+                            st.info(f"Preço histórico sugerido para o dia: {moeda} {preco_buscado:.2f}")
                             
-                tipos_disponiveis = ["Ação", "FII", "ETF", "Renda Fixa", "BDR", "Criptomoeda", "Outro"]
-                idx_sugerido = tipos_disponiveis.index(tipo_sugerido) if tipo_sugerido in tipos_disponiveis else 0
+                    preco_compra = st.number_input("Preço de Compra (Unidade)" if not is_usd_asset else "Preço de Compra (Unidade em Dólar)", min_value=0.0, step=1.0, value=float(preco_buscado), format="%.2f")
+                    quantidade = st.number_input("Quantidade Adquirida", min_value=0.01, step=1.0, value=1.0, format="%.4f")
+                    
+                    taxa_cambio = 0.0
+                    if is_usd_asset:
+                        taxa_cambio = st.number_input("Taxa de Câmbio (R$ / US$)", min_value=0.0, step=0.01, value=5.30, format="%.2f", help="Cotação do dólar no momento da compra.")
+                    
+                    if st.button("Salvar Transação", type="primary"):
+                        try:
+                            nome_validado = nome_final.strip().upper()
+                            if not is_custom:
+                                nome_validado = ticker_valido(nome_validado)
+                            else:
+                                if not nome_validado:
+                                    raise ValidacaoError("Informe o nome do ativo.")
 
-                tipo_ativo = st.selectbox("Tipo de Ativo", tipos_disponiveis, index=idx_sugerido)
-                plataforma = st.text_input("Plataforma/Corretora", placeholder="Ex: XP, Binance, B3").strip()
-                
-                # Taxa de administração e dias para resgate (para qualquer ativo)
-                with st.expander("Taxa de Administração e Resgate (Opcional)"):
-                    col_adm1, col_adm2 = st.columns(2)
-                    with col_adm1:
-                        taxa_administracao = st.number_input("Taxa de Administração (% a.a.)", min_value=0.0, step=0.1, value=0.0, key="taxa_adm_acao")
-                    with col_adm2:
-                        dias_resgate = st.number_input("Dias para Resgate (D+)", min_value=0, step=1, value=0, key="dias_resgate_acao")
-                
-                preco_buscado = 0.0
-                if not is_custom and nome_final:
-                    from src.services.yfinance_client import buscar_historico_datas
-                    data_fim = data_compra + datetime.timedelta(days=5)
-                    historico = buscar_historico_datas(nome_final, data_compra.strftime("%Y-%m-%d"), data_fim.strftime("%Y-%m-%d"))
-                    if historico:
-                        preco_buscado = historico[0]["fechamento"]
-                        moeda = "US$" if is_usd_asset else "R$"
-                        st.info(f"Preço histórico sugerido para o dia: {moeda} {preco_buscado:.2f}")
-                        
-                preco_compra = st.number_input("Preço de Compra (Unidade)" if not is_usd_asset else "Preço de Compra (Unidade em Dólar)", min_value=0.0, step=1.0, value=float(preco_buscado), format="%.2f")
-                quantidade = st.number_input("Quantidade Adquirida", min_value=0.01, step=1.0, value=1.0, format="%.4f")
-                
-                taxa_cambio = 0.0
-                if is_usd_asset:
-                    taxa_cambio = st.number_input("Taxa de Câmbio (R$ / US$)", min_value=0.0, step=0.01, value=5.30, format="%.2f", help="Cotação do dólar no momento da compra.")
-                
-                if st.button("Salvar Transação", type="primary"):
-                    try:
-                        nome_validado = nome_final.strip().upper()
-                        if not is_custom:
-                            nome_validado = ticker_valido(nome_validado)
-                        else:
-                            if not nome_validado:
-                                raise ValidacaoError("Informe o nome do ativo.")
-
-                        preco_ok = valor_positivo(preco_compra, "preço de compra")
-                        qtd_ok = valor_positivo(quantidade, "quantidade")
-                        data_ok = normalizar_data(data_compra)
-                        
-                        valor_pago_ok = None
-                        if is_usd_asset:
-                            taxa_ok = valor_positivo(taxa_cambio, "taxa de câmbio")
-                            valor_pago_ok = taxa_ok * preco_ok * qtd_ok
-
-                        from src.models.ativos import Acao, FII, RendaFixa
-
-                        tipo_ativo_lower = tipo_ativo.lower()
-                        if "ação" in tipo_ativo_lower or "acao" in tipo_ativo_lower or "bdr" in tipo_ativo_lower or "criptomoeda" in tipo_ativo_lower:
-                            novo_inv = Acao(
-                                ticker=nome_validado,
-                                nome=nome_validado,
-                                quantidade=qtd_ok,
-                                preco_compra=preco_ok,
-                                data_compra=data_ok,
-                                plataforma=plataforma or "Não informada",
-                                operacao_usd=is_usd_asset,
-                                valor_pago=valor_pago_ok
-                            )
-                        elif "fii" in tipo_ativo_lower or "etf" in tipo_ativo_lower:
-                            novo_inv = FII(
-                                ticker=nome_validado,
-                                nome=nome_validado,
-                                quantidade=qtd_ok,
-                                preco_compra=preco_ok,
-                                data_compra=data_ok,
-                                plataforma=plataforma or "Não informada",
-                                operacao_usd=is_usd_asset,
-                                valor_pago=valor_pago_ok
-                            )
-                        else:
-                            taxa = 0.10
-                            novo_inv = RendaFixa(nome=nome_final, quantidade=quantidade, preco_compra=preco_compra, data_compra=data_compra.strftime("%d/%m/%Y"), taxa_anual=taxa, plataforma=plataforma, is_custom=is_custom)
+                            preco_ok = valor_positivo(preco_compra, "preço de compra")
+                            qtd_ok = valor_positivo(quantidade, "quantidade")
+                            data_ok = normalizar_data(data_compra)
                             
-                        st.session_state.investimentos.append(novo_inv)
-                        salvar_dados("investimentos", st.session_state.investimentos)
-                        st.session_state.pop("precos_atuais", None)
-                        feedback_sucesso(f"{nome_validado} adicionado com sucesso!")
-                        st.switch_page("pages/portfolio.py")
-                    except Exception as erro:
-                        import traceback
-                        traceback.print_exc()
-                        exibir_erro_amigavel(erro, "cadastro do investimento")
+                            valor_pago_ok = None
+                            if is_usd_asset:
+                                taxa_ok = valor_positivo(taxa_cambio, "taxa de câmbio")
+                                valor_pago_ok = taxa_ok * preco_ok * qtd_ok
+
+                            from src.models.ativos import Acao, FII, RendaFixa
+
+                            tipo_ativo_lower = tipo_ativo.lower()
+                            if "ação" in tipo_ativo_lower or "acao" in tipo_ativo_lower or "bdr" in tipo_ativo_lower or "criptomoeda" in tipo_ativo_lower:
+                                novo_inv = Acao(
+                                    ticker=nome_validado,
+                                    nome=nome_validado,
+                                    quantidade=qtd_ok,
+                                    preco_compra=preco_ok,
+                                    data_compra=data_ok,
+                                    plataforma=plataforma or "Não informada",
+                                    operacao_usd=is_usd_asset,
+                                    valor_pago=valor_pago_ok
+                                )
+                            elif "fii" in tipo_ativo_lower or "etf" in tipo_ativo_lower:
+                                novo_inv = FII(
+                                    ticker=nome_validado,
+                                    nome=nome_validado,
+                                    quantidade=qtd_ok,
+                                    preco_compra=preco_ok,
+                                    data_compra=data_ok,
+                                    plataforma=plataforma or "Não informada",
+                                    operacao_usd=is_usd_asset,
+                                    valor_pago=valor_pago_ok
+                                )
+                            else:
+                                taxa = 0.10
+                                novo_inv = RendaFixa(nome=nome_final, quantidade=quantidade, preco_compra=preco_compra, data_compra=data_compra.strftime("%d/%m/%Y"), taxa_anual=taxa, plataforma=plataforma, is_custom=is_custom)
+                                
+                            st.session_state.investimentos.append(novo_inv)
+                            salvar_dados("investimentos", st.session_state.investimentos)
+                            st.session_state.pop("precos_atuais", None)
+                            feedback_sucesso(f"{nome_validado} adicionado com sucesso!")
+                            st.switch_page("pages/portfolio.py")
+                        except Exception as erro:
+                            import traceback
+                            traceback.print_exc()
+                            exibir_erro_amigavel(erro, "cadastro do investimento")
 
 
 st.markdown("---")
@@ -543,14 +543,12 @@ else:
                             st.session_state.investimentos[i] = inv_obj
                             salvar_dados("investimentos", st.session_state.investimentos)
                             st.session_state.pop("precos_atuais", None)
-                            st.success(f"Aporte de R$ {aporte_valor:,.2f} registrado com sucesso!")
+                            feedback_sucesso(f"Aporte de R$ {aporte_valor:,.2f} registrado com sucesso!")
                             st.rerun()
                         except Exception as erro:
                             import traceback
                             traceback.print_exc()
                             exibir_erro_amigavel(erro, "registro do aporte")
-
-            st.markdown("---")
 
             # ─── Subseção: Editar Investimento ───
             if acao_atual == "editar":
@@ -630,7 +628,7 @@ else:
                             st.session_state.investimentos[i] = inv_atualizado
                             salvar_dados("investimentos", st.session_state.investimentos)
                             st.session_state.pop("precos_atuais", None)
-                            st.success("Investimento atualizado!")
+                            feedback_sucesso("Investimento atualizado!")
                             st.rerun()
                         except Exception as erro:
                             import traceback
@@ -663,7 +661,7 @@ else:
                                 if metas_modificadas:
                                     salvar_dados("metas", st.session_state.metas)
 
-                            st.success("Investimento removido!")
+                            feedback_sucesso("Investimento removido!")
                             st.rerun()
                         except Exception as erro:
                             import traceback
@@ -712,7 +710,7 @@ else:
                             st.session_state.investimentos[i] = inv_atualizado
                             salvar_dados("investimentos", st.session_state.investimentos)
                             st.session_state.pop("precos_atuais", None)
-                            st.success("Investimento marcado como vendido!")
+                            feedback_sucesso("Investimento marcado como vendido!")
                             st.rerun()
                         except Exception as erro:
                             import traceback

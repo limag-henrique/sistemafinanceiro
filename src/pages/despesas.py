@@ -33,22 +33,23 @@ def clear_form_despesa():
 key_prefix = f"des_{st.session_state.form_key_despesa}"
 
 with st.container():
-    col1, col2 = st.columns(2)
-    with col1:
-        valor = st.number_input("Valor (R$)", min_value=0.0, step=10.0, format="%.2f", key=f"{key_prefix}_valor")
+    col_desc, col_rep = st.columns([3, 1])
+    with col_desc:
         descricao = st.text_input("Descrição do gasto", key=f"{key_prefix}_desc")
-    with col2:
-        data = st.date_input("Data", value=datetime.date.today(), format="DD/MM/YYYY", key=f"{key_prefix}_data")
-        categoria = st.selectbox("Categoria", options=CATEGORIAS, format_func=lambda x: x.capitalize(), key=f"{key_prefix}_cat")
-        
-    col_rep1, col_rep2, _ = st.columns([1, 1, 2])
-    with col_rep1:
+    with col_rep:
         repetir = st.checkbox("Repetir lançamento?", key=f"{key_prefix}_repetir")
-    with col_rep2:
         if repetir:
             repeticoes = st.number_input("Quantas vezes repetir?", min_value=1, step=1, value=1, key=f"{key_prefix}_repeticoes")
         else:
             repeticoes = 1
+
+    col_val, col_data, col_cat = st.columns(3)
+    with col_val:
+        valor = st.number_input("Valor (R$)", min_value=0.0, step=10.0, format="%.2f", key=f"{key_prefix}_valor")
+    with col_data:
+        data = st.date_input("Data", value=datetime.date.today(), format="DD/MM/YYYY", key=f"{key_prefix}_data")
+    with col_cat:
+        categoria = st.selectbox("Categoria", options=CATEGORIAS, format_func=lambda x: x.capitalize(), key=f"{key_prefix}_cat")
 
     cadastrar = st.button("Adicionar Despesa")
     if cadastrar:
@@ -85,11 +86,20 @@ if st.session_state.despesa_editando is not None:
         st.subheader(f"Editar Despesa: {des['descricao']}")
 
         with st.container():
-            col1, col2 = st.columns(2)
-            with col1:
-                valor_edit = st.number_input("Valor (R$)", value=float(des["valor"]), min_value=0.0, step=10.0, format="%.2f", key="edit_valor_des")
+            col_desc, col_rep = st.columns([3, 1])
+            with col_desc:
                 desc_edit = st.text_input("Descrição do gasto", value=des["descricao"], key="edit_desc_des")
-            with col2:
+            with col_rep:
+                repetir_edit = st.checkbox("Repetir mês que vem?", value=des.get("repetir", False), key="edit_repetir_des")
+                if repetir_edit:
+                    repeticoes_edit = st.number_input("Quantas vezes repetir?", min_value=1, step=1, value=des.get("repeticoes", 1), key="edit_repeticoes_des")
+                else:
+                    repeticoes_edit = 1
+
+            col_val, col_data, col_cat = st.columns(3)
+            with col_val:
+                valor_edit = st.number_input("Valor (R$)", value=float(des["valor"]), min_value=0.0, step=10.0, format="%.2f", key="edit_valor_des")
+            with col_data:
                 try:
                     if "-" in des["data"]:
                         _data_edit_val = datetime.datetime.strptime(des["data"], "%Y-%m-%d").date()
@@ -98,18 +108,13 @@ if st.session_state.despesa_editando is not None:
                 except (ValueError, TypeError):
                     _data_edit_val = datetime.date.today()
                 data_edit = st.date_input("Data", value=_data_edit_val, format="DD/MM/YYYY", key="edit_data_des")
-                
+            with col_cat:
                 # seleciona a categoria certa no selectbox
                 cat_atual = des["categoria"]
                 if cat_atual not in CATEGORIAS:
                     cat_atual = "outros"
                 idx_cat = CATEGORIAS.index(cat_atual)
                 categoria_edit = st.selectbox("Categoria", options=CATEGORIAS, index=idx_cat, format_func=lambda x: x.capitalize(), key="edit_cat_des")
-                repetir_edit = st.checkbox("Repetir mês que vem?", value=des.get("repetir", False), key="edit_repetir_des")
-                if repetir_edit:
-                    repeticoes_edit = st.number_input("Quantas vezes repetir?", min_value=1, step=1, value=des.get("repeticoes", 1), key="edit_repeticoes_des")
-                else:
-                    repeticoes_edit = 1
 
             col_salvar, col_cancelar = st.columns(2)
             salvar = col_salvar.button("Salvar Alterações", key="btn_salvar_edit_des")

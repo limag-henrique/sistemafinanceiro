@@ -111,12 +111,21 @@ def exibir_sucesso(mensagem: str) -> None:
     st.success(mensagem)
 
 def feedback_sucesso(mensagem: str) -> None:
-    """Exibe feedback de sucesso temporário (toast).
+    """Agenda um feedback de sucesso temporário (toast) para ser exibido após um rerun.
 
     Args:
         mensagem: texto a exibir.
     """
-    st.toast(mensagem, icon="✅")
+    if "mensagens_sucesso" not in st.session_state:
+        st.session_state.mensagens_sucesso = []
+    st.session_state.mensagens_sucesso.append(mensagem)
+
+def mostrar_feedbacks_pendentes() -> None:
+    """Exibe feedbacks de sucesso que foram agendados antes de um st.rerun()."""
+    if "mensagens_sucesso" in st.session_state and st.session_state.mensagens_sucesso:
+        for msg in st.session_state.mensagens_sucesso:
+            st.toast(msg)
+        st.session_state.mensagens_sucesso.clear()
  
  
 def exibir_info_offline() -> None:

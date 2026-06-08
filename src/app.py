@@ -2,7 +2,7 @@ import streamlit as st
 from pathlib import Path
 
 from src.services.storage_service import carregar_dados, salvar_dados
-from src.services.ui_helpers import exibir_erro_amigavel
+from src.services.ui_helpers import exibir_erro_amigavel, mostrar_feedbacks_pendentes, feedback_sucesso
 from src.services.usuario_service import UsuarioService
 
 st.set_page_config(
@@ -80,7 +80,6 @@ def tela_login() -> None:
                     login = UsuarioService.autenticar(usuario, senha)
                     st.session_state.usuario_atual = login
                     st.session_state.usuario_dados_carregados = None
-                    st.success("Login realizado com sucesso!")
                     st.rerun()
                 except Exception as erro:
                     import traceback
@@ -99,7 +98,7 @@ def tela_login() -> None:
                     login = UsuarioService.cadastrar(novo_usuario, nova_senha, novo_nome)
                     st.session_state.usuario_atual = login
                     st.session_state.usuario_dados_carregados = None
-                    st.success("Usuário criado com sucesso!")
+                    feedback_sucesso("Usuário criado com sucesso!")
                     st.rerun()
                 except Exception as erro:
                     import traceback
@@ -224,4 +223,5 @@ pg = st.navigation(
     }
 )
 
+mostrar_feedbacks_pendentes()
 pg.run()

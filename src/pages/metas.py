@@ -9,7 +9,7 @@ from src.exceptions import ValidacaoError
 
 from src.models.meta import Meta
 from src.services.storage_service import carregar_dados, salvar_dados
-from src.services.ui_helpers import exibir_erro_amigavel
+from src.services.ui_helpers import exibir_erro_amigavel, feedback_sucesso
 from src.services.transacao_service import TransacaoService
 from src.services.portfolio_service import PortfolioService
 from src.services.yfinance_client import buscar_precos_multiplos
@@ -85,7 +85,7 @@ with st.form("nova_meta_form", clear_on_submit=True, enter_to_submit=False):
             nova = Meta(nome=nome, valor_alvo=valor_alvo, prazo_meses=prazo_meses, valor_atual=montante_atual, ativos_vinculados=ativos_vinculados_novos).to_dict()
             st.session_state.metas.append(nova)
             salvar_metas_atualizadas()
-            st.success("Meta adicionada com sucesso!")
+            feedback_sucesso("Meta adicionada com sucesso!")
             st.rerun()
         except Exception as erro:
             import traceback
@@ -135,7 +135,7 @@ if st.session_state.meta_editando is not None:
                     ).to_dict()
                     salvar_metas_atualizadas()
                     st.session_state.meta_editando = None
-                    st.success("Alterações salvas!")
+                    feedback_sucesso("Alterações salvas!")
                     st.rerun()
                 except Exception as erro:
                     import traceback
@@ -242,7 +242,7 @@ else:
                 st.session_state.metas[i] = m
                 salvar_metas_atualizadas()
 
-                st.success(f"Aporte de R$ {aporte_feito:,.2f} realizado com sucesso!")
+                feedback_sucesso(f"Aporte de R$ {aporte_feito:,.2f} realizado com sucesso!")
                 st.rerun()
             except Exception as erro:
                 import traceback
@@ -259,7 +259,7 @@ else:
                 salvar_metas_atualizadas()
                 if st.session_state.meta_editando == i:
                     st.session_state.meta_editando = None
-                st.success("Meta excluída.")
+                feedback_sucesso("Meta excluída.")
                 st.rerun()
             except Exception as erro:
                 import traceback
