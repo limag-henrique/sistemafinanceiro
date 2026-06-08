@@ -85,7 +85,7 @@ def tela_login() -> None:
                     import traceback
                     traceback.print_exc()
                     exibir_erro_amigavel(erro, "login")
-        st.info("Usuário de demonstração: **demo** / senha: **demo123**")
+        st.success("Usuário de demonstração: **demo** / senha: **demo123**")
 
     with tab_cadastro:
         with st.form("form_cadastro", enter_to_submit=True):
