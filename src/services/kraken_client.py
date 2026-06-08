@@ -22,8 +22,8 @@ async def _fetch_kraken_prices_ws(tickers: list[str]) -> dict[str, float]:
     mapa_simbolos = {}
     
     for t in tickers:
-        # Se for apenas 'BTC', 'ETH', assume '/USD'
-        simbolo = t.upper()
+        # Substitui - por / para adequar ao padrão da Kraken (ex: BTC-USD -> BTC/USD)
+        simbolo = t.upper().replace("-", "/")
         if "/" not in simbolo:
             simbolo = f"{simbolo}/USD"
         simbolos_kraken.append(simbolo)

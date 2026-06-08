@@ -217,7 +217,11 @@ else:
     
     total_investido = df_investimentos["valor_investido_brl"].sum()
     total_atual_inv = df_investimentos["valor_atual"].sum()
-    rendimento_medio = ((total_atual_inv / total_investido) - 1) * 100 if total_investido > 0 else 0
+    if total_investido > 0:
+        rendimentos_ponderados = (df_investimentos["rendimento"] / 100) * df_investimentos["valor_investido_brl"]
+        rendimento_medio = (rendimentos_ponderados.sum() / total_investido) * 100
+    else:
+        rendimento_medio = 0
     lucro_total = total_atual_inv - total_investido
     
     col1, col2, col3, col4 = st.columns(4)
@@ -300,22 +304,19 @@ else:
         df_exibicao["taxas_brl"] = 0
     df_exibicao["taxas_brl"] = df_exibicao["taxas_brl"].fillna(0)
     df_exibicao["ir_devido"] = df_exibicao["ir_devido"].fillna(0)
-    df_exibicao["Retorno Real"] = df_exibicao["lucro_prejuizo"] - df_exibicao["ir_devido"] - df_exibicao["taxas_brl"]
+    df_exibicao["Retorno Real"] = df_exibicao.apply(
+        lambda x: x["lucro_prejuizo"] - x["taxas_brl"] - (x["ir_devido"] if x["status"] == "Vendido" else 0), axis=1
+    )
 
     df_tabela = df_exibicao[["nome", "tipo", "Ação", "quantidade", "Data Compra", "Data Venda", "valor_investido_brl", "Retorno Calculado", "Retorno Real", "lucro_usd", "ir_status"]].copy()
     
     df_tabela.columns = ["Ativo", "Tipo", "Operação", "Quantidade", "Data Compra", "Data Venda", "Valor Investido (R$)", "Retorno Bruto (R$)", "Retorno Real (R$)", "Retorno (US$)", "Status IR"]
 
-    event = st.dataframe(
+    st.dataframe(
         df_tabela,
         width="stretch",
-        hide_index=True,
-        on_select="rerun",
-        selection_mode="single-row"
+        hide_index=True
     )
-    if event.selection.rows:
-        st.session_state["expander_aberto_inv"] = df_tabela.iloc[event.selection.rows[0]]["Ativo"]
-        st.switch_page("pages/investimentos.py")
 
 
     # Distribuição da Carteira e Plataformas

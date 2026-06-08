@@ -15,7 +15,7 @@ class AtivoNegociavel(Ativo):
     TIPO = "Ativo"
     RETORNO_PADRAO = 0.10
 
-    def __init__(self, ticker, nome, quantidade, preco_compra, data_compra, plataforma="Não informada", operacao_usd=False, valor_pago=None, aportes=None):
+    def __init__(self, ticker, nome, quantidade, preco_compra, data_compra, plataforma="Não informada", operacao_usd=False, valor_pago=None, aportes=None, is_custom=False, tipo=None):
         """
         @brief Cria uma representação de ativo negociável.
         @param ticker Código do ativo na bolsa.
@@ -37,6 +37,8 @@ class AtivoNegociavel(Ativo):
         self.operacao_usd = bool(operacao_usd)
         self.valor_pago = valor_pago
         self.aportes = aportes if aportes is not None else []
+        self.is_custom = bool(is_custom)
+        self.tipo_ativo = tipo or self.TIPO
 
     def get_ticker(self) -> str:
         """
@@ -53,7 +55,7 @@ class AtivoNegociavel(Ativo):
         @brief Retorna a categoria do ativo.
         @return Tipo do ativo em uso.
         """
-        return self.TIPO
+        return getattr(self, "tipo_ativo", self.TIPO)
 
     def preco_atual(self) -> float:
         """
@@ -131,6 +133,7 @@ class AtivoNegociavel(Ativo):
             "data_compra": self.data_compra,
             "plataforma": self.plataforma,
             "operacao_usd": self.operacao_usd,
+            "is_custom": getattr(self, "is_custom", False),
             "status": "Ativo",
         }
         if self.aportes:
@@ -153,7 +156,9 @@ class AtivoNegociavel(Ativo):
             plataforma=dados.get("plataforma", "Não informada"),
             operacao_usd=dados.get("operacao_usd", False),
             valor_pago=dados.get("valor_pago"),
-            aportes=dados.get("aportes", [])
+            aportes=dados.get("aportes", []),
+            is_custom=dados.get("is_custom", False),
+            tipo=dados.get("tipo")
         )
 
 
@@ -180,7 +185,7 @@ class RendaFixa(Ativo):
 
     def __init__(self, nome, quantidade, preco_compra, data_compra, taxa_anual=0.10,
                  plataforma="Não informada", is_custom=False, percentual_cdi=100.0,
-                 prazo_meses=0, taxa_administracao=0.0, dias_resgate=0, banco="", aportes=None):
+                 prazo_meses=0, taxa_administracao=0.0, dias_resgate=0, banco="", aportes=None, tipo=None):
         """
         @brief Cria um ativo de renda fixa.
         @param nome Nome do título ou investimento.
@@ -212,6 +217,7 @@ class RendaFixa(Ativo):
         self.dias_resgate = dias_resgate
         self.banco = banco
         self.aportes = aportes if aportes is not None else []
+        self.tipo_ativo = tipo or "Renda Fixa"
     def get_ticker(self) -> str:
         """
         @brief Retorna o identificador do investimento de renda fixa.
@@ -229,9 +235,9 @@ class RendaFixa(Ativo):
     def get_tipo(self) -> str:
         """
         @brief Retorna o tipo do ativo.
-        @return Categoria fixa como 'Renda Fixa'.
+        @return Categoria fixa como 'Renda Fixa' ou o tipo editado.
         """
-        return "Renda Fixa"
+        return getattr(self, "tipo_ativo", "Renda Fixa")
 
     def preco_atual(self) -> float:
         """
@@ -370,5 +376,6 @@ class RendaFixa(Ativo):
             taxa_administracao=dados.get("taxa_administracao", 0.0),
             dias_resgate=dados.get("dias_resgate", 0),
             banco=dados.get("banco", ""),
-            aportes=dados.get("aportes", [])
+            aportes=dados.get("aportes", []),
+            tipo=dados.get("tipo")
         )

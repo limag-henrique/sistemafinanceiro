@@ -268,7 +268,7 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                     taxa_cambio = 0.0
                     
                     if is_usd_asset:
-                        col_tipo, col_plat, col_sug = st.columns(3)
+                        col_tipo, col_plat, col_sug, col_vazia = st.columns([1, 1, 1, 3])
                         with col_tipo:
                             tipo_ativo = st.selectbox("Tipo de Ativo", tipos_disponiveis, index=idx_sugerido)
                         with col_plat:
@@ -286,7 +286,7 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                         with col_cambio:
                             taxa_cambio = st.number_input("Taxa de Câmbio (R$ / US$)", min_value=0.0, step=0.01, value=5.30, format="%.2f", help="Cotação do dólar no momento da compra.")
                     else:
-                        col_tipo, col_plat, col_sug = st.columns(3)
+                        col_tipo, col_plat, col_sug, col_vazia = st.columns([1, 1, 1, 3])
                         with col_tipo:
                             tipo_ativo = st.selectbox("Tipo de Ativo", tipos_disponiveis, index=idx_sugerido)
                         with col_plat:
@@ -339,7 +339,8 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                                     data_compra=data_ok,
                                     plataforma=plataforma or "Não informada",
                                     operacao_usd=is_usd_asset,
-                                    valor_pago=valor_pago_ok
+                                    valor_pago=valor_pago_ok,
+                                    is_custom=is_custom
                                 )
                             elif "fii" in tipo_ativo_lower or "etf" in tipo_ativo_lower:
                                 novo_inv = FII(
@@ -350,7 +351,8 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                                     data_compra=data_ok,
                                     plataforma=plataforma or "Não informada",
                                     operacao_usd=is_usd_asset,
-                                    valor_pago=valor_pago_ok
+                                    valor_pago=valor_pago_ok,
+                                    is_custom=is_custom
                                 )
                             else:
                                 taxa = 0.10
@@ -645,6 +647,10 @@ else:
                             preco_ok = valor_positivo(novo_preco, "preço de compra")
                             data_ok = normalizar_data(nova_data, "data de compra")
                             novo_nome_ok = novo_nome.strip().upper() or nome
+                            is_custom_inv = inv_dict.get("is_custom", False)
+                            if not is_custom_inv and novo_tipo in ["Ação", "FII", "ETF", "BDR", "Criptomoeda"]:
+                                novo_nome_ok = ticker_valido(novo_nome_ok)
+                                
                             valor_investido = PortfolioService.calcular_valor_investido(quantidade_ok, preco_ok)
                             if is_usd:
                                 taxa_ok = valor_positivo(nova_taxa, "taxa de câmbio")

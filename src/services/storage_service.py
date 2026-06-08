@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from src.exceptions import PersistenciaError
+from src.exceptions import PersistenciaError, ValidacaoError
 from src.models.ativos import Acao, FII, RendaFixa
 
 BASE_DIR = Path(__file__).parent.parent

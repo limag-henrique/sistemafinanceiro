@@ -407,7 +407,7 @@ def buscar_ativos_por_nome(query: str, filtro: str = "todos") -> list[dict]:
                 else:
                     categoria = "Internacional"
  
-                if filtro == "real"   and categoria != "B3":
+                if filtro == "real"   and categoria not in ("B3", "Criptomoeda"):
                     continue
                 if filtro == "dolar"  and categoria not in ("Internacional", "Criptomoeda"):
                     continue
