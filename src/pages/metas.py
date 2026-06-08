@@ -152,7 +152,7 @@ st.write("---")
 st.subheader("Lista de Metas")
 
 if not st.session_state.metas:
-    st.info("Nenhuma meta cadastrada.")
+    st.success("Nenhuma meta cadastrada.")
 else:
     for i, m_raw in enumerate(st.session_state.metas):
         m = normalizar_meta_dict(m_raw)
@@ -217,7 +217,7 @@ else:
                 sugestao = "Carteira híbrida, combinando renda fixa e FIIs."
             else:
                 sugestao = "Carteira diversificada com ações, ETFs, FIIs e Tesouro IPCA."
-            st.info(f"**Recomendação de Ativos:** {sugestao}")
+            st.success(f"**Recomendação de Ativos:** {sugestao}")
 
         # Ações dos botões
         if btn_aporte:
@@ -283,7 +283,7 @@ total_restante = sum(
 if st.session_state.metas and total_restante <= 0:
     st.success("Parabéns! Você já atingiu todas as metas atuais!")
 elif not st.session_state.metas:
-    st.info("Nenhuma meta cadastrada no momento.")
+    st.success("Nenhuma meta cadastrada no momento.")
 elif saldo_aporte > 0:
     meses_necessarios = total_restante / saldo_aporte
     if meses_necessarios < 12:
@@ -292,6 +292,6 @@ elif saldo_aporte > 0:
         anos = int(meses_necessarios // 12)
         meses = int(meses_necessarios % 12)
         tempo_str = f"**{anos} anos e {meses} meses**" if meses > 0 else f"**{anos} anos**"
-    st.info(f"Se continuar assim (aportando R$ {saldo_aporte:,.2f} por mês), chegará lá em {tempo_str}.")
+    st.success(f"Se continuar assim (aportando R$ {saldo_aporte:,.2f} por mês), chegará lá em {tempo_str}.")
 else:
     st.warning("Atualmente seu saldo para aporte está zerado ou negativo. Revise suas despesas para conseguir atingir suas metas!")
