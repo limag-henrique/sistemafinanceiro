@@ -1,11 +1,13 @@
 [
     {
         "nome": "São Paulo",
-        "valor_alvo": 900.0,
+        "valor_alvo": 700.0,
         "prazo_meses": 1,
         "taxa_anual": 0.145,
-        "valor_atual": 700.0,
-        "ativo_vinculado": "CDB PÓS-FIXADO (% DO CDI)"
+        "valor_atual": 0.0,
+        "ativos_vinculados": [
+            "CDB PÓS-FIXADO (% DO CDI)"
+        ]
     },
     {
         "nome": "Espanha",

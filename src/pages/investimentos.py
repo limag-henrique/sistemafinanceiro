@@ -43,10 +43,13 @@ tipo_operacao = st.radio("Tipo de Operação", ["Ativo em Real", "Ativo em Dóla
 if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
     is_usd_asset = tipo_operacao == "Ativo em Dólar"
     
-    col_data, col_busca, col_selecao = st.columns(3)
+    col_data, col_busca, col_selecao = st.columns([1, 1.5, 3.5])
     
     with col_data:
-        data_compra = st.date_input("Data da Compra / Aplicação", value=None, format="DD/MM/YYYY")
+        data_compra = st.date_input("Data da Compra", value=None, format="DD/MM/YYYY", max_value=datetime.date.today())
+        if data_compra and data_compra > datetime.date.today():
+            st.error("A data não pode estar no futuro.")
+            data_compra = None
         
     termo_busca = ""
     if data_compra:
@@ -56,6 +59,12 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                 placeholder="Ex: PETR4, Tesouro, CDB, LCI" if not is_usd_asset else "Ex: Apple, AMD, Bitcoin",
                 key="termo_busca_investimento"
             )
+            
+        if termo_busca != st.session_state.get("busca_termo_anterior", "") or st.session_state.get("is_usd_asset_anterior", None) != is_usd_asset:
+            st.session_state.busca_termo_anterior = termo_busca
+            st.session_state.is_usd_asset_anterior = is_usd_asset
+            if "selectbox_ativo" in st.session_state:
+                del st.session_state["selectbox_ativo"]
     
     if termo_busca:
         from src.services.yfinance_client import buscar_ativos_por_nome
@@ -243,24 +252,8 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                     tipos_disponiveis = ["Ação", "FII", "ETF", "Renda Fixa", "BDR", "Criptomoeda", "Outro"]
                     idx_sugerido = tipos_disponiveis.index(tipo_sugerido) if tipo_sugerido in tipos_disponiveis else 0
 
-                    col_tipo, col_plat = st.columns(2)
-                    with col_tipo:
-                        tipo_ativo = st.selectbox("Tipo de Ativo", tipos_disponiveis, index=idx_sugerido)
-                    with col_plat:
-                        plataforma = st.text_input("Plataforma/Corretora", placeholder="Ex: XP, Binance, B3").strip()
-                    
-                    # Taxa de administração e dias para resgate (apenas para ativos em real)
-                    taxa_administracao = 0.0
-                    dias_resgate = 0
-                    if not is_usd_asset:
-                        with st.expander("Taxa de Administração e Resgate (Opcional)"):
-                            col_adm1, col_adm2 = st.columns(2)
-                            with col_adm1:
-                                taxa_administracao = st.number_input("Taxa de Administração (% a.a.)", min_value=0.0, step=0.1, value=0.0, key="taxa_adm_acao")
-                            with col_adm2:
-                                dias_resgate = st.number_input("Dias para Resgate (D+)", min_value=0, step=1, value=0, key="dias_resgate_acao")
-                    
                     preco_buscado = 0.0
+                    historico_text = ""
                     if not is_custom and nome_final:
                         from src.services.yfinance_client import buscar_historico_datas
                         data_fim = data_compra + datetime.timedelta(days=5)
@@ -268,10 +261,23 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                         if historico:
                             preco_buscado = historico[0]["fechamento"]
                             moeda = "US$" if is_usd_asset else "R$"
-                            st.success(f"Preço histórico sugerido para o dia: {moeda} {preco_buscado:.2f}")
-                            
+                            historico_text = f"Preço histórico sugerido para o dia: {moeda} {preco_buscado:.2f}"
+
+                    taxa_administracao = 0.0
+                    dias_resgate = 0
                     taxa_cambio = 0.0
+                    
                     if is_usd_asset:
+                        col_tipo, col_plat, col_sug = st.columns(3)
+                        with col_tipo:
+                            tipo_ativo = st.selectbox("Tipo de Ativo", tipos_disponiveis, index=idx_sugerido)
+                        with col_plat:
+                            plataforma = st.text_input("Plataforma/Corretora", placeholder="Ex: XP, Binance, B3").strip()
+                        with col_sug:
+                            if historico_text:
+                                st.markdown("<div style='margin-top: 28px;'></div>", unsafe_allow_html=True)
+                                st.success(historico_text)
+
                         col_preco, col_qtd, col_cambio = st.columns(3)
                         with col_preco:
                             preco_compra = st.number_input("Preço de Compra (Unidade em Dólar)", min_value=0.0, step=1.0, value=float(preco_buscado), format="%.2f")
@@ -280,11 +286,28 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                         with col_cambio:
                             taxa_cambio = st.number_input("Taxa de Câmbio (R$ / US$)", min_value=0.0, step=0.01, value=5.30, format="%.2f", help="Cotação do dólar no momento da compra.")
                     else:
+                        col_tipo, col_plat, col_sug = st.columns(3)
+                        with col_tipo:
+                            tipo_ativo = st.selectbox("Tipo de Ativo", tipos_disponiveis, index=idx_sugerido)
+                        with col_plat:
+                            plataforma = st.text_input("Plataforma/Corretora", placeholder="Ex: XP, Binance, B3").strip()
+                        with col_sug:
+                            if historico_text:
+                                st.markdown("<div style='margin-top: 28px;'></div>", unsafe_allow_html=True)
+                                st.success(historico_text)
+
                         col_preco, col_qtd = st.columns(2)
                         with col_preco:
                             preco_compra = st.number_input("Preço de Compra (Unidade)", min_value=0.0, step=1.0, value=float(preco_buscado), format="%.2f")
                         with col_qtd:
                             quantidade = st.number_input("Quantidade Adquirida", min_value=0.0001, step=0.0001, value=1.0, format="%.4f")
+
+                        with st.expander("Taxa de Administração e Resgate (Opcional)"):
+                            col_adm1, col_adm2 = st.columns(2)
+                            with col_adm1:
+                                taxa_administracao = st.number_input("Taxa de Administração (% a.a.)", min_value=0.0, step=0.1, value=0.0, key="taxa_adm_acao")
+                            with col_adm2:
+                                dias_resgate = st.number_input("Dias para Resgate (D+)", min_value=0, step=1, value=0, key="dias_resgate_acao")
                     
                     if st.button("Salvar Transação", type="primary"):
                         try:
@@ -704,6 +727,8 @@ else:
                     
                     preco_venda_default = float(inv_dict.get("preco_venda", preco_atual_sugerido if preco_atual_sugerido > 0 else inv_dict.get("preco_compra", 0)))
                 
+                    tipo_venda = st.radio("Tipo de Venda", ["Venda Total", "Venda Parcial"], horizontal=True)
+
                     col_venda1, col_venda2, col_venda3 = st.columns(3)
                     try:
                         dt_v_str = inv_dict.get("data_venda", datetime.date.today().strftime("%d/%m/%Y"))
@@ -717,21 +742,74 @@ else:
                     novo_preco_venda = col_venda2.number_input("Preço de Venda (Unitário)", value=preco_venda_default, min_value=0.0, step=0.01, help="Deixe o valor sugerido para usar o fechamento atual.")
                     novas_taxas_venda = col_venda3.number_input("Taxas de Venda (Total)", value=float(inv_dict.get("taxas_venda", 0.0)), min_value=0.0, step=1.0)
 
+                    if tipo_venda == "Venda Parcial":
+                        qtd_vendida = st.number_input("Quantidade Vendida", min_value=0.0001, max_value=float(qtd), value=float(qtd)/2, step=0.0001, format="%.4f")
+                    else:
+                        qtd_vendida = float(qtd)
+
                     submit_venda = st.form_submit_button("Confirmar Venda", type="primary")
                     
                     if submit_venda:
                         try:
-                            inv_atualizado = dict(inv_dict)
-                            inv_atualizado.update({
-                                "status": "Vendido",
-                                "data_venda": normalizar_data(nova_data_venda, "data de venda"),
-                                "preco_venda": novo_preco_venda,
-                                "taxas_venda": novas_taxas_venda
-                            })
-                            st.session_state.investimentos[i] = inv_atualizado
+                            if tipo_venda == "Venda Total" or qtd_vendida >= float(qtd):
+                                inv_atualizado = dict(inv_dict)
+                                inv_atualizado.update({
+                                    "status": "Vendido",
+                                    "data_venda": normalizar_data(nova_data_venda, "data de venda"),
+                                    "preco_venda": novo_preco_venda,
+                                    "taxas_venda": novas_taxas_venda
+                                })
+                                st.session_state.investimentos[i] = inv_atualizado
+                            else:
+                                # Venda Parcial: Dividir o investimento
+                                inv_vendido = dict(inv_dict)
+                                inv_vendido.update({
+                                    "status": "Vendido",
+                                    "quantidade": qtd_vendida,
+                                    "valor_investido": qtd_vendida * float(inv_dict.get("preco_compra", 0)),
+                                    "data_venda": normalizar_data(nova_data_venda, "data de venda"),
+                                    "preco_venda": novo_preco_venda,
+                                    "taxas_venda": novas_taxas_venda
+                                })
+                                if "aportes" in inv_vendido:
+                                    del inv_vendido["aportes"] # Limpar os aportes do item vendido para não duplicar no histórico
+                                
+                                inv_restante = st.session_state.investimentos[i]
+                                nova_qtd = float(qtd) - qtd_vendida
+                                prop = nova_qtd / float(qtd) if float(qtd) > 0 else 1.0
+                                
+                                novo_valor_investido = nova_qtd * float(inv_dict.get("preco_compra", 0))
+                                
+                                if hasattr(inv_restante, "quantidade"):
+                                    inv_restante.quantidade = nova_qtd
+                                    if hasattr(inv_restante, "valor_investido"):
+                                        inv_restante.valor_investido = novo_valor_investido
+                                    if hasattr(inv_restante, "valor_pago") and getattr(inv_restante, "valor_pago", None) is not None:
+                                        inv_restante.valor_pago = float(inv_restante.valor_pago) * prop
+                                    if hasattr(inv_restante, "aportes") and inv_restante.aportes:
+                                        for ap in inv_restante.aportes:
+                                            ap["quantidade"] = float(ap.get("quantidade", 0)) * prop
+                                            ap["valor"] = float(ap.get("valor", 0)) * prop
+                                            if ap.get("valor_pago") is not None:
+                                                ap["valor_pago"] = float(ap["valor_pago"]) * prop
+                                else:
+                                    inv_restante["quantidade"] = nova_qtd
+                                    inv_restante["valor_investido"] = novo_valor_investido
+                                    if inv_restante.get("valor_pago") is not None:
+                                        inv_restante["valor_pago"] = float(inv_restante["valor_pago"]) * prop
+                                    if inv_restante.get("aportes"):
+                                        for ap in inv_restante["aportes"]:
+                                            ap["quantidade"] = float(ap.get("quantidade", 0)) * prop
+                                            ap["valor"] = float(ap.get("valor", 0)) * prop
+                                            if ap.get("valor_pago") is not None:
+                                                ap["valor_pago"] = float(ap["valor_pago"]) * prop
+                                
+                                st.session_state.investimentos[i] = inv_restante
+                                st.session_state.investimentos.append(inv_vendido)
+
                             salvar_dados("investimentos", st.session_state.investimentos)
                             st.session_state.pop("precos_atuais", None)
-                            feedback_sucesso("Investimento marcado como vendido!")
+                            feedback_sucesso("Venda registrada com sucesso!")
                             st.rerun()
                         except Exception as erro:
                             import traceback

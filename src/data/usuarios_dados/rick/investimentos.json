@@ -42,8 +42,8 @@
         "nome": "CDB PÓS-FIXADO (% DO CDI)",
         "tipo": "Renda Fixa",
         "quantidade": 1.0,
-        "preco_compra": 800.0,
-        "valor_investido": 800.0,
+        "preco_compra": 600.0,
+        "valor_investido": 600.0,
         "data_compra": "2026-06-01",
         "taxa_anual": 0.1,
         "plataforma": "Banco Inter",
@@ -53,7 +53,11 @@
         "taxa_administracao": 3.0,
         "dias_resgate": 0,
         "banco": "",
-        "status": "Ativo"
+        "status": "Ativo",
+        "operacao_usd": false,
+        "aportes": [],
+        "ticker": "CDB PÓS-FIXADO (% DO CDI)",
+        "valor_pago": null
     },
     {
         "nome": "GOOG",
