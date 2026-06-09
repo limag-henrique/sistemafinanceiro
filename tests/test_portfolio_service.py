@@ -1,7 +1,8 @@
 import pytest
+import pandas as pd
 
 from src.models.ativos import Acao
-from src.services import cache_service
+from src.services import cache_service, proventos_service, yfinance_client
 from src.services.portfolio_service import PortfolioService
 
 
@@ -54,6 +55,27 @@ def test_obter_preco_cotacao_usa_ticker_normalizado():
     assert PortfolioService.obter_preco_cotacao(investimento, {"PETR4.SA": 41.22}) == 41.22
 
 
+def test_preco_historico_sugerido_usa_fechamento_da_data(monkeypatch):
+    def historico(ticker, inicio, fim):
+        assert ticker == "PETR4.SA"
+        assert inicio == "2024-01-06"
+        return [
+            {"data": "2024-01-08", "fechamento": 38.5},
+            {"data": "2024-01-09", "fechamento": 39.1},
+        ]
+
+    monkeypatch.setattr(yfinance_client, "buscar_historico_datas", historico)
+
+    assert PortfolioService.obter_preco_historico("PETR4", "06/01/2024") == pytest.approx(38.5)
+
+
+def test_preco_historico_sugerido_nao_cai_para_cache_atual(monkeypatch):
+    monkeypatch.setattr(yfinance_client, "buscar_historico_datas", lambda ticker, inicio, fim: [])
+    monkeypatch.setattr(cache_service, "obter_valor", lambda chave: 99.9)
+
+    assert PortfolioService.obter_preco_historico("PETR4", "2024-01-06") is None
+
+
 def test_valor_ativo_vinculado_busca_cotacao_pendente(monkeypatch):
     def buscar_precos(investimentos, precos_existentes=None, forcar=False):
         precos = dict(precos_existentes or {})
@@ -63,6 +85,77 @@ def test_valor_ativo_vinculado_busca_cotacao_pendente(monkeypatch):
     monkeypatch.setattr(PortfolioService, "buscar_precos_pendentes", staticmethod(buscar_precos))
 
     assert PortfolioService.calcular_valor_ativo_vinculado("PETR4.SA", [_petr4()], {}) == pytest.approx(41220.0)
+
+
+def test_calcular_proventos_recebidos_de_fii_desde_a_compra(monkeypatch):
+    df = pd.DataFrame(
+        {
+            "data": pd.to_datetime(["2024-03-15", "2023-12-20"]),
+            "valor": [1.25, 1.10],
+        }
+    )
+    monkeypatch.setattr(proventos_service, "buscar_proventos", lambda ticker: df)
+
+    investimento = {
+        "nome": "HGLG11",
+        "ticker": "HGLG11",
+        "tipo": "FII",
+        "quantidade": 10,
+        "preco_compra": 160.0,
+        "valor_investido": 1600.0,
+        "data_compra": "2024-01-10",
+    }
+
+    assert PortfolioService.calcular_proventos_recebidos(investimento) == pytest.approx(12.5)
+
+
+def test_calcular_proventos_recebidos_ignora_aportes_nan(monkeypatch):
+    df = pd.DataFrame(
+        {
+            "data": pd.to_datetime(["2024-03-15"]),
+            "valor": [1.25],
+        }
+    )
+    monkeypatch.setattr(proventos_service, "buscar_proventos", lambda ticker: df)
+
+    investimento = {
+        "nome": "HGLG11",
+        "ticker": "HGLG11",
+        "tipo": "FII",
+        "quantidade": 10,
+        "preco_compra": 160.0,
+        "valor_investido": 1600.0,
+        "data_compra": "2024-01-10",
+        "aportes": float("nan"),
+    }
+
+    assert PortfolioService.calcular_proventos_recebidos(investimento) == pytest.approx(12.5)
+
+
+def test_calcular_proventos_recebidos_respeita_datas_dos_aportes(monkeypatch):
+    df = pd.DataFrame(
+        {
+            "data": pd.to_datetime(["2024-02-15", "2024-04-15"]),
+            "valor": [1.0, 2.0],
+        }
+    )
+    monkeypatch.setattr(proventos_service, "buscar_proventos", lambda ticker: df)
+
+    investimento = {
+        "nome": "HGLG11",
+        "ticker": "HGLG11",
+        "tipo": "FII",
+        "quantidade": 8,
+        "preco_compra": 160.0,
+        "valor_investido": 1280.0,
+        "data_compra": "2024-01-10",
+        "aportes": [
+            {"data": "2024-01-10", "quantidade": 5, "valor": 800.0},
+            {"data": "2024-03-10", "quantidade": 3, "valor": 480.0},
+        ],
+    }
+
+    assert PortfolioService.calcular_proventos_recebidos(investimento) == pytest.approx(21.0)
 
 
 def test_aporte_usd_preserva_preco_medio_em_dolar_e_valor_pago_em_reais():

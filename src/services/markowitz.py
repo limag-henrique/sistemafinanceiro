@@ -44,6 +44,17 @@ def preparar_dados_retornos(tickers: list[str], periodo: str = "1y") -> pd.DataF
         df_precos = pd.DataFrame(series_precos)
 
     # Remove colunas sem dados e alinha os fechamentos em uma única matriz.
+    df_precos = df_precos.sort_index()
+    if isinstance(df_precos.index, pd.DatetimeIndex):
+        hoje = pd.Timestamp.today().normalize()
+        df_precos = df_precos[df_precos.index.normalize() < hoje]
+
+    colunas_ordenadas = [ticker for ticker in tickers_validos if ticker in df_precos.columns]
+    colunas_extras = sorted(
+        [coluna for coluna in df_precos.columns if coluna not in colunas_ordenadas],
+        key=str,
+    )
+    df_precos = df_precos[colunas_ordenadas + colunas_extras]
     df_precos = df_precos.dropna(axis=1, how="all").ffill().dropna()
     if df_precos.empty or len(df_precos.columns) == 0:
         return None
@@ -182,6 +193,8 @@ def otimizar_portfolio(
         janela_recente=janela_recente,
         peso_recente=peso_recente,
     )
+    retornos_medios = retornos_medios.reindex(tickers_validos)
+    matriz_cov = matriz_cov.reindex(index=tickers_validos, columns=tickers_validos)
     matriz_corr = calcular_matriz_correlacao_retornos(df_retornos)
 
     if num_ativos < 2:
@@ -197,23 +210,60 @@ def otimizar_portfolio(
             "fronteira_eficiente": [],
         }
 
-    restricoes = ({"type": "eq", "fun": lambda x: np.sum(x) - 1.0},)
-    limites = tuple((0.0, 1.0) for _ in range(num_ativos))
-    pesos_iniciais = np.array(num_ativos * [1.0 / num_ativos])
+    if float(retornos_medios.max()) <= 0:
+        melhor_ticker = str(retornos_medios.idxmax())
+        pesos_ideais = np.array([1.0 if ticker == melhor_ticker else 0.0 for ticker in tickers_validos])
+        retorno_esperado, risco_esperado = calcular_performance_portfolio(pesos_ideais, retornos_medios, matriz_cov)
+        sharpe_esperado = (retorno_esperado - taxa_livre_risco) / risco_esperado if risco_esperado > 0 else 0.0
+        return {
+            "pesos": {ticker: float(peso) for ticker, peso in zip(tickers_validos, pesos_ideais)},
+            "retorno_esperado": float(retorno_esperado),
+            "risco_esperado": float(risco_esperado),
+            "sharpe_ratio": float(sharpe_esperado),
+            "matriz_covariancia": matriz_cov,
+            "matriz_correlacao": matriz_corr,
+            "fronteira_eficiente": calcular_fronteira_eficiente(retornos_medios, matriz_cov),
+        }
 
-    resultado_otimizacao = sco.minimize(
-        _neg_sharpe,
-        pesos_iniciais,
-        args=(retornos_medios, matriz_cov, taxa_livre_risco),
-        method="SLSQP",
-        bounds=limites,
-        constraints=restricoes,
+    restricoes = ({"type": "eq", "fun": lambda x: np.sum(x) - 1.0},)
+    ha_retorno_positivo = bool((retornos_medios > 0).any())
+    limites = tuple(
+        (0.0, 1.0) if (not ha_retorno_positivo or retorno > 0) else (0.0, 0.0)
+        for retorno in retornos_medios
     )
+    indices_permitidos = [idx for idx, limite in enumerate(limites) if limite[1] > 0]
+    pesos_iniciais = np.zeros(num_ativos)
+    pesos_iniciais[indices_permitidos] = 1.0 / len(indices_permitidos)
+
+    pontos_iniciais = [pesos_iniciais]
+    for idx in indices_permitidos:
+        ponto = np.zeros(num_ativos)
+        ponto[idx] = 1.0
+        pontos_iniciais.append(ponto)
+
+    resultados = []
+    for ponto_inicial in pontos_iniciais:
+        resultado = sco.minimize(
+            _neg_sharpe,
+            ponto_inicial,
+            args=(retornos_medios, matriz_cov, taxa_livre_risco),
+            method="SLSQP",
+            bounds=limites,
+            constraints=restricoes,
+        )
+        if resultado.success:
+            resultados.append(resultado)
+
+    if not resultados:
+        raise OtimizacaoError("A otimizacao matematica falhou.")
+
+    resultado_otimizacao = min(resultados, key=lambda resultado: float(resultado.fun))
 
     if not resultado_otimizacao.success:
         raise OtimizacaoError("A otimização matemática falhou: " + str(resultado_otimizacao.message))
 
     pesos_ideais = np.clip(resultado_otimizacao.x, 0, 1)
+    pesos_ideais[np.isclose(pesos_ideais, 0.0, atol=1e-8)] = 0.0
     pesos_ideais = pesos_ideais / pesos_ideais.sum()
 
     retorno_esperado, risco_esperado = calcular_performance_portfolio(pesos_ideais, retornos_medios, matriz_cov)

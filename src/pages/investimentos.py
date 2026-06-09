@@ -255,11 +255,9 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                     preco_buscado = 0.0
                     historico_text = ""
                     if not is_custom and nome_final:
-                        from src.services.yfinance_client import buscar_historico_datas
-                        data_fim = data_compra + datetime.timedelta(days=5)
-                        historico = buscar_historico_datas(nome_final, data_compra.strftime("%Y-%m-%d"), data_fim.strftime("%Y-%m-%d"))
-                        if historico:
-                            preco_buscado = historico[0]["fechamento"]
+                        preco_historico = PortfolioService.obter_preco_historico(nome_final, data_compra)
+                        if preco_historico is not None:
+                            preco_buscado = preco_historico
                             moeda = "US$" if is_usd_asset else "R$"
                             historico_text = f"Preço sugerido para o dia: {moeda} {preco_buscado:.2f}"
 
@@ -280,7 +278,8 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
 
                         col_preco, col_qtd, col_cambio = st.columns(3)
                         with col_preco:
-                            preco_compra = st.number_input("Preço de Compra (Unidade em Dólar)", min_value=0.0, step=1.0, value=float(preco_buscado), format="%.2f")
+                            preco_key = f"preco_compra_{nome_final}_{data_compra.isoformat()}_{tipo_operacao}"
+                            preco_compra = st.number_input("Preço de Compra (Unidade em Dólar)", min_value=0.0, step=1.0, value=float(preco_buscado), format="%.2f", key=preco_key)
                         with col_qtd:
                             quantidade = st.number_input("Quantidade Adquirida", min_value=0.0001, step=0.0001, value=1.0, format="%.4f")
                         with col_cambio:
@@ -298,7 +297,8 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
 
                         col_preco, col_qtd = st.columns(2)
                         with col_preco:
-                            preco_compra = st.number_input("Preço de Compra (Unidade)", min_value=0.0, step=1.0, value=float(preco_buscado), format="%.2f")
+                            preco_key = f"preco_compra_{nome_final}_{data_compra.isoformat()}_{tipo_operacao}"
+                            preco_compra = st.number_input("Preço de Compra (Unidade)", min_value=0.0, step=1.0, value=float(preco_buscado), format="%.2f", key=preco_key)
                         with col_qtd:
                             quantidade = st.number_input("Quantidade Adquirida", min_value=0.0001, step=0.0001, value=1.0, format="%.4f")
 
@@ -451,6 +451,10 @@ else:
                         format="DD/MM/YYYY",
                         key=f"aporte_data_{i}"
                     )
+                    aporte_data_key = f"last_aporte_data_{i}"
+                    if st.session_state.get(aporte_data_key) != aporte_data:
+                        st.session_state[aporte_data_key] = aporte_data
+                        st.session_state.pop(f"aporte_preco_{i}", None)
 
                     if is_renda_fixa:
                         aporte_valor = col_ap2.number_input(
@@ -466,12 +470,8 @@ else:
                             min_value=0.0001, step=0.0001, value=1.0,
                             format="%.4f", key=f"aporte_qtd_{i}"
                         )
-                        # Buscar preço sugerido
-                        precos_atuais = PortfolioService.buscar_precos_pendentes(
-                            [inv_dict], st.session_state.get("precos_atuais", {})
-                        )
-                        st.session_state.precos_atuais = precos_atuais
-                        preco_sugerido = PortfolioService.obter_preco_cotacao(inv_dict, precos_atuais)
+                        # Buscar preco historico da data do aporte, sem cair para cotacao atual.
+                        preco_sugerido = PortfolioService.obter_preco_historico_investimento(inv_dict, aporte_data)
                         if preco_sugerido is None:
                             preco_sugerido = float(inv_dict.get("preco_compra", 0.0))
 
@@ -645,26 +645,23 @@ else:
                 nova_plataforma = col_plat.text_input("Plataforma", value=inv_dict.get("plataforma", ""), key=f"edit_plat_{i}")
                 
                 @st.cache_data(ttl=3600, show_spinner=False)
-                def fetch_historical_price(ticker, d1, d2):
-                    from src.services.yfinance_client import buscar_historico_datas
-                    return buscar_historico_datas(ticker, d1, d2)
+                def fetch_historical_price(ticker, data_ref):
+                    return PortfolioService.obter_preco_historico(ticker, data_ref)
                 
                 if nova_data != st.session_state[f"last_date_{i}"]:
                     st.session_state[f"last_date_{i}"] = nova_data
                     if novo_tipo not in ["Renda Fixa", "Outro"]:
                         ticker_busca = inv_dict.get("ticker", novo_nome)
-                        data_fim = nova_data + datetime.timedelta(days=5)
-                        historico = fetch_historical_price(ticker_busca, nova_data.strftime("%Y-%m-%d"), data_fim.strftime("%Y-%m-%d"))
-                        if historico:
-                            novo_preco_sug = float(historico[0]["fechamento"])
+                        novo_preco_sug = fetch_historical_price(ticker_busca, nova_data.strftime("%Y-%m-%d"))
+                        if novo_preco_sug is not None:
+                            novo_preco_sug = float(novo_preco_sug)
                             st.session_state[f"edit_preco_{i}"] = novo_preco_sug
 
                 if nova_data != _dt_compra and novo_tipo not in ["Renda Fixa", "Outro"]:
                     ticker_busca = inv_dict.get("ticker", novo_nome)
-                    data_fim = nova_data + datetime.timedelta(days=5)
-                    historico = fetch_historical_price(ticker_busca, nova_data.strftime("%Y-%m-%d"), data_fim.strftime("%Y-%m-%d"))
-                    if historico:
-                        preco_sugerido = float(historico[0]["fechamento"])
+                    preco_sugerido = fetch_historical_price(ticker_busca, nova_data.strftime("%Y-%m-%d"))
+                    if preco_sugerido is not None:
+                        preco_sugerido = float(preco_sugerido)
                         moeda = "US$" if is_usd else "R$"
                         historico_text = f"Preço sugerido para o dia: {moeda} {preco_sugerido:.2f}"
                         st.success(historico_text)

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from src.contratos.transacao import Transacao
-from src.services.validadores import normalizar_data, texto_obrigatorio, valor_positivo
+from src.services.validadores import categoria_valida, normalizar_data, texto_obrigatorio, valor_positivo
 
 
 class Receita(Transacao):
@@ -19,6 +19,7 @@ class Receita(Transacao):
         "freelance",
         "extra",
         "investimento",
+        "aluguel",
         "outros",
     ]
 
@@ -42,8 +43,7 @@ class Receita(Transacao):
 
     @staticmethod
     def _normalizar_categoria(categoria: str) -> str:
-        texto = (categoria or "geral").strip().lower()
-        return texto if texto else "geral"
+        return categoria_valida(categoria or "geral", Receita.CATEGORIAS_VALIDAS, "categoria da receita")
 
     def valor(self) -> float:
         """
