@@ -128,13 +128,12 @@ Variables</h2></td></tr>
 <tr class="memitem:a2274ac9b38dc4cdb8e3eb062f0a1bbeb" id="r_a2274ac9b38dc4cdb8e3eb062f0a1bbeb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2274ac9b38dc4cdb8e3eb062f0a1bbeb">investimentos</a> = st.session_state.get(&quot;investimentos&quot;, [])</td></tr>
 <tr class="memitem:af9008ac58205e6b7cbc8caf60bcb2740" id="r_af9008ac58205e6b7cbc8caf60bcb2740"><td class="memItemLeft">list&#160;</td><td class="memItemRight"><a class="el" href="#af9008ac58205e6b7cbc8caf60bcb2740">investimentos_dicts</a> = [PortfolioService.normalizar_investimento(inv) for inv in <a class="el" href="#a2274ac9b38dc4cdb8e3eb062f0a1bbeb">investimentos</a>]</td></tr>
 <tr class="memitem:a634f53472c5cd7c3faff1ddba1f982bc" id="r_a634f53472c5cd7c3faff1ddba1f982bc"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a634f53472c5cd7c3faff1ddba1f982bc">df_inv</a> = pd.DataFrame(<a class="el" href="#af9008ac58205e6b7cbc8caf60bcb2740">investimentos_dicts</a>)</td></tr>
-<tr class="memitem:af45517678e4112b10fb043867cd48b5d" id="r_af45517678e4112b10fb043867cd48b5d"><td class="memItemLeft">list&#160;</td><td class="memItemRight"><a class="el" href="#af45517678e4112b10fb043867cd48b5d">tickers_yfinance</a> = []</td></tr>
-<tr class="memitem:a381eaa770f971caf925b3e6d87427eb5" id="r_a381eaa770f971caf925b3e6d87427eb5"><td class="memItemLeft">list&#160;</td><td class="memItemRight"><a class="el" href="#a381eaa770f971caf925b3e6d87427eb5">tickers_kraken</a> = []</td></tr>
-<tr class="memitem:afaf4bddd65c2e5f0d1ee2f11c27a8862" id="r_afaf4bddd65c2e5f0d1ee2f11c27a8862"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afaf4bddd65c2e5f0d1ee2f11c27a8862">nome</a> = inv[&quot;nome&quot;]</td></tr>
-<tr class="memitem:a6863ba41cd2c2af30fa4ce7846d97679" id="r_a6863ba41cd2c2af30fa4ce7846d97679"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#a6863ba41cd2c2af30fa4ce7846d97679">is_crypto</a> = &quot;criptomoeda&quot; or &quot;-USD&quot; in <a class="el" href="#afaf4bddd65c2e5f0d1ee2f11c27a8862">nome</a></td></tr>
-<tr class="memitem:af84101004003463c42f13cb3019af7b3" id="r_af84101004003463c42f13cb3019af7b3"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af84101004003463c42f13cb3019af7b3">precos</a> = buscar_precos_multiplos(list(set(<a class="el" href="#af45517678e4112b10fb043867cd48b5d">tickers_yfinance</a>)))</td></tr>
-<tr class="memitem:a034f7bd3e113314990d50bae350f361c" id="r_a034f7bd3e113314990d50bae350f361c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a034f7bd3e113314990d50bae350f361c">precos_kraken</a> = buscar_precos_kraken(list(set(<a class="el" href="#a381eaa770f971caf925b3e6d87427eb5">tickers_kraken</a>)))</td></tr>
+<tr class="memitem:aa1078bd4e804f33919ed14186475f72e" id="r_aa1078bd4e804f33919ed14186475f72e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa1078bd4e804f33919ed14186475f72e">precos_sessao</a> = st.session_state.get(&quot;precos_atuais&quot;, {})</td></tr>
+<tr class="memitem:ae2f2d3bf8ffa6e62a99033bf38e6997e" id="r_ae2f2d3bf8ffa6e62a99033bf38e6997e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae2f2d3bf8ffa6e62a99033bf38e6997e">tickers_yf_pendentes</a></td></tr>
+<tr class="memitem:a1a9518053ce026687bab995497729f22" id="r_a1a9518053ce026687bab995497729f22"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1a9518053ce026687bab995497729f22">tickers_kraken_pendentes</a></td></tr>
 <tr class="memitem:a18926cc2f2827f69cdc0e74b3e79ee9c" id="r_a18926cc2f2827f69cdc0e74b3e79ee9c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a18926cc2f2827f69cdc0e74b3e79ee9c">precos_atuais</a></td></tr>
+<tr class="memitem:ab5be95fac437bf67b5046d2b093cd782" id="r_ab5be95fac437bf67b5046d2b093cd782"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab5be95fac437bf67b5046d2b093cd782">forcar</a></td></tr>
+<tr class="memitem:af84101004003463c42f13cb3019af7b3" id="r_af84101004003463c42f13cb3019af7b3"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af84101004003463c42f13cb3019af7b3">precos</a> = st.session_state.get(&quot;precos_atuais&quot;, {})</td></tr>
 <tr class="memitem:a5a181137c370fe37c0184a85b04dd59b" id="r_a5a181137c370fe37c0184a85b04dd59b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5a181137c370fe37c0184a85b04dd59b">res</a> = df_inv.apply(<a class="el" href="#aa3d65d31918c4ae07b43d9bc34ccdd2b">calcular_valores</a>, <a class="el" href="#a1c35c0e06ab15bd41374697e45eb5414">axis</a>=1)</td></tr>
 <tr class="memitem:a03b1477a0740dbe6e8e931a3f9db8b54" id="r_a03b1477a0740dbe6e8e931a3f9db8b54"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a03b1477a0740dbe6e8e931a3f9db8b54">df_investimentos</a> = <a class="el" href="#a634f53472c5cd7c3faff1ddba1f982bc">df_inv</a>[<a class="el" href="#a634f53472c5cd7c3faff1ddba1f982bc">df_inv</a>[&quot;status&quot;] != &quot;Vendido&quot;].copy()</td></tr>
 <tr class="memitem:ac24807e74dcf4caef528ec70da4b4e98" id="r_ac24807e74dcf4caef528ec70da4b4e98"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac24807e74dcf4caef528ec70da4b4e98">total_investido</a> = <a class="el" href="#a03b1477a0740dbe6e8e931a3f9db8b54">df_investimentos</a>[&quot;valor_investido_brl&quot;].sum()</td></tr>
@@ -912,6 +911,20 @@ Dashboard de carteira com análise de rendimento, distribuição e projeções.
 </div><!-- fragment -->
 </div>
 </div>
+<a id="ab5be95fac437bf67b5046d2b093cd782" name="ab5be95fac437bf67b5046d2b093cd782"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5be95fac437bf67b5046d2b093cd782">&#9670;&#160;</a></span>forcar</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.pages.portfolio.forcar</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ab4180e6bddc4d68214297c91cdf4dcaa" name="ab4180e6bddc4d68214297c91cdf4dcaa"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab4180e6bddc4d68214297c91cdf4dcaa">&#9670;&#160;</a></span>fronteira</h2>
 
@@ -1010,20 +1023,6 @@ Dashboard de carteira com análise de rendimento, distribuição e projeções.
 
 </div>
 </div>
-<a id="a6863ba41cd2c2af30fa4ce7846d97679" name="a6863ba41cd2c2af30fa4ce7846d97679"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6863ba41cd2c2af30fa4ce7846d97679">&#9670;&#160;</a></span>is_crypto</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">str is_crypto = &quot;criptomoeda&quot; or &quot;-USD&quot; in <a class="el" href="#afaf4bddd65c2e5f0d1ee2f11c27a8862">nome</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a448ab2c58904546434b41235351bacc9" name="a448ab2c58904546434b41235351bacc9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a448ab2c58904546434b41235351bacc9">&#9670;&#160;</a></span>lucro_total</h2>
 
@@ -1094,20 +1093,6 @@ Dashboard de carteira com análise de rendimento, distribuição e projeções.
 
 </div>
 </div>
-<a id="afaf4bddd65c2e5f0d1ee2f11c27a8862" name="afaf4bddd65c2e5f0d1ee2f11c27a8862"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afaf4bddd65c2e5f0d1ee2f11c27a8862">&#9670;&#160;</a></span>nome</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">src.pages.portfolio.nome = inv[&quot;nome&quot;]</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a5333078c3df3d7ee5deb9b933ced10ee" name="a5333078c3df3d7ee5deb9b933ced10ee"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5333078c3df3d7ee5deb9b933ced10ee">&#9670;&#160;</a></span>peso_atual</h2>
 
@@ -1157,7 +1142,7 @@ Dashboard de carteira com análise de rendimento, distribuição e projeções.
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">src.pages.portfolio.precos = buscar_precos_multiplos(list(set(<a class="el" href="#af45517678e4112b10fb043867cd48b5d">tickers_yfinance</a>)))</td>
+          <td class="memname">src.pages.portfolio.precos = st.session_state.get(&quot;precos_atuais&quot;, {})</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1178,14 +1163,14 @@ Dashboard de carteira com análise de rendimento, distribuição e projeções.
 
 </div>
 </div>
-<a id="a034f7bd3e113314990d50bae350f361c" name="a034f7bd3e113314990d50bae350f361c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a034f7bd3e113314990d50bae350f361c">&#9670;&#160;</a></span>precos_kraken</h2>
+<a id="aa1078bd4e804f33919ed14186475f72e" name="aa1078bd4e804f33919ed14186475f72e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1078bd4e804f33919ed14186475f72e">&#9670;&#160;</a></span>precos_sessao</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">src.pages.portfolio.precos_kraken = buscar_precos_kraken(list(set(<a class="el" href="#a381eaa770f971caf925b3e6d87427eb5">tickers_kraken</a>)))</td>
+          <td class="memname">src.pages.portfolio.precos_sessao = st.session_state.get(&quot;precos_atuais&quot;, {})</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1430,28 +1415,28 @@ Dashboard de carteira com análise de rendimento, distribuição e projeções.
 
 </div>
 </div>
-<a id="a381eaa770f971caf925b3e6d87427eb5" name="a381eaa770f971caf925b3e6d87427eb5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a381eaa770f971caf925b3e6d87427eb5">&#9670;&#160;</a></span>tickers_kraken</h2>
+<a id="a1a9518053ce026687bab995497729f22" name="a1a9518053ce026687bab995497729f22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a9518053ce026687bab995497729f22">&#9670;&#160;</a></span>tickers_kraken_pendentes</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">list tickers_kraken = []</td>
+          <td class="memname">src.pages.portfolio.tickers_kraken_pendentes</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="af45517678e4112b10fb043867cd48b5d" name="af45517678e4112b10fb043867cd48b5d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af45517678e4112b10fb043867cd48b5d">&#9670;&#160;</a></span>tickers_yfinance</h2>
+<a id="ae2f2d3bf8ffa6e62a99033bf38e6997e" name="ae2f2d3bf8ffa6e62a99033bf38e6997e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2f2d3bf8ffa6e62a99033bf38e6997e">&#9670;&#160;</a></span>tickers_yf_pendentes</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">list tickers_yfinance = []</td>
+          <td class="memname">src.pages.portfolio.tickers_yf_pendentes</td>
         </tr>
       </table>
 </div><div class="memdoc">

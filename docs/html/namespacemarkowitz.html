@@ -128,11 +128,12 @@ Functions</h2></td></tr>
 <tr class="memitem:a8cf0715a59d95a1b4d45544195ec66e1" id="r_a8cf0715a59d95a1b4d45544195ec66e1"><td class="memItemLeft">pd.DataFrame|None&#160;</td><td class="memItemRight"><a class="el" href="#a8cf0715a59d95a1b4d45544195ec66e1">preparar_dados_retornos</a> (list[str] tickers, str periodo=&quot;1y&quot;)</td></tr>
 <tr class="memitem:a1058c17845a673e3f1d97686fc890a74" id="r_a1058c17845a673e3f1d97686fc890a74"><td class="memItemLeft">pd.DataFrame&#160;</td><td class="memItemRight"><a class="el" href="#a1058c17845a673e3f1d97686fc890a74">calcular_matriz_covariancia</a> (pd.DataFrame df_retornos)</td></tr>
 <tr class="memitem:a98df72450b3735bf14aaa34514d06bb2" id="r_a98df72450b3735bf14aaa34514d06bb2"><td class="memItemLeft">pd.DataFrame&#160;</td><td class="memItemRight"><a class="el" href="#a98df72450b3735bf14aaa34514d06bb2">calcular_matriz_correlacao_retornos</a> (pd.DataFrame df_retornos)</td></tr>
-<tr class="memitem:a9b2a6001ed092a0b6ae47d72c8115e8f" id="r_a9b2a6001ed092a0b6ae47d72c8115e8f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9b2a6001ed092a0b6ae47d72c8115e8f">calcular_estatisticas</a> (pd.DataFrame df_retornos)</td></tr>
+<tr class="memitem:aa41af550db7c734f2787a3c8ce9aa7e5" id="r_aa41af550db7c734f2787a3c8ce9aa7e5"><td class="memItemLeft">pd.Series&#160;</td><td class="memItemRight"><a class="el" href="#aa41af550db7c734f2787a3c8ce9aa7e5">calcular_retorno_esperado_ajustado</a> (pd.DataFrame df_retornos, int janela_recente=63, float peso_recente=0.65)</td></tr>
+<tr class="memitem:a4754ee85b660c20fa4b26309887c46f2" id="r_a4754ee85b660c20fa4b26309887c46f2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4754ee85b660c20fa4b26309887c46f2">calcular_estatisticas</a> (pd.DataFrame df_retornos, int janela_recente=63, float peso_recente=0.65)</td></tr>
 <tr class="memitem:ac671d5cd3535203c1d9ec5a6e643424e" id="r_ac671d5cd3535203c1d9ec5a6e643424e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac671d5cd3535203c1d9ec5a6e643424e">calcular_performance_portfolio</a> (pesos, retornos_medios, matriz_cov)</td></tr>
 <tr class="memitem:a745033f253e29b660d84c57aba56f256" id="r_a745033f253e29b660d84c57aba56f256"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a745033f253e29b660d84c57aba56f256">_neg_sharpe</a> (pesos, retornos_medios, matriz_cov, risk_free_rate)</td></tr>
 <tr class="memitem:ab79d5e3ba08a79b604c1a59224b3717d" id="r_ab79d5e3ba08a79b604c1a59224b3717d"><td class="memItemLeft">list[dict]&#160;</td><td class="memItemRight"><a class="el" href="#ab79d5e3ba08a79b604c1a59224b3717d">calcular_fronteira_eficiente</a> (retornos_medios, matriz_cov, int pontos=25)</td></tr>
-<tr class="memitem:a9258c6ce708e24ddb5153eb913912ab5" id="r_a9258c6ce708e24ddb5153eb913912ab5"><td class="memItemLeft">dict&#160;</td><td class="memItemRight"><a class="el" href="#a9258c6ce708e24ddb5153eb913912ab5">otimizar_portfolio</a> (list[str] tickers, float taxa_livre_risco=0.10, str periodo=&quot;1y&quot;)</td></tr>
+<tr class="memitem:a231d98ef5b769d157bfba3efb1ce8a34" id="r_a231d98ef5b769d157bfba3efb1ce8a34"><td class="memItemLeft">dict&#160;</td><td class="memItemRight"><a class="el" href="#a231d98ef5b769d157bfba3efb1ce8a34">otimizar_portfolio</a> (list[str] tickers, float taxa_livre_risco=0.10, str periodo=&quot;1y&quot;, int janela_recente=63, float peso_recente=0.65)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -181,8 +182,8 @@ Implementação de otimização de carteira com base em Markowitz.
 
 </div>
 </div>
-<a id="a9b2a6001ed092a0b6ae47d72c8115e8f" name="a9b2a6001ed092a0b6ae47d72c8115e8f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9b2a6001ed092a0b6ae47d72c8115e8f">&#9670;&#160;</a></span>calcular_estatisticas()</h2>
+<a id="a4754ee85b660c20fa4b26309887c46f2" name="a4754ee85b660c20fa4b26309887c46f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4754ee85b660c20fa4b26309887c46f2">&#9670;&#160;</a></span>calcular_estatisticas()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -190,8 +191,17 @@ Implementação de otimização de carteira com base em Markowitz.
         <tr>
           <td class="memname">calcular_estatisticas </td>
           <td>(</td>
-          <td class="paramtype">pd.DataFrame</td>          <td class="paramname"><span class="paramname"><em>df_retornos</em></span></td><td>)</td>
+          <td class="paramtype">pd.DataFrame</td>          <td class="paramname"><span class="paramname"><em>df_retornos</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">int </td>          <td class="paramname"><span class="paramname"><em>janela_recente</em></span><span class="paramdefsep"> = </span><span class="paramdefval">63</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float </td>          <td class="paramname"><span class="paramname"><em>peso_recente</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.65</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -284,8 +294,39 @@ Implementação de otimização de carteira com base em Markowitz.
 
 </div>
 </div>
-<a id="a9258c6ce708e24ddb5153eb913912ab5" name="a9258c6ce708e24ddb5153eb913912ab5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9258c6ce708e24ddb5153eb913912ab5">&#9670;&#160;</a></span>otimizar_portfolio()</h2>
+<a id="aa41af550db7c734f2787a3c8ce9aa7e5" name="aa41af550db7c734f2787a3c8ce9aa7e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa41af550db7c734f2787a3c8ce9aa7e5">&#9670;&#160;</a></span>calcular_retorno_esperado_ajustado()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"> pd.Series calcular_retorno_esperado_ajustado </td>
+          <td>(</td>
+          <td class="paramtype">pd.DataFrame</td>          <td class="paramname"><span class="paramname"><em>df_retornos</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int </td>          <td class="paramname"><span class="paramname"><em>janela_recente</em></span><span class="paramdefsep"> = </span><span class="paramdefval">63</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float </td>          <td class="paramname"><span class="paramname"><em>peso_recente</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.65</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Calcula o retorno esperado combinando média histórica e momentum recente.
+
+A média de longo prazo continua sendo a base, mas o trecho mais recente da
+série recebe mais peso para evitar carteiras que insistem em ativos com
+sinal ruim no curto prazo.
+</pre> 
+</div>
+</div>
+<a id="a231d98ef5b769d157bfba3efb1ce8a34" name="a231d98ef5b769d157bfba3efb1ce8a34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a231d98ef5b769d157bfba3efb1ce8a34">&#9670;&#160;</a></span>otimizar_portfolio()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -303,14 +344,26 @@ Implementação de otimização de carteira com base em Markowitz.
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">str </td>          <td class="paramname"><span class="paramname"><em>periodo</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;1y&quot;</span>&#160;)</td>
+          <td class="paramtype">str </td>          <td class="paramname"><span class="paramname"><em>periodo</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;1y&quot;</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int </td>          <td class="paramname"><span class="paramname"><em>janela_recente</em></span><span class="paramdefsep"> = </span><span class="paramdefval">63</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float </td>          <td class="paramname"><span class="paramname"><em>peso_recente</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.65</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 <pre class="fragment">Otimiza a carteira maximizando o índice de Sharpe.
 
 Retorna pesos, risco, retorno, Sharpe, matriz de covariância, matriz de
-correlação e pontos da fronteira eficiente.
+correlação e pontos da fronteira eficiente. O retorno esperado combina o
+histórico completo com o comportamento mais recente, dando mais peso ao
+momentum de curto prazo.
 </pre> 
 </div>
 </div>

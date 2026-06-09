@@ -22,13 +22,14 @@ var searchData=
   ['_5fnormalizar_5ftipo_19',['_normalizar_tipo',['../namespacesrc_1_1factory_1_1ativo__factory.html#a855b9f998e8f68d502a8a1545ece872e',1,'src::factory::ativo_factory']]],
   ['_5fparsear_5fregistro_20',['_parsear_registro',['../namespacetaxa__service.html#a06eb134b964e8782c75a0b736cffbf3f',1,'taxa_service']]],
   ['_5fpopular_5fregistry_21',['_popular_registry',['../namespacesrc_1_1factory_1_1ativo__factory.html#a91da1916b7353d5ba41165f84ef041ac',1,'src::factory::ativo_factory']]],
-  ['_5freconstruir_5finvestimento_22',['_reconstruir_investimento',['../namespacestorage__service.html#a6fa3251fd18a3e405c07d46b45143906',1,'storage_service']]],
-  ['_5fsalvar_5fcache_23',['_salvar_cache',['../namespacecache__service.html#a2bfbd7bbd8198e5b2bb67c6d5a687581',1,'cache_service']]],
-  ['_5fsalvar_5fusuarios_24',['_salvar_usuarios',['../namespaceusuario__service.html#a771742cc2cd97621ce8aa4beac16bba3',1,'usuario_service']]],
-  ['_5fserializar_5fitem_25',['_serializar_item',['../namespacestorage__service.html#a6dcc66f6bc8fc84701679b56f97f18c8',1,'storage_service']]],
-  ['_5ftaxa_5fmensal_26',['_taxa_mensal',['../classmeta_1_1_meta.html#a48d49e215f2ccc1f855451ef98f64c78',1,'meta::Meta']]],
-  ['_5fusuario_5fseguro_27',['_usuario_seguro',['../namespacestorage__service.html#ab998fce073a88d10d780ef0b5fbec909',1,'storage_service']]],
-  ['_5fvalor_28',['_valor',['../classfluxo__caixa_1_1_fluxo_caixa.html#a4d3eccbab44ff7870480cdf4d3d9d37b',1,'fluxo_caixa::FluxoCaixa']]],
-  ['_5fyf_5fdisponivel_29',['_yf_disponivel',['../namespaceproventos__service.html#a98213331f182a9c20d2d674488699cc5',1,'proventos_service']]],
-  ['_5fyfinance_5fdisponivel_30',['_yfinance_disponivel',['../namespaceyfinance__client.html#a99f8516c004be701375a3ccd6acc6066',1,'yfinance_client']]]
+  ['_5fpreco_5fvalido_22',['_preco_valido',['../classportfolio__service_1_1_portfolio_service.html#a857e4889c06895f807798494ff06ff2d',1,'portfolio_service::PortfolioService']]],
+  ['_5freconstruir_5finvestimento_23',['_reconstruir_investimento',['../namespacestorage__service.html#a6fa3251fd18a3e405c07d46b45143906',1,'storage_service']]],
+  ['_5fsalvar_5fcache_24',['_salvar_cache',['../namespacecache__service.html#a2bfbd7bbd8198e5b2bb67c6d5a687581',1,'cache_service']]],
+  ['_5fsalvar_5fusuarios_25',['_salvar_usuarios',['../namespaceusuario__service.html#a771742cc2cd97621ce8aa4beac16bba3',1,'usuario_service']]],
+  ['_5fserializar_5fitem_26',['_serializar_item',['../namespacestorage__service.html#a6dcc66f6bc8fc84701679b56f97f18c8',1,'storage_service']]],
+  ['_5ftaxa_5fmensal_27',['_taxa_mensal',['../classmeta_1_1_meta.html#a48d49e215f2ccc1f855451ef98f64c78',1,'meta::Meta']]],
+  ['_5fusuario_5fseguro_28',['_usuario_seguro',['../namespacestorage__service.html#ab998fce073a88d10d780ef0b5fbec909',1,'storage_service']]],
+  ['_5fvalor_29',['_valor',['../classfluxo__caixa_1_1_fluxo_caixa.html#a4d3eccbab44ff7870480cdf4d3d9d37b',1,'fluxo_caixa::FluxoCaixa']]],
+  ['_5fyf_5fdisponivel_30',['_yf_disponivel',['../namespaceproventos__service.html#a98213331f182a9c20d2d674488699cc5',1,'proventos_service']]],
+  ['_5fyfinance_5fdisponivel_31',['_yfinance_disponivel',['../namespaceyfinance__client.html#a99f8516c004be701375a3ccd6acc6066',1,'yfinance_client']]]
 ];

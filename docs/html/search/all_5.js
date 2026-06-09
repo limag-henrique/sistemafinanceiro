@@ -19,5 +19,6 @@ var searchData=
   ['exist_5fok_16',['exist_ok',['../namespacestorage__service.html#a338c622c7cfdea42389bef311a604cba',1,'storage_service']]],
   ['expanded_17',['expanded',['../namespacesrc_1_1pages_1_1despesas.html#a30f1bad559eecb95eede648ad82bbd71',1,'src.pages.despesas.expanded'],['../namespacesrc_1_1pages_1_1investimentos.html#aafdfb7d13803577e48f5bfe45da355cf',1,'src.pages.investimentos.expanded'],['../namespacesrc_1_1pages_1_1portfolio.html#a254198f047242c5bf95149d8359012c4',1,'src.pages.portfolio.expanded'],['../namespacesrc_1_1pages_1_1receitas.html#a5e9c65a902e3a8371db3c02c448c6672',1,'src.pages.receitas.expanded']]],
   ['expandir_5fmes_18',['expandir_mes',['../namespacesrc_1_1pages_1_1despesas.html#a8c4958583084e05e185afd150e5ef3b9',1,'src.pages.despesas.expandir_mes'],['../namespacesrc_1_1pages_1_1receitas.html#a0d86f28d2236192aed338fbc5103e096',1,'src.pages.receitas.expandir_mes']]],
-  ['extrair_5ftickers_5fcotacao_19',['extrair_tickers_cotacao',['../classportfolio__service_1_1_portfolio_service.html#ae0ba9bc871d62f4ab9e60263a3976077',1,'portfolio_service::PortfolioService']]]
+  ['extrair_5ftickers_5fcotacao_19',['extrair_tickers_cotacao',['../classportfolio__service_1_1_portfolio_service.html#ae0ba9bc871d62f4ab9e60263a3976077',1,'portfolio_service::PortfolioService']]],
+  ['extrair_5ftickers_5fpendentes_20',['extrair_tickers_pendentes',['../classportfolio__service_1_1_portfolio_service.html#a93ddf12ee38231aa4db077db1834da1f',1,'portfolio_service::PortfolioService']]]
 ];

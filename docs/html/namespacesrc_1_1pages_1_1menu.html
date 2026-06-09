@@ -144,6 +144,9 @@ Variables</h2></td></tr>
 <tr class="memitem:a550141a377a898e51059fbffecf77a31" id="r_a550141a377a898e51059fbffecf77a31"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a550141a377a898e51059fbffecf77a31">col2</a></td></tr>
 <tr class="memitem:a7da4eb5e7eb5f3ff4ed3feba12d0893e" id="r_a7da4eb5e7eb5f3ff4ed3feba12d0893e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7da4eb5e7eb5f3ff4ed3feba12d0893e">col3</a></td></tr>
 <tr class="memitem:a9b692931b28deb58044c000bee886913" id="r_a9b692931b28deb58044c000bee886913"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9b692931b28deb58044c000bee886913">col4</a></td></tr>
+<tr class="memitem:a108cd080e262db1b2391aa76753b37b2" id="r_a108cd080e262db1b2391aa76753b37b2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a108cd080e262db1b2391aa76753b37b2">delta_saldo</a> = <a class="el" href="#a6b02a5603c84334f717df39d4d97e576">saldo</a> - (<a class="el" href="#a7a78a34e7fb244ef99e7a4a6ae3e3785">total_receitas_ant</a> - <a class="el" href="#a1d47e0b51a24891a8b611d8e9d4ac898">total_despesas_ant</a>)</td></tr>
+<tr class="memitem:a08196a5da6f293adf3c0c877a5d6f6c9" id="r_a08196a5da6f293adf3c0c877a5d6f6c9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a08196a5da6f293adf3c0c877a5d6f6c9">delta_rec</a> = <a class="el" href="#ade6563face391bf2302d5ddec7a72fa9">total_receitas</a> - <a class="el" href="#a7a78a34e7fb244ef99e7a4a6ae3e3785">total_receitas_ant</a></td></tr>
+<tr class="memitem:a92895cdf076c9c0f9d67dfb8b856e183" id="r_a92895cdf076c9c0f9d67dfb8b856e183"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a92895cdf076c9c0f9d67dfb8b856e183">delta_desp</a> = <a class="el" href="#ad2646afbe33460a8c676176841829373">total_despesas</a> - <a class="el" href="#a1d47e0b51a24891a8b611d8e9d4ac898">total_despesas_ant</a></td></tr>
 <tr class="memitem:a35a9352c2e989012cca4ec8d50a78ec2" id="r_a35a9352c2e989012cca4ec8d50a78ec2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a35a9352c2e989012cca4ec8d50a78ec2">label</a></td></tr>
 <tr class="memitem:a27f6b20d3d1680c35bdbebdeda72dc7a" id="r_a27f6b20d3d1680c35bdbebdeda72dc7a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a27f6b20d3d1680c35bdbebdeda72dc7a">value</a></td></tr>
 <tr class="memitem:aa3ba5be135b778e8c0bc0d1c5dec36dc" id="r_aa3ba5be135b778e8c0bc0d1c5dec36dc"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa3ba5be135b778e8c0bc0d1c5dec36dc">delta</a></td></tr>
@@ -524,6 +527,48 @@ Painel principal com métricas, gráficos e visão consolidada do fluxo de caixa
       <table class="memname">
         <tr>
           <td class="memname">src.pages.menu.delta_color</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a92895cdf076c9c0f9d67dfb8b856e183" name="a92895cdf076c9c0f9d67dfb8b856e183"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92895cdf076c9c0f9d67dfb8b856e183">&#9670;&#160;</a></span>delta_desp</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.pages.menu.delta_desp = <a class="el" href="#ad2646afbe33460a8c676176841829373">total_despesas</a> - <a class="el" href="#a1d47e0b51a24891a8b611d8e9d4ac898">total_despesas_ant</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a08196a5da6f293adf3c0c877a5d6f6c9" name="a08196a5da6f293adf3c0c877a5d6f6c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08196a5da6f293adf3c0c877a5d6f6c9">&#9670;&#160;</a></span>delta_rec</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.pages.menu.delta_rec = <a class="el" href="#ade6563face391bf2302d5ddec7a72fa9">total_receitas</a> - <a class="el" href="#a7a78a34e7fb244ef99e7a4a6ae3e3785">total_receitas_ant</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a108cd080e262db1b2391aa76753b37b2" name="a108cd080e262db1b2391aa76753b37b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a108cd080e262db1b2391aa76753b37b2">&#9670;&#160;</a></span>delta_saldo</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.pages.menu.delta_saldo = <a class="el" href="#a6b02a5603c84334f717df39d4d97e576">saldo</a> - (<a class="el" href="#a7a78a34e7fb244ef99e7a4a6ae3e3785">total_receitas_ant</a> - <a class="el" href="#a1d47e0b51a24891a8b611d8e9d4ac898">total_despesas_ant</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">

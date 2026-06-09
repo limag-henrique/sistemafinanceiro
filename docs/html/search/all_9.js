@@ -21,14 +21,13 @@ var searchData=
   ['investir_5fem_5fmeta_18',['investir_em_meta',['../classfluxo__caixa_1_1_gerenciador_financeiro.html#aca208517fe530d405b6fbac9095a5ce1',1,'fluxo_caixa::GerenciadorFinanceiro']]],
   ['ir_5fservice_19',['ir_service',['../namespaceir__service.html',1,'']]],
   ['ir_5fservice_2epy_20',['ir_service.py',['../ir__service_8py.html',1,'']]],
-  ['is_5fcrypto_21',['is_crypto',['../namespacesrc_1_1pages_1_1portfolio.html#a6863ba41cd2c2af30fa4ce7846d97679',1,'src::pages::portfolio']]],
-  ['is_5fcustom_22',['is_custom',['../classativos_1_1_ativo_negociavel.html#ab1eb76857e63264736a7e1359a272d16',1,'ativos.AtivoNegociavel.is_custom'],['../classativos_1_1_renda_fixa.html#af2efeadd6894464c50d3a9319b448207',1,'ativos.RendaFixa.is_custom'],['../namespacesrc_1_1pages_1_1investimentos.html#a71bd2e83f027ed92204568ffebd4319e',1,'src.pages.investimentos.is_custom']]],
-  ['is_5fcustom_5finv_23',['is_custom_inv',['../namespacesrc_1_1pages_1_1investimentos.html#a0277f31d84a2a5dddd6f85e00a416d73',1,'src::pages::investimentos']]],
-  ['is_5fexpanded_24',['is_expanded',['../namespacesrc_1_1pages_1_1investimentos.html#af5786bd95aa1b9bd44d68148bf6b8188',1,'src::pages::investimentos']]],
-  ['is_5frenda_5ffixa_25',['is_renda_fixa',['../namespacesrc_1_1pages_1_1investimentos.html#a63fcfbae074cffe1b862f337366d7a78',1,'src::pages::investimentos']]],
-  ['is_5frenda_5ffixa_5flocal_26',['is_renda_fixa_local',['../namespacesrc_1_1pages_1_1investimentos.html#a7b3c7da1b89ee6a31aeb01d5cbdaa43d',1,'src::pages::investimentos']]],
-  ['is_5frenda_5ffixa_5fselecionada_27',['is_renda_fixa_selecionada',['../namespacesrc_1_1pages_1_1investimentos.html#af9a224f23f666fda7cf514e641666caa',1,'src::pages::investimentos']]],
-  ['is_5fusd_28',['is_usd',['../namespacesrc_1_1pages_1_1investimentos.html#a5f2f89fec2923b4a6023548419ae2f4f',1,'src::pages::investimentos']]],
-  ['is_5fusd_5fasset_29',['is_usd_asset',['../namespacesrc_1_1pages_1_1investimentos.html#acc0b9951fc050dda063b167b9eb3d4fa',1,'src::pages::investimentos']]],
-  ['is_5fusd_5fasset_5fanterior_30',['is_usd_asset_anterior',['../namespacesrc_1_1pages_1_1investimentos.html#a33f944b86b6248a7d243c3a00edcf702',1,'src::pages::investimentos']]]
+  ['is_5fcustom_21',['is_custom',['../classativos_1_1_ativo_negociavel.html#ab1eb76857e63264736a7e1359a272d16',1,'ativos.AtivoNegociavel.is_custom'],['../classativos_1_1_renda_fixa.html#af2efeadd6894464c50d3a9319b448207',1,'ativos.RendaFixa.is_custom'],['../namespacesrc_1_1pages_1_1investimentos.html#a71bd2e83f027ed92204568ffebd4319e',1,'src.pages.investimentos.is_custom']]],
+  ['is_5fcustom_5finv_22',['is_custom_inv',['../namespacesrc_1_1pages_1_1investimentos.html#a0277f31d84a2a5dddd6f85e00a416d73',1,'src::pages::investimentos']]],
+  ['is_5fexpanded_23',['is_expanded',['../namespacesrc_1_1pages_1_1investimentos.html#af5786bd95aa1b9bd44d68148bf6b8188',1,'src::pages::investimentos']]],
+  ['is_5frenda_5ffixa_24',['is_renda_fixa',['../namespacesrc_1_1pages_1_1investimentos.html#a63fcfbae074cffe1b862f337366d7a78',1,'src::pages::investimentos']]],
+  ['is_5frenda_5ffixa_5flocal_25',['is_renda_fixa_local',['../namespacesrc_1_1pages_1_1investimentos.html#a7b3c7da1b89ee6a31aeb01d5cbdaa43d',1,'src::pages::investimentos']]],
+  ['is_5frenda_5ffixa_5fselecionada_26',['is_renda_fixa_selecionada',['../namespacesrc_1_1pages_1_1investimentos.html#af9a224f23f666fda7cf514e641666caa',1,'src::pages::investimentos']]],
+  ['is_5fusd_27',['is_usd',['../namespacesrc_1_1pages_1_1investimentos.html#a5f2f89fec2923b4a6023548419ae2f4f',1,'src::pages::investimentos']]],
+  ['is_5fusd_5fasset_28',['is_usd_asset',['../namespacesrc_1_1pages_1_1investimentos.html#acc0b9951fc050dda063b167b9eb3d4fa',1,'src::pages::investimentos']]],
+  ['is_5fusd_5fasset_5fanterior_29',['is_usd_asset_anterior',['../namespacesrc_1_1pages_1_1investimentos.html#a33f944b86b6248a7d243c3a00edcf702',1,'src::pages::investimentos']]]
 ];

@@ -52,10 +52,11 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "____init_____8py.html",
-"classportfolio__service_1_1_portfolio_service.html#ad5c9a0cff3d37b9cd5d04e3ca42fb687",
-"namespacemembers_a.html",
-"namespacesrc_1_1pages_1_1investimentos.html#a6e5560bbf4afaa1b1484122316d301fd",
-"namespacesrc_1_1pages_1_1metas.html#af768ab9e5477d2172e55611841f7bddd"
+"classportfolio__service_1_1_portfolio_service.html#a93ddf12ee38231aa4db077db1834da1f",
+"namespacekraken__client.html#a62b2fb49e18b687c35bd16a024884c9b",
+"namespacesrc_1_1pages_1_1investimentos.html#a5921ac5916cbab73faf71e3ce41882ce",
+"namespacesrc_1_1pages_1_1metas.html#aab1bda329fcc256c416456b560a6a227",
+"namespaceyfinance__client.html#afaa3840b9fdaad2307beae7bd2342c2f"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';
