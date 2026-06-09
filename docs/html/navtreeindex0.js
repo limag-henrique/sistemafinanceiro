@@ -241,23 +241,13 @@ var NAVTREEINDEX0 =
 "classpersistencia_1_1_persistencia.html#afef101803bd6911ccbc2679aa72a7f92":[1,0,6,0,1],
 "classportfolio__service_1_1_portfolio_service.html":[0,0,12,0],
 "classportfolio__service_1_1_portfolio_service.html":[1,0,7,0],
-"classportfolio__service_1_1_portfolio_service.html#a09c572abaa3af8e82fe18bd1320b3803":[0,0,12,0,0],
-"classportfolio__service_1_1_portfolio_service.html#a09c572abaa3af8e82fe18bd1320b3803":[1,0,7,0,0],
-"classportfolio__service_1_1_portfolio_service.html#a46529f755906698cc531e38ccdb8c3cc":[0,0,12,0,7],
-"classportfolio__service_1_1_portfolio_service.html#a46529f755906698cc531e38ccdb8c3cc":[1,0,7,0,7],
-"classportfolio__service_1_1_portfolio_service.html#ac7dd7670477c0b9b8213077a02f11c00":[0,0,12,0,4],
-"classportfolio__service_1_1_portfolio_service.html#ac7dd7670477c0b9b8213077a02f11c00":[1,0,7,0,4],
-"classportfolio__service_1_1_portfolio_service.html#acd3eaa8134b160496df7a21c9b2d3bd8":[0,0,12,0,2],
-"classportfolio__service_1_1_portfolio_service.html#acd3eaa8134b160496df7a21c9b2d3bd8":[1,0,7,0,2],
-<<<<<<< HEAD
-"classportfolio__service_1_1_portfolio_service.html#ad5c9a0cff3d37b9cd5d04e3ca42fb687":[0,0,12,0,1],
-"classportfolio__service_1_1_portfolio_service.html#ad5c9a0cff3d37b9cd5d04e3ca42fb687":[1,0,7,0,1],
-"classportfolio__service_1_1_portfolio_service.html#ada6a6a74ea69c8a19155a9b8e9773d7c":[0,0,12,0,3],
-"classportfolio__service_1_1_portfolio_service.html#ada6a6a74ea69c8a19155a9b8e9773d7c":[1,0,7,0,3],
-"classportfolio__service_1_1_portfolio_service.html#ae0ba9bc871d62f4ab9e60263a3976077":[0,0,12,0,5],
-"classportfolio__service_1_1_portfolio_service.html#ae0ba9bc871d62f4ab9e60263a3976077":[1,0,7,0,5],
-"classportfolio__service_1_1_portfolio_service.html#afc486a694012a05593368c90321fd865":[0,0,12,0,6]
-=======
-"classportfolio__service_1_1_portfolio_service.html#ad5c9a0cff3d37b9cd5d04e3ca42fb687":[0,0,12,0,1]
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
+"classportfolio__service_1_1_portfolio_service.html#a09c572abaa3af8e82fe18bd1320b3803":[0,0,12,0,1],
+"classportfolio__service_1_1_portfolio_service.html#a09c572abaa3af8e82fe18bd1320b3803":[1,0,7,0,1],
+"classportfolio__service_1_1_portfolio_service.html#a237ad9419cf8d3e604d0c7428fd6d748":[0,0,12,0,14],
+"classportfolio__service_1_1_portfolio_service.html#a237ad9419cf8d3e604d0c7428fd6d748":[1,0,7,0,14],
+"classportfolio__service_1_1_portfolio_service.html#a46529f755906698cc531e38ccdb8c3cc":[0,0,12,0,13],
+"classportfolio__service_1_1_portfolio_service.html#a46529f755906698cc531e38ccdb8c3cc":[1,0,7,0,13],
+"classportfolio__service_1_1_portfolio_service.html#a857e4889c06895f807798494ff06ff2d":[0,0,12,0,0],
+"classportfolio__service_1_1_portfolio_service.html#a857e4889c06895f807798494ff06ff2d":[1,0,7,0,0],
+"classportfolio__service_1_1_portfolio_service.html#a93ddf12ee38231aa4db077db1834da1f":[0,0,12,0,10]
 };

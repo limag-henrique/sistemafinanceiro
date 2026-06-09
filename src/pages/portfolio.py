@@ -76,6 +76,7 @@ else:
         if pd.isna(qtd): qtd = 0
         
         preco_venda = row.get("preco_venda", 0)
+        proventos_recebidos = 0.0
         
         # Base é sempre o valor investido original
         if is_usd:
@@ -148,8 +149,9 @@ else:
                     if preco_ativo is None:
                         preco_ativo = row.get("preco_compra", 0)
                     valor_atual = qtd * preco_ativo
+                    proventos_recebidos = PortfolioService.calcular_proventos_recebidos(row)
                     
-                lucro_brl = valor_atual - valor_base
+                lucro_brl = (valor_atual - valor_base) + proventos_recebidos
                 rendimento = (lucro_brl / valor_base) * 100 if valor_base > 0 else 0
                 lucro_usd = 0.0
 
@@ -158,10 +160,10 @@ else:
         ir_status = f"{ir_info['status']} ({ir_info['aliquota']}%)" if ir_info['aliquota'] > 0 else ir_info['status']
         ir_devido = ir_info['valor_devido']
 
-        return pd.Series([valor_atual, lucro_brl, rendimento, lucro_usd, ir_status, ir_devido, valor_base])
+        return pd.Series([valor_atual, lucro_brl, rendimento, lucro_usd, ir_status, ir_devido, valor_base, proventos_recebidos])
 
     res = df_inv.apply(calcular_valores, axis=1)
-    df_inv[["valor_atual", "lucro_prejuizo", "rendimento", "lucro_usd", "ir_status", "ir_devido", "valor_investido_brl"]] = res
+    df_inv[["valor_atual", "lucro_prejuizo", "rendimento", "lucro_usd", "ir_status", "ir_devido", "valor_investido_brl", "proventos_recebidos"]] = res
 
     # Garante que status exista
     if "status" not in df_inv.columns:
@@ -178,7 +180,7 @@ else:
         rendimento_medio = (rendimentos_ponderados.sum() / total_investido) * 100
     else:
         rendimento_medio = 0
-    lucro_total = total_atual_inv - total_investido
+    lucro_total = df_investimentos["lucro_prejuizo"].sum()
     
     col1, col2, col3, col4 = st.columns(4)
     col1.metric("Total Investido", f"R$ {total_investido:,.2f}")
@@ -222,15 +224,16 @@ else:
     with col_rend2:
         # Tabela: Valor Pago vs Valor Atual
         st.markdown("**Posição Atualizada por Ativo**")
-        df_tabela_resumo = df_investimentos[["nome", "valor_investido_brl", "valor_atual", "rendimento", "lucro_usd"]].copy()
-        df_tabela_resumo.columns = ["Ativo", "Valor Pago (R$)", "Valor Atual (R$)", "Rendimento (%)", "Lucro (US$)"]
+        df_tabela_resumo = df_investimentos[["nome", "valor_investido_brl", "valor_atual", "proventos_recebidos", "rendimento", "lucro_usd"]].copy()
+        df_tabela_resumo["lucro_usd"] = df_investimentos.apply(lambda x: f"US$ {x['lucro_usd']:+.2f}" if x.get("operacao_usd") else "-", axis=1)
+        df_tabela_resumo.columns = ["Ativo", "Valor Pago (R$)", "Valor Atual (R$)", "Proventos (R$)", "Rendimento (%)", "Lucro (US$)"]
         
         st.dataframe(
             df_tabela_resumo.style.format({
                 "Valor Pago (R$)": "R$ {:,.2f}",
                 "Valor Atual (R$)": "R$ {:,.2f}",
-                "Rendimento (%)": "{:+.2f}%",
-                "Lucro (US$)": "US$ {:+.2f}"
+                "Proventos (R$)": "R$ {:,.2f}",
+                "Rendimento (%)": "{:+.2f}%"
             }),
             width="stretch",
             height=350,
@@ -264,7 +267,9 @@ else:
         lambda x: x["lucro_prejuizo"] - x["taxas_brl"] - (x["ir_devido"] if x["status"] == "Vendido" else 0), axis=1
     )
 
-    df_tabela = df_exibicao[["nome", "tipo", "Ação", "quantidade", "Data Compra", "Data Venda", "valor_investido_brl", "Retorno Calculado", "Retorno Real", "lucro_usd", "ir_status"]].copy()
+    df_exibicao["lucro_usd_fmt"] = df_exibicao.apply(lambda x: f"US$ {x['lucro_usd']:+.2f}" if x.get("operacao_usd") else "-", axis=1)
+
+    df_tabela = df_exibicao[["nome", "tipo", "Ação", "quantidade", "Data Compra", "Data Venda", "valor_investido_brl", "Retorno Calculado", "Retorno Real", "lucro_usd_fmt", "ir_status"]].copy()
     
     df_tabela.columns = ["Ativo", "Tipo", "Operação", "Quantidade", "Data Compra", "Data Venda", "Valor Investido (R$)", "Retorno Bruto (R$)", "Retorno Real (R$)", "Retorno (US$)", "Status IR"]
 
@@ -341,10 +346,10 @@ else:
 
     with tab_opt:
         st.markdown("Encontre a distribuição ideal para maximizar seu retorno ajustado ao risco.")
-        with st.expander("Clique para otimizar seus ativos de renda variável", expanded=False):
-            if len(ativos_otimizaveis) < 2:
-                st.warning("É necessário ter ao menos 2 ativos de Renda Variável (Ações, FIIs, ETFs) para rodar a otimização.")
-            else:
+        if len(ativos_otimizaveis) < 2:
+            st.warning("É necessário ter ao menos 2 ativos de Renda Variável (Ações, FIIs, ETFs) para rodar a otimização.")
+        else:
+            with st.expander("Clique para otimizar seus ativos de renda variável", expanded=False):
                 st.write(f"**Ativos que serão avaliados:** {', '.join(ativos_otimizaveis)}")
                 
                 if st.button("Gerar Alocação Ideal", type="primary"):

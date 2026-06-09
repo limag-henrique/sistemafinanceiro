@@ -147,6 +147,7 @@ var namespaces_dup =
       [ "buscar_ohlc", "namespaceyfinance__client.html#aaa8d671c8c249545f431fa2c1e09f4c6", null ],
       [ "buscar_preco_atual", "namespaceyfinance__client.html#a7e1ad0e61db18ad036353b3d417b17b1", null ],
       [ "buscar_precos_multiplos", "namespaceyfinance__client.html#aa13e5225ea3220a7d1b073c93fce4735", null ],
+      [ "normalizar_ticker_cotacao", "namespaceyfinance__client.html#a6d5489d8ce23e8f00d57b6958ec23e0b", null ],
       [ "_MAX_RETRIES", "namespaceyfinance__client.html#a951c9b06836227e0e216670e24b955b2", null ],
       [ "_RETRY_DELAY", "namespaceyfinance__client.html#a69e72dcc0c31e4856a951dc0a72454dc", null ],
       [ "yf", "namespaceyfinance__client.html#a2b5684838d6c109f04c97f38d9ba98d0", null ]

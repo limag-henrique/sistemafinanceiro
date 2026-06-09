@@ -4,10 +4,11 @@ Serviço de normalização e cálculo de posições e rendimentos do portfólio.
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from typing import Iterable, Any
 
-from src.services.validadores import valor_nao_negativo
+from src.exceptions import ValidacaoError
+from src.services.validadores import normalizar_data, valor_nao_negativo
 from src.services.yfinance_client import buscar_precos_multiplos, normalizar_ticker_cotacao
 
 
@@ -46,6 +47,17 @@ class PortfolioService:
         if preco <= 0 or preco != preco:
             return None
         return preco
+
+    @staticmethod
+    def _parse_data(valor) -> date | None:
+        if isinstance(valor, datetime):
+            return valor.date()
+        if isinstance(valor, date):
+            return valor
+        try:
+            return datetime.strptime(normalizar_data(valor), "%Y-%m-%d").date()
+        except (TypeError, ValueError, ValidacaoError):
+            return None
 
     @staticmethod
     def chaves_cotacao(investimento) -> list[str]:
@@ -95,6 +107,106 @@ class PortfolioService:
             return None
 
         return None
+
+    @staticmethod
+    def obter_preco_historico(ticker: str, data_referencia, janela_dias: int = 7) -> float | None:
+        """Busca o primeiro fechamento disponivel a partir da data informada.
+
+        Esta funcao nao cai para cotacao atual/cache: quando nao ha historico
+        para a janela solicitada, retorna None para evitar sugestoes enganosas.
+        """
+        data_ref = PortfolioService._parse_data(data_referencia)
+        if data_ref is None or data_ref > date.today():
+            return None
+
+        ticker_norm = normalizar_ticker_cotacao(str(ticker))
+        if not ticker_norm or ticker_norm == "INVALIDO_NAO_BUSCAR" or ticker_norm == "USD":
+            return None
+
+        janela = max(1, int(janela_dias))
+        data_fim = data_ref + timedelta(days=janela)
+
+        try:
+            from src.services.yfinance_client import buscar_historico_datas
+            historico = buscar_historico_datas(ticker_norm, data_ref.isoformat(), data_fim.isoformat())
+        except (ImportError, OSError, ValueError, TypeError, KeyError):
+            return None
+
+        for candle in historico or []:
+            data_candle = PortfolioService._parse_data(candle.get("data"))
+            if data_candle is None or data_candle < data_ref:
+                continue
+            preco = PortfolioService._preco_valido(candle.get("fechamento"))
+            if preco is not None:
+                return preco
+        return None
+
+    @staticmethod
+    def obter_preco_historico_investimento(investimento, data_referencia, janela_dias: int = 7) -> float | None:
+        ticker = PortfolioService.ticker_cotacao(investimento)
+        if not ticker:
+            return None
+        return PortfolioService.obter_preco_historico(ticker, data_referencia, janela_dias)
+
+    @staticmethod
+    def _tipo_recebe_proventos(tipo: str) -> bool:
+        import unicodedata
+
+        tipo_norm = unicodedata.normalize("NFKD", str(tipo or "")).encode("ascii", "ignore").decode("ascii").lower()
+        return any(chave in tipo_norm for chave in ("acao", "fii", "etf", "bdr"))
+
+    @staticmethod
+    def calcular_proventos_recebidos(investimento) -> float:
+        """Calcula proventos recebidos desde a compra, respeitando aportes."""
+        dados = PortfolioService.normalizar_investimento(investimento)
+        if not PortfolioService._tipo_recebe_proventos(dados.get("tipo", "")):
+            return 0.0
+
+        ticker = PortfolioService.ticker_cotacao(dados)
+        if not ticker or ticker == "USD":
+            return 0.0
+
+        data_compra = PortfolioService._parse_data(dados.get("data_compra"))
+        qtd_total = float(dados.get("quantidade", 0) or 0)
+        if data_compra is None or qtd_total <= 0 or qtd_total != qtd_total:
+            return 0.0
+
+        posicoes: list[tuple[date, float]] = []
+        aportes_raw = dados.get("aportes")
+        aportes = aportes_raw if isinstance(aportes_raw, list) else []
+        if aportes:
+            for aporte in aportes:
+                if not isinstance(aporte, dict):
+                    continue
+                data_aporte = PortfolioService._parse_data(aporte.get("data")) or data_compra
+                quantidade = float(aporte.get("quantidade", 0) or 0)
+                if quantidade > 0 and quantidade == quantidade:
+                    posicoes.append((data_aporte, quantidade))
+        else:
+            posicoes.append((data_compra, qtd_total))
+
+        if not posicoes:
+            return 0.0
+
+        try:
+            from src.services import proventos_service
+            df = proventos_service.buscar_proventos(ticker)
+        except (ImportError, OSError, ValueError, TypeError, KeyError):
+            return 0.0
+
+        if df is None or df.empty:
+            return 0.0
+
+        total = 0.0
+        for _, row in df.iterrows():
+            data_provento = PortfolioService._parse_data(row.get("data"))
+            valor_por_cota = PortfolioService._preco_valido(row.get("valor"))
+            if data_provento is None or valor_por_cota is None:
+                continue
+            quantidade_na_data = sum(qtd for data_pos, qtd in posicoes if data_pos <= data_provento)
+            total += quantidade_na_data * valor_por_cota
+
+        return round(total, 2)
 
     @staticmethod
     def cotacao_dolar(precos: dict[str, Any] | None, default: float | None = 5.0) -> float | None:

@@ -21,13 +21,16 @@ def filtrar_por_mes(lista, mes, ano):
             if data_dt.month == mes and data_dt.year == ano:
                 resultado.append(item)
             elif item.get("repetir", False):
-                mes_alvo = data_dt.month + 1
-                ano_alvo = data_dt.year
-                if mes_alvo > 12:
-                    mes_alvo = 1
-                    ano_alvo += 1
-                if mes_alvo == mes and ano_alvo == ano:
-                    resultado.append(item)
+                repeticoes = int(item.get("repeticoes", 1))
+                for i in range(1, repeticoes + 1):
+                    mes_alvo = data_dt.month + i
+                    ano_alvo = data_dt.year
+                    while mes_alvo > 12:
+                        mes_alvo -= 12
+                        ano_alvo += 1
+                    if mes_alvo == mes and ano_alvo == ano:
+                        resultado.append(item)
+                        break
         except (ValueError, TypeError, KeyError):
             continue
     return resultado
@@ -55,21 +58,25 @@ total_despesas_ant = sum(d["valor"] for d in despesas_ant)
 # LINHA 1 - Números principais
 col1, col2, col3, col4 = st.columns(4)
 
+delta_saldo = saldo - (total_receitas_ant - total_despesas_ant)
+delta_rec = total_receitas - total_receitas_ant
+delta_desp = total_despesas - total_despesas_ant
+
 col1.metric(
     label="Saldo do Mês",
     value=f"R$ {saldo:,.2f}",
-    delta=f"R$ {saldo - (total_receitas_ant - total_despesas_ant):,.2f}"
+    delta=f"-R$ {abs(delta_saldo):,.2f}" if delta_saldo < 0 else f"R$ {delta_saldo:,.2f}"
 )
 col2.metric(
     label="Receitas",
     value=f"R$ {total_receitas:,.2f}",
-    delta=f"R$ {total_receitas - total_receitas_ant:,.2f}"
+    delta=f"-R$ {abs(delta_rec):,.2f}" if delta_rec < 0 else f"R$ {delta_rec:,.2f}"
 )
 col3.metric(
     label="Despesas",
     value=f"R$ {total_despesas:,.2f}",
-    delta=f"R$ {total_despesas - total_despesas_ant:,.2f}",
-    delta_color="inverse"
+    delta=f"-R$ {abs(delta_desp):,.2f}" if delta_desp < 0 else f"R$ {delta_desp:,.2f}",
+    delta_color="normal"
 )
 col4.metric(
     label="Disponível p/ Aporte",
@@ -182,13 +189,15 @@ for r in st.session_state.receitas:
     if r.get("repetir", False):
         try:
             d_dt = datetime.strptime(normalizar_data(r.get("data", "")), "%Y-%m-%d")
-            m = d_dt.month + 1
-            y = d_dt.year
-            if m > 12:
-                m = 1
-                y += 1
-            nova_data = f"{d_dt.day:02d}/{m:02d}/{y}"
-            movimentacoes.append({"data": nova_data, "valor": r["valor"], "tipo": "Receita", "descricao": r["descricao"] + " (Repetido)"})
+            repeticoes = int(r.get("repeticoes", 1))
+            for i in range(1, repeticoes + 1):
+                m = d_dt.month + i
+                y = d_dt.year
+                while m > 12:
+                    m -= 12
+                    y += 1
+                nova_data = f"{d_dt.day:02d}/{m:02d}/{y}"
+                movimentacoes.append({"data": nova_data, "valor": r["valor"], "tipo": "Receita", "descricao": f"{r['descricao']} (Repetição {i}/{repeticoes})"})
         except (ValueError, TypeError, KeyError):
             pass
 
@@ -197,13 +206,15 @@ for d in st.session_state.despesas:
     if d.get("repetir", False):
         try:
             d_dt = datetime.strptime(normalizar_data(d.get("data", "")), "%Y-%m-%d")
-            m = d_dt.month + 1
-            y = d_dt.year
-            if m > 12:
-                m = 1
-                y += 1
-            nova_data = f"{d_dt.day:02d}/{m:02d}/{y}"
-            movimentacoes.append({"data": nova_data, "valor": -d["valor"], "tipo": "Despesa", "descricao": d["descricao"] + " (Repetido)"})
+            repeticoes = int(d.get("repeticoes", 1))
+            for i in range(1, repeticoes + 1):
+                m = d_dt.month + i
+                y = d_dt.year
+                while m > 12:
+                    m -= 12
+                    y += 1
+                nova_data = f"{d_dt.day:02d}/{m:02d}/{y}"
+                movimentacoes.append({"data": nova_data, "valor": -d["valor"], "tipo": "Despesa", "descricao": f"{d['descricao']} (Repetição {i}/{repeticoes})"})
         except (ValueError, TypeError, KeyError):
             pass
 
@@ -240,6 +251,7 @@ if movimentacoes:
             height=350,
             hovermode="x unified"
         )
+        fig_fluxo.update_xaxes(tickformat="%d/%m/%Y", hoverformat="%d/%m/%Y")
         fig_fluxo.update_traces(
             fill="tozeroy",
             line=dict(width=2.5),
@@ -269,6 +281,7 @@ if movimentacoes:
             height=350,
             hovermode="x unified"
         )
+        fig_diario.update_xaxes(tickformat="%d/%m/%Y", hoverformat="%d/%m/%Y")
         st.plotly_chart(fig_diario, width="stretch")
 else:
     st.success("Nenhuma movimentação registrada pra gerar o gráfico.")

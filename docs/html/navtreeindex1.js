@@ -1,15 +1,26 @@
 var NAVTREEINDEX1 =
 {
-<<<<<<< HEAD
-=======
-"classportfolio__service_1_1_portfolio_service.html#ad5c9a0cff3d37b9cd5d04e3ca42fb687":[1,0,7,0,1],
-"classportfolio__service_1_1_portfolio_service.html#ada6a6a74ea69c8a19155a9b8e9773d7c":[0,0,12,0,3],
-"classportfolio__service_1_1_portfolio_service.html#ada6a6a74ea69c8a19155a9b8e9773d7c":[1,0,7,0,3],
-"classportfolio__service_1_1_portfolio_service.html#ae0ba9bc871d62f4ab9e60263a3976077":[0,0,12,0,5],
-"classportfolio__service_1_1_portfolio_service.html#ae0ba9bc871d62f4ab9e60263a3976077":[1,0,7,0,5],
-"classportfolio__service_1_1_portfolio_service.html#afc486a694012a05593368c90321fd865":[0,0,12,0,6],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
-"classportfolio__service_1_1_portfolio_service.html#afc486a694012a05593368c90321fd865":[1,0,7,0,6],
+"classportfolio__service_1_1_portfolio_service.html#a93ddf12ee38231aa4db077db1834da1f":[1,0,7,0,10],
+"classportfolio__service_1_1_portfolio_service.html#aad1d17b1618ba98be3dec972a16e4a51":[0,0,12,0,12],
+"classportfolio__service_1_1_portfolio_service.html#aad1d17b1618ba98be3dec972a16e4a51":[1,0,7,0,12],
+"classportfolio__service_1_1_portfolio_service.html#ac08352dfb8d095280c5764c134c920d5":[0,0,12,0,7],
+"classportfolio__service_1_1_portfolio_service.html#ac08352dfb8d095280c5764c134c920d5":[1,0,7,0,7],
+"classportfolio__service_1_1_portfolio_service.html#ac15bede655829530aef427dc7e89a2da":[0,0,12,0,2],
+"classportfolio__service_1_1_portfolio_service.html#ac15bede655829530aef427dc7e89a2da":[1,0,7,0,2],
+"classportfolio__service_1_1_portfolio_service.html#ac7dd7670477c0b9b8213077a02f11c00":[0,0,12,0,6],
+"classportfolio__service_1_1_portfolio_service.html#ac7dd7670477c0b9b8213077a02f11c00":[1,0,7,0,6],
+"classportfolio__service_1_1_portfolio_service.html#acd3eaa8134b160496df7a21c9b2d3bd8":[0,0,12,0,4],
+"classportfolio__service_1_1_portfolio_service.html#acd3eaa8134b160496df7a21c9b2d3bd8":[1,0,7,0,4],
+"classportfolio__service_1_1_portfolio_service.html#ad5c9a0cff3d37b9cd5d04e3ca42fb687":[0,0,12,0,3],
+"classportfolio__service_1_1_portfolio_service.html#ad5c9a0cff3d37b9cd5d04e3ca42fb687":[1,0,7,0,3],
+"classportfolio__service_1_1_portfolio_service.html#ada6a6a74ea69c8a19155a9b8e9773d7c":[0,0,12,0,5],
+"classportfolio__service_1_1_portfolio_service.html#ada6a6a74ea69c8a19155a9b8e9773d7c":[1,0,7,0,5],
+"classportfolio__service_1_1_portfolio_service.html#ae0ba9bc871d62f4ab9e60263a3976077":[0,0,12,0,9],
+"classportfolio__service_1_1_portfolio_service.html#ae0ba9bc871d62f4ab9e60263a3976077":[1,0,7,0,9],
+"classportfolio__service_1_1_portfolio_service.html#ae486a029a84ec69a5ea2f48b74db743d":[0,0,12,0,8],
+"classportfolio__service_1_1_portfolio_service.html#ae486a029a84ec69a5ea2f48b74db743d":[1,0,7,0,8],
+"classportfolio__service_1_1_portfolio_service.html#afc486a694012a05593368c90321fd865":[0,0,12,0,11],
+"classportfolio__service_1_1_portfolio_service.html#afc486a694012a05593368c90321fd865":[1,0,7,0,11],
 "classreceita_1_1_receita.html":[0,0,14,0],
 "classreceita_1_1_receita.html":[1,0,8,0],
 "classreceita_1_1_receita.html#a08e43aeddabcb81303b757de653155cb":[0,0,14,0,6],
@@ -231,43 +242,12 @@ var NAVTREEINDEX1 =
 "namespacedespesa.html":[0,0,4],
 "namespacefluxo__caixa.html":[0,0,5],
 "namespaceinteligencia.html":[0,0,6],
-<<<<<<< HEAD
-"namespaceinteligencia.html#a1cd9e654efb4c9df97144eeda16e0cb6":[0,0,6,2],
-"namespaceinteligencia.html#a2b3eb66bd8f1fffb187e31c018a5a7c6":[0,0,6,3],
-"namespaceinteligencia.html#a659495f52d589705a58c8b34b87c7e7c":[0,0,6,0],
-"namespaceinteligencia.html#a66028b2e26c1496140c53f3b58c53d28":[0,0,6,1],
-"namespaceinteligencia.html#a7668732af07bd90788ba4c16bf6ecd88":[0,0,6,4],
-=======
 "namespaceinteligencia.html#a3df98115bed25094fff52a790e9e73d1":[0,0,6,0],
 "namespaceinteligencia.html#a47aa2667cb5d4f6a219ab1dfef207e10":[0,0,6,2],
 "namespaceinteligencia.html#a7668732af07bd90788ba4c16bf6ecd88":[0,0,6,4],
 "namespaceinteligencia.html#a85bda1f6d66ecb61473a7a058f3f5da5":[0,0,6,1],
 "namespaceinteligencia.html#a9efa201b3c2f0aa013a97cb6b2f34a2a":[0,0,6,3],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
 "namespaceir__service.html":[0,0,7],
 "namespaceir__service.html#a913eed92891c6eac0b1caada508864e9":[0,0,7,0],
-"namespacekraken__client.html":[0,0,8],
-"namespacekraken__client.html#a62b2fb49e18b687c35bd16a024884c9b":[0,0,8,0],
-"namespacekraken__client.html#ae0b6d25a6ff9a98a364f00af0e973ec1":[0,0,8,1],
-"namespacemarkowitz.html":[0,0,9],
-"namespacemarkowitz.html#a1058c17845a673e3f1d97686fc890a74":[0,0,9,5],
-"namespacemarkowitz.html#a745033f253e29b660d84c57aba56f256":[0,0,9,1],
-"namespacemarkowitz.html#a8cf0715a59d95a1b4d45544195ec66e1":[0,0,9,8],
-"namespacemarkowitz.html#a9258c6ce708e24ddb5153eb913912ab5":[0,0,9,7],
-"namespacemarkowitz.html#a98df72450b3735bf14aaa34514d06bb2":[0,0,9,4],
-"namespacemarkowitz.html#a9b2a6001ed092a0b6ae47d72c8115e8f":[0,0,9,2],
-"namespacemarkowitz.html#ab79d5e3ba08a79b604c1a59224b3717d":[0,0,9,3],
-"namespacemarkowitz.html#abac0027a99541a0dbe32babde61c5529":[0,0,9,9],
-"namespacemarkowitz.html#ac671d5cd3535203c1d9ec5a6e643424e":[0,0,9,6],
-"namespacemembers.html":[0,1,0],
-<<<<<<< HEAD
-"namespacemembers.html":[0,1,0,0],
-"namespacemembers_a.html":[0,1,0,1],
-"namespacemembers_b.html":[0,1,0,2],
-"namespacemembers_c.html":[0,1,0,3],
-"namespacemembers_d.html":[0,1,0,4],
-"namespacemembers_e.html":[0,1,0,5]
-=======
-"namespacemembers.html":[0,1,0,0]
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
+"namespacekraken__client.html":[0,0,8]
 };

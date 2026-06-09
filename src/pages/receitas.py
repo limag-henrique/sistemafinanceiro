@@ -20,7 +20,8 @@ except Exception as erro:
 if "receita_editando" not in st.session_state:
     st.session_state.receita_editando = None
 
-CATEGORIAS = ["geral", "salario", "trabalho", "freelance", "extra", "investimento", "outros"]
+from src.models.receita import Receita
+CATEGORIAS = Receita.CATEGORIAS_VALIDAS
 
 st.subheader("Adicionar Nova Receita")
 if "form_key_receita" not in st.session_state:

@@ -24,32 +24,19 @@ var searchData=
   ['prazo_5fmeses_5fedit_21',['prazo_meses_edit',['../namespacesrc_1_1pages_1_1metas.html#aa7b6e0c3c4c2c7aad38ca0b6be628771',1,'src::pages::metas']]],
   ['precisa_5fatualizar_22',['precisa_atualizar',['../classportfolio__service_1_1_portfolio_service.html#a46529f755906698cc531e38ccdb8c3cc',1,'portfolio_service::PortfolioService']]],
   ['preco_5fatual_23',['preco_atual',['../classsrc_1_1contratos_1_1ativo_1_1_ativo.html#a55219823c76d2841affa1383f3792a34',1,'src.contratos.ativo.Ativo.preco_atual()'],['../classativos_1_1_ativo_negociavel.html#a76fd118ea84d45f8f8f123c0ca7f4329',1,'ativos.AtivoNegociavel.preco_atual()'],['../classativos_1_1_renda_fixa.html#a3a2fb791d4366610fdd6709833114abc',1,'ativos.RendaFixa.preco_atual()']]],
-<<<<<<< HEAD
-  ['preco_5fatual_5fsugerido_24',['preco_atual_sugerido',['../namespacesrc_1_1pages_1_1investimentos.html#a8dac740b47e1057bd16093c30769bb92',1,'src::pages::investimentos']]],
-=======
   ['preco_5fatual_5fsugerido_24',['preco_atual_sugerido',['../namespacesrc_1_1pages_1_1investimentos.html#a3855ea96b584011350812b27b176ab61',1,'src::pages::investimentos']]],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
   ['preco_5fbuscado_25',['preco_buscado',['../namespacesrc_1_1pages_1_1investimentos.html#ad8d6f7a0c7dc5c883d5620776f4745e7',1,'src::pages::investimentos']]],
   ['preco_5fcompra_26',['preco_compra',['../classativos_1_1_ativo_negociavel.html#a4e222f56ad3f60de286cbf3006ccfdab',1,'ativos.AtivoNegociavel.preco_compra'],['../classativos_1_1_renda_fixa.html#ab9b623614dd007b79b51f9474f26e45d',1,'ativos.RendaFixa.preco_compra'],['../namespacesrc_1_1pages_1_1investimentos.html#af0b96ca01f2498abad2712c1cf05ef0a',1,'src.pages.investimentos.preco_compra']]],
   ['preco_5fmedio_27',['preco_medio',['../namespacesrc_1_1pages_1_1investimentos.html#a38c5bf1dd0c145879cfba10f7bb17d41',1,'src::pages::investimentos']]],
   ['preco_5fok_28',['preco_ok',['../namespacesrc_1_1pages_1_1investimentos.html#a9474367c929a9681bb16d5f242f65e95',1,'src::pages::investimentos']]],
-<<<<<<< HEAD
-  ['preco_5fsugerido_29',['preco_sugerido',['../namespacesrc_1_1pages_1_1investimentos.html#add269e97632e3654a62b2681633e3c80',1,'src::pages::investimentos']]],
-=======
-  ['preco_5fsugerido_29',['preco_sugerido',['../namespacesrc_1_1pages_1_1investimentos.html#ad3eabbd72b1cc11b1c56c88ca6444f6d',1,'src::pages::investimentos']]],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
+  ['preco_5fsugerido_29',['preco_sugerido',['../namespacesrc_1_1pages_1_1investimentos.html#abdb1ea3774ca3d17f984efe669e05597',1,'src::pages::investimentos']]],
   ['preco_5funitario_30',['preco_unitario',['../namespacesrc_1_1pages_1_1investimentos.html#abbb7e6e23e9c7f3f6e29dc003795bc89',1,'src::pages::investimentos']]],
   ['preco_5fvenda_5fdefault_31',['preco_venda_default',['../namespacesrc_1_1pages_1_1investimentos.html#a5a8611174fbaba32aec1c00b75ee1bc8',1,'src::pages::investimentos']]],
   ['precos_32',['precos',['../namespacesrc_1_1pages_1_1menu.html#ada3489cbdb526b06b1949900dd7b1d60',1,'src.pages.menu.precos'],['../namespacesrc_1_1pages_1_1portfolio.html#af84101004003463c42f13cb3019af7b3',1,'src.pages.portfolio.precos']]],
-  ['precos_5fatuais_33',['precos_atuais',['../namespacesrc_1_1pages_1_1portfolio.html#a18926cc2f2827f69cdc0e74b3e79ee9c',1,'src::pages::portfolio']]],
-  ['precos_5fkraken_34',['precos_kraken',['../namespacesrc_1_1pages_1_1portfolio.html#a034f7bd3e113314990d50bae350f361c',1,'src::pages::portfolio']]],
-<<<<<<< HEAD
-  ['preparar_5fdados_5fretornos_35',['preparar_dados_retornos',['../namespacemarkowitz.html#a430fb890f8506e9f8691f843bde730ff',1,'markowitz']]],
-  ['processar_5fitem_36',['processar_item',['../namespacesrc_1_1pages_1_1despesas.html#add0f5933579988cd0319a8eef9d450fc',1,'src.pages.despesas.processar_item()'],['../namespacesrc_1_1pages_1_1receitas.html#a94e6950e6525742e7cd916879ce29379',1,'src.pages.receitas.processar_item()']]],
-=======
+  ['precos_5fatuais_33',['precos_atuais',['../namespacesrc_1_1pages_1_1investimentos.html#a7de935a64d23d0e9433fb4dd048db623',1,'src.pages.investimentos.precos_atuais'],['../namespacesrc_1_1pages_1_1portfolio.html#a18926cc2f2827f69cdc0e74b3e79ee9c',1,'src.pages.portfolio.precos_atuais']]],
+  ['precos_5fsessao_34',['precos_sessao',['../namespacesrc_1_1pages_1_1portfolio.html#aa1078bd4e804f33919ed14186475f72e',1,'src::pages::portfolio']]],
   ['preparar_5fdados_5fretornos_35',['preparar_dados_retornos',['../namespacemarkowitz.html#a8cf0715a59d95a1b4d45544195ec66e1',1,'markowitz']]],
   ['processar_5fitem_36',['processar_item',['../namespacesrc_1_1pages_1_1despesas.html#a1b192d06744b09f712ba2269ce0ea24a',1,'src.pages.despesas.processar_item()'],['../namespacesrc_1_1pages_1_1receitas.html#afcb99e3e5c963d4dc38bc09029e65f10',1,'src.pages.receitas.processar_item()']]],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
   ['progresso_37',['progresso',['../classmeta_1_1_meta.html#a744651404ee2fce9b22a56072e4bbf67',1,'meta.Meta.progresso()'],['../namespacesrc_1_1pages_1_1menu.html#a2bd8cd267b2f86ed0b1d5d3672c6dd5e',1,'src.pages.menu.progresso'],['../namespacesrc_1_1pages_1_1metas.html#a25cf7a7f6e3f41d08f69fd28e37510c6',1,'src.pages.metas.progresso']]],
   ['prop_38',['prop',['../namespacesrc_1_1pages_1_1investimentos.html#a854bbd981f1787ea8bafd85ba92b3e42',1,'src.pages.investimentos.prop'],['../namespacesrc_1_1pages_1_1metas.html#a5312f0bdf2836724ef1aa1ca083e06b8',1,'src.pages.metas.prop']]],
   ['proventos_5fservice_39',['proventos_service',['../namespaceproventos__service.html',1,'']]],

@@ -19,6 +19,7 @@ class Despesa(Transacao):
         "saúde",
         "transferência",
         "investimento",
+        "aluguel",
         "outros",
     ]
 

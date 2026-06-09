@@ -99,10 +99,21 @@ def sugerir_ativos_descorrelacionados(tickers_atuais: list[str], periodo: str = 
         correlacoes = [float(c) for c in correlacoes if pd.notna(c)]
         if correlacoes:
             media_corr = float(np.mean(correlacoes))
+            if media_corr < -0.3:
+                just = "Forte correlação negativa. Excelente proteção contra quedas da carteira."
+            elif media_corr < 0:
+                just = "Correlação negativa. Boa opção de proteção (hedge) em quedas pontuais."
+            elif media_corr < 0.3:
+                just = "Baixa correlação ou descorrelacionado. Ajuda a diluir o risco de forma eficiente."
+            elif media_corr < 0.6:
+                just = "Correlação moderada. Diversificação parcial."
+            else:
+                just = "Correlação alta. Baixo potencial de diversificação."
+                
             sugestoes.append({
                 "ativo": ativo_div,
                 "correlacao_media": media_corr,
-                "justificativa": "menor correlação média com a carteira atual",
+                "justificativa": just,
             })
 
     sugestoes.sort(key=lambda x: float(str(x.get("correlacao_media", 0))))
