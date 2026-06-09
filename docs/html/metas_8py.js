@@ -1,5 +1,6 @@
 var metas_8py =
 [
+<<<<<<< HEAD
     [ "src.pages.metas.calcular_valor_ativo_vinculado", "namespacesrc_1_1pages_1_1metas.html#ac0e560ada8c1a00a70b586700c2ffab2", null ],
     [ "src.pages.metas.normalizar_meta_dict", "namespacesrc_1_1pages_1_1metas.html#a55d482535fcf60b22bd3a300fc2aee70", null ],
     [ "src.pages.metas.salvar_metas_atualizadas", "namespacesrc_1_1pages_1_1metas.html#adcc4e3f02c22dd2d8fda82261044a179", null ],
@@ -7,8 +8,17 @@ var metas_8py =
     [ "src.pages.metas.anos", "namespacesrc_1_1pages_1_1metas.html#a2db59fedcf9be21d10a0f936e4a59d57", null ],
     [ "src.pages.metas.aporte_sugerido", "namespacesrc_1_1pages_1_1metas.html#a3a1277c40a454730d1c225e762b623d3", null ],
     [ "src.pages.metas.ativos_atuais", "namespacesrc_1_1pages_1_1metas.html#a41d6652ee72e1fc9deb3cdc016280dcb", null ],
+=======
+    [ "src.pages.metas.calcular_valor_ativo_vinculado", "namespacesrc_1_1pages_1_1metas.html#a5608e9379f638aaf74ca51778c79a4ae", null ],
+    [ "src.pages.metas.normalizar_meta_dict", "namespacesrc_1_1pages_1_1metas.html#a1b2b83d9eb13a33387c5f1b9eb1d5817", null ],
+    [ "src.pages.metas.salvar_metas_atualizadas", "namespacesrc_1_1pages_1_1metas.html#a7a58f47369d9340f60271191b9fae52d", null ],
+    [ "src.pages.metas.alcançavel", "namespacesrc_1_1pages_1_1metas.html#a43b6086387d9c8845400514c6a95a10a", null ],
+    [ "src.pages.metas.anos", "namespacesrc_1_1pages_1_1metas.html#a2db59fedcf9be21d10a0f936e4a59d57", null ],
+    [ "src.pages.metas.aporte_sugerido", "namespacesrc_1_1pages_1_1metas.html#abf5e38fe917fe29b6e844b4ddf44d95f", null ],
+    [ "src.pages.metas.ativos_atuais", "namespacesrc_1_1pages_1_1metas.html#aa7f019a2ee8ef50a027e87b1a650cdc3", null ],
+>>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
     [ "src.pages.metas.ativos_validos", "namespacesrc_1_1pages_1_1metas.html#ab04f35a90ceff5e48e72866ffa38bcae", null ],
-    [ "src.pages.metas.ativos_vinculados", "namespacesrc_1_1pages_1_1metas.html#ae54fdfda581c7f1bb0ce435c6f234ec7", null ],
+    [ "src.pages.metas.ativos_vinculados", "namespacesrc_1_1pages_1_1metas.html#a982bfa0bf9cdfa366b82f3a0d8812cbd", null ],
     [ "src.pages.metas.ativos_vinculados_edit", "namespacesrc_1_1pages_1_1metas.html#a46f44027a297d6a1e66ba8cdeb61a3ea", null ],
     [ "src.pages.metas.ativos_vinculados_novos", "namespacesrc_1_1pages_1_1metas.html#a1b113166f9afc4010d5d77e51869dcdf", null ],
     [ "src.pages.metas.border", "namespacesrc_1_1pages_1_1metas.html#a66d346feffec6c68365e237d84f52ea7", null ],
@@ -37,20 +47,33 @@ var metas_8py =
     [ "src.pages.metas.fluxo", "namespacesrc_1_1pages_1_1metas.html#a8fe9e339cefc21e68090be3af47f1200", null ],
     [ "src.pages.metas.fv", "namespacesrc_1_1pages_1_1metas.html#a1eb3cc34144fcbec218682d08e88932a", null ],
     [ "src.pages.metas.i", "namespacesrc_1_1pages_1_1metas.html#a404b0780c515e9c40e7050a1a458651f", null ],
+<<<<<<< HEAD
     [ "src.pages.metas.i_rate", "namespacesrc_1_1pages_1_1metas.html#a4c2a7973b9a89322cecf0bf0a6aa0da3", null ],
+=======
+    [ "src.pages.metas.i_rate", "namespacesrc_1_1pages_1_1metas.html#a115e0bb65f234f1b6ed753f18b030dae", null ],
+>>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
     [ "src.pages.metas.index_edit", "namespacesrc_1_1pages_1_1metas.html#a21aa94ab2efe54a84311eb3055e72b6a", null ],
     [ "src.pages.metas.inv_dict", "namespacesrc_1_1pages_1_1metas.html#a17a2fba2b457abf2555562f7bbeceba9", null ],
     [ "src.pages.metas.investimentos", "namespacesrc_1_1pages_1_1metas.html#a9559ad04b844ea7be6f5f63623791e90", null ],
     [ "src.pages.metas.m", "namespacesrc_1_1pages_1_1metas.html#a8db594e6834307378f27609fd45e3df5", null ],
+<<<<<<< HEAD
     [ "src.pages.metas.maior_tempo_meses", "namespacesrc_1_1pages_1_1metas.html#a011a5b85cee1e1de2bb5b67cc0b7fed7", null ],
+=======
+    [ "src.pages.metas.maior_tempo_meses", "namespacesrc_1_1pages_1_1metas.html#a88acdd0f820669221d82229c8d5c96d5", null ],
+>>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
     [ "src.pages.metas.meses", "namespacesrc_1_1pages_1_1metas.html#a1602ef6aef100199d14decb1aebffffc", null ],
     [ "src.pages.metas.meta", "namespacesrc_1_1pages_1_1metas.html#aa3d596004c08f855dc80c976df0ef814", null ],
     [ "src.pages.metas.meta_editando", "namespacesrc_1_1pages_1_1metas.html#ab7fa57df33f7cc56ac24f0fbb53b3cd0", null ],
     [ "src.pages.metas.meta_obj", "namespacesrc_1_1pages_1_1metas.html#a6a496a2de294fd573ded235d396e3d30", null ],
     [ "src.pages.metas.metas", "namespacesrc_1_1pages_1_1metas.html#af89afc0029e871338097b3a4a726d8ab", null ],
     [ "src.pages.metas.metas_ativas", "namespacesrc_1_1pages_1_1metas.html#a36fca452e6d4f881901ce201fd5d9b88", null ],
+<<<<<<< HEAD
     [ "src.pages.metas.montante_atual", "namespacesrc_1_1pages_1_1metas.html#a77631864e6e5d48e76f890de50e94178", null ],
     [ "src.pages.metas.montante_atual_edit", "namespacesrc_1_1pages_1_1metas.html#afbc9db9c5e6bed8b45729f98668a76bc", null ],
+=======
+    [ "src.pages.metas.montante_atual", "namespacesrc_1_1pages_1_1metas.html#a2d060d1c2fd3d7f163f1a995f4252c17", null ],
+    [ "src.pages.metas.montante_atual_edit", "namespacesrc_1_1pages_1_1metas.html#a0c3dcede366afc6d8b45e085ef05e7c2", null ],
+>>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
     [ "src.pages.metas.nome", "namespacesrc_1_1pages_1_1metas.html#a7d32668e3ed3583e3cd4c22e16148c95", null ],
     [ "src.pages.metas.nome_ativo", "namespacesrc_1_1pages_1_1metas.html#a50f0d3bf84b08e556c60e27d501e8012", null ],
     [ "src.pages.metas.nome_edit", "namespacesrc_1_1pages_1_1metas.html#a5fe87f4dae40e0e1d21a594ef9f3dd3a", null ],
@@ -65,12 +88,21 @@ var metas_8py =
     [ "src.pages.metas.prop", "namespacesrc_1_1pages_1_1metas.html#a5312f0bdf2836724ef1aa1ca083e06b8", null ],
     [ "src.pages.metas.pv", "namespacesrc_1_1pages_1_1metas.html#aff8340c2be05252b52bb0716a8732ebf", null ],
     [ "src.pages.metas.resultado", "namespacesrc_1_1pages_1_1metas.html#a9aa326bf053f0810f7bc86d05d4c5d42", null ],
+<<<<<<< HEAD
     [ "src.pages.metas.saldo_aporte", "namespacesrc_1_1pages_1_1metas.html#a217d02ca0de69ed21ee1ac14ca76ddff", null ],
     [ "src.pages.metas.salvar", "namespacesrc_1_1pages_1_1metas.html#a0259964b06e8e9d6e63426041c301d06", null ],
     [ "src.pages.metas.sugestao", "namespacesrc_1_1pages_1_1metas.html#a40a86b909208352692104a05a7f61478", null ],
     [ "src.pages.metas.taxa_anual_media", "namespacesrc_1_1pages_1_1metas.html#aab1bda329fcc256c416456b560a6a227", null ],
     [ "src.pages.metas.taxas", "namespacesrc_1_1pages_1_1metas.html#a46b98f039c0f5a1841bdaf2bab7410e8", null ],
     [ "src.pages.metas.tempo_str", "namespacesrc_1_1pages_1_1metas.html#aae1c7d9b9bc455d32399263912129ad0", null ],
+=======
+    [ "src.pages.metas.saldo_aporte", "namespacesrc_1_1pages_1_1metas.html#a6e2796b27c237b7aa32eeb857534a3e8", null ],
+    [ "src.pages.metas.salvar", "namespacesrc_1_1pages_1_1metas.html#a0259964b06e8e9d6e63426041c301d06", null ],
+    [ "src.pages.metas.sugestao", "namespacesrc_1_1pages_1_1metas.html#aab1f9dcbd803924206108d01e23ba663", null ],
+    [ "src.pages.metas.taxa_anual_media", "namespacesrc_1_1pages_1_1metas.html#aab1bda329fcc256c416456b560a6a227", null ],
+    [ "src.pages.metas.taxas", "namespacesrc_1_1pages_1_1metas.html#a46b98f039c0f5a1841bdaf2bab7410e8", null ],
+    [ "src.pages.metas.tempo_str", "namespacesrc_1_1pages_1_1metas.html#a743bddbc68cbe93ea69d6447cff83ff3", null ],
+>>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
     [ "src.pages.metas.total_restante", "namespacesrc_1_1pages_1_1metas.html#a54a04738efa46063d3004ce06626cf80", null ],
     [ "src.pages.metas.True", "namespacesrc_1_1pages_1_1metas.html#ac647f035629861236a26133e0018dd51", null ],
     [ "src.pages.metas.unsafe_allow_html", "namespacesrc_1_1pages_1_1metas.html#a415de4790b77bfab92a168232bb12a5c", null ],

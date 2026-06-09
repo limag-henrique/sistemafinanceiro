@@ -1,6 +1,7 @@
 var searchData=
 [
   ['_5f_5fall_5f_5f_0',['__all__',['../namespacesrc_1_1contratos.html#a15289efd249b2cca3f5973fd20e475d6',1,'src.contratos.__all__'],['../namespacesrc_1_1factory.html#ac9b3e53a96a08411ace1b90c13459121',1,'src.factory.__all__']]],
+<<<<<<< HEAD
   ['_5f_5finit_5f_5f_1',['__init__',['../classsrc_1_1contratos_1_1cofrinho_1_1_meta_financeira.html#a711f98308548601d5dfe6bbdf445a661',1,'src.contratos.cofrinho.MetaFinanceira.__init__()'],['../classativos_1_1_ativo_negociavel.html#a5db08b4f9bbbc31942274d107b31868c',1,'ativos.AtivoNegociavel.__init__()'],['../classativos_1_1_renda_fixa.html#a22dd98283a2321d3f02c9e69a4ea7437',1,'ativos.RendaFixa.__init__()'],['../classdespesa_1_1_despesa.html#a1f8726d56b93e35cce966b2064593d16',1,'despesa.Despesa.__init__()'],['../classfluxo__caixa_1_1_gerenciador_financeiro.html#a46d1ffc458efc890bcfda4e5501052a7',1,'fluxo_caixa.GerenciadorFinanceiro.__init__()'],['../classmeta_1_1_meta.html#aa944c263549a6b6f20916d9b78ca2254',1,'meta.Meta.__init__()'],['../classreceita_1_1_receita.html#a734505a0e0346554a2a179b8605a9377',1,'receita.Receita.__init__()']]],
   ['_5f_5finit_5f_5f_2epy_2',['__init__.py',['../____init_____8py.html',1,'(Global Namespace)'],['../contratos_2____init_____8py.html',1,'(Global Namespace)'],['../factory_2____init_____8py.html',1,'(Global Namespace)'],['../pages_2____init_____8py.html',1,'(Global Namespace)']]],
   ['_5fbase_5furl_3',['_BASE_URL',['../namespacetaxa__service.html#a52789ac8cee86a282e94ef9d63ed2b22',1,'taxa_service']]],
@@ -13,11 +14,26 @@ var searchData=
   ['_5fcategoria_10',['_categoria',['../classdespesa_1_1_despesa.html#afa1b8c32b09ed74cf117f62520616543',1,'despesa.Despesa._categoria'],['../classreceita_1_1_receita.html#ac23dbabd6ac60fac59f8a282aebac790',1,'receita.Receita._categoria']]],
   ['_5fchave_5fcache_11',['_CHAVE_CACHE',['../namespacetaxa__service.html#acacb63c3fa66aaabb18ca6dfc13cf677',1,'taxa_service']]],
   ['_5fdados_5finiciais_5finvestimentos_12',['_dados_iniciais_investimentos',['../namespacesrc_1_1app.html#afd9e6939b6e9d2927e4a6b116fd06a5d',1,'src::app']]],
+=======
+  ['_5f_5finit_5f_5f_1',['__init__',['../classsrc_1_1contratos_1_1cofrinho_1_1_meta_financeira.html#a711f98308548601d5dfe6bbdf445a661',1,'src.contratos.cofrinho.MetaFinanceira.__init__()'],['../classativos_1_1_ativo_negociavel.html#ab1f506fbb33bdaaf891981e8fffb15d9',1,'ativos.AtivoNegociavel.__init__()'],['../classativos_1_1_renda_fixa.html#ae31d3515aab4223418ffee8798082fe7',1,'ativos.RendaFixa.__init__()'],['../classdespesa_1_1_despesa.html#a1f8726d56b93e35cce966b2064593d16',1,'despesa.Despesa.__init__()'],['../classfluxo__caixa_1_1_gerenciador_financeiro.html#a46d1ffc458efc890bcfda4e5501052a7',1,'fluxo_caixa.GerenciadorFinanceiro.__init__()'],['../classmeta_1_1_meta.html#aa944c263549a6b6f20916d9b78ca2254',1,'meta.Meta.__init__()'],['../classreceita_1_1_receita.html#a734505a0e0346554a2a179b8605a9377',1,'receita.Receita.__init__()']]],
+  ['_5f_5finit_5f_5f_2epy_2',['__init__.py',['../____init_____8py.html',1,'(Global Namespace)'],['../contratos_2____init_____8py.html',1,'(Global Namespace)'],['../factory_2____init_____8py.html',1,'(Global Namespace)'],['../pages_2____init_____8py.html',1,'(Global Namespace)']]],
+  ['_5fbase_5furl_3',['_BASE_URL',['../namespacetaxa__service.html#a52789ac8cee86a282e94ef9d63ed2b22',1,'taxa_service']]],
+  ['_5fbuscar_5fserie_4',['_buscar_serie',['../namespacetaxa__service.html#a2bc03965eba465457fec5f20986cccdf',1,'taxa_service']]],
+  ['_5fcaminho_5',['_caminho',['../namespacestorage__service.html#a9a9613e53c7117e3324942817018758f',1,'storage_service']]],
+  ['_5fcaminho_5fcache_6',['_CAMINHO_CACHE',['../namespacecache__service.html#ac5688f02e2bf881fb1b56d2b9fb7da3a',1,'cache_service']]],
+  ['_5fcarregar_5fcache_7',['_carregar_cache',['../namespacecache__service.html#a237f44a1929ad6f469f4bc62d98c7e07',1,'cache_service']]],
+  ['_5fcarregar_5fjson_8',['_carregar_json',['../namespacestorage__service.html#a6cd6e4e4c9d309fc7e7a799df3805248',1,'storage_service']]],
+  ['_5fcarregar_5fusuarios_9',['_carregar_usuarios',['../namespaceusuario__service.html#a92ab0b6c570bbce40debbdd861f8dc78',1,'usuario_service']]],
+  ['_5fcategoria_10',['_categoria',['../classdespesa_1_1_despesa.html#afa1b8c32b09ed74cf117f62520616543',1,'despesa.Despesa._categoria'],['../classreceita_1_1_receita.html#ac23dbabd6ac60fac59f8a282aebac790',1,'receita.Receita._categoria']]],
+  ['_5fchave_5fcache_11',['_CHAVE_CACHE',['../namespacetaxa__service.html#acacb63c3fa66aaabb18ca6dfc13cf677',1,'taxa_service']]],
+  ['_5fdados_5finiciais_5finvestimentos_12',['_dados_iniciais_investimentos',['../namespacesrc_1_1app.html#a8d21baad577d5bde359a200ec346792a',1,'src::app']]],
+>>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
   ['_5fdata_13',['_data',['../classdespesa_1_1_despesa.html#abdd6218a1c4da9654de2d8abd3b3d5b0',1,'despesa.Despesa._data'],['../classreceita_1_1_receita.html#abe1c256633a2ce283b074bee85812b74',1,'receita.Receita._data']]],
   ['_5fdata_5fedit_5fval_14',['_data_edit_val',['../namespacesrc_1_1pages_1_1despesas.html#aa3e276532155cc9209e46748a0613cac',1,'src.pages.despesas._data_edit_val'],['../namespacesrc_1_1pages_1_1receitas.html#aaced86384b5ad298b4f6cc4dd23ac069',1,'src.pages.receitas._data_edit_val']]],
   ['_5fdescricao_15',['_descricao',['../classdespesa_1_1_despesa.html#add6c8ce69535fd58702066d247421a28',1,'despesa.Despesa._descricao'],['../classreceita_1_1_receita.html#af8596fbc80ff14a803d6759d9d8b579c',1,'receita.Receita._descricao']]],
   ['_5fdt_5fcompra_16',['_dt_compra',['../namespacesrc_1_1pages_1_1investimentos.html#a09e8dcdd1841eaaa22a806e2d49e79cb',1,'src::pages::investimentos']]],
   ['_5fdt_5fvenda_17',['_dt_venda',['../namespacesrc_1_1pages_1_1investimentos.html#a0181fa27af5efdaa18ddf3ee9ae4a3e2',1,'src::pages::investimentos']]],
+<<<<<<< HEAD
   ['_5fe_5ffalha_5fdns_18',['_e_falha_dns',['../namespaceproventos__service.html#a43d885963881272b2658594ab234346b',1,'proventos_service._e_falha_dns()'],['../namespaceyfinance__client.html#a7e645b8f1404f1d338f3bda224f89188',1,'yfinance_client._e_falha_dns()']]],
   ['_5fe_5frate_5flimit_19',['_e_rate_limit',['../namespaceproventos__service.html#adfff086923a2fc6808d44717ffd6f696',1,'proventos_service._e_rate_limit()'],['../namespaceyfinance__client.html#a0a4977392c35d44dffc403135fa143fe',1,'yfinance_client._e_rate_limit()']]],
   ['_5fexibir_5fdetalhes_5ftecnicos_20',['_exibir_detalhes_tecnicos',['../namespaceui__helpers.html#afed8e424af5c03874c18bc76ac713854',1,'ui_helpers']]],
@@ -38,10 +54,33 @@ var searchData=
   ['_5fparsear_5fregistro_35',['_parsear_registro',['../namespacetaxa__service.html#a4f12afc3ce361c6c45796008a6aaa4af',1,'taxa_service']]],
   ['_5fpopular_5fregistry_36',['_popular_registry',['../namespacesrc_1_1factory_1_1ativo__factory.html#abaff7eb6870eb09cb0ead69eda354a1f',1,'src::factory::ativo_factory']]],
   ['_5freconstruir_5finvestimento_37',['_reconstruir_investimento',['../namespacestorage__service.html#a8d130794398774cfb37d726d9e014c02',1,'storage_service']]],
+=======
+  ['_5fe_5ffalha_5fdns_18',['_e_falha_dns',['../namespaceproventos__service.html#ab0a5f6520aafc81fab341952eaa8cecd',1,'proventos_service._e_falha_dns()'],['../namespaceyfinance__client.html#ab0a5f6520aafc81fab341952eaa8cecd',1,'yfinance_client._e_falha_dns()']]],
+  ['_5fe_5frate_5flimit_19',['_e_rate_limit',['../namespaceproventos__service.html#a1f0b409b193a274b948cd3c35efff6fa',1,'proventos_service._e_rate_limit()'],['../namespaceyfinance__client.html#a1f0b409b193a274b948cd3c35efff6fa',1,'yfinance_client._e_rate_limit()']]],
+  ['_5fexibir_5fdetalhes_5ftecnicos_20',['_exibir_detalhes_tecnicos',['../namespaceui__helpers.html#af70ca1d3e28241fc1ee1f20e9142f0c4',1,'ui_helpers']]],
+  ['_5ffetch_5fkraken_5fprices_5fws_21',['_fetch_kraken_prices_ws',['../namespacekraken__client.html#a62b2fb49e18b687c35bd16a024884c9b',1,'kraken_client']]],
+  ['_5ffixa_22',['_fixa',['../classreceita_1_1_receita.html#a7df60e5d343fc245c36ba4c96b2c3b14',1,'receita::Receita']]],
+  ['_5fformatos_5fdata_23',['_FORMATOS_DATA',['../namespacevalidadores.html#a9800e5973224e565141c35190d0724b0',1,'validadores']]],
+  ['_5fget_5fcom_5fretry_24',['_get_com_retry',['../namespacebacen__client.html#aa98e66a2f523ac068d6679c7e2e75f2a',1,'bacen_client']]],
+  ['_5fhash_5fsenha_25',['_hash_senha',['../namespaceusuario__service.html#a78094effe22340219c6d122a5f063f87',1,'usuario_service']]],
+  ['_5flimpar_5findice_26',['_limpar_indice',['../namespaceyfinance__client.html#a0237d6f831e0f3388de77cb3bd211ad9',1,'yfinance_client']]],
+  ['_5fmax_5fretries_27',['_MAX_RETRIES',['../namespacebacen__client.html#a0b7955a3683cbf0f18a7bb81be1aa63d',1,'bacen_client._MAX_RETRIES'],['../namespaceproventos__service.html#ac957c0ee33086325dee4776c01d9d7f9',1,'proventos_service._MAX_RETRIES'],['../namespacetaxa__service.html#a43b91c244eb2125f4cb9f40b76d455c2',1,'taxa_service._MAX_RETRIES'],['../namespaceyfinance__client.html#a951c9b06836227e0e216670e24b955b2',1,'yfinance_client._MAX_RETRIES']]],
+  ['_5fmensagens_28',['_MENSAGENS',['../namespaceui__helpers.html#a87b5c7750173b4da147b9728298277c0',1,'ui_helpers']]],
+  ['_5fmodelo_29',['_modelo',['../classtransacao__service_1_1_transacao_service.html#ae16397aad05a2182502b875ccdb297a7',1,'transacao_service::TransacaoService']]],
+  ['_5fneg_5fsharpe_30',['_neg_sharpe',['../namespacemarkowitz.html#a745033f253e29b660d84c57aba56f256',1,'markowitz']]],
+  ['_5fnormalizar_5fcategoria_31',['_normalizar_categoria',['../classreceita_1_1_receita.html#adb418494421798f0fcf04eb4df22fcbc',1,'receita::Receita']]],
+  ['_5fnormalizar_5flogin_32',['_normalizar_login',['../namespaceusuario__service.html#a91b2108eda796d4e063ea6e511ba107d',1,'usuario_service']]],
+  ['_5fnormalizar_5fticker_33',['_normalizar_ticker',['../namespaceproventos__service.html#a903221bf2c2e85decedd17bb1799c850',1,'proventos_service._normalizar_ticker()'],['../namespaceyfinance__client.html#a903221bf2c2e85decedd17bb1799c850',1,'yfinance_client._normalizar_ticker()']]],
+  ['_5fnormalizar_5ftipo_34',['_normalizar_tipo',['../namespacesrc_1_1factory_1_1ativo__factory.html#a855b9f998e8f68d502a8a1545ece872e',1,'src::factory::ativo_factory']]],
+  ['_5fparsear_5fregistro_35',['_parsear_registro',['../namespacetaxa__service.html#a06eb134b964e8782c75a0b736cffbf3f',1,'taxa_service']]],
+  ['_5fpopular_5fregistry_36',['_popular_registry',['../namespacesrc_1_1factory_1_1ativo__factory.html#a91da1916b7353d5ba41165f84ef041ac',1,'src::factory::ativo_factory']]],
+  ['_5freconstruir_5finvestimento_37',['_reconstruir_investimento',['../namespacestorage__service.html#a6fa3251fd18a3e405c07d46b45143906',1,'storage_service']]],
+>>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
   ['_5fregistry_38',['_REGISTRY',['../namespacesrc_1_1factory_1_1ativo__factory.html#a6973c8b0c72af9ba2289081acdb88aa8',1,'src::factory::ativo_factory']]],
   ['_5frepeticoes_39',['_repeticoes',['../classdespesa_1_1_despesa.html#a817e0cd34798e1f471e91433c563d1eb',1,'despesa.Despesa._repeticoes'],['../classreceita_1_1_receita.html#aa9acbf6e1cf1e5e861fecd9b64113184',1,'receita.Receita._repeticoes']]],
   ['_5frepetir_40',['_repetir',['../classdespesa_1_1_despesa.html#ad60b8654995e4258c5f5c15b643d198a',1,'despesa.Despesa._repetir'],['../classreceita_1_1_receita.html#a15b42b5e42b9f760b305a602430c8437',1,'receita.Receita._repetir']]],
   ['_5fretry_5fdelay_41',['_RETRY_DELAY',['../namespacebacen__client.html#ab50ff5239f86ff8c7ac7142a61ab66de',1,'bacen_client._RETRY_DELAY'],['../namespaceproventos__service.html#a84a23a86acb76ca784705174ae5a63d2',1,'proventos_service._RETRY_DELAY'],['../namespacetaxa__service.html#a4f4fe26b2d0762fc3b74c4e6a5929b75',1,'taxa_service._RETRY_DELAY'],['../namespaceyfinance__client.html#a69e72dcc0c31e4856a951dc0a72454dc',1,'yfinance_client._RETRY_DELAY']]],
+<<<<<<< HEAD
   ['_5fsalvar_5fcache_42',['_salvar_cache',['../namespacecache__service.html#a7b8ded2ca51c9f702f3b6ac6c14daeec',1,'cache_service']]],
   ['_5fsalvar_5fusuarios_43',['_salvar_usuarios',['../namespaceusuario__service.html#a3f778d56fba27e0487d5061d35d67f1b',1,'usuario_service']]],
   ['_5fserializar_5fitem_44',['_serializar_item',['../namespacestorage__service.html#acbaae90f08175e7a5763c7e7fe5a5b31',1,'storage_service']]],
@@ -52,4 +91,16 @@ var searchData=
   ['_5fvalor_49',['_valor',['../classdespesa_1_1_despesa.html#a911b801b8799d906e160afa44fd53755',1,'despesa.Despesa._valor'],['../classreceita_1_1_receita.html#abf6434dde5c16dca3cb6fb3e3966eef4',1,'receita.Receita._valor'],['../classfluxo__caixa_1_1_fluxo_caixa.html#a4d3eccbab44ff7870480cdf4d3d9d37b',1,'fluxo_caixa.FluxoCaixa._valor()']]],
   ['_5fyf_5fdisponivel_50',['_yf_disponivel',['../namespaceproventos__service.html#a11c0120e027ffe13f27d50d69db687e2',1,'proventos_service']]],
   ['_5fyfinance_5fdisponivel_51',['_yfinance_disponivel',['../namespaceyfinance__client.html#a206c00769dca0d8ddfef21f363dc5183',1,'yfinance_client']]]
+=======
+  ['_5fsalvar_5fcache_42',['_salvar_cache',['../namespacecache__service.html#a2bfbd7bbd8198e5b2bb67c6d5a687581',1,'cache_service']]],
+  ['_5fsalvar_5fusuarios_43',['_salvar_usuarios',['../namespaceusuario__service.html#a771742cc2cd97621ce8aa4beac16bba3',1,'usuario_service']]],
+  ['_5fserializar_5fitem_44',['_serializar_item',['../namespacestorage__service.html#a6dcc66f6bc8fc84701679b56f97f18c8',1,'storage_service']]],
+  ['_5ftaxa_5fmensal_45',['_taxa_mensal',['../classmeta_1_1_meta.html#a48d49e215f2ccc1f855451ef98f64c78',1,'meta::Meta']]],
+  ['_5ftimeout_46',['_TIMEOUT',['../namespacebacen__client.html#afc1f77a6cb9ea41bb1a79173703c8e5e',1,'bacen_client._TIMEOUT'],['../namespacetaxa__service.html#adbda3f6e8741aa51bc0d173ff7a24f54',1,'taxa_service._TIMEOUT']]],
+  ['_5ftransacoes_47',['_transacoes',['../classfluxo__caixa_1_1_gerenciador_financeiro.html#a83ce0c696bf78a601248fa5521238ac6',1,'fluxo_caixa::GerenciadorFinanceiro']]],
+  ['_5fusuario_5fseguro_48',['_usuario_seguro',['../namespacestorage__service.html#ab998fce073a88d10d780ef0b5fbec909',1,'storage_service']]],
+  ['_5fvalor_49',['_valor',['../classdespesa_1_1_despesa.html#a911b801b8799d906e160afa44fd53755',1,'despesa.Despesa._valor'],['../classreceita_1_1_receita.html#abf6434dde5c16dca3cb6fb3e3966eef4',1,'receita.Receita._valor'],['../classfluxo__caixa_1_1_fluxo_caixa.html#a4d3eccbab44ff7870480cdf4d3d9d37b',1,'fluxo_caixa.FluxoCaixa._valor()']]],
+  ['_5fyf_5fdisponivel_50',['_yf_disponivel',['../namespaceproventos__service.html#a98213331f182a9c20d2d674488699cc5',1,'proventos_service']]],
+  ['_5fyfinance_5fdisponivel_51',['_yfinance_disponivel',['../namespaceyfinance__client.html#a99f8516c004be701375a3ccd6acc6066',1,'yfinance_client']]]
+>>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
 ];

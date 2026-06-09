@@ -1,5 +1,6 @@
 # Sistema Financeiro e Gestão de Investimentos
 
+<<<<<<< HEAD
 [Link do Vídeo de Demonstração (se possui limite, considerar só os primeiros 5 min)](https://drive.google.com/file/d/1DtaWoGiX8aYtY3E3D5qI6Yujjf9HMpPs/view?usp=sharing)
 ---
 
@@ -14,6 +15,9 @@ O sistema foi implementado para suportar cenários reais de acompanhamento finan
 - integração com fontes externas como Yahoo Finance e Banco Central (via serviços em `src/services/`).
 
 O objetivo principal é oferecer uma ferramenta acadêmica e funcional para simulação e acompanhamento de finanças pessoais, mantendo a lógica separada em módulos e favorecendo testes automatizados.
+=======
+[Link do Vídeo de Demonstração (se o limite pontuar, considerar só os primeiros 5 min)](https://drive.google.com/file/d/1lvhCmMNL6Vd6hbValZWJa7xLvFc0a1ms/view?usp=sharing)
+>>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
 
 ---
 
@@ -42,6 +46,7 @@ Ferramentas de automação:
 
 A organização atual do repositório é a seguinte:
 
+<<<<<<< HEAD
 - `src/` — aplicação principal e módulos de negócios.
   - `app.py` — ponto de entrada da interface Streamlit e autenticação de usuário.
   - `pages/` — telas de navegação (receitas, despesas, metas, investimentos, relatório).
@@ -54,6 +59,13 @@ A organização atual do repositório é a seguinte:
 - `docs/` — documentação de suporte, user stories e artefatos do projeto.
 - `docs/html/` — documentação gerada pelo Doxygen.
 - `scripts/` — utilitários auxiliares de manutenção/refatoração.
+=======
+- `make install`
+- `make run`
+- `make test`
+- `make docs`
+- `make docs-open`
+>>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
 
 Relação entre os módulos:
 
@@ -155,8 +167,21 @@ Passo a passo para preparar o ambiente local:
    ```bash
    make run
    ```
+<<<<<<< HEAD
 
 5. Abra o navegador na URL exibida pelo Streamlit (normalmente `http://localhost:8501`).
+=======
+3. Executar testes:
+   ```bash
+   make test
+   ```
+4. Gerar e acessar a documentação Doxygen no navegador:
+   ```bash
+   make docs-open
+   ```
+
+### Alternativa de instalação e exeução sem o Make
+>>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
 
 ---
 
@@ -312,7 +337,34 @@ A documentação gerada contempla classes, contratos abstratos, serviços e mód
 
 ---
 
+<<<<<<< HEAD
 ## 12. Equipe
+=======
+## 5. Tratamento de Exceções e Programação Defensiva
+
+O sistema possui um modelo de tratamento de falhas contínuo em suas camadas críticas:
+- **Requisições de Rede e APIs (`src/services/`):** Utiliza blocos fechados de `try/except` que capturam as principais falhas da web (Ex: YFinance e Bacen).
+  - `Timeout`, `ConnectionError`, `gaierror`: Se a rede cair ou o serviço estiver instável, esses erros são engolidos no backend e acionam o **Cache Offline** fallback. O sistema continua rodando com a última cotação salva em disco (`cache_api.json`).
+  - `HTTPError`: Limitação de chamadas (Rate Limit/HTTP 429) tratada de forma silenciosa via Backoff Exponencial (tentativas de 2s, 4s, 8s de espera) sem que a View caia.
+- **Camada de Apresentação (View/Streamlit):** Os formulários possuem filtros severos de entrada. Em caso de tipos errados (ex: string onde seria valor), é levantada a classe `ValidacaoError` com emissão apenas de alertas amigáveis amarelos (`st.warning()`), blindando a execução de stack traces complexos para o usuário final.
+
+---
+
+## 6. Documentação (Doxygen)
+
+A documentação técnica avançada do código base (classes, atributos, métodos e contratos) pode ser gerada via Doxygen, de forma automatizada pelo fluxo configurado no Makefile.
+
+- **Como gerar e abrir automaticamente no navegador:**
+  ```bash
+  make docs-open
+  ```
+  *(Obs: Requer que o `doxygen` esteja previamente instalado no path do seu sistema operacional).*
+- **Onde acessar:** O comando acima criará um diretório `docs/html/` e abrirá o arquivo `docs/html/index.html` no seu navegador padrão. (Caso queira apenas gerar os arquivos, utilize `make docs`).
+
+---
+
+## 7. Equipe e Contribuições
+>>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
 
 - **Henrique Lima:**
   - Arquitetura de base Orientada a Objetos e refatoração de heranças (`Transacao`).

@@ -1,11 +1,16 @@
 var despesas_8py =
 [
+<<<<<<< HEAD
     [ "src.pages.despesas.clear_form_despesa", "namespacesrc_1_1pages_1_1despesas.html#a839260b4e970c513a58c0a9557f1f295", null ],
     [ "src.pages.despesas.processar_item", "namespacesrc_1_1pages_1_1despesas.html#add0f5933579988cd0319a8eef9d450fc", null ],
+=======
+    [ "src.pages.despesas.clear_form_despesa", "namespacesrc_1_1pages_1_1despesas.html#a65a6c296ab5459662ab14afbf59a10f1", null ],
+    [ "src.pages.despesas.processar_item", "namespacesrc_1_1pages_1_1despesas.html#a1b192d06744b09f712ba2269ce0ea24a", null ],
+>>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
     [ "src.pages.despesas._data_edit_val", "namespacesrc_1_1pages_1_1despesas.html#aa3e276532155cc9209e46748a0613cac", null ],
     [ "src.pages.despesas.cadastrar", "namespacesrc_1_1pages_1_1despesas.html#a151d4aea506bececb6024c1d32099c2f", null ],
     [ "src.pages.despesas.cancelar", "namespacesrc_1_1pages_1_1despesas.html#a271d9c73b2c063c4e530ffafd6dc6ecd", null ],
-    [ "src.pages.despesas.cat_atual", "namespacesrc_1_1pages_1_1despesas.html#ab198f714f87efa3a8ddd9fd82b98b0bd", null ],
+    [ "src.pages.despesas.cat_atual", "namespacesrc_1_1pages_1_1despesas.html#a76f5c31d1f1d654bd4a2b003797bc6f9", null ],
     [ "src.pages.despesas.categoria", "namespacesrc_1_1pages_1_1despesas.html#a8161242cc4ab0e0c6e360cfe5d692d6e", null ],
     [ "src.pages.despesas.categoria_edit", "namespacesrc_1_1pages_1_1despesas.html#a55aa86319be845926eb23fdf356cf612", null ],
     [ "src.pages.despesas.CATEGORIAS", "namespacesrc_1_1pages_1_1despesas.html#aea102c244be8e79ebffdead4708841b7", null ],
@@ -26,7 +31,7 @@ var despesas_8py =
     [ "src.pages.despesas.dados_edit", "namespacesrc_1_1pages_1_1despesas.html#af784db7eb136dba160fa3b710d1993e1", null ],
     [ "src.pages.despesas.data", "namespacesrc_1_1pages_1_1despesas.html#a17b0a4d5d47e7564caa8cda28f25c746", null ],
     [ "src.pages.despesas.data_edit", "namespacesrc_1_1pages_1_1despesas.html#a344a30e60b9f3777b839efdb508d5883", null ],
-    [ "src.pages.despesas.data_exibicao", "namespacesrc_1_1pages_1_1despesas.html#aabb53216f7cda3345c8189c50147777b", null ],
+    [ "src.pages.despesas.data_exibicao", "namespacesrc_1_1pages_1_1despesas.html#a00901454824b5ed156273ac9b7449fbe", null ],
     [ "src.pages.despesas.des", "namespacesrc_1_1pages_1_1despesas.html#a67408ab3dfa4f702d396b73637a47c6d", null ],
     [ "src.pages.despesas.desc_edit", "namespacesrc_1_1pages_1_1despesas.html#a97880fe6a849dd79da5c9a0246bb5ac4", null ],
     [ "src.pages.despesas.descricao", "namespacesrc_1_1pages_1_1despesas.html#adfffea93089a858adb0f3e2dc485ee8c", null ],
@@ -47,11 +52,11 @@ var despesas_8py =
     [ "src.pages.despesas.nova", "namespacesrc_1_1pages_1_1despesas.html#a274f83b6ea0c3c2b4a5fc1257e0b3010", null ],
     [ "src.pages.despesas.qtd", "namespacesrc_1_1pages_1_1despesas.html#a8206f9f9b12a02f26518d4eba505de89", null ],
     [ "src.pages.despesas.qtd_rep", "namespacesrc_1_1pages_1_1despesas.html#a12e83d4546153966e33db36500b23959", null ],
-    [ "src.pages.despesas.repeticoes", "namespacesrc_1_1pages_1_1despesas.html#adb8664fc83da18146a5ceba498a3b008", null ],
-    [ "src.pages.despesas.repeticoes_edit", "namespacesrc_1_1pages_1_1despesas.html#a7dea50289660dc8ebd530461248a4dc5", null ],
+    [ "src.pages.despesas.repeticoes", "namespacesrc_1_1pages_1_1despesas.html#a2a05120ab5bed3913957b1243600bb09", null ],
+    [ "src.pages.despesas.repeticoes_edit", "namespacesrc_1_1pages_1_1despesas.html#a9e1189e40d902f74983ed53dd16325df", null ],
     [ "src.pages.despesas.repetir", "namespacesrc_1_1pages_1_1despesas.html#abf4768219463f8684d8573f509eea69d", null ],
     [ "src.pages.despesas.repetir_edit", "namespacesrc_1_1pages_1_1despesas.html#a32799334d584879d9c022b4040118ce5", null ],
-    [ "src.pages.despesas.repetir_str", "namespacesrc_1_1pages_1_1despesas.html#acb8cda781bf6af1293b73e4b0f2a13e0", null ],
+    [ "src.pages.despesas.repetir_str", "namespacesrc_1_1pages_1_1despesas.html#ac581912bdfabf9f5d7edf92a75342a4f", null ],
     [ "src.pages.despesas.salvar", "namespacesrc_1_1pages_1_1despesas.html#a8594df1d87f8b95855701a1fbc47853f", null ],
     [ "src.pages.despesas.total_despesas", "namespacesrc_1_1pages_1_1despesas.html#a82b3fef0529987e953dae2b1d19e1a1f", null ],
     [ "src.pages.despesas.valor", "namespacesrc_1_1pages_1_1despesas.html#a8ce07d237d088c986178484bf83d7c60", null ],

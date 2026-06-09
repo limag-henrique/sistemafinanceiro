@@ -5,12 +5,16 @@ var searchData=
   ['dados_5faportes_2',['dados_aportes',['../namespacesrc_1_1pages_1_1investimentos.html#a143f6682d64504aa6097b3d9aa22112d',1,'src::pages::investimentos']]],
   ['dados_5fbarras_3',['dados_barras',['../namespacesrc_1_1pages_1_1menu.html#a6a30280049dbd6e90df9a257c1688de0',1,'src::pages::menu']]],
   ['dados_5fedit_4',['dados_edit',['../namespacesrc_1_1pages_1_1despesas.html#af784db7eb136dba160fa3b710d1993e1',1,'src.pages.despesas.dados_edit'],['../namespacesrc_1_1pages_1_1receitas.html#af0401ebedbf60c94ee515b3e97850032',1,'src.pages.receitas.dados_edit']]],
+<<<<<<< HEAD
   ['dados_5fusuario_5fexistem_5',['dados_usuario_existem',['../namespacestorage__service.html#a3390dcaaaa49c47d123afe23cc8b414e',1,'storage_service']]],
+=======
+  ['dados_5fusuario_5fexistem_5',['dados_usuario_existem',['../namespacestorage__service.html#a3aee5e72364a7cccd7bd778c522cf15a',1,'storage_service']]],
+>>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
   ['data_6',['data',['../classsrc_1_1contratos_1_1transacao_1_1_transacao.html#a773ea60ffc1747eede395425cfa7e800',1,'src.contratos.transacao.Transacao.data()'],['../classdespesa_1_1_despesa.html#a27731c245e981b5b9e194d0ebbc3fd91',1,'despesa.Despesa.data()'],['../classreceita_1_1_receita.html#a7ff5785a4ee91a4eee73c459abf25431',1,'receita.Receita.data()'],['../namespacesrc_1_1pages_1_1despesas.html#a17b0a4d5d47e7564caa8cda28f25c746',1,'src.pages.despesas.data'],['../namespacesrc_1_1pages_1_1investimentos.html#aff999881f9625a2dc7a39f87e035351f',1,'src.pages.investimentos.data'],['../namespacesrc_1_1pages_1_1receitas.html#a1bc6f27bf1d60f6f35daaa7545cad1f3',1,'src.pages.receitas.data']]],
   ['data_5fcompra_7',['data_compra',['../classativos_1_1_ativo_negociavel.html#ac9b3bb852fd18d9aeea9190d6fa63687',1,'ativos.AtivoNegociavel.data_compra'],['../classativos_1_1_renda_fixa.html#a8872a02b767abf7b81abf893d29a9121',1,'ativos.RendaFixa.data_compra'],['../namespacesrc_1_1pages_1_1investimentos.html#a1cb4a18254c33f5f1732811a350f0548',1,'src.pages.investimentos.data_compra']]],
   ['data_5fdir_8',['DATA_DIR',['../namespacestorage__service.html#a39121184ab57497cfcf27f68c96a53b8',1,'storage_service']]],
   ['data_5fedit_9',['data_edit',['../namespacesrc_1_1pages_1_1despesas.html#a344a30e60b9f3777b839efdb508d5883',1,'src.pages.despesas.data_edit'],['../namespacesrc_1_1pages_1_1receitas.html#adf7d5cdbf57fae21da46eda812c4b88f',1,'src.pages.receitas.data_edit']]],
-  ['data_5fexibicao_10',['data_exibicao',['../namespacesrc_1_1pages_1_1despesas.html#aabb53216f7cda3345c8189c50147777b',1,'src.pages.despesas.data_exibicao'],['../namespacesrc_1_1pages_1_1receitas.html#ada233a5a7eb4841cde8b65a179b75808',1,'src.pages.receitas.data_exibicao']]],
+  ['data_5fexibicao_10',['data_exibicao',['../namespacesrc_1_1pages_1_1despesas.html#a00901454824b5ed156273ac9b7449fbe',1,'src.pages.despesas.data_exibicao'],['../namespacesrc_1_1pages_1_1receitas.html#a00901454824b5ed156273ac9b7449fbe',1,'src.pages.receitas.data_exibicao']]],
   ['data_5ffim_11',['data_fim',['../namespacesrc_1_1pages_1_1investimentos.html#aeb5ec8c2dc2ff31635c35f859bed4af6',1,'src::pages::investimentos']]],
   ['data_5fok_12',['data_ok',['../namespacesrc_1_1pages_1_1investimentos.html#add6643aac147dba26b4d0eb245a90e42',1,'src::pages::investimentos']]],
   ['data_5freferencia_13',['data_referencia',['../namespacecache__service.html#a0d347cedd149462f1d374c18b7c13a32',1,'cache_service']]],
@@ -46,7 +50,11 @@ var searchData=
   ['df_5ftabela_43',['df_tabela',['../namespacesrc_1_1pages_1_1portfolio.html#a1488711f17699328f8d4d3d88e462abd',1,'src::pages::portfolio']]],
   ['df_5ftabela_5fresumo_44',['df_tabela_resumo',['../namespacesrc_1_1pages_1_1portfolio.html#a6db64cf8cdb5f8cb9db86a7dd0e31e62',1,'src::pages::portfolio']]],
   ['df_5ftipo_45',['df_tipo',['../namespacesrc_1_1pages_1_1portfolio.html#ac07801b8b9274d2b4cb2315e376c7e23',1,'src::pages::portfolio']]],
+<<<<<<< HEAD
   ['dias_5fresgate_46',['dias_resgate',['../classativos_1_1_renda_fixa.html#afc56cc20f7974b0b277aafba10b6f110',1,'ativos.RendaFixa.dias_resgate'],['../namespacesrc_1_1pages_1_1investimentos.html#af616ce58049d7ca939a13eaf4805763d',1,'src.pages.investimentos.dias_resgate']]],
+=======
+  ['dias_5fresgate_46',['dias_resgate',['../classativos_1_1_renda_fixa.html#afc56cc20f7974b0b277aafba10b6f110',1,'ativos.RendaFixa.dias_resgate'],['../namespacesrc_1_1pages_1_1investimentos.html#a118f826c210c28f632a332c18b2c1219',1,'src.pages.investimentos.dias_resgate']]],
+>>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
   ['dias_5futeis_5fano_47',['DIAS_UTEIS_ANO',['../namespacemarkowitz.html#abac0027a99541a0dbe32babde61c5529',1,'markowitz']]],
   ['dicts_48',['dicts',['../namespacesrc_1_1factory_1_1ativo__factory.html#a7c1e88dc747e0bfdbb54f06cd6a4d0a5',1,'src::factory::ativo_factory']]],
   ['diferenca_49',['diferenca',['../namespacesrc_1_1pages_1_1portfolio.html#a7d0b9788c09f062ba9e25534d5f0db4e',1,'src::pages::portfolio']]],

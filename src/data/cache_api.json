@@ -12,8 +12,8 @@
         "atualizado_em": "2026-06-08T12:15:34"
     },
     "yfinance_preco_BRL=X": {
-        "valor": 5.182600021362305,
-        "atualizado_em": "2026-06-08T15:59:50"
+        "valor": 5.1921000480651855,
+        "atualizado_em": "2026-06-08T21:32:13"
     },
     "yfinance_preco_GOOGL": {
         "valor": 363.8349914550781,
@@ -30,7 +30,7 @@
     },
     "bacen_4389": {
         "valor": 0.14400000000000002,
-        "atualizado_em": "2026-06-08T15:49:20"
+        "atualizado_em": "2026-06-08T22:02:50"
     },
     "yfinance_preco_GOOG": {
         "valor": 361.05999755859375,
@@ -43,5 +43,9 @@
     "yfinance_preco_MGLU3.SA": {
         "valor": 5.440000057220459,
         "atualizado_em": "2026-06-08T13:33:29"
+    },
+    "yfinance_preco_PETR4.SA": {
+        "valor": 41.220001220703125,
+        "atualizado_em": "2026-06-08T21:53:01"
     }
 }

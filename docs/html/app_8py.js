@@ -1,8 +1,8 @@
 var app_8py =
 [
-    [ "src.app._dados_iniciais_investimentos", "namespacesrc_1_1app.html#afd9e6939b6e9d2927e4a6b116fd06a5d", null ],
-    [ "src.app.inicializar_dados_usuario", "namespacesrc_1_1app.html#a838dfbb6d092c3bb871b21ba88d26e27", null ],
-    [ "src.app.tela_login", "namespacesrc_1_1app.html#a58c9aaf35753fbbd887e5da6b519f173", null ],
+    [ "src.app._dados_iniciais_investimentos", "namespacesrc_1_1app.html#a8d21baad577d5bde359a200ec346792a", null ],
+    [ "src.app.inicializar_dados_usuario", "namespacesrc_1_1app.html#a7ed7e3a9bdd85fabd56760fd8d08c242", null ],
+    [ "src.app.tela_login", "namespacesrc_1_1app.html#a077cb830ea65292fae96ed41fce1d949", null ],
     [ "src.app.BASE_DIR", "namespacesrc_1_1app.html#a5e09aec7de5f710d433b93028d5ac7db", null ],
     [ "src.app.despesas", "namespacesrc_1_1app.html#ad23c477530a2f595ed6d749a056d3abd", null ],
     [ "src.app.investimentos", "namespacesrc_1_1app.html#a6ff4b0cb33ff2bf311f32ebe163f9c98", null ],

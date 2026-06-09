@@ -1,6 +1,6 @@
 var classativos_1_1_ativo_negociavel =
 [
-    [ "__init__", "classativos_1_1_ativo_negociavel.html#a5db08b4f9bbbc31942274d107b31868c", null ],
+    [ "__init__", "classativos_1_1_ativo_negociavel.html#ab1f506fbb33bdaaf891981e8fffb15d9", null ],
     [ "adicionar_aporte", "classativos_1_1_ativo_negociavel.html#a7d666acaccf7eb5e3fd9f478c9d5187c", null ],
     [ "from_dict", "classativos_1_1_ativo_negociavel.html#a7e5b0704000f583575aabe5b7d8d0168", null ],
     [ "get_nome", "classativos_1_1_ativo_negociavel.html#a94933746996532d9fb47569ef68a8116", null ],
@@ -13,6 +13,7 @@ var classativos_1_1_ativo_negociavel =
     [ "valor_mercado", "classativos_1_1_ativo_negociavel.html#a109714a02eb74ad38524edfb1e838c59", null ],
     [ "aportes", "classativos_1_1_ativo_negociavel.html#a87a1ac78f53364bcbccb4bafe8c1995a", null ],
     [ "data_compra", "classativos_1_1_ativo_negociavel.html#ac9b3bb852fd18d9aeea9190d6fa63687", null ],
+    [ "is_custom", "classativos_1_1_ativo_negociavel.html#ab1eb76857e63264736a7e1359a272d16", null ],
     [ "nome", "classativos_1_1_ativo_negociavel.html#a60a5c9180ac3db7b638fe0370788ee8d", null ],
     [ "operacao_usd", "classativos_1_1_ativo_negociavel.html#a5893d5555c70ae50c1a56248de7e730d", null ],
     [ "plataforma", "classativos_1_1_ativo_negociavel.html#a64502bcafdd6e145c0b7e01c57b30bd5", null ],
@@ -20,6 +21,7 @@ var classativos_1_1_ativo_negociavel =
     [ "quantidade", "classativos_1_1_ativo_negociavel.html#af304a3ef2b2c8fa396a6ec9e35893b59", null ],
     [ "RETORNO_PADRAO", "classativos_1_1_ativo_negociavel.html#a6f65ef7186ae4fe5e2839c48955c629f", null ],
     [ "ticker", "classativos_1_1_ativo_negociavel.html#a57b664e1bac6da1be68818769b6bee05", null ],
-    [ "TIPO", "classativos_1_1_ativo_negociavel.html#a775453f01e4f95b8c08e50ca11d591c4", null ],
+    [ "TIPO", "classativos_1_1_ativo_negociavel.html#ab1a09513385fa76e1fa7e908d7492f3e", null ],
+    [ "tipo_ativo", "classativos_1_1_ativo_negociavel.html#a687309d6504384a743ec05bb05f0fef8", null ],
     [ "valor_pago", "classativos_1_1_ativo_negociavel.html#a270cb866ab5feef30eeae7449525f161", null ]
 ];

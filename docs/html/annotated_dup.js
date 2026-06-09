@@ -13,8 +13,8 @@ var annotated_dup =
       [ "Despesa", "classdespesa_1_1_despesa.html", "classdespesa_1_1_despesa" ]
     ] ],
     [ "fluxo_caixa", "namespacefluxo__caixa.html", [
-      [ "GerenciadorFinanceiro", "classfluxo__caixa_1_1_gerenciador_financeiro.html", "classfluxo__caixa_1_1_gerenciador_financeiro" ],
-      [ "FluxoCaixa", "classfluxo__caixa_1_1_fluxo_caixa.html", "classfluxo__caixa_1_1_fluxo_caixa" ]
+      [ "FluxoCaixa", "classfluxo__caixa_1_1_fluxo_caixa.html", "classfluxo__caixa_1_1_fluxo_caixa" ],
+      [ "GerenciadorFinanceiro", "classfluxo__caixa_1_1_gerenciador_financeiro.html", "classfluxo__caixa_1_1_gerenciador_financeiro" ]
     ] ],
     [ "markowitz", "namespacemarkowitz.html", [
       [ "EstrategiaMarkowitz", "classmarkowitz_1_1_estrategia_markowitz.html", "classmarkowitz_1_1_estrategia_markowitz" ]

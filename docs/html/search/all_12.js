@@ -1,13 +1,13 @@
 var searchData=
 [
   ['saldo_0',['saldo',['../namespacesrc_1_1pages_1_1menu.html#a6b02a5603c84334f717df39d4d97e576',1,'src::pages::menu']]],
-  ['saldo_5faporte_1',['saldo_aporte',['../namespacesrc_1_1pages_1_1menu.html#a4216f2284b463b003c93fdb2e3498272',1,'src.pages.menu.saldo_aporte'],['../namespacesrc_1_1pages_1_1metas.html#a217d02ca0de69ed21ee1ac14ca76ddff',1,'src.pages.metas.saldo_aporte']]],
+  ['saldo_5faporte_1',['saldo_aporte',['../namespacesrc_1_1pages_1_1menu.html#a4216f2284b463b003c93fdb2e3498272',1,'src.pages.menu.saldo_aporte'],['../namespacesrc_1_1pages_1_1metas.html#a6e2796b27c237b7aa32eeb857534a3e8',1,'src.pages.metas.saldo_aporte']]],
   ['saldo_5fdisponivel_5faporte_2',['saldo_disponivel_aporte',['../classsrc_1_1contratos_1_1fluxo__caixa_1_1_gerenciador_financeiro.html#ac376e2c16791c8be67d0c8c073817673',1,'src.contratos.fluxo_caixa.GerenciadorFinanceiro.saldo_disponivel_aporte()'],['../classfluxo__caixa_1_1_gerenciador_financeiro.html#a3e9cf2432722729ef3704296e0b9fac5',1,'fluxo_caixa.GerenciadorFinanceiro.saldo_disponivel_aporte()'],['../classfluxo__caixa_1_1_fluxo_caixa.html#ae51738368a985fcf5f193c7ed5dacd58',1,'fluxo_caixa.FluxoCaixa.saldo_disponivel_aporte()']]],
   ['salvar_3',['salvar',['../classpersistencia_1_1_persistencia.html#afef101803bd6911ccbc2679aa72a7f92',1,'persistencia.Persistencia.salvar()'],['../namespacesrc_1_1pages_1_1despesas.html#a8594df1d87f8b95855701a1fbc47853f',1,'src.pages.despesas.salvar'],['../namespacesrc_1_1pages_1_1metas.html#a0259964b06e8e9d6e63426041c301d06',1,'src.pages.metas.salvar'],['../namespacesrc_1_1pages_1_1receitas.html#a05e44085656c918ce935c18d3e1d6fb5',1,'src.pages.receitas.salvar']]],
-  ['salvar_5fdados_4',['salvar_dados',['../namespacestorage__service.html#a45baa9bda7785ab7c0257846a7887fbb',1,'storage_service']]],
-  ['salvar_5fmetas_5fatualizadas_5',['salvar_metas_atualizadas',['../namespacesrc_1_1pages_1_1metas.html#adcc4e3f02c22dd2d8fda82261044a179',1,'src::pages::metas']]],
+  ['salvar_5fdados_4',['salvar_dados',['../namespacestorage__service.html#ada87cf1f3b5b3a1e36f3e58b62947816',1,'storage_service']]],
+  ['salvar_5fmetas_5fatualizadas_5',['salvar_metas_atualizadas',['../namespacesrc_1_1pages_1_1metas.html#a7a58f47369d9340f60271191b9fae52d',1,'src::pages::metas']]],
   ['salvar_5fobjetos_6',['salvar_objetos',['../classtransacao__service_1_1_transacao_service.html#a5d7c17d7e47c6a930d2b6b1b3d5b7e20',1,'transacao_service::TransacaoService']]],
-  ['salvar_5fvalor_7',['salvar_valor',['../namespacecache__service.html#a493a6679e6c04aa2504f2d628269fbc6',1,'cache_service']]],
+  ['salvar_5fvalor_7',['salvar_valor',['../namespacecache__service.html#a20653f1e2eee3adfb6c66d38fa58b7cc',1,'cache_service']]],
   ['sistemafinanceiroerror_8',['SistemaFinanceiroError',['../classsrc_1_1exceptions_1_1_sistema_financeiro_error.html',1,'src::exceptions']]],
   ['sr_5fesp_9',['sr_esp',['../namespacesrc_1_1pages_1_1portfolio.html#a3fcc48299826e14951962575b27087f2',1,'src::pages::portfolio']]],
   ['src_10',['src',['../namespacesrc.html',1,'']]],
@@ -35,8 +35,13 @@ var searchData=
   ['submit_5fdelete_32',['submit_delete',['../namespacesrc_1_1pages_1_1investimentos.html#ad60b2845e9446598a8ffd7ce5746aa5f',1,'src::pages::investimentos']]],
   ['submit_5fedit_33',['submit_edit',['../namespacesrc_1_1pages_1_1investimentos.html#a72c984fe048da6e5acd57e70b032b39c',1,'src::pages::investimentos']]],
   ['submit_5fvenda_34',['submit_venda',['../namespacesrc_1_1pages_1_1investimentos.html#a39d36961e8cb3d5fd157cd8462c2edc6',1,'src::pages::investimentos']]],
+<<<<<<< HEAD
   ['sugerir_5fativos_5fdescorrelacionados_35',['sugerir_ativos_descorrelacionados',['../namespaceinteligencia.html#a2b3eb66bd8f1fffb187e31c018a5a7c6',1,'inteligencia']]],
   ['sugestao_36',['sugestao',['../namespacesrc_1_1pages_1_1metas.html#a40a86b909208352692104a05a7f61478',1,'src::pages::metas']]],
+=======
+  ['sugerir_5fativos_5fdescorrelacionados_35',['sugerir_ativos_descorrelacionados',['../namespaceinteligencia.html#a9efa201b3c2f0aa013a97cb6b2f34a2a',1,'inteligencia']]],
+  ['sugestao_36',['sugestao',['../namespacesrc_1_1pages_1_1metas.html#aab1f9dcbd803924206108d01e23ba663',1,'src::pages::metas']]],
+>>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
   ['sugestoes_37',['sugestoes',['../namespacesrc_1_1pages_1_1portfolio.html#a74baef1e6c179c19232298009d7d334d',1,'src::pages::portfolio']]],
   ['symbol_38',['symbol',['../namespacesrc_1_1pages_1_1investimentos.html#a0e6aff71867b705257efbb4ed269ed04',1,'src::pages::investimentos']]]
 ];

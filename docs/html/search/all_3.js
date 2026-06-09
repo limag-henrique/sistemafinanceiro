@@ -10,6 +10,7 @@ var searchData=
   ['calcular_5faporte_5fmensal_5fnecessario_7',['calcular_aporte_mensal_necessario',['../classmeta_1_1_meta.html#a5c6c16b48291a744dc16f1b0434fae13',1,'meta::Meta']]],
   ['calcular_5fbalanco_8',['calcular_balanco',['../classsrc_1_1contratos_1_1fluxo__caixa_1_1_gerenciador_financeiro.html#a64a65402b657360b9962c1fc8184e2d8',1,'src.contratos.fluxo_caixa.GerenciadorFinanceiro.calcular_balanco()'],['../classfluxo__caixa_1_1_gerenciador_financeiro.html#a9d013728484acea4856d06128b5851e1',1,'fluxo_caixa.GerenciadorFinanceiro.calcular_balanco()'],['../classfluxo__caixa_1_1_fluxo_caixa.html#a6fc07c9973a996e83f572354992785f2',1,'fluxo_caixa.FluxoCaixa.calcular_balanco()']]],
   ['calcular_5fbalanco_5fmensal_9',['calcular_balanco_mensal',['../classsrc_1_1contratos_1_1fluxo__caixa_1_1_gerenciador_financeiro.html#a2e39699e02e6f495204935b11a100b2b',1,'src.contratos.fluxo_caixa.GerenciadorFinanceiro.calcular_balanco_mensal()'],['../classfluxo__caixa_1_1_gerenciador_financeiro.html#aa03d16b2e0dc779b2df7cdde34742b43',1,'fluxo_caixa.GerenciadorFinanceiro.calcular_balanco_mensal()']]],
+<<<<<<< HEAD
   ['calcular_5fdy_5f12m_10',['calcular_dy_12m',['../namespaceproventos__service.html#ac5b9f8de1c7eb4d832c037aa2c02542a',1,'proventos_service']]],
   ['calcular_5fdy_5fposicao_11',['calcular_dy_posicao',['../namespaceproventos__service.html#a535ab8f8d22484bbdff78b07ef403037',1,'proventos_service']]],
   ['calcular_5festatisticas_12',['calcular_estatisticas',['../namespacemarkowitz.html#a12f7da85213c923a260f24982569c6e6',1,'markowitz']]],
@@ -21,10 +22,24 @@ var searchData=
   ['calcular_5fperformance_5fportfolio_18',['calcular_performance_portfolio',['../namespacemarkowitz.html#ad5c064776a8727dac6c5da8d81ac8c48',1,'markowitz']]],
   ['calcular_5fpreco_5fmedio_5faportes_19',['calcular_preco_medio_aportes',['../classportfolio__service_1_1_portfolio_service.html#ad5c9a0cff3d37b9cd5d04e3ca42fb687',1,'portfolio_service::PortfolioService']]],
   ['calcular_5frendimento_5frenda_5ffixa_20',['calcular_rendimento_renda_fixa',['../namespacebacen__client.html#acf4aefa70b286553890e00a96cf25033',1,'bacen_client']]],
+=======
+  ['calcular_5fdy_5f12m_10',['calcular_dy_12m',['../namespaceproventos__service.html#a19d70362f279371d265daf1370cb7c5a',1,'proventos_service']]],
+  ['calcular_5fdy_5fposicao_11',['calcular_dy_posicao',['../namespaceproventos__service.html#a98d93f50a3957ea749c070e706fbf59e',1,'proventos_service']]],
+  ['calcular_5festatisticas_12',['calcular_estatisticas',['../namespacemarkowitz.html#a9b2a6001ed092a0b6ae47d72c8115e8f',1,'markowitz']]],
+  ['calcular_5ffronteira_5feficiente_13',['calcular_fronteira_eficiente',['../namespacemarkowitz.html#ab79d5e3ba08a79b604c1a59224b3717d',1,'markowitz']]],
+  ['calcular_5fimposto_5frenda_14',['calcular_imposto_renda',['../namespaceir__service.html#a913eed92891c6eac0b1caada508864e9',1,'ir_service']]],
+  ['calcular_5fmatriz_5fcorrelacao_15',['calcular_matriz_correlacao',['../namespaceinteligencia.html#a85bda1f6d66ecb61473a7a058f3f5da5',1,'inteligencia']]],
+  ['calcular_5fmatriz_5fcorrelacao_5fretornos_16',['calcular_matriz_correlacao_retornos',['../namespacemarkowitz.html#a98df72450b3735bf14aaa34514d06bb2',1,'markowitz']]],
+  ['calcular_5fmatriz_5fcovariancia_17',['calcular_matriz_covariancia',['../namespacemarkowitz.html#a1058c17845a673e3f1d97686fc890a74',1,'markowitz']]],
+  ['calcular_5fperformance_5fportfolio_18',['calcular_performance_portfolio',['../namespacemarkowitz.html#ac671d5cd3535203c1d9ec5a6e643424e',1,'markowitz']]],
+  ['calcular_5fpreco_5fmedio_5faportes_19',['calcular_preco_medio_aportes',['../classportfolio__service_1_1_portfolio_service.html#ad5c9a0cff3d37b9cd5d04e3ca42fb687',1,'portfolio_service::PortfolioService']]],
+  ['calcular_5frendimento_5frenda_5ffixa_20',['calcular_rendimento_renda_fixa',['../namespacebacen__client.html#ad34046941510e3e6d7d8ab4266880363',1,'bacen_client']]],
+>>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
   ['calcular_5fretorno_5fesperado_21',['calcular_retorno_esperado',['../classsrc_1_1contratos_1_1estrategia_1_1_estrategia_investimento.html#aee8f1dc739d69c9226d6535ed87c8797',1,'src.contratos.estrategia.EstrategiaInvestimento.calcular_retorno_esperado()'],['../classmarkowitz_1_1_estrategia_markowitz.html#aac5f71b464deef321fdded365abe5ba6',1,'markowitz.EstrategiaMarkowitz.calcular_retorno_esperado()']]],
   ['calcular_5frisco_22',['calcular_risco',['../classsrc_1_1contratos_1_1estrategia_1_1_estrategia_investimento.html#a9f8033a2cbe1324d005791ea51b3d764',1,'src.contratos.estrategia.EstrategiaInvestimento.calcular_risco()'],['../classmarkowitz_1_1_estrategia_markowitz.html#a61f68acf94d27e5105581b789fd51e86',1,'markowitz.EstrategiaMarkowitz.calcular_risco()']]],
   ['calcular_5ftotal_5fdespesas_23',['calcular_total_despesas',['../classfluxo__caixa_1_1_gerenciador_financeiro.html#aaef45f6e51ab79ba446c06b6cac0b755',1,'fluxo_caixa.GerenciadorFinanceiro.calcular_total_despesas()'],['../classfluxo__caixa_1_1_fluxo_caixa.html#a14ecc56d8ced0ae5456d6485d15df2b0',1,'fluxo_caixa.FluxoCaixa.calcular_total_despesas()']]],
   ['calcular_5ftotal_5freceitas_24',['calcular_total_receitas',['../classfluxo__caixa_1_1_gerenciador_financeiro.html#a42d41598c75857f2014632e9afe339ad',1,'fluxo_caixa.GerenciadorFinanceiro.calcular_total_receitas()'],['../classfluxo__caixa_1_1_fluxo_caixa.html#a4fe746af309b9a2697fc5fd42053907b',1,'fluxo_caixa.FluxoCaixa.calcular_total_receitas()']]],
+<<<<<<< HEAD
   ['calcular_5fvalor_5fativo_5fvinculado_25',['calcular_valor_ativo_vinculado',['../classportfolio__service_1_1_portfolio_service.html#acd3eaa8134b160496df7a21c9b2d3bd8',1,'portfolio_service.PortfolioService.calcular_valor_ativo_vinculado()'],['../namespacesrc_1_1pages_1_1metas.html#ac0e560ada8c1a00a70b586700c2ffab2',1,'src.pages.metas.calcular_valor_ativo_vinculado()']]],
   ['calcular_5fvalor_5finvestido_26',['calcular_valor_investido',['../classportfolio__service_1_1_portfolio_service.html#ada6a6a74ea69c8a19155a9b8e9773d7c',1,'portfolio_service::PortfolioService']]],
   ['calcular_5fvalor_5ftotal_5faportes_27',['calcular_valor_total_aportes',['../classportfolio__service_1_1_portfolio_service.html#ac7dd7670477c0b9b8213077a02f11c00',1,'portfolio_service::PortfolioService']]],
@@ -39,12 +54,33 @@ var searchData=
   ['categoria_36',['categoria',['../classsrc_1_1contratos_1_1transacao_1_1_transacao.html#a71f738a35d17de5a5bec1389ae7485a8',1,'src.contratos.transacao.Transacao.categoria()'],['../classdespesa_1_1_despesa.html#a35193ce1fecf0b0f1d3a25449008df3f',1,'despesa.Despesa.categoria()'],['../classreceita_1_1_receita.html#a9370254eb0e3aff24b2a60dbdc2316b7',1,'receita.Receita.categoria()'],['../namespacesrc_1_1pages_1_1despesas.html#a8161242cc4ab0e0c6e360cfe5d692d6e',1,'src.pages.despesas.categoria'],['../namespacesrc_1_1pages_1_1receitas.html#a942b8f53aa14024f00431dca7b8f65e3',1,'src.pages.receitas.categoria']]],
   ['categoria_5fedit_37',['categoria_edit',['../namespacesrc_1_1pages_1_1despesas.html#a55aa86319be845926eb23fdf356cf612',1,'src.pages.despesas.categoria_edit'],['../namespacesrc_1_1pages_1_1receitas.html#a327294483a1791771bde35bba4d7d3ac',1,'src.pages.receitas.categoria_edit']]],
   ['categoria_5fvalida_38',['categoria_valida',['../namespacevalidadores.html#a546e29a453924e081abb4e2d2a6754cd',1,'validadores']]],
+=======
+  ['calcular_5fvalor_5fativo_5fvinculado_25',['calcular_valor_ativo_vinculado',['../classportfolio__service_1_1_portfolio_service.html#acd3eaa8134b160496df7a21c9b2d3bd8',1,'portfolio_service.PortfolioService.calcular_valor_ativo_vinculado()'],['../namespacesrc_1_1pages_1_1metas.html#a5608e9379f638aaf74ca51778c79a4ae',1,'src.pages.metas.calcular_valor_ativo_vinculado()']]],
+  ['calcular_5fvalor_5finvestido_26',['calcular_valor_investido',['../classportfolio__service_1_1_portfolio_service.html#ada6a6a74ea69c8a19155a9b8e9773d7c',1,'portfolio_service::PortfolioService']]],
+  ['calcular_5fvalor_5ftotal_5faportes_27',['calcular_valor_total_aportes',['../classportfolio__service_1_1_portfolio_service.html#ac7dd7670477c0b9b8213077a02f11c00',1,'portfolio_service::PortfolioService']]],
+  ['calcular_5fvalores_28',['calcular_valores',['../namespacesrc_1_1pages_1_1portfolio.html#aa3d65d31918c4ae07b43d9bc34ccdd2b',1,'src::pages::portfolio']]],
+  ['calcular_5fviabilidade_29',['calcular_viabilidade',['../classsrc_1_1contratos_1_1cofrinho_1_1_meta_financeira.html#a5bc1b2851bfc4391a6056487ff59608f',1,'src::contratos::cofrinho::MetaFinanceira']]],
+  ['cancelar_30',['cancelar',['../namespacesrc_1_1pages_1_1despesas.html#a271d9c73b2c063c4e530ffafd6dc6ecd',1,'src.pages.despesas.cancelar'],['../namespacesrc_1_1pages_1_1metas.html#af768ab9e5477d2172e55611841f7bddd',1,'src.pages.metas.cancelar'],['../namespacesrc_1_1pages_1_1receitas.html#a81f648e1457d1c63ba1fae59c940c385',1,'src.pages.receitas.cancelar']]],
+  ['carregar_31',['carregar',['../classpersistencia_1_1_persistencia.html#a8cf8d729241a9fe85a03316cb73cb0aa',1,'persistencia::Persistencia']]],
+  ['carregar_5fdados_32',['carregar_dados',['../namespacestorage__service.html#a21dba5317b196e7f42a4ecdcdbb18ac6',1,'storage_service']]],
+  ['cat_33',['cat',['../namespacesrc_1_1pages_1_1investimentos.html#a94648093b3bf4745a19c95dc7c63f2d6',1,'src.pages.investimentos.cat'],['../namespacesrc_1_1pages_1_1menu.html#a9ef23ab898211c070214d48c7aa06491',1,'src.pages.menu.cat']]],
+  ['cat_5fatual_34',['cat_atual',['../namespacesrc_1_1pages_1_1despesas.html#a76f5c31d1f1d654bd4a2b003797bc6f9',1,'src.pages.despesas.cat_atual'],['../namespacesrc_1_1pages_1_1receitas.html#a76f5c31d1f1d654bd4a2b003797bc6f9',1,'src.pages.receitas.cat_atual']]],
+  ['cat_5fmais_5fcara_35',['cat_mais_cara',['../namespacesrc_1_1pages_1_1menu.html#aeb0f2c755efd8ae74b7d366f9082e6b0',1,'src::pages::menu']]],
+  ['categoria_36',['categoria',['../classsrc_1_1contratos_1_1transacao_1_1_transacao.html#a71f738a35d17de5a5bec1389ae7485a8',1,'src.contratos.transacao.Transacao.categoria()'],['../classdespesa_1_1_despesa.html#a35193ce1fecf0b0f1d3a25449008df3f',1,'despesa.Despesa.categoria()'],['../classreceita_1_1_receita.html#a9370254eb0e3aff24b2a60dbdc2316b7',1,'receita.Receita.categoria()'],['../namespacesrc_1_1pages_1_1despesas.html#a8161242cc4ab0e0c6e360cfe5d692d6e',1,'src.pages.despesas.categoria'],['../namespacesrc_1_1pages_1_1receitas.html#a942b8f53aa14024f00431dca7b8f65e3',1,'src.pages.receitas.categoria']]],
+  ['categoria_5fedit_37',['categoria_edit',['../namespacesrc_1_1pages_1_1despesas.html#a55aa86319be845926eb23fdf356cf612',1,'src.pages.despesas.categoria_edit'],['../namespacesrc_1_1pages_1_1receitas.html#a327294483a1791771bde35bba4d7d3ac',1,'src.pages.receitas.categoria_edit']]],
+  ['categoria_5fvalida_38',['categoria_valida',['../namespacevalidadores.html#ad7e860930b002f14eacb9fd0d8907433',1,'validadores']]],
+>>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
   ['categorias_39',['CATEGORIAS',['../namespacesrc_1_1pages_1_1despesas.html#aea102c244be8e79ebffdead4708841b7',1,'src.pages.despesas.CATEGORIAS'],['../namespacesrc_1_1pages_1_1receitas.html#abde53f32c085579cc159b115af901f49',1,'src.pages.receitas.CATEGORIAS']]],
   ['categorias_5fvalidas_40',['CATEGORIAS_VALIDAS',['../classdespesa_1_1_despesa.html#a17fa92517f90baeda1687dddfb130e2a',1,'despesa.Despesa.CATEGORIAS_VALIDAS'],['../classreceita_1_1_receita.html#acc9416ee72ae2ef6301483567727ead6',1,'receita.Receita.CATEGORIAS_VALIDAS']]],
   ['cats_5fordenadas_41',['cats_ordenadas',['../namespacesrc_1_1pages_1_1despesas.html#aee39b598febe7aa518ae988a7d8c018f',1,'src.pages.despesas.cats_ordenadas'],['../namespacesrc_1_1pages_1_1receitas.html#aa071c217e8d3911527d4cce3ec9e73a4',1,'src.pages.receitas.cats_ordenadas']]],
   ['chaves_5fordenadas_42',['chaves_ordenadas',['../namespacesrc_1_1pages_1_1despesas.html#af531c41e3e089cbb95946c8d627d0f38',1,'src.pages.despesas.chaves_ordenadas'],['../namespacesrc_1_1pages_1_1receitas.html#a5d2b32b9809ba8e440e35650238954e8',1,'src.pages.receitas.chaves_ordenadas']]],
+<<<<<<< HEAD
   ['clear_5fform_5fdespesa_43',['clear_form_despesa',['../namespacesrc_1_1pages_1_1despesas.html#a839260b4e970c513a58c0a9557f1f295',1,'src::pages::despesas']]],
   ['clear_5fform_5freceita_44',['clear_form_receita',['../namespacesrc_1_1pages_1_1receitas.html#a5a0e428ac1458e7010df38e7bc28eddf',1,'src::pages::receitas']]],
+=======
+  ['clear_5fform_5fdespesa_43',['clear_form_despesa',['../namespacesrc_1_1pages_1_1despesas.html#a65a6c296ab5459662ab14afbf59a10f1',1,'src::pages::despesas']]],
+  ['clear_5fform_5freceita_44',['clear_form_receita',['../namespacesrc_1_1pages_1_1receitas.html#a11d4a23310b2cb630b18193de1fafd09',1,'src::pages::receitas']]],
+>>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
   ['clear_5fon_5fsubmit_45',['clear_on_submit',['../namespacesrc_1_1pages_1_1metas.html#ad41bf61dfb6d3fec6fc43f93a4523f74',1,'src::pages::metas']]],
   ['cofrinho_46',['Cofrinho',['../classcofrinho_1_1_cofrinho.html',1,'cofrinho']]],
   ['cofrinho_47',['cofrinho',['../namespacecofrinho.html',1,'']]],
@@ -113,6 +149,7 @@ var searchData=
   ['col_5ftaxa_110',['col_taxa',['../namespacesrc_1_1pages_1_1investimentos.html#aef835967c42010619cb2ab810e7bcf69',1,'src::pages::investimentos']]],
   ['col_5ftipo_111',['col_tipo',['../namespacesrc_1_1pages_1_1investimentos.html#ab4883f06b83f6a81c9157049379f04eb',1,'src::pages::investimentos']]],
   ['col_5fval_112',['col_val',['../namespacesrc_1_1pages_1_1despesas.html#ab1615ce98dfabce2e86382f8f336caa2',1,'src.pages.despesas.col_val'],['../namespacesrc_1_1pages_1_1receitas.html#a51308e5dfd18b7753b9f25fd92132eec',1,'src.pages.receitas.col_val']]],
+<<<<<<< HEAD
   ['col_5fvenda1_113',['col_venda1',['../namespacesrc_1_1pages_1_1investimentos.html#a352314e46eba7fd507b096537ce18766',1,'src::pages::investimentos']]],
   ['col_5fvenda2_114',['col_venda2',['../namespacesrc_1_1pages_1_1investimentos.html#a60eaa7375d5117651d04de240e93b1cc',1,'src::pages::investimentos']]],
   ['col_5fvenda3_115',['col_venda3',['../namespacesrc_1_1pages_1_1investimentos.html#a10a00838bf6222f54c716e1229a9afd9',1,'src::pages::investimentos']]],
@@ -124,4 +161,18 @@ var searchData=
   ['criar_5ffii_121',['criar_fii',['../classsrc_1_1factory_1_1ativo__factory_1_1_ativo_factory.html#aed4a193f7c76847afb2ae337a4d798aa',1,'src::factory::ativo_factory::AtivoFactory']]],
   ['criar_5frenda_5ffixa_122',['criar_renda_fixa',['../classsrc_1_1factory_1_1ativo__factory_1_1_ativo_factory.html#a0b621e884987366ba956a0bad2d98fdf',1,'src::factory::ativo_factory::AtivoFactory']]],
   ['cripto_123',['cripto',['../namespacesrc_1_1pages_1_1investimentos.html#aa03c37336555a478dbe7d0b8e717dc7a',1,'src::pages::investimentos']]]
+=======
+  ['col_5fvazia_113',['col_vazia',['../namespacesrc_1_1pages_1_1investimentos.html#afc392a871b25f05574e005616941e1e6',1,'src::pages::investimentos']]],
+  ['col_5fvenda1_114',['col_venda1',['../namespacesrc_1_1pages_1_1investimentos.html#a352314e46eba7fd507b096537ce18766',1,'src::pages::investimentos']]],
+  ['col_5fvenda2_115',['col_venda2',['../namespacesrc_1_1pages_1_1investimentos.html#a60eaa7375d5117651d04de240e93b1cc',1,'src::pages::investimentos']]],
+  ['col_5fvenda3_116',['col_venda3',['../namespacesrc_1_1pages_1_1investimentos.html#a10a00838bf6222f54c716e1229a9afd9',1,'src::pages::investimentos']]],
+  ['color_5fprogress_117',['color_progress',['../namespacesrc_1_1pages_1_1menu.html#ad91856003449f0650d5b158f1835ab60',1,'src::pages::menu']]],
+  ['columns_118',['columns',['../namespacesrc_1_1pages_1_1portfolio.html#a9e879b85cb6d07d075f23115f331868d',1,'src::pages::portfolio']]],
+  ['cores_119',['cores',['../namespacesrc_1_1pages_1_1portfolio.html#a6d6f32a707e682e3280d8cc5afce0ebb',1,'src::pages::portfolio']]],
+  ['criar_120',['criar',['../classsrc_1_1factory_1_1ativo__factory_1_1_ativo_factory.html#ab51883f2a1ead2de59b28fc8de5c3626',1,'src::factory::ativo_factory::AtivoFactory']]],
+  ['criar_5facao_121',['criar_acao',['../classsrc_1_1factory_1_1ativo__factory_1_1_ativo_factory.html#ae8895152060a8f95f77c8c1297d29f00',1,'src::factory::ativo_factory::AtivoFactory']]],
+  ['criar_5ffii_122',['criar_fii',['../classsrc_1_1factory_1_1ativo__factory_1_1_ativo_factory.html#aed4a193f7c76847afb2ae337a4d798aa',1,'src::factory::ativo_factory::AtivoFactory']]],
+  ['criar_5frenda_5ffixa_123',['criar_renda_fixa',['../classsrc_1_1factory_1_1ativo__factory_1_1_ativo_factory.html#a0b621e884987366ba956a0bad2d98fdf',1,'src::factory::ativo_factory::AtivoFactory']]],
+  ['cripto_124',['cripto',['../namespacesrc_1_1pages_1_1investimentos.html#aa03c37336555a478dbe7d0b8e717dc7a',1,'src::pages::investimentos']]]
+>>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
 ];

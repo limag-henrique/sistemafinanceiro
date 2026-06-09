@@ -6,6 +6,7 @@ var searchData=
   ['nome_5ffinal_3',['nome_final',['../namespacesrc_1_1pages_1_1investimentos.html#a5f37dbb08f2df865af428c8d3c1579b1',1,'src::pages::investimentos']]],
   ['nome_5ffinal_5finvestimento_4',['nome_final_investimento',['../namespacesrc_1_1pages_1_1investimentos.html#a08a1e216aff623dc352db3266eadb994',1,'src::pages::investimentos']]],
   ['nome_5fusuario_5',['nome_usuario',['../namespacesrc_1_1app.html#a43c55b0da26d849fa074600baae4cd19',1,'src::app']]],
+<<<<<<< HEAD
   ['nome_5fvalidado_6',['nome_validado',['../namespacesrc_1_1pages_1_1investimentos.html#af329b57afad1e45af9a57be547e9e697',1,'src::pages::investimentos']]],
   ['normalizar_5fdata_7',['normalizar_data',['../namespacevalidadores.html#a7654fa4dc25ba12a0570356d42924734',1,'validadores']]],
   ['normalizar_5finvestimento_8',['normalizar_investimento',['../classportfolio__service_1_1_portfolio_service.html#afc486a694012a05593368c90321fd865',1,'portfolio_service::PortfolioService']]],
@@ -16,6 +17,18 @@ var searchData=
   ['nova_5fplataforma_13',['nova_plataforma',['../namespacesrc_1_1pages_1_1investimentos.html#ac090ee1beddbc32b24c60ea9ea22b769',1,'src::pages::investimentos']]],
   ['nova_5fqtd_14',['nova_qtd',['../namespacesrc_1_1pages_1_1investimentos.html#aa6fb575fd2819cc41d213a9417f4b199',1,'src::pages::investimentos']]],
   ['nova_5ftaxa_15',['nova_taxa',['../namespacesrc_1_1pages_1_1investimentos.html#a7d38267cf2242ee809c840d05abdf967',1,'src::pages::investimentos']]],
+=======
+  ['nome_5fvalidado_6',['nome_validado',['../namespacesrc_1_1pages_1_1investimentos.html#a48ff56c047fe5923de3d3d2d4132cec2',1,'src::pages::investimentos']]],
+  ['normalizar_5fdata_7',['normalizar_data',['../namespacevalidadores.html#a55e4c48f58893c9928cd8432815ef78a',1,'validadores']]],
+  ['normalizar_5finvestimento_8',['normalizar_investimento',['../classportfolio__service_1_1_portfolio_service.html#afc486a694012a05593368c90321fd865',1,'portfolio_service::PortfolioService']]],
+  ['normalizar_5fmeta_5fdict_9',['normalizar_meta_dict',['../namespacesrc_1_1pages_1_1metas.html#a1b2b83d9eb13a33387c5f1b9eb1d5817',1,'src::pages::metas']]],
+  ['nova_10',['nova',['../namespacesrc_1_1pages_1_1despesas.html#a274f83b6ea0c3c2b4a5fc1257e0b3010',1,'src.pages.despesas.nova'],['../namespacesrc_1_1pages_1_1metas.html#a31afc081dd9a01dc3159380554ba8785',1,'src.pages.metas.nova'],['../namespacesrc_1_1pages_1_1receitas.html#a29ecc51caa777e78c0cb5f6faf0c167e',1,'src.pages.receitas.nova']]],
+  ['nova_5fdata_11',['nova_data',['../namespacesrc_1_1pages_1_1investimentos.html#a4af3feac411a23c93e9bedf1a2f1c153',1,'src.pages.investimentos.nova_data'],['../namespacesrc_1_1pages_1_1menu.html#a0577e28ec0ee24fe07eea870af22e45b',1,'src.pages.menu.nova_data']]],
+  ['nova_5fdata_5fvenda_12',['nova_data_venda',['../namespacesrc_1_1pages_1_1investimentos.html#a60f178dbdfdc3abcd71a4d42139e17c0',1,'src::pages::investimentos']]],
+  ['nova_5fplataforma_13',['nova_plataforma',['../namespacesrc_1_1pages_1_1investimentos.html#ac090ee1beddbc32b24c60ea9ea22b769',1,'src::pages::investimentos']]],
+  ['nova_5fqtd_14',['nova_qtd',['../namespacesrc_1_1pages_1_1investimentos.html#aa6fb575fd2819cc41d213a9417f4b199',1,'src::pages::investimentos']]],
+  ['nova_5ftaxa_15',['nova_taxa',['../namespacesrc_1_1pages_1_1investimentos.html#a6e5560bbf4afaa1b1484122316d301fd',1,'src::pages::investimentos']]],
+>>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
   ['novas_5ftaxas_5fvenda_16',['novas_taxas_venda',['../namespacesrc_1_1pages_1_1investimentos.html#ae8687ec5e1d2007a4e13123a2b01f4f8',1,'src::pages::investimentos']]],
   ['novo_5fap_17',['novo_ap',['../namespacesrc_1_1pages_1_1investimentos.html#a64c3f6678bd8820b71c42ddc104aa0e6',1,'src::pages::investimentos']]],
   ['novo_5finv_18',['novo_inv',['../namespacesrc_1_1pages_1_1investimentos.html#a98257fa9c90c96b5b09601a1f594c340',1,'src::pages::investimentos']]],

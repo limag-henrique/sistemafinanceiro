@@ -14,12 +14,20 @@ var searchData=
   ['prazo_11',['prazo',['../namespacesrc_1_1pages_1_1metas.html#aff84d10d16701d0a3e74a30542cc5a7d',1,'src::pages::metas']]],
   ['prazo_5fmeses_12',['prazo_meses',['../classativos_1_1_renda_fixa.html#a84305cccb8f545e1e97231846addb9b9',1,'ativos.RendaFixa.prazo_meses'],['../classmeta_1_1_meta.html#abf96ebdde0b4350bf7f5c353830dbf9e',1,'meta.Meta.prazo_meses'],['../namespacesrc_1_1pages_1_1metas.html#adce49181b9cbf0054934f0201cb2e605',1,'src.pages.metas.prazo_meses']]],
   ['prazo_5fmeses_5fedit_13',['prazo_meses_edit',['../namespacesrc_1_1pages_1_1metas.html#aa7b6e0c3c4c2c7aad38ca0b6be628771',1,'src::pages::metas']]],
+<<<<<<< HEAD
   ['preco_5fatual_5fsugerido_14',['preco_atual_sugerido',['../namespacesrc_1_1pages_1_1investimentos.html#a8dac740b47e1057bd16093c30769bb92',1,'src::pages::investimentos']]],
+=======
+  ['preco_5fatual_5fsugerido_14',['preco_atual_sugerido',['../namespacesrc_1_1pages_1_1investimentos.html#a3855ea96b584011350812b27b176ab61',1,'src::pages::investimentos']]],
+>>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
   ['preco_5fbuscado_15',['preco_buscado',['../namespacesrc_1_1pages_1_1investimentos.html#ad8d6f7a0c7dc5c883d5620776f4745e7',1,'src::pages::investimentos']]],
   ['preco_5fcompra_16',['preco_compra',['../classativos_1_1_ativo_negociavel.html#a4e222f56ad3f60de286cbf3006ccfdab',1,'ativos.AtivoNegociavel.preco_compra'],['../classativos_1_1_renda_fixa.html#ab9b623614dd007b79b51f9474f26e45d',1,'ativos.RendaFixa.preco_compra'],['../namespacesrc_1_1pages_1_1investimentos.html#af0b96ca01f2498abad2712c1cf05ef0a',1,'src.pages.investimentos.preco_compra']]],
   ['preco_5fmedio_17',['preco_medio',['../namespacesrc_1_1pages_1_1investimentos.html#a38c5bf1dd0c145879cfba10f7bb17d41',1,'src::pages::investimentos']]],
   ['preco_5fok_18',['preco_ok',['../namespacesrc_1_1pages_1_1investimentos.html#a9474367c929a9681bb16d5f242f65e95',1,'src::pages::investimentos']]],
+<<<<<<< HEAD
   ['preco_5fsugerido_19',['preco_sugerido',['../namespacesrc_1_1pages_1_1investimentos.html#add269e97632e3654a62b2681633e3c80',1,'src::pages::investimentos']]],
+=======
+  ['preco_5fsugerido_19',['preco_sugerido',['../namespacesrc_1_1pages_1_1investimentos.html#ad3eabbd72b1cc11b1c56c88ca6444f6d',1,'src::pages::investimentos']]],
+>>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
   ['preco_5funitario_20',['preco_unitario',['../namespacesrc_1_1pages_1_1investimentos.html#abbb7e6e23e9c7f3f6e29dc003795bc89',1,'src::pages::investimentos']]],
   ['preco_5fvenda_5fdefault_21',['preco_venda_default',['../namespacesrc_1_1pages_1_1investimentos.html#a5a8611174fbaba32aec1c00b75ee1bc8',1,'src::pages::investimentos']]],
   ['precos_22',['precos',['../namespacesrc_1_1pages_1_1menu.html#ada3489cbdb526b06b1949900dd7b1d60',1,'src.pages.menu.precos'],['../namespacesrc_1_1pages_1_1portfolio.html#af84101004003463c42f13cb3019af7b3',1,'src.pages.portfolio.precos']]],

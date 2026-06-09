@@ -37,67 +37,22 @@ else:
         df_inv["plataforma"] = df_inv["plataforma"].fillna("Não informada")
         df_inv["plataforma"] = df_inv["plataforma"].replace("", "Não informada")
 
-    if "precos_atuais" not in st.session_state:
+    precos_sessao = st.session_state.get("precos_atuais", {})
+    tickers_yf_pendentes, tickers_kraken_pendentes = PortfolioService.extrair_tickers_pendentes(
+        investimentos_dicts, precos_sessao
+    )
+
+    if "precos_atuais" not in st.session_state or tickers_yf_pendentes or tickers_kraken_pendentes:
         with st.spinner("Buscando cotações atualizadas..."):
-            from src.services.yfinance_client import buscar_precos_multiplos
-            from src.services.kraken_client import buscar_precos_kraken
-            tickers_yfinance = []
-            tickers_kraken = []
-            for inv in investimentos_dicts:
-                if inv.get("is_custom"):
-                    continue
-                
-                nome = inv["nome"]
-                is_crypto = inv.get("tipo", "").lower() == "criptomoeda" or "-USD" in nome
-                
-                if inv.get("operacao_usd"):
-                    tickers_yfinance.append("BRL=X")
-                    if nome != "USD":
-                        if is_crypto:
-                            tickers_kraken.append(nome)
-                        else:
-                            tickers_yfinance.append(nome)
-                else:
-                    if is_crypto:
-                        tickers_kraken.append(nome)
-                    else:
-                        tickers_yfinance.append(nome)
-                        
-            precos = buscar_precos_multiplos(list(set(tickers_yfinance)))
-            precos_kraken = buscar_precos_kraken(list(set(tickers_kraken)))
-            precos.update(precos_kraken)
-            st.session_state.precos_atuais = precos
+            st.session_state.precos_atuais = PortfolioService.buscar_precos_pendentes(
+                investimentos_dicts, precos_sessao
+            )
 
     if st.button("Atualizar Cotações Agora"):
-        from src.services.yfinance_client import buscar_precos_multiplos
-        from src.services.kraken_client import buscar_precos_kraken
-        tickers_yfinance = []
-        tickers_kraken = []
-        for inv in investimentos_dicts:
-            if inv.get("is_custom"):
-                continue
-            
-            nome = inv["nome"]
-            is_crypto = inv.get("tipo", "").lower() == "criptomoeda" or "-USD" in nome
-            
-            if inv.get("operacao_usd"):
-                tickers_yfinance.append("BRL=X")
-                if nome != "USD":
-                    if is_crypto:
-                        tickers_kraken.append(nome)
-                    else:
-                        tickers_yfinance.append(nome)
-            else:
-                if is_crypto:
-                    tickers_kraken.append(nome)
-                else:
-                    tickers_yfinance.append(nome)
-                    
         with st.spinner("Atualizando..."):
-            precos = buscar_precos_multiplos(list(set(tickers_yfinance)))
-            precos_kraken = buscar_precos_kraken(list(set(tickers_kraken)))
-            precos.update(precos_kraken)
-            st.session_state.precos_atuais = precos
+            st.session_state.precos_atuais = PortfolioService.buscar_precos_pendentes(
+                investimentos_dicts, {}, forcar=True
+            )
         st.rerun()
 
     precos = st.session_state.get("precos_atuais", {})
@@ -112,10 +67,7 @@ else:
         tipo = row.get("tipo", "").lower()
         status = row.get("status", "Ativo")
         
-        # Pega a cotação sem .SA e com .SA como fallback
-        cotacao_dolar_atual = precos.get("BRL=X") or precos.get("BRL=X.SA") or 5.0
-        if pd.isna(cotacao_dolar_atual):
-            cotacao_dolar_atual = 5.0
+        cotacao_dolar_atual = PortfolioService.cotacao_dolar(precos)
             
         valor_inv_original = row.get("valor_investido", 0)
         if pd.isna(valor_inv_original): valor_inv_original = 0
@@ -131,7 +83,7 @@ else:
             if pd.isna(valor_base) or valor_base == 0:
                 valor_base = valor_inv_original
         else:
-            valor_base = row.get("preco_compra", 0) * qtd
+            valor_base = valor_inv_original if valor_inv_original > 0 else row.get("preco_compra", 0) * qtd
 
         if status == "Vendido":
             # Para ativos já vendidos
@@ -159,7 +111,9 @@ else:
             # Ativos Ativos na Carteira
             if is_usd:
                 # Ações/ativos em dólar: valor atual em BRL e base original em BRL
-                preco_ativo = precos.get(nome) or row.get("preco_compra", 0)
+                preco_ativo = PortfolioService.obter_preco_cotacao(row, precos)
+                if preco_ativo is None:
+                    preco_ativo = row.get("preco_compra", 0)
                 preco_compra_unit = row.get("preco_compra", 0)
                 lucro_usd = (preco_ativo - preco_compra_unit) * qtd
                 # Valor atual = preço atual em USD × quantidade × câmbio ATUAL
@@ -190,7 +144,9 @@ else:
                         valor_atual = calcular_rendimento_renda_fixa(data_compra_str, taxa, valor_base, pct_cdi)
                     preco_ativo = valor_atual / qtd if qtd > 0 else 0
                 else:
-                    preco_ativo = precos.get(nome) or precos.get(f"{nome}.SA") or row.get("preco_compra", 0)
+                    preco_ativo = PortfolioService.obter_preco_cotacao(row, precos)
+                    if preco_ativo is None:
+                        preco_ativo = row.get("preco_compra", 0)
                     valor_atual = qtd * preco_ativo
                     
                 lucro_brl = valor_atual - valor_base
