@@ -102,6 +102,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ae7ae76ce356c1e7b4eceb50adfec30ec" id="r_ae7ae76ce356c1e7b4eceb50adfec30ec"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae7ae76ce356c1e7b4eceb50adfec30ec">to_dict</a> (self)</td></tr>
 <tr class="memitem:ac567efd3f3fa467a629281cacfa2a894" id="r_ac567efd3f3fa467a629281cacfa2a894"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac567efd3f3fa467a629281cacfa2a894">from_dict</a> (cls, data)</td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a5c6c16b48291a744dc16f1b0434fae13" id="r_a5c6c16b48291a744dc16f1b0434fae13"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5c6c16b48291a744dc16f1b0434fae13">calcular_aporte_mensal_necessario</a> (<a class="el" href="#a98d8e208d633258e05a1ec48d5b4a27f">valor_alvo</a>, <a class="el" href="#abf96ebdde0b4350bf7f5c353830dbf9e">prazo_meses</a>, <a class="el" href="#a7119312a98c311e92b8dfc398ef8d47d">taxa_anual</a>, <a class="el" href="#ac770a1fdad96c7ead93ec3236ef506f7">valor_atual</a>=0.0)</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a892a2b98861ceb3c1817c78f952d035d" id="r_a892a2b98861ceb3c1817c78f952d035d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a892a2b98861ceb3c1817c78f952d035d">nome</a> = texto_obrigatorio(nome, &quot;nome da meta&quot;)</td></tr>
@@ -238,6 +242,45 @@ Protected Member Functions</h2></td></tr>
 <pre class="fragment">@brief Calcula o aporte mensal necessário para concluir a meta.
 @return Valor mensal recomendado.
 </pre> 
+</div>
+</div>
+<a id="a5c6c16b48291a744dc16f1b0434fae13" name="a5c6c16b48291a744dc16f1b0434fae13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c6c16b48291a744dc16f1b0434fae13">&#9670;&#160;</a></span>calcular_aporte_mensal_necessario()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">meta.Meta.calcular_aporte_mensal_necessario </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>valor_alvo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>prazo_meses</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>taxa_anual</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>valor_atual</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<pre class="fragment">Calcula o aporte mensal necessário usando a mesma fórmula do cofrinho.</pre> 
 </div>
 </div>
 <a id="ac567efd3f3fa467a629281cacfa2a894" name="ac567efd3f3fa467a629281cacfa2a894"></a>

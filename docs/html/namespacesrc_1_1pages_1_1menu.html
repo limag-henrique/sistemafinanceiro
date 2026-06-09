@@ -155,7 +155,6 @@ Variables</h2></td></tr>
 <tr class="memitem:a0f080fba6c4b2230f22c7c6a659b83d6" id="r_a0f080fba6c4b2230f22c7c6a659b83d6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0f080fba6c4b2230f22c7c6a659b83d6">fill</a></td></tr>
 <tr class="memitem:a36d505b0c47ca15dee13ae53c54d2fed" id="r_a36d505b0c47ca15dee13ae53c54d2fed"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a36d505b0c47ca15dee13ae53c54d2fed">line</a></td></tr>
 <tr class="memitem:a2e7b1a51ea748a7c24236be83060ca86" id="r_a2e7b1a51ea748a7c24236be83060ca86"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2e7b1a51ea748a7c24236be83060ca86">hovertemplate</a></td></tr>
-<tr class="memitem:a095b3cad4a69e939c28449b227f555dd" id="r_a095b3cad4a69e939c28449b227f555dd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a095b3cad4a69e939c28449b227f555dd">use_container_width</a></td></tr>
 <tr class="memitem:adcc99a2d83dfbda8e1b407544d4265af" id="r_adcc99a2d83dfbda8e1b407544d4265af"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#adcc99a2d83dfbda8e1b407544d4265af">df_diario</a> = df_fluxo.copy()</td></tr>
 <tr class="memitem:a1ace9883d442baa848d274b5dcf6a713" id="r_a1ace9883d442baa848d274b5dcf6a713"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1ace9883d442baa848d274b5dcf6a713">fig_diario</a></td></tr>
 <tr class="memitem:ab5a0f909979f9485a18000c96b096a28" id="r_ab5a0f909979f9485a18000c96b096a28"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab5a0f909979f9485a18000c96b096a28">col_ind</a></td></tr>
@@ -169,7 +168,7 @@ Variables</h2></td></tr>
 <tr class="memitem:a2bd8cd267b2f86ed0b1d5d3672c6dd5e" id="r_a2bd8cd267b2f86ed0b1d5d3672c6dd5e"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a2bd8cd267b2f86ed0b1d5d3672c6dd5e">progresso</a> = <a class="el" href="#ac660aaee82a7dbce0f6358749885a2c9">montante_atual</a> / <a class="el" href="namespacemeta.html">meta</a>[&quot;valor_alvo&quot;] if <a class="el" href="namespacemeta.html">meta</a>[&quot;valor_alvo&quot;] &gt; 0 else 0</td></tr>
 <tr class="memitem:a389fd83cbbda202400cdf51ea43ce175" id="r_a389fd83cbbda202400cdf51ea43ce175"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a389fd83cbbda202400cdf51ea43ce175">falta</a> = max(0.0, <a class="el" href="namespacemeta.html">meta</a>[&quot;valor_alvo&quot;] - <a class="el" href="#ac660aaee82a7dbce0f6358749885a2c9">montante_atual</a>)</td></tr>
 <tr class="memitem:afddf05a9626a6396ad5c3891e45ef6a8" id="r_afddf05a9626a6396ad5c3891e45ef6a8"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#afddf05a9626a6396ad5c3891e45ef6a8">falta_text</a> = f&quot;Restam: R$ {falta:,.2f}&quot; if <a class="el" href="#a389fd83cbbda202400cdf51ea43ce175">falta</a> &gt; 0 else &quot;Concluída!&quot;</td></tr>
-<tr class="memitem:ad91856003449f0650d5b158f1835ab60" id="r_ad91856003449f0650d5b158f1835ab60"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#ad91856003449f0650d5b158f1835ab60">color_progress</a> = 1.0 else &quot;#f57c00&quot; if <a class="el" href="#a2bd8cd267b2f86ed0b1d5d3672c6dd5e">progresso</a> &lt; 0.5 else &quot;#43a047&quot;</td></tr>
+<tr class="memitem:ad91856003449f0650d5b158f1835ab60" id="r_ad91856003449f0650d5b158f1835ab60"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#ad91856003449f0650d5b158f1835ab60">color_progress</a> = &quot;#1B5E20&quot;</td></tr>
 <tr class="memitem:a109537156b59788d1f4b25bf62f943f9" id="r_a109537156b59788d1f4b25bf62f943f9"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#a109537156b59788d1f4b25bf62f943f9">mini_card_html</a></td></tr>
 <tr class="memitem:afed100ce5a6d9362bd65a505cf07ddad" id="r_afed100ce5a6d9362bd65a505cf07ddad"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afed100ce5a6d9362bd65a505cf07ddad">unsafe_allow_html</a></td></tr>
 </table>
@@ -435,7 +434,7 @@ Painel principal com métricas, gráficos e visão consolidada do fluxo de caixa
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">str src.pages.menu.color_progress = 1.0 else &quot;#f57c00&quot; if <a class="el" href="#a2bd8cd267b2f86ed0b1d5d3672c6dd5e">progresso</a> &lt; 0.5 else &quot;#43a047&quot;</td>
+          <td class="memname">str src.pages.menu.color_progress = &quot;#1B5E20&quot;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -989,7 +988,7 @@ Painel principal com métricas, gráficos e visão consolidada do fluxo de caixa
 <div class="line"><span class="lineno">    5</span><span class="stringliteral">&lt;/div&gt;</span></div>
 <div class="line"><span class="lineno">    6</span><span class="stringliteral">&lt;div style=&quot;display: flex; justify-content: space-between; font-size: 12px; color: var(--text-color, #666); margin-bottom: 8px; opacity: 0.85;&quot;&gt;</span></div>
 <div class="line"><span class="lineno">    7</span><span class="stringliteral">&lt;span&gt;Acumulado: R$ {montante_atual:,.2f}&lt;/span&gt;</span></div>
-<div class="line"><span class="lineno">    8</span><span class="stringliteral">&lt;span style=&quot;font-weight: bold; color: {&#39;#d32f2f&#39; if falta &gt; 0 else &#39;#2e7d32&#39;};&quot;&gt;{falta_text}&lt;/span&gt;</span></div>
+<div class="line"><span class="lineno">    8</span><span class="stringliteral">&lt;span style=&quot;font-weight: bold; color: #1B5E20;&quot;&gt;{falta_text}&lt;/span&gt;</span></div>
 <div class="line"><span class="lineno">    9</span><span class="stringliteral">&lt;/div&gt;</span></div>
 <div class="line"><span class="lineno">   10</span><span class="stringliteral">&lt;div style=&quot;width: 100%; background-color: var(--border-color, rgba(0,0,0,0.1)); height: 6px; border-radius: 3px; overflow: hidden;&quot;&gt;</span></div>
 <div class="line"><span class="lineno">   11</span><span class="stringliteral">&lt;div style=&quot;width: {min(progresso*100, 100.0)}%; background-color: {color_progress}; height: 100%; border-radius: 3px;&quot;&gt;&lt;/div&gt;</span></div>
@@ -1216,20 +1215,6 @@ Painel principal com métricas, gráficos e visão consolidada do fluxo de caixa
       <table class="memname">
         <tr>
           <td class="memname">src.pages.menu.unsafe_allow_html</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a095b3cad4a69e939c28449b227f555dd" name="a095b3cad4a69e939c28449b227f555dd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a095b3cad4a69e939c28449b227f555dd">&#9670;&#160;</a></span>use_container_width</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">src.pages.menu.use_container_width</td>
         </tr>
       </table>
 </div><div class="memdoc">

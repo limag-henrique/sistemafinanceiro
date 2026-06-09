@@ -8,7 +8,8 @@ var searchData=
   ['submit_5faporte_5',['submit_aporte',['../namespacesrc_1_1pages_1_1investimentos.html#accef0ad73c5bde29c1a2ff8038951cfb',1,'src::pages::investimentos']]],
   ['submit_5fdelete_6',['submit_delete',['../namespacesrc_1_1pages_1_1investimentos.html#ad60b2845e9446598a8ffd7ce5746aa5f',1,'src::pages::investimentos']]],
   ['submit_5fedit_7',['submit_edit',['../namespacesrc_1_1pages_1_1investimentos.html#a72c984fe048da6e5acd57e70b032b39c',1,'src::pages::investimentos']]],
-  ['sugestao_8',['sugestao',['../namespacesrc_1_1pages_1_1metas.html#a40a86b909208352692104a05a7f61478',1,'src::pages::metas']]],
-  ['sugestoes_9',['sugestoes',['../namespacesrc_1_1pages_1_1portfolio.html#a74baef1e6c179c19232298009d7d334d',1,'src::pages::portfolio']]],
-  ['symbol_10',['symbol',['../namespacesrc_1_1pages_1_1investimentos.html#a0e6aff71867b705257efbb4ed269ed04',1,'src::pages::investimentos']]]
+  ['submit_5fvenda_8',['submit_venda',['../namespacesrc_1_1pages_1_1investimentos.html#a39d36961e8cb3d5fd157cd8462c2edc6',1,'src::pages::investimentos']]],
+  ['sugestao_9',['sugestao',['../namespacesrc_1_1pages_1_1metas.html#a40a86b909208352692104a05a7f61478',1,'src::pages::metas']]],
+  ['sugestoes_10',['sugestoes',['../namespacesrc_1_1pages_1_1portfolio.html#a74baef1e6c179c19232298009d7d334d',1,'src::pages::portfolio']]],
+  ['symbol_11',['symbol',['../namespacesrc_1_1pages_1_1investimentos.html#a0e6aff71867b705257efbb4ed269ed04',1,'src::pages::investimentos']]]
 ];

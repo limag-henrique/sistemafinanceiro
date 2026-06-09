@@ -1,130 +1,318 @@
 # Sistema Financeiro e Gestão de Investimentos
 
 [Link do Vídeo de Demonstração (se possui limite, considerar só os primeiros 5 min)](https://drive.google.com/file/d/1DtaWoGiX8aYtY3E3D5qI6Yujjf9HMpPs/view?usp=sharing)
+---
+
+## 1. Descrição do Projeto
+
+O sistema foi implementado para suportar cenários reais de acompanhamento financeiro, incluindo:
+
+- cadastro e cálculo de receitas e despesas;
+- acompanhamento do saldo disponível para aporte;
+- gestão de metas financeiras (cofrinho);
+- consulta e acompanhamento de ativos e carteira;
+- integração com fontes externas como Yahoo Finance e Banco Central (via serviços em `src/services/`).
+
+O objetivo principal é oferecer uma ferramenta acadêmica e funcional para simulação e acompanhamento de finanças pessoais, mantendo a lógica separada em módulos e favorecendo testes automatizados.
 
 ---
 
-## Descrição
+## 2. Tecnologias Utilizadas
 
-Este projeto consiste em uma aplicação em Python com Streamlit para gestão financeira pessoal, incluindo controle de receitas, despesas, metas e investimentos. A arquitetura foi organizada em módulos separados para interface, regras de negócio, persistência local e testes automatizados, com foco em clareza, manutenção e integração com fontes financeiras externas.
+As tecnologias e bibliotecas observadas no projeto são:
+
+- Python 3.10+
+- Streamlit (interface web interativa)
+- pandas e numpy (manipulação e cálculo de dados)
+- matplotlib e plotly (visualização)
+- requests, yfinance, scipy, scikit-learn
+- openai (integração com IA, quando presente nos serviços)
+- customtkinter (presente no requirements, mas a interface principal do projeto está baseada em Streamlit)
+- pytest (testes automatizados)
+- Doxygen (geração de documentação técnica)
+
+Ferramentas de automação:
+
+- Makefile (`make install`, `make run`, `make test`, `make docs`)
+- Git e GitHub (histórico de commits e tags)
 
 ---
 
-## 1. Como compilar e executar
+## 3. Estrutura do Projeto
 
-O projeto utiliza um `Makefile` com os alvos principais para instalação, execução e geração de documentação. Os comandos disponíveis no repositório são:
+A organização atual do repositório é a seguinte:
 
-- `make install`
-- `make run`
-- `make test`
-- `make docs`
+- `src/` — aplicação principal e módulos de negócios.
+  - `app.py` — ponto de entrada da interface Streamlit e autenticação de usuário.
+  - `pages/` — telas de navegação (receitas, despesas, metas, investimentos, relatório).
+  - `services/` — integração com APIs, persistência, regras de negócio e validações.
+  - `models/` — classes de domínio como receitas, despesas, metas, fluxos de caixa e ativos.
+  - `factory/` — implementação de padrões como Factory Method e Registry para criação de ativos.
+  - `contratos/` — abstrações base (ABC) que funcionam como contratos de interface, substituindo o conceito de `include/` em projetos Python.
+  - `data/` — dados locais e cache persistido.
+- `tests/` — testes automatizados para fluxo, validações, integração e autenticação.
+- `docs/` — documentação de suporte, user stories e artefatos do projeto.
+- `docs/html/` — documentação gerada pelo Doxygen.
+- `scripts/` — utilitários auxiliares de manutenção/refatoração.
 
-**Pré-requisitos:** Python 3.10+ e `make` (ou utilizar os comandos do Python diretamente no Windows).
+Relação entre os módulos:
 
-### Usando Make (Linux/macOS/Windows com Make)
+- a interface em `src/app.py` e em `src/pages/` consome os serviços de `src/services/`;
+- os serviços usam os modelos em `src/models/` e as abstrações em `src/contratos/`;
+- a persistência local é feita por módulos específicos em `src/services/` e grava dados em diretórios sob `src/data/` ou em pastas do usuário;
+- os testes validam regras de negócio e integração com persistência e fluxos principais.
 
-1. **Compilar/Instalar as dependências:**
+---
+
+## 4. Funcionalidades Implementadas
+
+Com base no código-fonte e nos testes, as funcionalidades atualmente entregues incluem:
+
+- cadastro e cálculo de receitas e despesas;
+- cálculo de saldo e saldo disponível para aporte;
+- gerenciamento de metas financeiras (valor alvo, prazo, montante atual e simulação de aporte);
+- interface Streamlit com navegação entre páginas principais;
+- suporte a ativos e carteira de investimentos;
+- integração com Yahoo Finance para consulta de preços, proventos e cotações;
+- integração com serviços de taxas (Selic, CDI, IPCA) via Banco Central/SGS;
+- cache local para redução de dependência de conexão;
+- utilização de classes abstratas e design patterns para separar abstrações e implementação;
+- testes automatizados para fluxo de caixa, validação e integração.
+
+---
+
+## 5. Funcionalidades Fora do Escopo
+
+As limitações e pontos fora do escopo evidenciados no projeto são:
+
+- sistema multiusuário com controle de permissões avançado em ambiente remoto;
+- integração direta com corretoras via Open Finance;
+- emissão oficial de DARF/B3 ou cálculo fiscal regulamentado;
+- deploy em produção com infraestrutura remota persistente;
+- documentação de vídeo de demonstração ainda precisa ser confirmada e inserida no repositório.
+
+Essas funcionalidades podem ser consideradas melhorias futuras para a próxima versão.
+
+---
+
+## 6. Compilação e Execução
+
+O projeto fornece os seguintes alvos no Makefile:
+
+```bash
+make
+make run
+make test
+make docs
+make clean
+```
+
+O comando `make` está definido como alias de `make install` e executa a criação do ambiente virtual e a instalação das dependências.
+
+### Comandos disponíveis
+
+1. `make install`
+   - cria o ambiente virtual `.venv`;
+   - atualiza o pip;
+   - instala as dependências listadas em `requirements.txt`.
+
+2. `make run`
+   - executa a aplicação principal com:
+     `python -m streamlit run src/app.py`.
+
+3. `make test`
+   - executa os testes automatizados com pytest.
+
+4. `make docs`
+   - gera a documentação técnica com Doxygen.
+
+5. `make clean`
+   - remove o ambiente virtual e arquivos temporários em `__pycache__`.
+
+---
+
+## 7. Instalação
+
+Passo a passo para preparar o ambiente local:
+
+1. Verifique se o Python 3.10+ está instalado.
+2. Instale o Make (ou use os comandos equivalentes diretamente no terminal).
+3. Crie o ambiente virtual e instale dependências:
+
    ```bash
    make install
    ```
-2. **Executar o sistema:**
+
+   Alternativamente, em Windows PowerShell:
+
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\python -m pip install -r requirements.txt
+   ```
+
+4. Execute a aplicação:
+
    ```bash
    make run
    ```
-3. Executar testes:
-   ```bash
-   make test
-   ```
-4. Gerar documentação com Doxygen:
-   ```bash
-   make docs
-   ```
 
-### Alternativa sem Make
+5. Abra o navegador na URL exibida pelo Streamlit (normalmente `http://localhost:8501`).
 
-```powershell
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python -m streamlit run src/app.py
+---
+
+## 8. Exemplos de Uso
+
+### Exemplo 1 — Cadastro de receita e despesa
+
+Entrada do usuário:
+
+```text
+Receita: Salário = R$ 1.000,00
+Despesa: Mercado = R$ 250,00
+```
+
+Processamento:
+
+- o sistema soma receitas e despesas;
+- calcula o saldo líquido;
+- disponibiliza o valor que pode ser aplicado como aporte.
+
+Saída esperada:
+
+```text
+Saldo: R$ 750,00
+Saldo disponível para aporte: R$ 150,00
+```
+
+### Exemplo 2 — Criação de uma meta financeira
+
+Entrada do usuário:
+
+```text
+Nome: Reserva de Emergência
+Valor alvo: R$ 3.000,00
+Prazo: 12 meses
+Montante atual: R$ 0,00
+```
+
+Processamento:
+
+- a meta é registrada no modelo de domínio;
+- o sistema calcula a contribuição mensal necessária com base nas regras de negócio e nas taxas disponíveis.
+
+Saída esperada:
+
+```text
+Aporte mensal estimado: valor calculado conforme taxa e prazo
+Progresso da meta: percentual acumulado da meta atingida
+```
+
+### Exemplo 3 — Consulta de investimento
+
+Entrada do usuário:
+
+```text
+Ticker: PETR4.SA
+Quantidade: 100
+Preço médio pago: R$ 35,00
+```
+
+Processamento:
+
+- o sistema consulta a API da Yahoo Finance;
+- calcula o valor atual e o rendimento da posição;
+- atualiza a visão do usuário em tempo real, quando a conexão está disponível.
+
+Saída esperada:
+
+```text
+Preço atual consultado da API
+Valor total da posição
+Lucro/prejuízo estimado
 ```
 
 ---
 
-## 2. Arquitetura e Organização
+## 9. Tratamento de Exceções e Programação Defensiva
 
-O sistema foi estruturado aplicando os princípios de Orientação a Objetos (Classes, Herança, Polimorfismo) com uma separação clara de responsabilidades:
+O projeto apresenta mecanismos de proteção em várias camadas. Os principais pontos identificados no código são:
 
-- `/src/` (Equivalente ao `/src` para arquivos fonte e implementações)
-  - `app.py`: Ponto de entrada da aplicação Streamlit (View principal).
-  - `/pages/`: Telas e abas do dashboard (Dashboard, Carteira, Projeções).
-  - `/services/`: Módulos de integração e regras de negócio (API do Banco Central, Yahoo Finance, Cache, Otimização com Markowitz).
-  - `/factory/` e `/contratos/`: Definições abstratas (ABC) equivalentes ao que seria definido em uma pasta `/include/`. Contém implementações de design patterns (Factory Method, Registry) e interfaces para criação de ativos.
-- `/docs/` (Arquivos suplementares de documentação)
-  - Documentação do sistema, relatórios de Sprints e artefatos de engenharia (como User Stories).
-- `/tests/`: Testes automatizados da aplicação.
+- `src/exceptions.py` — definição de exceções específicas do domínio, como `ValidacaoError`, `DominioError`, `PersistenciaError`, `APIExternaError`, `OtimizacaoError` e `AutenticacaoError`.
+- `src/services/validadores.py` — validação de entrada como datas, valores positivos e tickers válidos.
+- `src/pages/` — uso de `try/except` para capturar erros de interação e exibir mensagens amigáveis na interface.
+- `src/services/cache_service.py` e integrações como `yfinance_client.py`, `taxa_service.py`, `bacen_client.py` — fallback para cache local quando a rede ou uma API externa falha.
+- `src/services/ui_helpers.py` — tratamento de mensagens para o usuário sem exposição de stack trace.
 
-> **Nota:** Por ser um projeto em Python, não se utiliza uma pasta fixa de `/include/` para arquivos `.h` de cabeçalho, sendo essas abstrações substituídas pelos pacotes de `/contratos/` (Abstrações) e geridas de forma nativa pelo Python, mas respeitando o mesmo princípio de separação entre Contrato e Implementação.
+Proteções observadas:
 
----
+- validação de dados de entrada antes de processar regras de negócio;
+- captura de exceções de rede e API;
+- persistência local em arquivos JSON;
+- mensagens amigáveis para erros de usuário e erro de serviço;
+- uso de classes de exceção para separar erro de validação, erro de negócio e erro de integração.
 
-## 3. Funcionalidades Entregues e Fora do Escopo
+Pontos que merecem documentação adicional:
 
-### Entregues:
-- **Gestão de Entradas e Saídas:** Registro de receitas e despesas com categorização, simulação e controle de saldo livre.
-- **Carteira de Investimentos:** Acompanhamento de múltiplos ativos (Ações, FIIs, Renda Fixa) com cotações atualizadas dinamicamente em tempo real via API.
-- **Otimização de Carteira (Markowitz):** Sugestão avançada de alocação visando a maximização do Índice de Sharpe para menor risco e maior retorno.
-- **Projeção e Metas (Cofrinhos):** Criação de objetivos financeiros e cálculo de viabilidade (aporte mensal vs. prazo estabelecido).
-- **Proventos e Dividendos:** Busca de histórico financeiro e cálculo automático de DY (Dividend Yield) dos últimos 12 meses.
-- **Cache Offline:** Persistência automática das cotações em base local para uso quando não houver conexão com a internet.
-
-### Fora do Escopo:
-- Sistema multi-usuário com permissões complexas e persistência remota em bancos de dados relacionais nas nuvens (sistema conta com login protegido na sessão local).
-- Integração direta via Open Finance com corretoras (importação de histórico de negociação requer input manual dos primeiros dados).
-- Emissão e cálculo oficial de guia de pagamento de imposto de renda (DARF/B3).
+- detalhes específicos das políticas de retry e backoff em `src/services/`;
+- comportamento exato do cache em cenários offline;
+- regra de conversão entre valores em BRL e USD quando o ativo é dolarizado.
 
 ---
 
-## 4. Instruções de Uso com Exemplos
+## 10. Testes
 
-1. **Acesso:** Abra o navegador na URL `http://localhost:8501`.
-2. **Dashboard de Resumo:** Veja o seu saldo geral e controle finanças básicas.
-   - *Exemplo de entrada:* Adicione uma "Receita" de `R$ 5.000` e uma "Despesa" de `R$ 3.000`.
-   - *Saída:* O saldo disponível é atualizado e exibido no gráfico em `R$ 2.000`.
-3. **Gerenciamento de Ativos (Investimentos):**
-   - Acesse a aba "Portfolio".
-   - *Exemplo de entrada:* Selecione "Adicionar Ativo", Ticker: `PETR4.SA` (Ação), Quantidade: `100`, Preço Médio Pago: `R$ 35,00`.
-   - *Saída:* O sistema consome a API do Yahoo Finance para buscar a cotação exata atual, calcula o Lucro/Prejuízo da sua posição em tela e atualiza o gráfico de pizza de alocação financeira do patrimônio.
-4. **Metas Financeiras:**
-   - Crie uma meta: Nome "Trocar de Carro", Valor Alvo: `R$ 60.000`, Prazo: `24 meses`.
-   - *Saída:* O sistema simula a rentabilidade futura atrelada à taxa Selic e retorna quanto deverá ser poupado mensalmente, com alertas caso o valor mensal estoure a renda livre calculada.
+Os testes automatizados do projeto estão localizados em `tests/` e podem ser executados com:
 
----
+```bash
+make test
+```
 
-## 5. Tratamento de Exceções e Programação Defensiva
+### Organização dos testes
 
-O sistema possui um modelo de tratamento de falhas contínuo em suas camadas críticas:
-- **Requisições de Rede e APIs (`src/services/`):** Utiliza blocos fechados de `try/except` que capturam as principais falhas da web (Ex: YFinance e Bacen).
-  - `Timeout`, `ConnectionError`, `gaierror`: Se a rede cair ou o serviço estiver instável, esses erros são engolidos no backend e acionam o **Cache Offline** fallback. O sistema continua rodando com a última cotação salva em disco (`cache_api.json`).
-  - `HTTPError`: Limitação de chamadas (Rate Limit/HTTP 429) tratada de forma silenciosa via Backoff Exponencial (tentativas de 2s, 4s, 8s de espera) sem que a View caia.
-- **Camada de Apresentação (View/Streamlit):** Os formulários possuem filtros severos de entrada. Em caso de tipos errados (ex: string onde seria valor), é levantada a classe `ValidacaoError` com emissão apenas de alertas amigáveis amarelos (`st.warning()`), blindando a execução de stack traces complexos para o usuário final.
+- `test_fluxo_caixa.py` — valida o fluxo de caixa e regras de polimorfismo.
+- `test_fluxo_completo.py` — verifica integração entre receitas, despesas, metas e investimento.
+- `test_integracao_meta_fluxo.py` — testa a integração entre fluxo, meta e persistência.
+- `test_usuario_service.py` — valida autenticação e criação de usuário demo.
+- `test_validadores.py` — verifica normalização de data, validação de valores e ticker.
 
----
+### Cobertura disponível
 
-## 6. Documentação (Doxygen)
+A suíte atual cobre:
 
-A documentação técnica avançada do código base (classes, atributos, métodos e contratos) pode ser gerada via Doxygen, de forma automatizada pelo fluxo configurado no Makefile.
+- regras de negócio de fluxo de caixa;
+- validação de entradas e formatos;
+- integração entre módulos de metas e transações;
+- autenticação básica de usuário.
 
-- **Como gerar:**
-  ```bash
-  make docs
-  ```
-  *(Obs: Requer que o `doxygen` esteja previamente instalado no path do seu sistema operacional).*
-- **Onde acessar:** Após gerar com o comando acima, um diretório `docs/html/` será criado. Abra em seu navegador:
-  - `docs/html/index.html`
+Observação: não foi possível confirmar, com os artefatos presentes, uma métrica formal de cobertura percentual em relatório separado. Esse ponto pode ser melhor documentado em uma próxima versão.
 
 ---
 
-## 7. Equipe e Contribuições
+## 11. Documentação Doxygen
+
+A documentação técnica do código pode ser gerada com:
+
+```bash
+make docs
+```
+
+O comando executa o Doxygen configurado via `Doxyfile` e gera os arquivos em:
+
+```text
+/docs/html/
+```
+
+Para visualizar a documentação, abra o arquivo:
+
+```text
+/docs/html/index.html
+```
+
+A documentação gerada contempla classes, contratos abstratos, serviços e módulos do projeto, especialmente as áreas de fluxo de caixa, ativos e integração financeira.
+
+---
+
+## 12. Equipe
 
 - **Henrique Lima:**
   - Arquitetura de base Orientada a Objetos e refatoração de heranças (`Transacao`).
@@ -156,28 +344,47 @@ A documentação técnica avançada do código base (classes, atributos, método
 
 ---
 
-## 8. Ciclo de Desenvolvimento (Sprints) e Aprendizados
+## 13. Ciclo de Desenvolvimento
 
-### Linha do Tempo das Sprints
+### 13.1 Sprints
 
-- **Sprint 1 (Fundação e Modelagem):**
-  - *Objetivos:* Modelagem Orientada a Objetos (UML/CRC), User Stories e estruturação do Git/Repositório.
-  - *Entregas:* Arquitetura principal, Classes abstratas criadas (`Ativo`) suportando o pilar do Polimorfismo de Rendimentos para futuros cálculos.
-- **Sprint 2 (Serviços e APIs):**
-  - *Objetivos:* Integração de ponta a ponta com sistemas externos financeiros.
-  - *Entregas:* Arquivo `yfinance_client.py` operante e download de séries históricas e cotações. Integração oficial com a API do Banco Central via `bacen_client.py` para as taxas de referência (Selic/CDI/IPCA).
-- **Sprint 3 (UI, Funcionalidades e Resiliência):**
-  - *Objetivos:* Lançamento da interface visual (Streamlit) e robustez do código.
-  - *Entregas:* Telas do Dashboard e Carteira implementadas, lógica de controle de despesas e sistema em cache offline funcionando com programação defensiva sólida.
-- **Sprint 4 (Refinamentos e Deploy Final):**
-  - *Objetivos:* Otimização estatística e correção dos problemas de negócio encontrados nos cenários reais de uso do usuário.
-  - *Entregas:* Integração da lib `scipy` para Markowitz (Cálculo de Covariância e Sharpe), resolução de bugs nas conversões da API e lançamento oficial Tag v1.0.0.
+Com base no changelog e no histórico Git, o projeto foi organizado em ciclos de evolução que podem ser descritos como:
 
-### Planejado × Realizado
-- **Decisões/Impedimentos Relevantes:**
-  - *Desempenho e Assincronia:* No planejamento inicial, a intenção era realizar os downloads em fluxos paralelos nativos do Python para ganho de velocidade. Como a estrutura da biblioteca base YFinance possuía gargalos nativos em loteadas grandes e o Streamlit apresenta um ciclo de vida síncrono no seu loop principal de interface, isso causava travamentos. A decisão de desvio de rota foi fazer "batch requests" por blocos e centralizar as consultas no pacote de cache persistente.
-  - *Conflitos em Parsing Financeiro (SGS/Bacen):* Houve uma discrepância de *locale* (fuso/ponto flutuante) ao tratar números formatados em pt-BR versus cálculos do pandas, sendo corrigido em revisões focadas.
+| Sprint | Período | Objetivo | Entregas realizadas |
+| --- | --- | --- | --- |
+| Sprint 1 | Inferido a partir da estrutura inicial do projeto e dos commits iniciais | modelagem, classes de domínio e organização do repositório | arquitetura principal, abstrações e estrutura básica de fluxo financeiro |
+| Sprint 2 | Inferido a partir dos commits de integração com serviços externos | integração com APIs e dados financeiros | serviços para Yahoo Finance, Banco Central, taxas e cache |
+| Sprint 3 | Inferido no histórico recente | interface e robustez do sistema | telas Streamlit, validações, tratamento de erro e fluxo de metas/investimentos |
+| Sprint 4 | Inferido a partir das versões de release e refinamentos | otimização, ajustes de UX e consolidação | correções de bugs, refinamento visual e lançamento da versão consolidada |
 
-### Evidências no GitHub
-- Os ciclos foram estritamente atrelados a fluxos de `issues`, `milestones` correspondentes com cada Sprint, além de processos de revisão em *Pull Requests*.
-- **Release/Tag Final:** Versão consolidada disponível na tag oficial **`v1.1.0`** no GitHub (Repositório -> Tags).
+### 13.2 Planejado x Realizado
+
+- O que foi planejado: interface para gestão financeira, integração com cotações e taxas, módulos de metas e investimento.
+- O que foi entregue: a implementação atual em `src/` e `tests/` confirma a presença desses módulos e do fluxo principal.
+- Alterações de escopo: o histórico Git mostra correções de UX, ajustes de armazenamento e melhorias de integração, mas não registra um plano formal de sprints em issues/PRs no repositório local.
+- Decisões técnicas: uso de cache local, abstrações em `src/contratos/`, validação de erros e separação entre serviços e interface.
+- Impedimentos: o histórico indica ajustes e correções em integração, erros de cotações, tratamento de exceções e compatibilidade de ambiente, mas não fornece um log detalhado de impedimentos por sprint.
+
+### 13.3 Aprendizados
+
+- Aprendizados técnicos: integração com APIs externas exige tratamento defensivo e cache local.
+- Aprendizados de arquitetura: a separação entre interface, domínio e persistência facilita testes e manutenção.
+- Aprendizados sobre testes: os cenários de fluxo e integração demonstram a importância da validação automática.
+- Aprendizados sobre trabalho em equipe: o histórico Git evidencia diferentes contribuições ao projeto, especialmente em interface, documentação e integração.
+- Melhorias para a próxima versão: documentar melhor o vídeo, consolidar a cobertura de testes e formalizar sprint/issue/PR no repositório.
+
+---
+
+## 14. Conclusão
+
+O projeto apresenta uma solução funcional e acadêmica para gestão financeira pessoal em Python, com foco em fluxo de caixa, investimentos, metas e integração com fontes financeiras externas. As implementações atuais mostram uma base sólida de arquitetura, testes e documentação, com oportunidades claras de melhoria em automação, evidência de cobertura e consolidação das contribuições da equipe.
+
+---
+
+## 15. Informações Pendentes a Confirmar pela Equipe
+
+As seguintes informações ainda precisam ser validadas ou completadas para maximizar a qualidade da documentação:
+
+2. períodos exatos de cada sprint em issues/PRs, se houver histórico formal;
+3. métricas de cobertura de testes, caso sejam geradas em CI/CD;
+4. descrição detalhada das decisões de cada sprint, quando o time desejar registrar o histórico de forma mais explícita.

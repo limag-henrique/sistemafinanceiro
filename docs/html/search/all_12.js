@@ -34,8 +34,9 @@ var searchData=
   ['submit_5faporte_31',['submit_aporte',['../namespacesrc_1_1pages_1_1investimentos.html#accef0ad73c5bde29c1a2ff8038951cfb',1,'src::pages::investimentos']]],
   ['submit_5fdelete_32',['submit_delete',['../namespacesrc_1_1pages_1_1investimentos.html#ad60b2845e9446598a8ffd7ce5746aa5f',1,'src::pages::investimentos']]],
   ['submit_5fedit_33',['submit_edit',['../namespacesrc_1_1pages_1_1investimentos.html#a72c984fe048da6e5acd57e70b032b39c',1,'src::pages::investimentos']]],
-  ['sugerir_5fativos_5fdescorrelacionados_34',['sugerir_ativos_descorrelacionados',['../namespaceinteligencia.html#a2b3eb66bd8f1fffb187e31c018a5a7c6',1,'inteligencia']]],
-  ['sugestao_35',['sugestao',['../namespacesrc_1_1pages_1_1metas.html#a40a86b909208352692104a05a7f61478',1,'src::pages::metas']]],
-  ['sugestoes_36',['sugestoes',['../namespacesrc_1_1pages_1_1portfolio.html#a74baef1e6c179c19232298009d7d334d',1,'src::pages::portfolio']]],
-  ['symbol_37',['symbol',['../namespacesrc_1_1pages_1_1investimentos.html#a0e6aff71867b705257efbb4ed269ed04',1,'src::pages::investimentos']]]
+  ['submit_5fvenda_34',['submit_venda',['../namespacesrc_1_1pages_1_1investimentos.html#a39d36961e8cb3d5fd157cd8462c2edc6',1,'src::pages::investimentos']]],
+  ['sugerir_5fativos_5fdescorrelacionados_35',['sugerir_ativos_descorrelacionados',['../namespaceinteligencia.html#a2b3eb66bd8f1fffb187e31c018a5a7c6',1,'inteligencia']]],
+  ['sugestao_36',['sugestao',['../namespacesrc_1_1pages_1_1metas.html#a40a86b909208352692104a05a7f61478',1,'src::pages::metas']]],
+  ['sugestoes_37',['sugestoes',['../namespacesrc_1_1pages_1_1portfolio.html#a74baef1e6c179c19232298009d7d334d',1,'src::pages::portfolio']]],
+  ['symbol_38',['symbol',['../namespacesrc_1_1pages_1_1investimentos.html#a0e6aff71867b705257efbb4ed269ed04',1,'src::pages::investimentos']]]
 ];

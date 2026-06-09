@@ -69,7 +69,6 @@ var menu_8py =
     [ "src.pages.menu.total_receitas", "namespacesrc_1_1pages_1_1menu.html#ade6563face391bf2302d5ddec7a72fa9", null ],
     [ "src.pages.menu.total_receitas_ant", "namespacesrc_1_1pages_1_1menu.html#a7a78a34e7fb244ef99e7a4a6ae3e3785", null ],
     [ "src.pages.menu.unsafe_allow_html", "namespacesrc_1_1pages_1_1menu.html#afed100ce5a6d9362bd65a505cf07ddad", null ],
-    [ "src.pages.menu.use_container_width", "namespacesrc_1_1pages_1_1menu.html#a095b3cad4a69e939c28449b227f555dd", null ],
     [ "src.pages.menu.value", "namespacesrc_1_1pages_1_1menu.html#a27f6b20d3d1680c35bdbebdeda72dc7a", null ],
     [ "src.pages.menu.width", "namespacesrc_1_1pages_1_1menu.html#a0d3852ce38f6e3b295326fc310808da4", null ],
     [ "src.pages.menu.xaxis_title", "namespacesrc_1_1pages_1_1menu.html#ac106c14269d171ecb4a1eabb1a95ae9b", null ],

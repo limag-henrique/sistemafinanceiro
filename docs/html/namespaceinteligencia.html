@@ -94,7 +94,7 @@ $(function(){initNavTree('namespaceinteligencia.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:af1f8363850b7552863a9486cd290457a" id="r_af1f8363850b7552863a9486cd290457a"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#af1f8363850b7552863a9486cd290457a">analisar_ativos_com_mistral</a> (list portfolio, str api_key)</td></tr>
+<tr class="memitem:a659495f52d589705a58c8b34b87c7e7c" id="r_a659495f52d589705a58c8b34b87c7e7c"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#a659495f52d589705a58c8b34b87c7e7c">analisar_ativos_com_mistral</a> (list portfolio, str api_key, dict pesos_otimos=None)</td></tr>
 <tr class="memitem:a66028b2e26c1496140c53f3b58c53d28" id="r_a66028b2e26c1496140c53f3b58c53d28"><td class="memItemLeft">pd.DataFrame|None&#160;</td><td class="memItemRight"><a class="el" href="#a66028b2e26c1496140c53f3b58c53d28">calcular_matriz_correlacao</a> (list[str] tickers, str periodo=&quot;1y&quot;)</td></tr>
 <tr class="memitem:a2b3eb66bd8f1fffb187e31c018a5a7c6" id="r_a2b3eb66bd8f1fffb187e31c018a5a7c6"><td class="memItemLeft">list[dict]&#160;</td><td class="memItemRight"><a class="el" href="#a2b3eb66bd8f1fffb187e31c018a5a7c6">sugerir_ativos_descorrelacionados</a> (list[str] tickers_atuais, str periodo=&quot;1y&quot;)</td></tr>
 <tr class="memitem:a1cd9e654efb4c9df97144eeda16e0cb6" id="r_a1cd9e654efb4c9df97144eeda16e0cb6"><td class="memItemLeft">pd.DataFrame&#160;</td><td class="memItemRight"><a class="el" href="#a1cd9e654efb4c9df97144eeda16e0cb6">gerar_projecao_crescimento</a> (float valor_inicial, float retorno_esperado_anual, float risco_anual, int anos=5, float aporte_anual=0.0)</td></tr>
@@ -107,8 +107,8 @@ Variables</h2></td></tr>
 <div class="textblock"><pre class="fragment">@file src/services/inteligencia.py
 Análise de carteira e sugestões geradas com apoio de IA e estatística.
 </pre> </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="af1f8363850b7552863a9486cd290457a" name="af1f8363850b7552863a9486cd290457a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af1f8363850b7552863a9486cd290457a">&#9670;&#160;</a></span>analisar_ativos_com_mistral()</h2>
+<a id="a659495f52d589705a58c8b34b87c7e7c" name="a659495f52d589705a58c8b34b87c7e7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a659495f52d589705a58c8b34b87c7e7c">&#9670;&#160;</a></span>analisar_ativos_com_mistral()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -121,7 +121,12 @@ Análise de carteira e sugestões geradas com apoio de IA e estatística.
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>api_key</em></span>&#160;)</td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>api_key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">dict </td>          <td class="paramname"><span class="paramname"><em>pesos_otimos</em></span><span class="paramdefsep"> = </span><span class="paramdefval">None</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">

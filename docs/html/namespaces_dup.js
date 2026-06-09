@@ -24,7 +24,7 @@ var namespaces_dup =
     [ "despesa", "namespacedespesa.html", "namespacedespesa" ],
     [ "fluxo_caixa", "namespacefluxo__caixa.html", "namespacefluxo__caixa" ],
     [ "inteligencia", "namespaceinteligencia.html", [
-      [ "analisar_ativos_com_mistral", "namespaceinteligencia.html#af1f8363850b7552863a9486cd290457a", null ],
+      [ "analisar_ativos_com_mistral", "namespaceinteligencia.html#a659495f52d589705a58c8b34b87c7e7c", null ],
       [ "calcular_matriz_correlacao", "namespaceinteligencia.html#a66028b2e26c1496140c53f3b58c53d28", null ],
       [ "gerar_projecao_crescimento", "namespaceinteligencia.html#a1cd9e654efb4c9df97144eeda16e0cb6", null ],
       [ "sugerir_ativos_descorrelacionados", "namespaceinteligencia.html#a2b3eb66bd8f1fffb187e31c018a5a7c6", null ],
@@ -100,6 +100,8 @@ var namespaces_dup =
       [ "exibir_erro_amigavel", "namespaceui__helpers.html#a92c1387fccd6485767d8050f0e2f1fe4", null ],
       [ "exibir_info_offline", "namespaceui__helpers.html#a5ed61010e359f92ac02d242bbc41d507", null ],
       [ "exibir_sucesso", "namespaceui__helpers.html#a817b34aa31f00060f1b7e37f60733c79", null ],
+      [ "feedback_sucesso", "namespaceui__helpers.html#a03d8f93ca84574e97de8be2883a40121", null ],
+      [ "mostrar_feedbacks_pendentes", "namespaceui__helpers.html#a9ebbd2f1a4f42b3d87b8dc8ce23b715a", null ],
       [ "_MENSAGENS", "namespaceui__helpers.html#a87b5c7750173b4da147b9728298277c0", null ]
     ] ],
     [ "usuario_service", "namespaceusuario__service.html", "namespaceusuario__service" ],

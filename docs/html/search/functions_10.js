@@ -1,9 +1,10 @@
 var searchData=
 [
-  ['taxa_5fmedia_5fativo_0',['taxa_media_ativo',['../classmeta_1_1_meta.html#a1929ce3b4f6e905edac9662feacd755f',1,'meta::Meta']]],
-  ['tela_5flogin_1',['tela_login',['../namespacesrc_1_1app.html#a58c9aaf35753fbbd887e5da6b519f173',1,'src::app']]],
-  ['texto_5fobrigatorio_2',['texto_obrigatorio',['../namespacevalidadores.html#a682d3dc414b476a5935700dedcb48acb',1,'validadores']]],
-  ['ticker_5fvalido_3',['ticker_valido',['../namespacevalidadores.html#a6624d0a74750f06c25f10decf23148a9',1,'validadores']]],
-  ['tipos_5fdisponiveis_4',['tipos_disponiveis',['../classsrc_1_1factory_1_1ativo__factory_1_1_ativo_factory.html#a10183532d668161ea255164f0c4020fc',1,'src::factory::ativo_factory::AtivoFactory']]],
-  ['to_5fdict_5',['to_dict',['../classsrc_1_1contratos_1_1ativo_1_1_ativo.html#acb47b202c08d6a3b9b5a02a9d31d08b6',1,'src.contratos.ativo.Ativo.to_dict()'],['../classsrc_1_1contratos_1_1transacao_1_1_transacao.html#a78aa9a386d9490ac05dea867b2212562',1,'src.contratos.transacao.Transacao.to_dict()'],['../classativos_1_1_ativo_negociavel.html#a71c85e35db0354246444f2189c75a0cb',1,'ativos.AtivoNegociavel.to_dict()'],['../classativos_1_1_renda_fixa.html#a48ee4a8556b75a923bd6910cc14bf9e6',1,'ativos.RendaFixa.to_dict()'],['../classdespesa_1_1_despesa.html#a51a4e40138c4986a27c0c459f56de3fc',1,'despesa.Despesa.to_dict()'],['../classmeta_1_1_meta.html#ae7ae76ce356c1e7b4eceb50adfec30ec',1,'meta.Meta.to_dict()'],['../classreceita_1_1_receita.html#a20c9c9b1ed88b99baed674aadd3de5b7',1,'receita.Receita.to_dict()']]]
+  ['saldo_5fdisponivel_5faporte_0',['saldo_disponivel_aporte',['../classsrc_1_1contratos_1_1fluxo__caixa_1_1_gerenciador_financeiro.html#ac376e2c16791c8be67d0c8c073817673',1,'src.contratos.fluxo_caixa.GerenciadorFinanceiro.saldo_disponivel_aporte()'],['../classfluxo__caixa_1_1_gerenciador_financeiro.html#a3e9cf2432722729ef3704296e0b9fac5',1,'fluxo_caixa.GerenciadorFinanceiro.saldo_disponivel_aporte()'],['../classfluxo__caixa_1_1_fluxo_caixa.html#ae51738368a985fcf5f193c7ed5dacd58',1,'fluxo_caixa.FluxoCaixa.saldo_disponivel_aporte()']]],
+  ['salvar_1',['salvar',['../classpersistencia_1_1_persistencia.html#afef101803bd6911ccbc2679aa72a7f92',1,'persistencia::Persistencia']]],
+  ['salvar_5fdados_2',['salvar_dados',['../namespacestorage__service.html#a45baa9bda7785ab7c0257846a7887fbb',1,'storage_service']]],
+  ['salvar_5fmetas_5fatualizadas_3',['salvar_metas_atualizadas',['../namespacesrc_1_1pages_1_1metas.html#adcc4e3f02c22dd2d8fda82261044a179',1,'src::pages::metas']]],
+  ['salvar_5fobjetos_4',['salvar_objetos',['../classtransacao__service_1_1_transacao_service.html#a5d7c17d7e47c6a930d2b6b1b3d5b7e20',1,'transacao_service::TransacaoService']]],
+  ['salvar_5fvalor_5',['salvar_valor',['../namespacecache__service.html#a493a6679e6c04aa2504f2d628269fbc6',1,'cache_service']]],
+  ['sugerir_5fativos_5fdescorrelacionados_6',['sugerir_ativos_descorrelacionados',['../namespaceinteligencia.html#a2b3eb66bd8f1fffb187e31c018a5a7c6',1,'inteligencia']]]
 ];
