@@ -34,5 +34,9 @@
     "kaka1": {
         "senha_hash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
         "nome": "kaka1"
+    },
+    "teste1": {
+        "senha_hash": "15bf532d22345576b4a51b96da4754c039ef3458494066d76828e893d69ebd1e",
+        "nome": "teste1"
     }
 }

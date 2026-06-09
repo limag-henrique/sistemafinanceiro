@@ -1,0 +1,33 @@
+[
+    {
+        "nome": "POUPANÇA",
+        "tipo": "Renda Fixa",
+        "quantidade": 2.0,
+        "preco_compra": 550.0,
+        "valor_investido": 1100.0,
+        "data_compra": "2026-05-13",
+        "taxa_anual": 0.0617,
+        "plataforma": "Não informada",
+        "is_custom": false,
+        "percentual_cdi": 0.0,
+        "prazo_meses": 0,
+        "taxa_administracao": 0.0,
+        "dias_resgate": 0,
+        "banco": "",
+        "status": "Ativo",
+        "aportes": [
+            {
+                "valor": 1000.0,
+                "data": "2026-05-13",
+                "preco_unitario": 1000.0,
+                "quantidade": 1.0
+            },
+            {
+                "valor": 100.0,
+                "data": "2026-06-09",
+                "preco_unitario": 100.0,
+                "quantidade": 1
+            }
+        ]
+    }
+]
