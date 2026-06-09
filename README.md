@@ -99,6 +99,24 @@ O sistema foi estruturado aplicando os princípios de Orientação a Objetos (Cl
    - Crie uma meta: Nome "Trocar de Carro", Valor Alvo: `R$ 60.000`, Prazo: `24 meses`.
    - *Saída:* O sistema simula a rentabilidade futura atrelada à taxa Selic e retorna quanto deverá ser poupado mensalmente, com alertas caso o valor mensal estoure a renda livre calculada.
 
+### Telas do Sistema
+
+- **Página de Login**
+  
+  ![Página de Login](docs/img/pagina_de_login.png)
+
+- **Página Principal (Dashboard)**
+  
+  ![Página Principal](docs/img/pagina_principal.png)
+
+- **Gerenciamento de Investimentos**
+  
+  ![Gerenciamento de Investimentos](docs/img/gerenciamento_investimentos.png)
+
+- **Relatório de Investimentos**
+  
+  ![Relatório de Investimentos](docs/img/relatorio_investimentos.png)
+
 ---
 
 ## 5. Tratamento de Exceções e Programação Defensiva
@@ -132,6 +150,7 @@ A documentação técnica avançada do código base (classes, atributos, método
   - Implementação de recursos avançados: Otimização de Markowitz, dolarização de ativos, análise de correlação e integração de predição via IA (Mistral AI).
   - Manutenção do ambiente (configurações do venv, dependências) e resolução de bugs de interface, cálculos cambiais e isolamento de usuários.
   - Produção e edição do vídeo de demonstração final do projeto.
+  - *Evidência de Commits:* Foco majoritário na configuração de base, no diretório `/src/pages` (View) e desenvolvimento dos serviços complexos e de visualização (commits referentes ao dashboard e otimização).
 
 - **Yasmim Pereira:**
   - Arquitetura do `AtivoFactory` utilizando Design Patterns (Factory Method e Registry) para criação dinâmica de ativos.
@@ -139,6 +158,7 @@ A documentação técnica avançada do código base (classes, atributos, método
   - Implementação do módulo de proventos (cálculo de Dividend Yield) e padronização do histórico OHLC com DataFrames.
   - Criação do serviço de taxas (Selic/CDI/IPCA) e criação de mensagens de erro amigáveis para a UI sem stack trace.
   - Inclusão de novas User Stories implementadas no projeto e apoio às atividades de depuração (debug).
+  - *Evidência de Commits:* Atuação na construção dos serviços de conectividade (`bacen_client.py`, `yfinance_client.py`), factory e estruturação analítica dos dados.
 
 - **Luiza Regi:**
   - Criação dos módulos e classes fundamentais de negócio (`cofrinho.py`, `fluxo_caixa.py`, `meta.py`, `despesa.py`, `receita.py`).
@@ -147,12 +167,14 @@ A documentação técnica avançada do código base (classes, atributos, método
   - Implementação inicial do backend e testes base.
   - Criação e manutenção da documentação técnica utilizando Doxygen.
   - Revisão, refinamento e atualização do README do projeto.
+  - *Evidência de Commits:* Grande volume de commits no núcleo de negócios em `/src/` e forte atuação nos arquivos de configuração do sistema de teste e `Makefile`.
 
 - **Frederico Coelho:**
   - Atualização dos modelos centrais e regras de negócio de `fluxo_caixa.py`, `cofrinho.py` e `transacao.py`.
   - Refatoração de caminhos e organização de arquivos do repositório (ex: estruturação do diretório de dados em `src/data/`).
   - Ajustes de inicialização do pacote (`__init__.py`).
   - Elaboração dos slides utilizados na apresentação final do projeto.
+  - *Evidência de Commits:* Commits pontuais voltados a refatoração e correção de diretórios, regras de negócio de caixa e organização do pacote.
 
 ---
 
@@ -160,20 +182,22 @@ A documentação técnica avançada do código base (classes, atributos, método
 
 ### Linha do Tempo das Sprints
 
-- **Sprint 1 (Fundação e Modelagem):**
+- **Sprint 1 (Semanas 1 e 2 - Fundação e Modelagem):**
   - *Objetivos:* Modelagem Orientada a Objetos (UML/CRC), User Stories e estruturação do Git/Repositório.
   - *Entregas:* Arquitetura principal, Classes abstratas criadas (`Ativo`) suportando o pilar do Polimorfismo de Rendimentos para futuros cálculos.
-- **Sprint 2 (Serviços e APIs):**
+- **Sprint 2 (Semanas 3 e 4 - Serviços e APIs):**
   - *Objetivos:* Integração de ponta a ponta com sistemas externos financeiros.
   - *Entregas:* Arquivo `yfinance_client.py` operante e download de séries históricas e cotações. Integração oficial com a API do Banco Central via `bacen_client.py` para as taxas de referência (Selic/CDI/IPCA).
-- **Sprint 3 (UI, Funcionalidades e Resiliência):**
+- **Sprint 3 (Semanas 5 e 6 - UI, Funcionalidades e Resiliência):**
   - *Objetivos:* Lançamento da interface visual (Streamlit) e robustez do código.
   - *Entregas:* Telas do Dashboard e Carteira implementadas, lógica de controle de despesas e sistema em cache offline funcionando com programação defensiva sólida.
-- **Sprint 4 (Refinamentos e Deploy Final):**
+- **Sprint 4 (Semanas 7 e 8 - Refinamentos e Deploy Final):**
   - *Objetivos:* Otimização estatística e correção dos problemas de negócio encontrados nos cenários reais de uso do usuário.
   - *Entregas:* Integração da lib `scipy` para Markowitz (Cálculo de Covariância e Sharpe), resolução de bugs nas conversões da API e lançamento oficial Tag v1.0.0.
 
 ### Planejado × Realizado
+- **Evolução de Requisitos (User Stories vs Implementação Final):** 
+  Os artefatos em `docs/` (`user_stories.md` e cartões CRC) refletem a concepção e planejamento inicial (MVP) do sistema, focando nas lógicas internas, estrutura de dados e objetos principais. Durante o desenvolvimento, constatou-se que a arquitetura baseada em "Contratos" (Interfaces) estava flexível e robusta o suficiente para suportar uma evolução técnica natural e entregar maior valor. Com isso, ao invés de depender exclusivamente de cadastros manuais do usuário em todos os pontos (como visado inicialmente), a equipe aproveitou a oportunidade para integrar APIs financeiras em tempo real (YFinance, Banco Central). Essa iniciativa extrapolou positivamente o escopo inicial, proporcionando uma experiência automatizada e mais rica para o usuário final, mas mantendo a base arquitetural das histórias de usuário originais.
 - **Decisões/Impedimentos Relevantes:**
   - *Desempenho e Assincronia:* No planejamento inicial, a intenção era realizar os downloads em fluxos paralelos nativos do Python para ganho de velocidade. Como a estrutura da biblioteca base YFinance possuía gargalos nativos em loteadas grandes e o Streamlit apresenta um ciclo de vida síncrono no seu loop principal de interface, isso causava travamentos. A decisão de desvio de rota foi fazer "batch requests" por blocos e centralizar as consultas no pacote de cache persistente.
   - *Conflitos em Parsing Financeiro (SGS/Bacen):* Houve uma discrepância de *locale* (fuso/ponto flutuante) ao tratar números formatados em pt-BR versus cálculos do pandas, sendo corrigido em revisões focadas.
