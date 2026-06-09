@@ -1,15 +1,6 @@
 var searchData=
 [
-  ['obter_5fcdi_0',['obter_cdi',['../namespacetaxa__service.html#a6ee9f735cbfd9a2cf92355bd8875e3c7',1,'taxa_service']]],
-  ['obter_5fdiretorio_5fusuario_1',['obter_diretorio_usuario',['../namespacestorage__service.html#a112793593f654c840214950fc8a63af1',1,'storage_service']]],
-  ['obter_5fentrada_5fcompleta_2',['obter_entrada_completa',['../namespacecache__service.html#aeadd09cf423d2964659866da5e98eb96',1,'cache_service']]],
-  ['obter_5fipca_3',['obter_ipca',['../namespacetaxa__service.html#a8c5f04990606fe2278814c4c0445a37b',1,'taxa_service']]],
-  ['obter_5fnome_4',['obter_nome',['../classusuario__service_1_1_usuario_service.html#adf3ef23e9248c7f534de05c130218234',1,'usuario_service::UsuarioService']]],
-  ['obter_5ftaxa_5',['obter_taxa',['../classcofrinho_1_1_cofrinho.html#a77b44dede0b20530d68d11eff57c26ce',1,'cofrinho::Cofrinho']]],
-  ['obter_5ftaxa_5fcom_5ffallback_6',['obter_taxa_com_fallback',['../classsrc_1_1contratos_1_1cofrinho_1_1_meta_financeira.html#a7e5163872cc3b63aa27fdd7a9ed29c08',1,'src::contratos::cofrinho::MetaFinanceira']]],
-  ['obter_5ftaxa_5fselic_5fcdi_7',['obter_taxa_selic_cdi',['../namespacetaxa__service.html#ab2cf088cd4b6e9f2b5c3aef48aa18305',1,'taxa_service']]],
-  ['obter_5ftaxas_8',['obter_taxas',['../namespacetaxa__service.html#a5ea3714a2e7095eadcbf53d2228db1eb',1,'taxa_service']]],
-  ['obter_5fusuario_5fativo_9',['obter_usuario_ativo',['../namespacestorage__service.html#aab05d033f7c520458234a6b449595f7a',1,'storage_service']]],
-  ['obter_5fvalor_10',['obter_valor',['../namespacecache__service.html#afa91be4099c178a413629bec8dc16fda',1,'cache_service']]],
-  ['otimizar_5fportfolio_11',['otimizar_portfolio',['../namespacemarkowitz.html#a8cbf2382346127aedff61c0940267f3d',1,'markowitz']]]
+  ['normalizar_5fdata_0',['normalizar_data',['../namespacevalidadores.html#a55e4c48f58893c9928cd8432815ef78a',1,'validadores']]],
+  ['normalizar_5finvestimento_1',['normalizar_investimento',['../classportfolio__service_1_1_portfolio_service.html#afc486a694012a05593368c90321fd865',1,'portfolio_service::PortfolioService']]],
+  ['normalizar_5fmeta_5fdict_2',['normalizar_meta_dict',['../namespacesrc_1_1pages_1_1metas.html#a1b2b83d9eb13a33387c5f1b9eb1d5817',1,'src::pages::metas']]]
 ];

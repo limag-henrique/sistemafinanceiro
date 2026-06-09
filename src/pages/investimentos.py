@@ -467,10 +467,12 @@ else:
                             format="%.4f", key=f"aporte_qtd_{i}"
                         )
                         # Buscar preço sugerido
-                        preco_sugerido = 0.0
-                        if "precos_atuais" in st.session_state and nome in st.session_state.precos_atuais:
-                            preco_sugerido = st.session_state.precos_atuais.get(nome) or 0.0
-                        if preco_sugerido is None or preco_sugerido == 0:
+                        precos_atuais = PortfolioService.buscar_precos_pendentes(
+                            [inv_dict], st.session_state.get("precos_atuais", {})
+                        )
+                        st.session_state.precos_atuais = precos_atuais
+                        preco_sugerido = PortfolioService.obter_preco_cotacao(inv_dict, precos_atuais)
+                        if preco_sugerido is None:
                             preco_sugerido = float(inv_dict.get("preco_compra", 0.0))
 
                         col_ap3, col_ap4 = st.columns(2)
@@ -541,10 +543,22 @@ else:
                                 if hasattr(inv_obj, "quantidade"):
                                     inv_obj.quantidade = qtd_total
                                     inv_obj.preco_compra = round(valor_total / qtd_total, 2) if qtd_total > 0 else 0
+                                    if is_usd and hasattr(inv_obj, "valor_pago"):
+                                        inv_obj.valor_pago = sum(
+                                            a.get("valor_pago") if a.get("valor_pago") is not None else a["valor"]
+                                            for a in aportes_editados
+                                        )
                                 elif isinstance(inv_obj, dict):
                                     inv_obj["quantidade"] = qtd_total
                                     inv_obj["preco_compra"] = round(valor_total / qtd_total, 2) if qtd_total > 0 else 0
-                                    inv_obj["valor_investido"] = valor_total
+                                    if is_usd:
+                                        inv_obj["valor_pago"] = sum(
+                                            a.get("valor_pago") if a.get("valor_pago") is not None else a["valor"]
+                                            for a in aportes_editados
+                                        )
+                                        inv_obj["valor_investido"] = inv_obj["valor_pago"]
+                                    else:
+                                        inv_obj["valor_investido"] = valor_total
 
                             # Adicionar o novo aporte
                             if hasattr(inv_obj, "adicionar_aporte"):
@@ -568,23 +582,32 @@ else:
                                 # Investimento é dict (legado/custom) — manipulação manual
                                 if not inv_obj.get("aportes"):
                                     inv_obj["aportes"] = [{
-                                        "valor": float(inv_obj.get("valor_investido", 0)),
+                                        "valor": float(inv_obj.get("preco_compra", 0)) * float(inv_obj.get("quantidade", 0)),
                                         "data": inv_obj.get("data_compra", ""),
                                         "preco_unitario": float(inv_obj.get("preco_compra", 0)),
                                         "quantidade": float(inv_obj.get("quantidade", 0)),
+                                        "valor_pago": inv_obj.get("valor_pago") if is_usd else None,
                                     }]
                                 novo_ap = {
                                     "valor": round(aporte_valor, 2),
                                     "data": aporte_data.strftime("%d/%m/%Y") if hasattr(aporte_data, "strftime") else str(aporte_data),
                                     "preco_unitario": aporte_preco,
                                     "quantidade": aporte_qtd if not is_renda_fixa else 1,
+                                    "valor_pago": aporte_qtd * aporte_preco * aporte_cambio if is_usd else None,
                                 }
                                 inv_obj["aportes"].append(novo_ap)
                                 qtd_total = sum(a["quantidade"] for a in inv_obj["aportes"])
                                 valor_total = sum(a["valor"] for a in inv_obj["aportes"])
                                 inv_obj["quantidade"] = qtd_total
                                 inv_obj["preco_compra"] = round(valor_total / qtd_total, 2) if qtd_total > 0 else 0
-                                inv_obj["valor_investido"] = valor_total
+                                if is_usd:
+                                    inv_obj["valor_pago"] = sum(
+                                        a.get("valor_pago") if a.get("valor_pago") is not None else a["valor"]
+                                        for a in inv_obj["aportes"]
+                                    )
+                                    inv_obj["valor_investido"] = inv_obj["valor_pago"]
+                                else:
+                                    inv_obj["valor_investido"] = valor_total
 
                             st.session_state.investimentos[i] = inv_obj
                             salvar_dados("investimentos", st.session_state.investimentos)
@@ -724,10 +747,11 @@ else:
                 with st.form(f"form_venda_inv_{i}", enter_to_submit=False):
                     st.markdown(f"**Vender {nome}**")
                     
-                    preco_atual_sugerido = 0.0
-                    if "precos_atuais" in st.session_state and nome in st.session_state.precos_atuais:
-                        preco_atual_sugerido = st.session_state.precos_atuais[nome]
-                    
+                    precos_atuais = PortfolioService.buscar_precos_pendentes(
+                        [inv_dict], st.session_state.get("precos_atuais", {})
+                    )
+                    st.session_state.precos_atuais = precos_atuais
+                    preco_atual_sugerido = PortfolioService.obter_preco_cotacao(inv_dict, precos_atuais)
                     if preco_atual_sugerido is None:
                         preco_atual_sugerido = 0.0
                     

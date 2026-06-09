@@ -1,10 +1,9 @@
 var searchData=
 [
-  ['saldo_5fdisponivel_5faporte_0',['saldo_disponivel_aporte',['../classsrc_1_1contratos_1_1fluxo__caixa_1_1_gerenciador_financeiro.html#ac376e2c16791c8be67d0c8c073817673',1,'src.contratos.fluxo_caixa.GerenciadorFinanceiro.saldo_disponivel_aporte()'],['../classfluxo__caixa_1_1_gerenciador_financeiro.html#a3e9cf2432722729ef3704296e0b9fac5',1,'fluxo_caixa.GerenciadorFinanceiro.saldo_disponivel_aporte()'],['../classfluxo__caixa_1_1_fluxo_caixa.html#ae51738368a985fcf5f193c7ed5dacd58',1,'fluxo_caixa.FluxoCaixa.saldo_disponivel_aporte()']]],
-  ['salvar_1',['salvar',['../classpersistencia_1_1_persistencia.html#afef101803bd6911ccbc2679aa72a7f92',1,'persistencia::Persistencia']]],
-  ['salvar_5fdados_2',['salvar_dados',['../namespacestorage__service.html#a45baa9bda7785ab7c0257846a7887fbb',1,'storage_service']]],
-  ['salvar_5fmetas_5fatualizadas_3',['salvar_metas_atualizadas',['../namespacesrc_1_1pages_1_1metas.html#adcc4e3f02c22dd2d8fda82261044a179',1,'src::pages::metas']]],
-  ['salvar_5fobjetos_4',['salvar_objetos',['../classtransacao__service_1_1_transacao_service.html#a5d7c17d7e47c6a930d2b6b1b3d5b7e20',1,'transacao_service::TransacaoService']]],
-  ['salvar_5fvalor_5',['salvar_valor',['../namespacecache__service.html#a493a6679e6c04aa2504f2d628269fbc6',1,'cache_service']]],
-  ['sugerir_5fativos_5fdescorrelacionados_6',['sugerir_ativos_descorrelacionados',['../namespaceinteligencia.html#a2b3eb66bd8f1fffb187e31c018a5a7c6',1,'inteligencia']]]
+  ['recomendar_5falocacao_0',['recomendar_alocacao',['../classsrc_1_1contratos_1_1estrategia_1_1_estrategia_investimento.html#a4460781e1249919fb1700b0502d0c1a9',1,'src.contratos.estrategia.EstrategiaInvestimento.recomendar_alocacao()'],['../classmarkowitz_1_1_estrategia_markowitz.html#ab5a2cbf125018bac60d59a11f8cf3538',1,'markowitz.EstrategiaMarkowitz.recomendar_alocacao()']]],
+  ['registrar_1',['registrar',['../classsrc_1_1factory_1_1ativo__factory_1_1_ativo_factory.html#a4022777849302c5cff89dab2c8248bdf',1,'src::factory::ativo_factory::AtivoFactory']]],
+  ['repeticoes_2',['repeticoes',['../classdespesa_1_1_despesa.html#a0e18ca96bd9c0708774500b17e2294b4',1,'despesa.Despesa.repeticoes()'],['../classreceita_1_1_receita.html#adfad9699da49844d41e64ddd625a34ce',1,'receita.Receita.repeticoes()']]],
+  ['repetir_3',['repetir',['../classdespesa_1_1_despesa.html#a04a99a3fe4bd20528b80055b0315f491',1,'despesa.Despesa.repetir()'],['../classreceita_1_1_receita.html#a55f4a887821176c8fdc20c6381f9d65e',1,'receita.Receita.repetir()']]],
+  ['resumo_5fproventos_4',['resumo_proventos',['../namespaceproventos__service.html#aba36cc33ce3e8de1cd70309a52538e4e',1,'proventos_service']]],
+  ['retorno_5festimado_5',['retorno_estimado',['../classsrc_1_1contratos_1_1ativo_1_1_ativo.html#a7129ceb03f2c8aaa1cf0bc471ba8531a',1,'src.contratos.ativo.Ativo.retorno_estimado()'],['../classativos_1_1_ativo_negociavel.html#a37c9185b719c19aafaef6930174428e5',1,'ativos.AtivoNegociavel.retorno_estimado()'],['../classativos_1_1_renda_fixa.html#a79552c52c04ecc48192866328e708951',1,'ativos.RendaFixa.retorno_estimado()']]]
 ];

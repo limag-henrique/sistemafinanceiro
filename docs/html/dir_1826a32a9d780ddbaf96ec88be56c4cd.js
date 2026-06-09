@@ -11,6 +11,7 @@ var dir_1826a32a9d780ddbaf96ec88be56c4cd =
     [ "persistencia.py", "persistencia_8py.html", "persistencia_8py" ],
     [ "portfolio_service.py", "portfolio__service_8py.html", "portfolio__service_8py" ],
     [ "proventos_service.py", "proventos__service_8py.html", "proventos__service_8py" ],
+    [ "renda_fixa_br.py", "renda__fixa__br_8py.html", "renda__fixa__br_8py" ],
     [ "storage_service.py", "storage__service_8py.html", "storage__service_8py" ],
     [ "taxa_service.py", "taxa__service_8py.html", "taxa__service_8py" ],
     [ "transacao_service.py", "transacao__service_8py.html", "transacao__service_8py" ],

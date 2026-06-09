@@ -75,34 +75,5 @@
         "data_venda": "2026-05-13",
         "preco_venda": 404.0,
         "taxas_venda": 0.0
-    },
-    {
-        "nome": "BTC-USD",
-        "ticker": "BTC-USD",
-        "tipo": "Criptomoeda",
-        "quantidade": 3.0,
-        "preco_compra": 63801.57,
-        "valor_investido": 1014444.9629999999,
-        "valor_pago": 1014444.9629999999,
-        "data_compra": "2026-06-04",
-        "plataforma": "Kraken",
-        "operacao_usd": true,
-        "is_custom": false,
-        "status": "Ativo",
-        "aportes": []
-    },
-    {
-        "nome": "AAPL",
-        "ticker": "AAPL",
-        "tipo": "Ação",
-        "quantidade": 1.0,
-        "preco_compra": 150.0,
-        "valor_investido": 750.0,
-        "valor_pago": 750.0,
-        "data_compra": "2026-06-08",
-        "plataforma": "Não informada",
-        "operacao_usd": true,
-        "is_custom": false,
-        "status": "Ativo"
     }
 ]

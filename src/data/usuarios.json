@@ -22,5 +22,17 @@
     "anaa": {
         "senha_hash": "456f010e6b73273493ca1e8cc4a9d89495baffb071b562276a6f75866c1b23c6",
         "nome": "ana"
+    },
+    "video4": {
+        "senha_hash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+        "nome": "video4"
+    },
+    "kaka": {
+        "senha_hash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+        "nome": "kaka"
+    },
+    "kaka1": {
+        "senha_hash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+        "nome": "kaka1"
     }
 }

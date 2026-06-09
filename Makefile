@@ -7,7 +7,7 @@ else
 	VENV_PYTHON = $(VENV)/bin/python
 endif
 
-.PHONY: all install run test clean docs
+.PHONY: all install run test clean docs docs-open
 
 all: install
 
@@ -28,3 +28,6 @@ clean:
 
 docs:
 	doxygen Doxyfile
+
+docs-open: docs
+	$(PYTHON) -c "import webbrowser, os; webbrowser.open('file://' + os.path.realpath('docs/html/index.html'))"

@@ -97,7 +97,7 @@ class AtivoNegociavel(Ativo):
         # Se não há aportes anteriores, cria o aporte inicial a partir dos dados atuais
         if not self.aportes:
             self.aportes.append({
-                "valor": round(self.quantidade * self.preco_compra, 2) if not (self.operacao_usd and self.valor_pago) else self.valor_pago,
+                "valor": round(self.quantidade * self.preco_compra, 2),
                 "data": self.data_compra,
                 "preco_unitario": self.preco_compra,
                 "quantidade": self.quantidade,
@@ -119,7 +119,7 @@ class AtivoNegociavel(Ativo):
         self.quantidade = qtd_total
         self.preco_compra = round(valor_total / qtd_total, 2) if qtd_total > 0 else 0
         if self.operacao_usd:
-            self.valor_pago = sum(a.get("valor_pago") or a["valor"] for a in self.aportes)
+            self.valor_pago = sum(a.get("valor_pago") if a.get("valor_pago") is not None else a["valor"] for a in self.aportes)
 
     def to_dict(self) -> dict:
         d = {

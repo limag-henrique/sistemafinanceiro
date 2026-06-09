@@ -1,6 +1,6 @@
 # Sistema Financeiro e Gestão de Investimentos
 
-[Link do Vídeo de Demonstração (se possui limite, considerar só os primeiros 5 min)](https://drive.google.com/file/d/1DtaWoGiX8aYtY3E3D5qI6Yujjf9HMpPs/view?usp=sharing)
+[Link do Vídeo de Demonstração (se o limite pontuar, considerar só os primeiros 5 min)]()
 
 ---
 
@@ -18,6 +18,7 @@ O projeto utiliza um `Makefile` com os alvos principais para instalação, execu
 - `make run`
 - `make test`
 - `make docs`
+- `make docs-open`
 
 **Pré-requisitos:** Python 3.10+ e `make` (ou utilizar os comandos do Python diretamente no Windows).
 
@@ -35,12 +36,12 @@ O projeto utiliza um `Makefile` com os alvos principais para instalação, execu
    ```bash
    make test
    ```
-4. Gerar documentação com Doxygen:
+4. Gerar e acessar a documentação Doxygen no navegador:
    ```bash
-   make docs
+   make docs-open
    ```
 
-### Alternativa sem Make
+### Alternativa de instalação e exeução sem o Make
 
 ```powershell
 python -m venv .venv
@@ -114,13 +115,12 @@ O sistema possui um modelo de tratamento de falhas contínuo em suas camadas cr�
 
 A documentação técnica avançada do código base (classes, atributos, métodos e contratos) pode ser gerada via Doxygen, de forma automatizada pelo fluxo configurado no Makefile.
 
-- **Como gerar:**
+- **Como gerar e abrir automaticamente no navegador:**
   ```bash
-  make docs
+  make docs-open
   ```
   *(Obs: Requer que o `doxygen` esteja previamente instalado no path do seu sistema operacional).*
-- **Onde acessar:** Após gerar com o comando acima, um diretório `docs/html/` será criado. Abra em seu navegador:
-  - `docs/html/index.html`
+- **Onde acessar:** O comando acima criará um diretório `docs/html/` e abrirá o arquivo `docs/html/index.html` no seu navegador padrão. (Caso queira apenas gerar os arquivos, utilize `make docs`).
 
 ---
 

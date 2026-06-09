@@ -40,6 +40,11 @@ def _normalizar_ticker(ticker: str) -> str:
     if len(ticker) >= 4 and ticker[-1].isdigit():
         return f"{ticker}.SA"
     return ticker
+
+
+def normalizar_ticker_cotacao(ticker: str) -> str:
+    """Retorna o ticker no mesmo formato usado como chave de cotacao/cache."""
+    return _normalizar_ticker(ticker)
  
  
 def _limpar_indice(df: pd.DataFrame) -> pd.DataFrame:

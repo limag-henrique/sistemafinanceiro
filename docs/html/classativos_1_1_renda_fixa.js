@@ -1,6 +1,6 @@
 var classativos_1_1_renda_fixa =
 [
-    [ "__init__", "classativos_1_1_renda_fixa.html#a22dd98283a2321d3f02c9e69a4ea7437", null ],
+    [ "__init__", "classativos_1_1_renda_fixa.html#ae31d3515aab4223418ffee8798082fe7", null ],
     [ "adicionar_aporte", "classativos_1_1_renda_fixa.html#a6c0139657e477306503ec1ee525b9e0c", null ],
     [ "from_dict", "classativos_1_1_renda_fixa.html#a39cf0afe01fe5f5de5d5c992efd2535f", null ],
     [ "get_nome", "classativos_1_1_renda_fixa.html#aecdbeaee97586b5d5162aa797c2cad07", null ],
@@ -23,5 +23,6 @@ var classativos_1_1_renda_fixa =
     [ "preco_compra", "classativos_1_1_renda_fixa.html#ab9b623614dd007b79b51f9474f26e45d", null ],
     [ "quantidade", "classativos_1_1_renda_fixa.html#aab9f4837f8e88ddfc80491c45ff8ad9d", null ],
     [ "taxa_administracao", "classativos_1_1_renda_fixa.html#a0a724be02e6f9ab84c732ba882f4c056", null ],
-    [ "taxa_anual", "classativos_1_1_renda_fixa.html#a4d2c5324637d39586efcae33cc4d627f", null ]
+    [ "taxa_anual", "classativos_1_1_renda_fixa.html#a4d2c5324637d39586efcae33cc4d627f", null ],
+    [ "tipo_ativo", "classativos_1_1_renda_fixa.html#ace84fb55ade71013e8febb1af993f748", null ]
 ];

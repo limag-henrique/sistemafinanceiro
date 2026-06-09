@@ -4,6 +4,7 @@ var classmeta_1_1_meta =
     [ "_taxa_mensal", "classmeta_1_1_meta.html#a48d49e215f2ccc1f855451ef98f64c78", null ],
     [ "calcular_aporte_com_ativo", "classmeta_1_1_meta.html#a84af76dee7c223f17e6cf3b027591bbd", null ],
     [ "calcular_aporte_mensal", "classmeta_1_1_meta.html#a804216fec98ce9ab68d0de5dec4f7b7c", null ],
+    [ "calcular_aporte_mensal_necessario", "classmeta_1_1_meta.html#a5c6c16b48291a744dc16f1b0434fae13", null ],
     [ "from_dict", "classmeta_1_1_meta.html#ac567efd3f3fa467a629281cacfa2a894", null ],
     [ "progresso", "classmeta_1_1_meta.html#a744651404ee2fce9b22a56072e4bbf67", null ],
     [ "taxa_media_ativo", "classmeta_1_1_meta.html#a1929ce3b4f6e905edac9662feacd755f", null ],
