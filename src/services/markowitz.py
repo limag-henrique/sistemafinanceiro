@@ -68,8 +68,42 @@ def calcular_matriz_correlacao_retornos(df_retornos: pd.DataFrame) -> pd.DataFra
     return df_retornos.corr()
 
 
-def calcular_estatisticas(df_retornos: pd.DataFrame):
-    retornos_medios_anuais = df_retornos.mean() * DIAS_UTEIS_ANO
+def calcular_retorno_esperado_ajustado(
+    df_retornos: pd.DataFrame,
+    janela_recente: int = 63,
+    peso_recente: float = 0.65,
+) -> pd.Series:
+    """Calcula o retorno esperado combinando média histórica e momentum recente.
+
+    A média de longo prazo continua sendo a base, mas o trecho mais recente da
+    série recebe mais peso para evitar carteiras que insistem em ativos com
+    sinal ruim no curto prazo.
+    """
+    if df_retornos is None or df_retornos.empty:
+        raise OtimizacaoError("Não há retornos suficientes para calcular o retorno esperado.")
+
+    janela_recente = max(1, int(janela_recente))
+    peso_recente = float(np.clip(peso_recente, 0.0, 1.0))
+
+    retornos_longos = df_retornos.mean() * DIAS_UTEIS_ANO
+    df_recente = df_retornos.tail(janela_recente)
+    if df_recente.empty or len(df_recente) < 2:
+        return retornos_longos
+
+    retornos_recentes = df_recente.mean() * DIAS_UTEIS_ANO
+    return (1.0 - peso_recente) * retornos_longos + peso_recente * retornos_recentes
+
+
+def calcular_estatisticas(
+    df_retornos: pd.DataFrame,
+    janela_recente: int = 63,
+    peso_recente: float = 0.65,
+):
+    retornos_medios_anuais = calcular_retorno_esperado_ajustado(
+        df_retornos,
+        janela_recente=janela_recente,
+        peso_recente=peso_recente,
+    )
     matriz_covariancia = calcular_matriz_covariancia(df_retornos)
     return retornos_medios_anuais, matriz_covariancia
 
@@ -122,11 +156,19 @@ def calcular_fronteira_eficiente(retornos_medios, matriz_cov, pontos: int = 25) 
     return fronteira
 
 
-def otimizar_portfolio(tickers: list[str], taxa_livre_risco: float = 0.10, periodo: str = "1y") -> dict:
+def otimizar_portfolio(
+    tickers: list[str],
+    taxa_livre_risco: float = 0.10,
+    periodo: str = "1y",
+    janela_recente: int = 63,
+    peso_recente: float = 0.65,
+) -> dict:
     """Otimiza a carteira maximizando o índice de Sharpe.
 
     Retorna pesos, risco, retorno, Sharpe, matriz de covariância, matriz de
-    correlação e pontos da fronteira eficiente.
+    correlação e pontos da fronteira eficiente. O retorno esperado combina o
+    histórico completo com o comportamento mais recente, dando mais peso ao
+    momentum de curto prazo.
     """
     taxa_livre_risco = valor_nao_negativo(taxa_livre_risco, "taxa livre de risco")
     df_retornos = preparar_dados_retornos(tickers, periodo=periodo)
@@ -135,7 +177,11 @@ def otimizar_portfolio(tickers: list[str], taxa_livre_risco: float = 0.10, perio
 
     tickers_validos = df_retornos.columns.tolist()
     num_ativos = len(tickers_validos)
-    retornos_medios, matriz_cov = calcular_estatisticas(df_retornos)
+    retornos_medios, matriz_cov = calcular_estatisticas(
+        df_retornos,
+        janela_recente=janela_recente,
+        peso_recente=peso_recente,
+    )
     matriz_corr = calcular_matriz_correlacao_retornos(df_retornos)
 
     if num_ativos < 2:

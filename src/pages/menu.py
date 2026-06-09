@@ -55,21 +55,25 @@ total_despesas_ant = sum(d["valor"] for d in despesas_ant)
 # LINHA 1 - Números principais
 col1, col2, col3, col4 = st.columns(4)
 
+delta_saldo = saldo - (total_receitas_ant - total_despesas_ant)
+delta_rec = total_receitas - total_receitas_ant
+delta_desp = total_despesas - total_despesas_ant
+
 col1.metric(
     label="Saldo do Mês",
     value=f"R$ {saldo:,.2f}",
-    delta=f"R$ {saldo - (total_receitas_ant - total_despesas_ant):,.2f}"
+    delta=f"-R$ {abs(delta_saldo):,.2f}" if delta_saldo < 0 else f"R$ {delta_saldo:,.2f}"
 )
 col2.metric(
     label="Receitas",
     value=f"R$ {total_receitas:,.2f}",
-    delta=f"R$ {total_receitas - total_receitas_ant:,.2f}"
+    delta=f"-R$ {abs(delta_rec):,.2f}" if delta_rec < 0 else f"R$ {delta_rec:,.2f}"
 )
 col3.metric(
     label="Despesas",
     value=f"R$ {total_despesas:,.2f}",
-    delta=f"R$ {total_despesas - total_despesas_ant:,.2f}",
-    delta_color="inverse"
+    delta=f"-R$ {abs(delta_desp):,.2f}" if delta_desp < 0 else f"R$ {delta_desp:,.2f}",
+    delta_color="normal"
 )
 col4.metric(
     label="Disponível p/ Aporte",
