@@ -338,11 +338,11 @@ else:
 
     tab_opt, tab_corr, tab_pred, tab_ia = st.tabs(["Otimização (Markowitz)", "Análise de Correlação", "Predição de Crescimento", "Análise via IA (Mistral)"])
 
-    ativos_otimizaveis = [
+    ativos_otimizaveis = list(dict.fromkeys([
         inv["nome"] for inv in investimentos_dicts 
         if inv["tipo"].lower() in ["ação", "acao", "fii", "etf", "bdr", "criptomoeda"]
         and inv.get("status", "Ativo") != "Vendido"
-    ]
+    ]))
 
     with tab_opt:
         st.markdown("Encontre a distribuição ideal para maximizar seu retorno ajustado ao risco.")

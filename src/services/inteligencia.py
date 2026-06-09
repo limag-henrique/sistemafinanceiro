@@ -100,20 +100,32 @@ def sugerir_ativos_descorrelacionados(tickers_atuais: list[str], periodo: str = 
         if correlacoes:
             media_corr = float(np.mean(correlacoes))
             if media_corr < -0.3:
-                just = "Forte correlação negativa. Excelente proteção contra quedas da carteira."
+                just_mat = "Forte correlação negativa. Excelente proteção contra quedas da carteira."
             elif media_corr < 0:
-                just = "Correlação negativa. Boa opção de proteção (hedge) em quedas pontuais."
+                just_mat = "Correlação negativa. Boa opção de proteção (hedge) em quedas pontuais."
             elif media_corr < 0.3:
-                just = "Baixa correlação ou descorrelacionado. Ajuda a diluir o risco de forma eficiente."
+                just_mat = "Baixa correlação ou descorrelacionado. Ajuda a diluir o risco de forma eficiente."
             elif media_corr < 0.6:
-                just = "Correlação moderada. Diversificação parcial."
+                just_mat = "Correlação moderada. Diversificação parcial."
             else:
-                just = "Correlação alta. Baixo potencial de diversificação."
+                just_mat = "Correlação alta. Baixo potencial de diversificação."
+                
+            justificativas = {
+                "IVVB11": "ETF global — exposição ao S&P 500, proteção cambial",
+                "GOLD11": "Ouro — proteção contra inflação e crises",
+                "BOVA11": "ETF Bovespa — exposição diversificada a ações locais",
+                "SMAL11": "Small Caps — potencial de crescimento em mercado de alta",
+                "WRLD11": "Ações globais — diversificação global",
+                "USDBRL=X": "Dólar — proteção cambial contra risco-Brasil"
+            }
+            
+            just_ativo = justificativas.get(ativo_div, "")
+            just_final = f"{just_ativo} ({just_mat})" if just_ativo else just_mat
                 
             sugestoes.append({
                 "ativo": ativo_div,
                 "correlacao_media": media_corr,
-                "justificativa": just,
+                "justificativa": just_final,
             })
 
     sugestoes.sort(key=lambda x: float(str(x.get("correlacao_media", 0))))

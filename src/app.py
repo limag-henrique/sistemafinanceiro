@@ -174,6 +174,7 @@ def inicializar_dados_usuario() -> None:
 
         st.session_state.pop("precos_atuais", None)
         st.session_state.pop("precos_atualizados_em", None)
+        st.session_state.pop("precos_integracao_versao", None)
         st.session_state.usuario_dados_carregados = usuario
     except Exception as erro:
         import traceback
@@ -199,6 +200,7 @@ with st.sidebar:
             "investimentos",
             "precos_atuais",
             "precos_atualizados_em",
+            "precos_integracao_versao",
             "retorno_esp",
             "risco_esp",
         ]:

@@ -91,11 +91,9 @@ class PortfolioService:
     @staticmethod
     def obter_preco_cotacao(investimento, precos: dict[str, Any] | None) -> float | None:
         """Busca o preco atual no mapa de cotacoes e no cache local."""
-        precos = precos or {}
-        for chave in PortfolioService.chaves_cotacao(investimento):
-            preco = PortfolioService._preco_valido(precos.get(chave))
-            if preco is not None:
-                return preco
+        preco = PortfolioService.obter_preco_no_mapa(investimento, precos)
+        if preco is not None:
+            return preco
 
         try:
             from src.services.cache_service import obter_valor
@@ -106,6 +104,16 @@ class PortfolioService:
         except (ImportError, OSError, ValueError, TypeError):
             return None
 
+        return None
+
+    @staticmethod
+    def obter_preco_no_mapa(investimento, precos: dict[str, Any] | None) -> float | None:
+        """Busca cotacao apenas no mapa informado, sem consultar cache local."""
+        precos = precos or {}
+        for chave in PortfolioService.chaves_cotacao(investimento):
+            preco = PortfolioService._preco_valido(precos.get(chave))
+            if preco is not None:
+                return preco
         return None
 
     @staticmethod
@@ -127,18 +135,15 @@ class PortfolioService:
         data_fim = data_ref + timedelta(days=janela)
 
         try:
-            from src.services.yfinance_client import buscar_historico_datas
-            historico = buscar_historico_datas(ticker_norm, data_ref.isoformat(), data_fim.isoformat())
+            from src.services.yfinance_client import buscar_ohlc
+            df = buscar_ohlc(ticker_norm, inicio=data_ref.isoformat(), fim=data_fim.isoformat())
+            if df is not None and not df.empty:
+                primeiro_fechamento = float(df["Close"].iloc[0])
+                if primeiro_fechamento > 0:
+                    return primeiro_fechamento
         except (ImportError, OSError, ValueError, TypeError, KeyError):
-            return None
+            pass
 
-        for candle in historico or []:
-            data_candle = PortfolioService._parse_data(candle.get("data"))
-            if data_candle is None or data_candle < data_ref:
-                continue
-            preco = PortfolioService._preco_valido(candle.get("fechamento"))
-            if preco is not None:
-                return preco
         return None
 
     @staticmethod
@@ -209,11 +214,15 @@ class PortfolioService:
         return round(total, 2)
 
     @staticmethod
-    def cotacao_dolar(precos: dict[str, Any] | None, default: float | None = 5.0) -> float | None:
+    def cotacao_dolar(
+        precos: dict[str, Any] | None,
+        default: float | None = 5.0,
+        usar_cache: bool = True,
+    ) -> float | None:
         preco = PortfolioService._preco_valido((precos or {}).get("BRL=X"))
         if preco is None:
             preco = PortfolioService._preco_valido((precos or {}).get("BRL=X.SA"))
-        if preco is None:
+        if preco is None and usar_cache:
             try:
                 from src.services.cache_service import obter_valor
                 preco = PortfolioService._preco_valido(obter_valor("yfinance_preco_BRL=X"))
@@ -260,10 +269,10 @@ class PortfolioService:
             is_crypto = tipo == "criptomoeda" or "-USD" in ticker
             is_usd = bool(inv.get("operacao_usd"))
 
-            if is_usd and (forcar or PortfolioService.cotacao_dolar(precos, default=None) is None):
+            if is_usd and (forcar or PortfolioService.cotacao_dolar(precos, default=None, usar_cache=False) is None):
                 tickers_yfinance.append("BRL=X")
 
-            if ticker != "USD" and (forcar or PortfolioService.obter_preco_cotacao(inv, precos) is None):
+            if ticker != "USD" and (forcar or PortfolioService.obter_preco_no_mapa(inv, precos) is None):
                 if is_crypto:
                     tickers_kraken.append(ticker)
                 else:
@@ -277,7 +286,7 @@ class PortfolioService:
         precos_existentes: dict[str, Any] | None = None,
         forcar: bool = False,
     ) -> dict[str, Any]:
-        precos = dict(precos_existentes or {})
+        precos = {} if forcar else dict(precos_existentes or {})
         tickers_yfinance, tickers_kraken = PortfolioService.extrair_tickers_pendentes(
             investimentos, precos, forcar=forcar
         )

@@ -31,6 +31,95 @@ def test_ticker_pendente_considera_preco_ausente_na_sessao(monkeypatch):
     assert tickers_kraken == []
 
 
+def test_tickers_pendentes_ignoram_cache_antigo_para_ativo_usd(monkeypatch):
+    valores_cache = {
+        "yfinance_preco_AAPL": 303.85,
+        "yfinance_preco_BRL=X": 5.19,
+    }
+    monkeypatch.setattr(cache_service, "obter_valor", lambda chave: valores_cache.get(chave))
+
+    apple = {
+        "nome": "AAPL",
+        "ticker": "AAPL",
+        "tipo": "Acao",
+        "quantidade": 1.0,
+        "preco_compra": 314.0,
+        "valor_investido": 1664.20,
+        "valor_pago": 1664.20,
+        "operacao_usd": True,
+        "status": "Ativo",
+    }
+
+    tickers_yf, tickers_kraken = PortfolioService.extrair_tickers_pendentes([apple], {})
+
+    assert tickers_yf == ["BRL=X", "AAPL"]
+    assert tickers_kraken == []
+
+
+def test_buscar_precos_pendentes_atualiza_mesmo_com_cache_antigo(monkeypatch):
+    valores_cache = {
+        "yfinance_preco_AAPL": 303.85,
+        "yfinance_preco_BRL=X": 5.19,
+    }
+    monkeypatch.setattr(cache_service, "obter_valor", lambda chave: valores_cache.get(chave))
+
+    chamadas = []
+
+    def buscar_precos(tickers):
+        chamadas.append(tickers)
+        return {"BRL=X": 5.20, "AAPL": 289.92}
+
+    monkeypatch.setattr("src.services.portfolio_service.buscar_precos_multiplos", buscar_precos)
+
+    apple = {
+        "nome": "AAPL",
+        "ticker": "AAPL",
+        "tipo": "Acao",
+        "quantidade": 1.0,
+        "preco_compra": 314.0,
+        "valor_investido": 1664.20,
+        "valor_pago": 1664.20,
+        "operacao_usd": True,
+        "status": "Ativo",
+    }
+
+    precos = PortfolioService.buscar_precos_pendentes([apple], {})
+
+    assert chamadas == [["BRL=X", "AAPL"]]
+    assert precos["AAPL"] == pytest.approx(289.92)
+    assert precos["BRL=X"] == pytest.approx(5.20)
+
+
+def test_buscar_precos_pendentes_forcado_nao_preserva_preco_antigo_da_sessao(monkeypatch):
+    def buscar_precos(tickers):
+        assert tickers == ["BRL=X", "AAPL"]
+        return {"BRL=X": 5.20, "AAPL": 289.92}
+
+    monkeypatch.setattr("src.services.portfolio_service.buscar_precos_multiplos", buscar_precos)
+
+    apple = {
+        "nome": "AAPL",
+        "ticker": "AAPL",
+        "tipo": "Acao",
+        "quantidade": 1.0,
+        "preco_compra": 314.0,
+        "valor_investido": 1664.20,
+        "valor_pago": 1664.20,
+        "operacao_usd": True,
+        "status": "Ativo",
+    }
+
+    precos = PortfolioService.buscar_precos_pendentes(
+        [apple],
+        {"BRL=X": 5.1921000480651855, "AAPL": 303.85009765625},
+        forcar=True,
+    )
+
+    assert precos["AAPL"] == pytest.approx(289.92)
+    assert precos["BRL=X"] == pytest.approx(5.20)
+    assert precos["AAPL"] != pytest.approx(303.85009765625)
+
+
 def test_renda_fixa_sem_ticker_nao_vira_ticker_nan(monkeypatch):
     monkeypatch.setattr(cache_service, "obter_valor", lambda chave: None)
 

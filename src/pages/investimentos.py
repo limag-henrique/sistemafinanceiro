@@ -340,7 +340,8 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                                     plataforma=plataforma or "Não informada",
                                     operacao_usd=is_usd_asset,
                                     valor_pago=valor_pago_ok,
-                                    is_custom=is_custom
+                                    is_custom=is_custom,
+                                    tipo=tipo_ativo
                                 )
                             elif "fii" in tipo_ativo_lower or "etf" in tipo_ativo_lower:
                                 novo_inv = FII(
@@ -352,12 +353,13 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                                     plataforma=plataforma or "Não informada",
                                     operacao_usd=is_usd_asset,
                                     valor_pago=valor_pago_ok,
-                                    is_custom=is_custom
+                                    is_custom=is_custom,
+                                    tipo=tipo_ativo
                                 )
                             else:
                                 taxa = 0.10
                                 novo_inv = RendaFixa(nome=nome_final, quantidade=quantidade, preco_compra=preco_compra, data_compra=data_compra.strftime("%d/%m/%Y"), taxa_anual=taxa, plataforma=plataforma, is_custom=is_custom)
-                                
+
                             st.session_state.investimentos.append(novo_inv)
                             salvar_dados("investimentos", st.session_state.investimentos)
                             st.session_state.pop("precos_atuais", None)
