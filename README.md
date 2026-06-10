@@ -56,8 +56,6 @@ External URL: http://179.0.73.93:8501
 
 > **Utilize a Local URL em seu navegador:** http://localhost:8501
 
----
-
 ## 2. Arquitetura e Organização
 
 O sistema foi estruturado aplicando os princípios de Orientação a Objetos (Classes, Herança, Polimorfismo) com uma separação clara de responsabilidades:
