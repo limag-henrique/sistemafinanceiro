@@ -41,7 +41,7 @@ python -m venv .venv
 .venv\Scripts\python -m streamlit run src/app.py
 ```
 
-## Acesso à aplicação
+### Acesso à aplicação
 
 Após executar o projeto com:
 
@@ -54,7 +54,7 @@ Local URL: http://localhost:8501
 Network URL: http://192.168.18.37:8501
 External URL: http://179.0.73.93:8501
 
---> Utilize a Local URL em seu navegador: http://localhost:8501
+> **Utilize a Local URL em seu navegador:** http://localhost:8501
 
 ---
 
