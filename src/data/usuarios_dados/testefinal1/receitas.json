@@ -1,0 +1,11 @@
+[
+    {
+        "descricao": "vale",
+        "valor": 5000.0,
+        "data": "2026-05-10",
+        "categoria": "geral",
+        "fixa": false,
+        "repetir": true,
+        "repeticoes": 3
+    }
+]

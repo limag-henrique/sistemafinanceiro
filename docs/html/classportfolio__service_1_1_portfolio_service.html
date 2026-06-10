@@ -136,6 +136,7 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a09c572abaa3af8e82fe18bd1320b3803" id="r_a09c572abaa3af8e82fe18bd1320b3803"><td class="memItemLeft">dict[str, Any]&#160;</td><td class="memItemRight"><a class="el" href="#a09c572abaa3af8e82fe18bd1320b3803">atualizar_precos</a> (Iterable[dict[str, Any]] investimentos)</td></tr>
 <tr class="memitem:a46529f755906698cc531e38ccdb8c3cc" id="r_a46529f755906698cc531e38ccdb8c3cc"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a46529f755906698cc531e38ccdb8c3cc">precisa_atualizar</a> (ultima_atualizacao, int minutos=15)</td></tr>
 <tr class="memitem:ada6a6a74ea69c8a19155a9b8e9773d7c" id="r_ada6a6a74ea69c8a19155a9b8e9773d7c"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ada6a6a74ea69c8a19155a9b8e9773d7c">calcular_valor_investido</a> (quantidade, preco_compra)</td></tr>
+<tr class="memitem:a567546ccce7cd711e05374adc73e7f2f" id="r_a567546ccce7cd711e05374adc73e7f2f"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a567546ccce7cd711e05374adc73e7f2f">calcular_rendimento_percentual</a> (lucro, valor_base)</td></tr>
 <tr class="memitem:ad5c9a0cff3d37b9cd5d04e3ca42fb687" id="r_ad5c9a0cff3d37b9cd5d04e3ca42fb687"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ad5c9a0cff3d37b9cd5d04e3ca42fb687">calcular_preco_medio_aportes</a> (list[dict[str, Any]] aportes)</td></tr>
 <tr class="memitem:ac7dd7670477c0b9b8213077a02f11c00" id="r_ac7dd7670477c0b9b8213077a02f11c00"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ac7dd7670477c0b9b8213077a02f11c00">calcular_valor_total_aportes</a> (list[dict[str, Any]] aportes)</td></tr>
 <tr class="memitem:acd3eaa8134b160496df7a21c9b2d3bd8" id="r_acd3eaa8134b160496df7a21c9b2d3bd8"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#acd3eaa8134b160496df7a21c9b2d3bd8">calcular_valor_ativo_vinculado</a> (str nome_ativo, list[dict[str, Any]] investimentos, dict[str, Any] precos)</td></tr>
@@ -330,6 +331,35 @@ Static Protected Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 <pre class="fragment">Calcula proventos recebidos desde a compra, respeitando aportes.</pre> 
+</div>
+</div>
+<a id="a567546ccce7cd711e05374adc73e7f2f" name="a567546ccce7cd711e05374adc73e7f2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a567546ccce7cd711e05374adc73e7f2f">&#9670;&#160;</a></span>calcular_rendimento_percentual()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> float portfolio_service.PortfolioService.calcular_rendimento_percentual </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>lucro</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>valor_base</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<pre class="fragment">Calcula o rendimento percentual sobre o valor efetivamente investido.</pre> 
 </div>
 </div>
 <a id="acd3eaa8134b160496df7a21c9b2d3bd8" name="acd3eaa8134b160496df7a21c9b2d3bd8"></a>

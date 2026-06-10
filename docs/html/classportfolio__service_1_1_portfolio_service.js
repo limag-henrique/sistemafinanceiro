@@ -7,6 +7,7 @@ var classportfolio__service_1_1_portfolio_service =
     [ "buscar_precos_pendentes", "classportfolio__service_1_1_portfolio_service.html#ac15bede655829530aef427dc7e89a2da", null ],
     [ "calcular_preco_medio_aportes", "classportfolio__service_1_1_portfolio_service.html#ad5c9a0cff3d37b9cd5d04e3ca42fb687", null ],
     [ "calcular_proventos_recebidos", "classportfolio__service_1_1_portfolio_service.html#a0232f58d7975063857e1cb21fcee9528", null ],
+    [ "calcular_rendimento_percentual", "classportfolio__service_1_1_portfolio_service.html#a567546ccce7cd711e05374adc73e7f2f", null ],
     [ "calcular_valor_ativo_vinculado", "classportfolio__service_1_1_portfolio_service.html#acd3eaa8134b160496df7a21c9b2d3bd8", null ],
     [ "calcular_valor_investido", "classportfolio__service_1_1_portfolio_service.html#ada6a6a74ea69c8a19155a9b8e9773d7c", null ],
     [ "calcular_valor_total_aportes", "classportfolio__service_1_1_portfolio_service.html#ac7dd7670477c0b9b8213077a02f11c00", null ],

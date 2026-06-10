@@ -75,5 +75,19 @@
         "data_venda": "2026-05-13",
         "preco_venda": 404.0,
         "taxas_venda": 0.0
+    },
+    {
+        "nome": "BTC-USD",
+        "ticker": "BTC-USD",
+        "tipo": "Criptomoeda",
+        "quantidade": 1.0,
+        "preco_compra": 110257.234375,
+        "valor_investido": 1102572.34375,
+        "valor_pago": 1102572.34375,
+        "data_compra": "2025-06-10",
+        "plataforma": "teste",
+        "operacao_usd": true,
+        "is_custom": false,
+        "status": "Ativo"
     }
 ]
