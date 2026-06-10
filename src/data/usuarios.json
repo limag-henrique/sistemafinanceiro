@@ -42,5 +42,9 @@
     "testefinal": {
         "senha_hash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
         "nome": "testefinal"
+    },
+    "testefinal1": {
+        "senha_hash": "65979f350809a327371b19303c68bdcc0eca8fce20a664a57232cfb37d9332be",
+        "nome": "testefinal1"
     }
 }

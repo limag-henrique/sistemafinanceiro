@@ -1,0 +1,47 @@
+[
+    {
+        "nome": "POUPANÇA",
+        "tipo": "Renda Fixa",
+        "quantidade": 1.0,
+        "preco_compra": 3011.03,
+        "valor_investido": 3011.03,
+        "data_compra": "2026-05-04",
+        "taxa_anual": 0.0617,
+        "plataforma": "inter",
+        "is_custom": false,
+        "percentual_cdi": 0.0,
+        "prazo_meses": 0,
+        "taxa_administracao": 3.0,
+        "dias_resgate": 0,
+        "banco": "",
+        "status": "Ativo"
+    },
+    {
+        "nome": "BTC-USD",
+        "ticker": "BTC-USD",
+        "tipo": "Criptomoeda",
+        "quantidade": 1.0,
+        "preco_compra": 8055.04,
+        "valor_investido": 42691.712,
+        "valor_pago": 42691.712,
+        "data_compra": "2026-05-12",
+        "plataforma": "binance",
+        "operacao_usd": true,
+        "is_custom": false,
+        "status": "Ativo"
+    },
+    {
+        "nome": "AAPL",
+        "ticker": "AAPL",
+        "tipo": "Ação",
+        "quantidade": 1.0,
+        "preco_compra": 259.48,
+        "valor_investido": 1375.2440000000001,
+        "valor_pago": 1375.2440000000001,
+        "data_compra": "2026-01-14",
+        "plataforma": "XPi",
+        "operacao_usd": true,
+        "is_custom": false,
+        "status": "Ativo"
+    }
+]

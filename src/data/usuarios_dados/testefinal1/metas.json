@@ -1,0 +1,12 @@
+[
+    {
+        "nome": "sao paulo",
+        "valor_alvo": 60000.0,
+        "prazo_meses": 3,
+        "taxa_anual": 0.145,
+        "valor_atual": 0.0,
+        "ativos_vinculados": [
+            "POUPANÇA"
+        ]
+    }
+]
