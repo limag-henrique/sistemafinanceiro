@@ -12,37 +12,8 @@ Este projeto consiste em uma aplicação em Python com Streamlit para gestão fi
 
 ## 1. Como compilar e executar
 
-O projeto utiliza um `Makefile` com os alvos principais para instalação, execução e geração de documentação. Os comandos disponíveis no repositório são:
-
-- `make install`
-- `make run`
-- `make test`
-- `make docs`
-- `make docs-open`
-
 **Pré-requisitos:** Python 3.10+ e `make` (ou utilizar os comandos do Python diretamente no Windows).
 
-Você pode colocar algo assim no README:
-
-## Acesso à aplicação
-
-Após executar o projeto com:
-
-```bash
-make run
-
-O Streamlit exibirá os endereços de acesso da aplicação:
-
-Local URL: http://localhost:8501
-Network URL: http://192.168.18.37:8501
-External URL: http://179.0.73.93:8501
-Em caso de erro ao acessar pela URL externa
-
-Se a URL externa não estiver disponível devido a restrições de rede, firewall ou configuração do ambiente, utilize a URL local:
-
-http://localhost:8501
-
-A URL local funciona na máquina onde a aplicação está sendo executada e é a forma recomendada para testes e desenvolvimento.
 ### Usando Make (Linux/macOS/Windows com Make)
 
 1. **Compilar/Instalar as dependências:**
@@ -69,6 +40,21 @@ python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m streamlit run src/app.py
 ```
+
+## Acesso à aplicação
+
+Após executar o projeto com:
+
+```bash
+make run
+
+O Streamlit exibirá os endereços de acesso da aplicação:
+
+Local URL: http://localhost:8501
+Network URL: http://192.168.18.37:8501
+External URL: http://179.0.73.93:8501
+
+--> Utilize a Local URL em seu navegador: http://localhost:8501
 
 ---
 
