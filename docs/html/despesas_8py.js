@@ -1,12 +1,7 @@
 var despesas_8py =
 [
-<<<<<<< HEAD
-    [ "src.pages.despesas.clear_form_despesa", "namespacesrc_1_1pages_1_1despesas.html#a839260b4e970c513a58c0a9557f1f295", null ],
-    [ "src.pages.despesas.processar_item", "namespacesrc_1_1pages_1_1despesas.html#add0f5933579988cd0319a8eef9d450fc", null ],
-=======
     [ "src.pages.despesas.clear_form_despesa", "namespacesrc_1_1pages_1_1despesas.html#a65a6c296ab5459662ab14afbf59a10f1", null ],
     [ "src.pages.despesas.processar_item", "namespacesrc_1_1pages_1_1despesas.html#a1b192d06744b09f712ba2269ce0ea24a", null ],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
     [ "src.pages.despesas._data_edit_val", "namespacesrc_1_1pages_1_1despesas.html#aa3e276532155cc9209e46748a0613cac", null ],
     [ "src.pages.despesas.cadastrar", "namespacesrc_1_1pages_1_1despesas.html#a151d4aea506bececb6024c1d32099c2f", null ],
     [ "src.pages.despesas.cancelar", "namespacesrc_1_1pages_1_1despesas.html#a271d9c73b2c063c4e530ffafd6dc6ecd", null ],

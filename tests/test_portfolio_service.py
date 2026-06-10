@@ -144,16 +144,21 @@ def test_obter_preco_cotacao_usa_ticker_normalizado():
     assert PortfolioService.obter_preco_cotacao(investimento, {"PETR4.SA": 41.22}) == 41.22
 
 
+def test_ticker_fracionario_b3_com_sufixo_sa_normaliza_para_lote_padrao():
+    assert yfinance_client.normalizar_ticker_cotacao("MGLU3F.SA") == "MGLU3.SA"
+
+
 def test_preco_historico_sugerido_usa_fechamento_da_data(monkeypatch):
     def historico(ticker, inicio, fim):
         assert ticker == "PETR4.SA"
         assert inicio == "2024-01-06"
-        return [
-            {"data": "2024-01-08", "fechamento": 38.5},
-            {"data": "2024-01-09", "fechamento": 39.1},
-        ]
+        assert fim == "2024-01-13"
+        return pd.DataFrame(
+            {"Close": [38.5, 39.1]},
+            index=pd.to_datetime(["2024-01-08", "2024-01-09"]),
+        )
 
-    monkeypatch.setattr(yfinance_client, "buscar_historico_datas", historico)
+    monkeypatch.setattr(yfinance_client, "buscar_ohlc", historico)
 
     assert PortfolioService.obter_preco_historico("PETR4", "06/01/2024") == pytest.approx(38.5)
 

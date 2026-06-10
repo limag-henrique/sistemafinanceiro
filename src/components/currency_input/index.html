@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: "Source Sans Pro", sans-serif;
+    }
+
+    html,
+    body {
+      background: var(--background-color, #fff);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      color: var(--text-color, rgb(49, 51, 63));
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: inherit;
+    }
+
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 2.5rem;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid rgba(49, 51, 63, 0.2);
+      border-radius: 0.5rem;
+      background: var(--background-color, #fff);
+      color: inherit;
+      font: inherit;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: rgba(49, 51, 63, 0.45);
+      box-shadow: 0 0 0 1px rgba(49, 51, 63, 0.25);
+    }
+
+    .help {
+      margin-top: 0.25rem;
+      color: rgba(49, 51, 63, 0.6);
+      font-size: 0.8rem;
+      line-height: 1.25;
+    }
+  </style>
+</head>
+<body>
+  <label id="label" for="currency"></label>
+  <input id="currency" inputmode="numeric" autocomplete="off" />
+  <div id="help" class="help" hidden></div>
+
+  <script>
+    const input = document.getElementById("currency");
+    const label = document.getElementById("label");
+    const help = document.getElementById("help");
+
+    let args = {};
+    let lastValueFromPython = null;
+
+    function sendMessage(type, data) {
+      window.parent.postMessage(
+        Object.assign({ isStreamlitMessage: true, type }, data),
+        "*"
+      );
+    }
+
+    function setFrameHeight() {
+      sendMessage("streamlit:setFrameHeight", {
+        height: document.documentElement.scrollHeight,
+      });
+    }
+
+    function componentReady() {
+      sendMessage("streamlit:componentReady", { apiVersion: 1 });
+    }
+
+    function setComponentValue(value) {
+      sendMessage("streamlit:setComponentValue", { value });
+    }
+
+    function onlyDigits(value) {
+      return String(value || "").replace(/\D/g, "");
+    }
+
+    function formatDigits(value) {
+      const digits = onlyDigits(value);
+      if (!digits) {
+        return "0,00";
+      }
+
+      const cents = Number.parseInt(digits, 10);
+      return (cents / 100).toLocaleString("pt-BR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+    }
+
+    function parseCurrency(value) {
+      const digits = onlyDigits(value);
+      return digits ? Number.parseInt(digits, 10) / 100 : 0;
+    }
+
+    function applyTheme(theme) {
+      if (!theme) {
+        return;
+      }
+      document.documentElement.style.setProperty("--text-color", theme.textColor);
+      document.documentElement.style.setProperty("--background-color", theme.backgroundColor);
+    }
+
+    function render(event) {
+      args = event.data.args || {};
+      applyTheme(event.data.theme);
+
+      label.textContent = args.label || "";
+      if (args.help) {
+        help.textContent = args.help;
+        help.hidden = false;
+      } else {
+        help.hidden = true;
+      }
+
+      const valueFromPython = String(args.value || "0,00");
+      if (lastValueFromPython !== valueFromPython && document.activeElement !== input) {
+        input.value = valueFromPython;
+        lastValueFromPython = valueFromPython;
+      }
+
+      setFrameHeight();
+    }
+
+    input.addEventListener("input", () => {
+      input.value = formatDigits(input.value);
+      const numericValue = Math.max(Number(args.min_value || 0), parseCurrency(input.value));
+      setComponentValue(numericValue);
+      window.requestAnimationFrame(() => {
+        input.setSelectionRange(input.value.length, input.value.length);
+      });
+    });
+
+    input.addEventListener("blur", () => {
+      input.value = formatDigits(input.value);
+      setComponentValue(Math.max(Number(args.min_value || 0), parseCurrency(input.value)));
+    });
+
+    window.addEventListener("message", (event) => {
+      if (event.data.type === "streamlit:render") {
+        render(event);
+      }
+    });
+
+    componentReady();
+    setFrameHeight();
+  </script>
+</body>
+</html>

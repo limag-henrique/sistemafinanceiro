@@ -1,19 +1,14 @@
 var receitas_8py =
 [
-<<<<<<< HEAD
-    [ "src.pages.receitas.clear_form_receita", "namespacesrc_1_1pages_1_1receitas.html#a5a0e428ac1458e7010df38e7bc28eddf", null ],
-    [ "src.pages.receitas.processar_item", "namespacesrc_1_1pages_1_1receitas.html#a94e6950e6525742e7cd916879ce29379", null ],
-=======
     [ "src.pages.receitas.clear_form_receita", "namespacesrc_1_1pages_1_1receitas.html#a11d4a23310b2cb630b18193de1fafd09", null ],
     [ "src.pages.receitas.processar_item", "namespacesrc_1_1pages_1_1receitas.html#afcb99e3e5c963d4dc38bc09029e65f10", null ],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
     [ "src.pages.receitas._data_edit_val", "namespacesrc_1_1pages_1_1receitas.html#aaced86384b5ad298b4f6cc4dd23ac069", null ],
     [ "src.pages.receitas.cadastrar", "namespacesrc_1_1pages_1_1receitas.html#a891f748302ce7d3f7f5653e370edea77", null ],
     [ "src.pages.receitas.cancelar", "namespacesrc_1_1pages_1_1receitas.html#a81f648e1457d1c63ba1fae59c940c385", null ],
     [ "src.pages.receitas.cat_atual", "namespacesrc_1_1pages_1_1receitas.html#a76f5c31d1f1d654bd4a2b003797bc6f9", null ],
     [ "src.pages.receitas.categoria", "namespacesrc_1_1pages_1_1receitas.html#a942b8f53aa14024f00431dca7b8f65e3", null ],
     [ "src.pages.receitas.categoria_edit", "namespacesrc_1_1pages_1_1receitas.html#a327294483a1791771bde35bba4d7d3ac", null ],
-    [ "src.pages.receitas.CATEGORIAS", "namespacesrc_1_1pages_1_1receitas.html#abde53f32c085579cc159b115af901f49", null ],
+    [ "src.pages.receitas.CATEGORIAS", "namespacesrc_1_1pages_1_1receitas.html#ae951a053fc05e7628d412c8366e06e3f", null ],
     [ "src.pages.receitas.cats_ordenadas", "namespacesrc_1_1pages_1_1receitas.html#aa071c217e8d3911527d4cce3ec9e73a4", null ],
     [ "src.pages.receitas.chaves_ordenadas", "namespacesrc_1_1pages_1_1receitas.html#a5d2b32b9809ba8e440e35650238954e8", null ],
     [ "src.pages.receitas.col_btn_del", "namespacesrc_1_1pages_1_1receitas.html#a8c5168ba9b1be0c7adc2d9db0977b26e", null ],
@@ -40,7 +35,7 @@ var receitas_8py =
     [ "src.pages.receitas.grupo_mes", "namespacesrc_1_1pages_1_1receitas.html#ae88c9f32150f5ba61f171cdc31768e73", null ],
     [ "src.pages.receitas.grupos_receitas", "namespacesrc_1_1pages_1_1receitas.html#a84330d00a4496c1f12da1af55c41c8e6", null ],
     [ "src.pages.receitas.i", "namespacesrc_1_1pages_1_1receitas.html#a78303e6613258b8a66f2c155f441882e", null ],
-    [ "src.pages.receitas.idx_cat", "namespacesrc_1_1pages_1_1receitas.html#ae08a45789f08765b887c1fe97eb67ac6", null ],
+    [ "src.pages.receitas.idx_cat", "namespacesrc_1_1pages_1_1receitas.html#a7c5a0b944fe7894f58476af72986c8b2", null ],
     [ "src.pages.receitas.index_edit", "namespacesrc_1_1pages_1_1receitas.html#ac4806cdc646b5739c755ff376555f441", null ],
     [ "src.pages.receitas.key", "namespacesrc_1_1pages_1_1receitas.html#aaa112578d6e183fe8403346ba5f4c607", null ],
     [ "src.pages.receitas.key_prefix", "namespacesrc_1_1pages_1_1receitas.html#aee6fd3223c3213f5567466b5dd78fc14", null ],

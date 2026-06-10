@@ -1,13 +1,8 @@
 var namespacesrc_1_1pages =
 [
     [ "despesas", "namespacesrc_1_1pages_1_1despesas.html", [
-<<<<<<< HEAD
-      [ "clear_form_despesa", "namespacesrc_1_1pages_1_1despesas.html#a839260b4e970c513a58c0a9557f1f295", null ],
-      [ "processar_item", "namespacesrc_1_1pages_1_1despesas.html#add0f5933579988cd0319a8eef9d450fc", null ],
-=======
       [ "clear_form_despesa", "namespacesrc_1_1pages_1_1despesas.html#a65a6c296ab5459662ab14afbf59a10f1", null ],
       [ "processar_item", "namespacesrc_1_1pages_1_1despesas.html#a1b192d06744b09f712ba2269ce0ea24a", null ],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
       [ "_data_edit_val", "namespacesrc_1_1pages_1_1despesas.html#aa3e276532155cc9209e46748a0613cac", null ],
       [ "cadastrar", "namespacesrc_1_1pages_1_1despesas.html#a151d4aea506bececb6024c1d32099c2f", null ],
       [ "cancelar", "namespacesrc_1_1pages_1_1despesas.html#a271d9c73b2c063c4e530ffafd6dc6ecd", null ],
@@ -65,7 +60,7 @@ var namespacesrc_1_1pages =
       [ "vertical_alignment", "namespacesrc_1_1pages_1_1despesas.html#ae328661c0feab3f33251a786dee10e2f", null ]
     ] ],
     [ "investimentos", "namespacesrc_1_1pages_1_1investimentos.html", [
-      [ "fetch_historical_price", "namespacesrc_1_1pages_1_1investimentos.html#a9cac8aa3eb8fd05c4b2535420bfb01eb", null ],
+      [ "fetch_historical_price", "namespacesrc_1_1pages_1_1investimentos.html#a2e3786f8ead311ea64b102ac390085af", null ],
       [ "_dt_compra", "namespacesrc_1_1pages_1_1investimentos.html#a09e8dcdd1841eaaa22a806e2d49e79cb", null ],
       [ "_dt_venda", "namespacesrc_1_1pages_1_1investimentos.html#a0181fa27af5efdaa18ddf3ee9ae4a3e2", null ],
       [ "acao_atual", "namespacesrc_1_1pages_1_1investimentos.html#a41ec9318f22eed1209f81cbe4c13ea96", null ],
@@ -73,6 +68,7 @@ var namespacesrc_1_1pages =
       [ "acoes_intl", "namespacesrc_1_1pages_1_1investimentos.html#a4abc3f7c1c292534df261f170105f0d5", null ],
       [ "aporte_cambio", "namespacesrc_1_1pages_1_1investimentos.html#a767aef75570068691cfcc71fdb194791", null ],
       [ "aporte_data", "namespacesrc_1_1pages_1_1investimentos.html#a6583e643d0e16710e3098e3d6affd509", null ],
+      [ "aporte_data_key", "namespacesrc_1_1pages_1_1investimentos.html#add3e8e59dc95fbbe7da3552213128cd1", null ],
       [ "aporte_preco", "namespacesrc_1_1pages_1_1investimentos.html#aea3c4500d0b951f324d78d2f338f3834", null ],
       [ "aporte_qtd", "namespacesrc_1_1pages_1_1investimentos.html#a182e6d5bd506480a11ad12dff7b039aa", null ],
       [ "aporte_valor", "namespacesrc_1_1pages_1_1investimentos.html#a0b859952483c8cef1a5e572df276c25d", null ],
@@ -122,14 +118,9 @@ var namespacesrc_1_1pages =
       [ "dados_aportes", "namespacesrc_1_1pages_1_1investimentos.html#a143f6682d64504aa6097b3d9aa22112d", null ],
       [ "data", "namespacesrc_1_1pages_1_1investimentos.html#aff999881f9625a2dc7a39f87e035351f", null ],
       [ "data_compra", "namespacesrc_1_1pages_1_1investimentos.html#a1cb4a18254c33f5f1732811a350f0548", null ],
-      [ "data_fim", "namespacesrc_1_1pages_1_1investimentos.html#aeb5ec8c2dc2ff31635c35f859bed4af6", null ],
       [ "data_ok", "namespacesrc_1_1pages_1_1investimentos.html#add6643aac147dba26b4d0eb245a90e42", null ],
       [ "df_aportes", "namespacesrc_1_1pages_1_1investimentos.html#a3088faf3a5ab0ee94f254865c21541c7", null ],
-<<<<<<< HEAD
-      [ "dias_resgate", "namespacesrc_1_1pages_1_1investimentos.html#af616ce58049d7ca939a13eaf4805763d", null ],
-=======
       [ "dias_resgate", "namespacesrc_1_1pages_1_1investimentos.html#a118f826c210c28f632a332c18b2c1219", null ],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
       [ "dt_v_str", "namespacesrc_1_1pages_1_1investimentos.html#ae49b5de5c44fe49377333ec72ac337f9", null ],
       [ "ed_data", "namespacesrc_1_1pages_1_1investimentos.html#a76e481667651ec6afcf318622eeeb22e", null ],
       [ "ed_qtd", "namespacesrc_1_1pages_1_1investimentos.html#a801705c0fffdb58ccfc19b5746d0a5cf", null ],
@@ -141,12 +132,7 @@ var namespacesrc_1_1pages =
       [ "fiis", "namespacesrc_1_1pages_1_1investimentos.html#a10b22013989c7ff8c8b55cbe4ae53a98", null ],
       [ "height", "namespacesrc_1_1pages_1_1investimentos.html#ae1fb5ebc142bdc54489e63b1be76e528", null ],
       [ "hide_index", "namespacesrc_1_1pages_1_1investimentos.html#ae55c46b1d38fe999f55a412fb8d0d94c", null ],
-      [ "historico", "namespacesrc_1_1pages_1_1investimentos.html#ad949cbe65645be0d21c364ddbe19d4bf", null ],
-<<<<<<< HEAD
-      [ "historico_text", "namespacesrc_1_1pages_1_1investimentos.html#adaeb2f2e975627af51b87b4662169fff", null ],
-=======
       [ "historico_text", "namespacesrc_1_1pages_1_1investimentos.html#a89707d9469615044829ef210f1734238", null ],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
       [ "idx_default", "namespacesrc_1_1pages_1_1investimentos.html#a38b2f3c3e71eddc808bdc4a73cfc1bae", null ],
       [ "idx_sugerido", "namespacesrc_1_1pages_1_1investimentos.html#abad7975671f1688de4fa80e7ee702dc0", null ],
       [ "inv_atualizado", "namespacesrc_1_1pages_1_1investimentos.html#ab45d11b091bb91be68ce9f84d29f41b1", null ],
@@ -155,12 +141,8 @@ var namespacesrc_1_1pages =
       [ "inv_restante", "namespacesrc_1_1pages_1_1investimentos.html#ac00d471a2535a9a58f3405e30fd70839", null ],
       [ "inv_vendido", "namespacesrc_1_1pages_1_1investimentos.html#a3d4a1257b7733329c018d0367cdfd413", null ],
       [ "investimentos", "namespacesrc_1_1pages_1_1investimentos.html#aa259059f5108a70b24d421865a4b4d2c", null ],
-<<<<<<< HEAD
-      [ "is_custom", "namespacesrc_1_1pages_1_1investimentos.html#a00fa5d22ac606f0784f822a007ca6066", null ],
-=======
       [ "is_custom", "namespacesrc_1_1pages_1_1investimentos.html#a71bd2e83f027ed92204568ffebd4319e", null ],
       [ "is_custom_inv", "namespacesrc_1_1pages_1_1investimentos.html#a0277f31d84a2a5dddd6f85e00a416d73", null ],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
       [ "is_expanded", "namespacesrc_1_1pages_1_1investimentos.html#af5786bd95aa1b9bd44d68148bf6b8188", null ],
       [ "is_renda_fixa", "namespacesrc_1_1pages_1_1investimentos.html#a63fcfbae074cffe1b862f337366d7a78", null ],
       [ "is_renda_fixa_local", "namespacesrc_1_1pages_1_1investimentos.html#a7b3c7da1b89ee6a31aeb01d5cbdaa43d", null ],
@@ -177,6 +159,7 @@ var namespacesrc_1_1pages =
       [ "metas", "namespacesrc_1_1pages_1_1investimentos.html#a692160af33926cea2f2ba097b25d58fb", null ],
       [ "metas_modificadas", "namespacesrc_1_1pages_1_1investimentos.html#a7969540cffa83751b49624a2cd27c089", null ],
       [ "modificar_anteriores", "namespacesrc_1_1pages_1_1investimentos.html#ae0b79c559b92864e049a55ed502a5905", null ],
+      [ "modo_key", "namespacesrc_1_1pages_1_1investimentos.html#a217dc79c0525f886870fa76c4fe36949", null ],
       [ "modo_taxa", "namespacesrc_1_1pages_1_1investimentos.html#a9ed0100d96b70be73c6515e191b20d53", null ],
       [ "moeda", "namespacesrc_1_1pages_1_1investimentos.html#a29d9773fdb2196eb3b88c1321a0ececc", null ],
       [ "nome", "namespacesrc_1_1pages_1_1investimentos.html#afeaa2adac2fbfb134228acf1e10d9a7e", null ],
@@ -206,6 +189,8 @@ var namespacesrc_1_1pages =
       [ "preco_atual_sugerido", "namespacesrc_1_1pages_1_1investimentos.html#a3855ea96b584011350812b27b176ab61", null ],
       [ "preco_buscado", "namespacesrc_1_1pages_1_1investimentos.html#ad8d6f7a0c7dc5c883d5620776f4745e7", null ],
       [ "preco_compra", "namespacesrc_1_1pages_1_1investimentos.html#af0b96ca01f2498abad2712c1cf05ef0a", null ],
+      [ "preco_historico", "namespacesrc_1_1pages_1_1investimentos.html#ae1e56bbfe807da486942356e5bdbfe79", null ],
+      [ "preco_key", "namespacesrc_1_1pages_1_1investimentos.html#a2e61014256efb1eaa6b4f493f1d51f84", null ],
       [ "preco_medio", "namespacesrc_1_1pages_1_1investimentos.html#a38c5bf1dd0c145879cfba10f7bb17d41", null ],
       [ "preco_ok", "namespacesrc_1_1pages_1_1investimentos.html#a9474367c929a9681bb16d5f242f65e95", null ],
       [ "preco_sugerido", "namespacesrc_1_1pages_1_1investimentos.html#abdb1ea3774ca3d17f984efe669e05597", null ],
@@ -223,12 +208,11 @@ var namespacesrc_1_1pages =
       [ "resultados", "namespacesrc_1_1pages_1_1investimentos.html#af3aec91027cd64afbcdcb96c251433e9", null ],
       [ "resultados_rf", "namespacesrc_1_1pages_1_1investimentos.html#a41fda88c379431c986ceabae96cc32e5", null ],
       [ "reverter_venda", "namespacesrc_1_1pages_1_1investimentos.html#ac1a53d7d7d4217c874142273b6e89853", null ],
-<<<<<<< HEAD
-      [ "rf_data", "namespacesrc_1_1pages_1_1investimentos.html#af5c8438f4d9041d29108d6c97d6afd4d", null ],
-=======
       [ "rf_data", "namespacesrc_1_1pages_1_1investimentos.html#a978cd405ca9ca504c767c3dae850927b", null ],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
       [ "rf_data_selecionada", "namespacesrc_1_1pages_1_1investimentos.html#a39fb47ee5036fc5db922e905753fe720", null ],
+      [ "selectbox_ativo_key_atual", "namespacesrc_1_1pages_1_1investimentos.html#a12d272d893144b31da64b3ef9fff7399", null ],
+      [ "selectbox_key", "namespacesrc_1_1pages_1_1investimentos.html#a09006cef6ef3c780186a01f7812f29b6", null ],
+      [ "selectbox_key_anterior", "namespacesrc_1_1pages_1_1investimentos.html#ab7872d1b0dcc16076c62d456732766d9", null ],
       [ "status_atual", "namespacesrc_1_1pages_1_1investimentos.html#a112e40464aa4056085900a8f327f2b6f", null ],
       [ "submit_aporte", "namespacesrc_1_1pages_1_1investimentos.html#accef0ad73c5bde29c1a2ff8038951cfb", null ],
       [ "submit_delete", "namespacesrc_1_1pages_1_1investimentos.html#ad60b2845e9446598a8ffd7ce5746aa5f", null ],
@@ -236,16 +220,13 @@ var namespacesrc_1_1pages =
       [ "submit_venda", "namespacesrc_1_1pages_1_1investimentos.html#a39d36961e8cb3d5fd157cd8462c2edc6", null ],
       [ "symbol", "namespacesrc_1_1pages_1_1investimentos.html#a0e6aff71867b705257efbb4ed269ed04", null ],
       [ "taxa", "namespacesrc_1_1pages_1_1investimentos.html#ab09c3821455e696ddb2862026f61f43d", null ],
-<<<<<<< HEAD
-      [ "taxa_administracao", "namespacesrc_1_1pages_1_1investimentos.html#ac44c02795c64b3d34b123d1b44f495bb", null ],
-=======
       [ "taxa_administracao", "namespacesrc_1_1pages_1_1investimentos.html#ab47e5e51d999da03d88cd4d29a27792e", null ],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
       [ "taxa_antiga", "namespacesrc_1_1pages_1_1investimentos.html#a42b30f5e8572caf45ceb7c8e9fad672d", null ],
       [ "taxa_cambio", "namespacesrc_1_1pages_1_1investimentos.html#a4d45249819f2a3a5981d7f510c0c9dc5", null ],
       [ "taxa_fixa_adc", "namespacesrc_1_1pages_1_1investimentos.html#ab780fe2c393036049f2bd98fda92da67", null ],
       [ "taxa_ok", "namespacesrc_1_1pages_1_1investimentos.html#a4959f81fb7376c3a5e80bbc622df0cff", null ],
       [ "termo_busca", "namespacesrc_1_1pages_1_1investimentos.html#ab423bd1d51f8cda7ce0b036f72b467ea", null ],
+      [ "termo_key", "namespacesrc_1_1pages_1_1investimentos.html#aabea9b69feea04af5ddda2a112e595e3", null ],
       [ "ticker_busca", "namespacesrc_1_1pages_1_1investimentos.html#a8d5d158e20d4982594cefdea2399851d", null ],
       [ "tipo", "namespacesrc_1_1pages_1_1investimentos.html#a48f69db1432162f576236490316d3512", null ],
       [ "tipo_ativo", "namespacesrc_1_1pages_1_1investimentos.html#acfccb9a77af7103f27d8d54f1e4638d9", null ],
@@ -318,12 +299,13 @@ var namespacesrc_1_1pages =
       [ "height", "namespacesrc_1_1pages_1_1menu.html#a798ffa21880f04021238405a063cd5c4", null ],
       [ "help", "namespacesrc_1_1pages_1_1menu.html#a2ee44297e64cab0703c3aa8353fc0163", null ],
       [ "HOJE", "namespacesrc_1_1pages_1_1menu.html#a4d6c739ee8912a2a9df4154617967ffe", null ],
+      [ "hoverformat", "namespacesrc_1_1pages_1_1menu.html#aa251901f51679f2d17d0b416d44d27a3", null ],
       [ "hovermode", "namespacesrc_1_1pages_1_1menu.html#ac9122e34a33ffc1274ea938b29eb012d", null ],
       [ "hovertemplate", "namespacesrc_1_1pages_1_1menu.html#a2e7b1a51ea748a7c24236be83060ca86", null ],
       [ "label", "namespacesrc_1_1pages_1_1menu.html#a35a9352c2e989012cca4ec8d50a78ec2", null ],
       [ "legend_title_text", "namespacesrc_1_1pages_1_1menu.html#ab43bbaf13f3f799636806b7fb8ebf448", null ],
       [ "line", "namespacesrc_1_1pages_1_1menu.html#a36d505b0c47ca15dee13ae53c54d2fed", null ],
-      [ "m", "namespacesrc_1_1pages_1_1menu.html#a742204794ea328ba293fe59cec79b990", null ],
+      [ "m", "namespacesrc_1_1pages_1_1menu.html#ab9cdbec952f16b8b8975db127db02dbf", null ],
       [ "maior", "namespacesrc_1_1pages_1_1menu.html#a601d3c495e29d3f44646eb6e03a6a88c", null ],
       [ "margin", "namespacesrc_1_1pages_1_1menu.html#ad8228b8f40b6e185c65344350226ef87", null ],
       [ "MES_ANTERIOR", "namespacesrc_1_1pages_1_1menu.html#a7c356d1fc6987ddb45e366ddca206fa2", null ],
@@ -337,9 +319,11 @@ var namespacesrc_1_1pages =
       [ "receitas_ant", "namespacesrc_1_1pages_1_1menu.html#af08d56749a565a971e7357578c7fde28", null ],
       [ "receitas_mes", "namespacesrc_1_1pages_1_1menu.html#a27421064e65a34595d2b3300356e6f89", null ],
       [ "receitas_por_cat", "namespacesrc_1_1pages_1_1menu.html#a89736a4f79e25f4588975de16b4642db", null ],
+      [ "repeticoes", "namespacesrc_1_1pages_1_1menu.html#a5061c64647cad0f6d227c6eb22da9cd8", null ],
       [ "saldo", "namespacesrc_1_1pages_1_1menu.html#a6b02a5603c84334f717df39d4d97e576", null ],
       [ "saldo_aporte", "namespacesrc_1_1pages_1_1menu.html#a4216f2284b463b003c93fdb2e3498272", null ],
       [ "taxa_poupanca", "namespacesrc_1_1pages_1_1menu.html#a0c78588cdd55d80dcd45636597efbe51", null ],
+      [ "tickformat", "namespacesrc_1_1pages_1_1menu.html#ad1a2284a60f55c7b4365ab1a40f371b2", null ],
       [ "total_despesas", "namespacesrc_1_1pages_1_1menu.html#ad2646afbe33460a8c676176841829373", null ],
       [ "total_despesas_ant", "namespacesrc_1_1pages_1_1menu.html#a1d47e0b51a24891a8b611d8e9d4ac898", null ],
       [ "total_receitas", "namespacesrc_1_1pages_1_1menu.html#ade6563face391bf2302d5ddec7a72fa9", null ],
@@ -352,15 +336,6 @@ var namespacesrc_1_1pages =
       [ "yaxis_title", "namespacesrc_1_1pages_1_1menu.html#a99f932a2b8b3a4400ebc16a18322aba6", null ]
     ] ],
     [ "metas", "namespacesrc_1_1pages_1_1metas.html", [
-<<<<<<< HEAD
-      [ "calcular_valor_ativo_vinculado", "namespacesrc_1_1pages_1_1metas.html#ac0e560ada8c1a00a70b586700c2ffab2", null ],
-      [ "normalizar_meta_dict", "namespacesrc_1_1pages_1_1metas.html#a55d482535fcf60b22bd3a300fc2aee70", null ],
-      [ "salvar_metas_atualizadas", "namespacesrc_1_1pages_1_1metas.html#adcc4e3f02c22dd2d8fda82261044a179", null ],
-      [ "alcançavel", "namespacesrc_1_1pages_1_1metas.html#a77c81d37d022f0f7538b8cab896c83b3", null ],
-      [ "anos", "namespacesrc_1_1pages_1_1metas.html#a2db59fedcf9be21d10a0f936e4a59d57", null ],
-      [ "aporte_sugerido", "namespacesrc_1_1pages_1_1metas.html#a3a1277c40a454730d1c225e762b623d3", null ],
-      [ "ativos_atuais", "namespacesrc_1_1pages_1_1metas.html#a41d6652ee72e1fc9deb3cdc016280dcb", null ],
-=======
       [ "calcular_valor_ativo_vinculado", "namespacesrc_1_1pages_1_1metas.html#a5608e9379f638aaf74ca51778c79a4ae", null ],
       [ "normalizar_meta_dict", "namespacesrc_1_1pages_1_1metas.html#a1b2b83d9eb13a33387c5f1b9eb1d5817", null ],
       [ "salvar_metas_atualizadas", "namespacesrc_1_1pages_1_1metas.html#a7a58f47369d9340f60271191b9fae52d", null ],
@@ -368,7 +343,6 @@ var namespacesrc_1_1pages =
       [ "anos", "namespacesrc_1_1pages_1_1metas.html#a2db59fedcf9be21d10a0f936e4a59d57", null ],
       [ "aporte_sugerido", "namespacesrc_1_1pages_1_1metas.html#abf5e38fe917fe29b6e844b4ddf44d95f", null ],
       [ "ativos_atuais", "namespacesrc_1_1pages_1_1metas.html#aa7f019a2ee8ef50a027e87b1a650cdc3", null ],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
       [ "ativos_validos", "namespacesrc_1_1pages_1_1metas.html#ab04f35a90ceff5e48e72866ffa38bcae", null ],
       [ "ativos_vinculados", "namespacesrc_1_1pages_1_1metas.html#a982bfa0bf9cdfa366b82f3a0d8812cbd", null ],
       [ "ativos_vinculados_edit", "namespacesrc_1_1pages_1_1metas.html#a46f44027a297d6a1e66ba8cdeb61a3ea", null ],
@@ -399,33 +373,20 @@ var namespacesrc_1_1pages =
       [ "fluxo", "namespacesrc_1_1pages_1_1metas.html#a8fe9e339cefc21e68090be3af47f1200", null ],
       [ "fv", "namespacesrc_1_1pages_1_1metas.html#a1eb3cc34144fcbec218682d08e88932a", null ],
       [ "i", "namespacesrc_1_1pages_1_1metas.html#a404b0780c515e9c40e7050a1a458651f", null ],
-<<<<<<< HEAD
-      [ "i_rate", "namespacesrc_1_1pages_1_1metas.html#a4c2a7973b9a89322cecf0bf0a6aa0da3", null ],
-=======
       [ "i_rate", "namespacesrc_1_1pages_1_1metas.html#a115e0bb65f234f1b6ed753f18b030dae", null ],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
       [ "index_edit", "namespacesrc_1_1pages_1_1metas.html#a21aa94ab2efe54a84311eb3055e72b6a", null ],
       [ "inv_dict", "namespacesrc_1_1pages_1_1metas.html#a17a2fba2b457abf2555562f7bbeceba9", null ],
       [ "investimentos", "namespacesrc_1_1pages_1_1metas.html#a9559ad04b844ea7be6f5f63623791e90", null ],
       [ "m", "namespacesrc_1_1pages_1_1metas.html#a8db594e6834307378f27609fd45e3df5", null ],
-<<<<<<< HEAD
-      [ "maior_tempo_meses", "namespacesrc_1_1pages_1_1metas.html#a011a5b85cee1e1de2bb5b67cc0b7fed7", null ],
-=======
       [ "maior_tempo_meses", "namespacesrc_1_1pages_1_1metas.html#a88acdd0f820669221d82229c8d5c96d5", null ],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
       [ "meses", "namespacesrc_1_1pages_1_1metas.html#a1602ef6aef100199d14decb1aebffffc", null ],
       [ "meta", "namespacesrc_1_1pages_1_1metas.html#aa3d596004c08f855dc80c976df0ef814", null ],
       [ "meta_editando", "namespacesrc_1_1pages_1_1metas.html#ab7fa57df33f7cc56ac24f0fbb53b3cd0", null ],
       [ "meta_obj", "namespacesrc_1_1pages_1_1metas.html#a6a496a2de294fd573ded235d396e3d30", null ],
       [ "metas", "namespacesrc_1_1pages_1_1metas.html#af89afc0029e871338097b3a4a726d8ab", null ],
       [ "metas_ativas", "namespacesrc_1_1pages_1_1metas.html#a36fca452e6d4f881901ce201fd5d9b88", null ],
-<<<<<<< HEAD
-      [ "montante_atual", "namespacesrc_1_1pages_1_1metas.html#a77631864e6e5d48e76f890de50e94178", null ],
-      [ "montante_atual_edit", "namespacesrc_1_1pages_1_1metas.html#afbc9db9c5e6bed8b45729f98668a76bc", null ],
-=======
       [ "montante_atual", "namespacesrc_1_1pages_1_1metas.html#a2d060d1c2fd3d7f163f1a995f4252c17", null ],
       [ "montante_atual_edit", "namespacesrc_1_1pages_1_1metas.html#a0c3dcede366afc6d8b45e085ef05e7c2", null ],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
       [ "nome", "namespacesrc_1_1pages_1_1metas.html#a7d32668e3ed3583e3cd4c22e16148c95", null ],
       [ "nome_ativo", "namespacesrc_1_1pages_1_1metas.html#a50f0d3bf84b08e556c60e27d501e8012", null ],
       [ "nome_edit", "namespacesrc_1_1pages_1_1metas.html#a5fe87f4dae40e0e1d21a594ef9f3dd3a", null ],
@@ -440,21 +401,12 @@ var namespacesrc_1_1pages =
       [ "prop", "namespacesrc_1_1pages_1_1metas.html#a5312f0bdf2836724ef1aa1ca083e06b8", null ],
       [ "pv", "namespacesrc_1_1pages_1_1metas.html#aff8340c2be05252b52bb0716a8732ebf", null ],
       [ "resultado", "namespacesrc_1_1pages_1_1metas.html#a9aa326bf053f0810f7bc86d05d4c5d42", null ],
-<<<<<<< HEAD
-      [ "saldo_aporte", "namespacesrc_1_1pages_1_1metas.html#a217d02ca0de69ed21ee1ac14ca76ddff", null ],
-      [ "salvar", "namespacesrc_1_1pages_1_1metas.html#a0259964b06e8e9d6e63426041c301d06", null ],
-      [ "sugestao", "namespacesrc_1_1pages_1_1metas.html#a40a86b909208352692104a05a7f61478", null ],
-      [ "taxa_anual_media", "namespacesrc_1_1pages_1_1metas.html#aab1bda329fcc256c416456b560a6a227", null ],
-      [ "taxas", "namespacesrc_1_1pages_1_1metas.html#a46b98f039c0f5a1841bdaf2bab7410e8", null ],
-      [ "tempo_str", "namespacesrc_1_1pages_1_1metas.html#aae1c7d9b9bc455d32399263912129ad0", null ],
-=======
       [ "saldo_aporte", "namespacesrc_1_1pages_1_1metas.html#a6e2796b27c237b7aa32eeb857534a3e8", null ],
       [ "salvar", "namespacesrc_1_1pages_1_1metas.html#a0259964b06e8e9d6e63426041c301d06", null ],
       [ "sugestao", "namespacesrc_1_1pages_1_1metas.html#aab1f9dcbd803924206108d01e23ba663", null ],
       [ "taxa_anual_media", "namespacesrc_1_1pages_1_1metas.html#aab1bda329fcc256c416456b560a6a227", null ],
       [ "taxas", "namespacesrc_1_1pages_1_1metas.html#a46b98f039c0f5a1841bdaf2bab7410e8", null ],
       [ "tempo_str", "namespacesrc_1_1pages_1_1metas.html#a743bddbc68cbe93ea69d6447cff83ff3", null ],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
       [ "total_restante", "namespacesrc_1_1pages_1_1metas.html#a54a04738efa46063d3004ce06626cf80", null ],
       [ "True", "namespacesrc_1_1pages_1_1metas.html#ac647f035629861236a26133e0018dd51", null ],
       [ "unsafe_allow_html", "namespacesrc_1_1pages_1_1metas.html#a415de4790b77bfab92a168232bb12a5c", null ],
@@ -469,7 +421,7 @@ var namespacesrc_1_1pages =
       [ "anos_projecao", "namespacesrc_1_1pages_1_1portfolio.html#a509bee56fafbb38a5812c28a78642452", null ],
       [ "api_key", "namespacesrc_1_1pages_1_1portfolio.html#aa2ba174ecfd2cb2ce69cda5e24eb520d", null ],
       [ "aporte_anual", "namespacesrc_1_1pages_1_1portfolio.html#ac7981b8dd205026b58ee23c5eba3b96b", null ],
-      [ "ativos_otimizaveis", "namespacesrc_1_1pages_1_1portfolio.html#a7092425d83c9264cd28f7786f5173adc", null ],
+      [ "ativos_otimizaveis", "namespacesrc_1_1pages_1_1portfolio.html#a4c810505344b0c20e93ab2e7a5a4ecf6", null ],
       [ "axis", "namespacesrc_1_1pages_1_1portfolio.html#a1c35c0e06ab15bd41374697e45eb5414", null ],
       [ "c1", "namespacesrc_1_1pages_1_1portfolio.html#aad8669d66be8d8f039a198a9036fb29a", null ],
       [ "c2", "namespacesrc_1_1pages_1_1portfolio.html#ad823dc15af545411e1dcfae49f382076", null ],
@@ -485,6 +437,8 @@ var namespacesrc_1_1pages =
       [ "col_rend2", "namespacesrc_1_1pages_1_1portfolio.html#a146e9694a68ea61b330b910e1a7d9eb4", null ],
       [ "columns", "namespacesrc_1_1pages_1_1portfolio.html#a9e879b85cb6d07d075f23115f331868d", null ],
       [ "cores", "namespacesrc_1_1pages_1_1portfolio.html#a6d6f32a707e682e3280d8cc5afce0ebb", null ],
+      [ "cotacao_dolar_relatorio", "namespacesrc_1_1pages_1_1portfolio.html#ab03c136b4ece650819c72f1a9e386faa", null ],
+      [ "cotacao_formatada", "namespacesrc_1_1pages_1_1portfolio.html#a13c99503bdb6c1c8e1ca709972015af8", null ],
       [ "delta", "namespacesrc_1_1pages_1_1portfolio.html#a36fa946f60249b9f70fee0f0246146ac", null ],
       [ "df_exibicao", "namespacesrc_1_1pages_1_1portfolio.html#a6b900e058f61c73170ad809931d0d613", null ],
       [ "df_fronteira", "namespacesrc_1_1pages_1_1portfolio.html#a279eeb07339776a12832a1f240d4b8d5", null ],
@@ -500,7 +454,6 @@ var namespacesrc_1_1pages =
       [ "df_tabela_resumo", "namespacesrc_1_1pages_1_1portfolio.html#a6db64cf8cdb5f8cb9db86a7dd0e31e62", null ],
       [ "df_tipo", "namespacesrc_1_1pages_1_1portfolio.html#ac07801b8b9274d2b4cb2315e376c7e23", null ],
       [ "diferenca", "namespacesrc_1_1pages_1_1portfolio.html#a7d0b9788c09f062ba9e25534d5f0db4e", null ],
-      [ "event", "namespacesrc_1_1pages_1_1portfolio.html#ab0ad38df1cd24aa568bc588f132f1ded", null ],
       [ "expanded", "namespacesrc_1_1pages_1_1portfolio.html#a254198f047242c5bf95149d8359012c4", null ],
       [ "fig_corr", "namespacesrc_1_1pages_1_1portfolio.html#a21a862ba63a77dc404a54edd4abbaf37", null ],
       [ "fig_front", "namespacesrc_1_1pages_1_1portfolio.html#accee5c6c6248e4a975efa489805fe191", null ],
@@ -558,20 +511,15 @@ var namespacesrc_1_1pages =
       [ "yaxis_title", "namespacesrc_1_1pages_1_1portfolio.html#a99e5d62da7f0cdd0e97c04165bd6ea86", null ]
     ] ],
     [ "receitas", "namespacesrc_1_1pages_1_1receitas.html", [
-<<<<<<< HEAD
-      [ "clear_form_receita", "namespacesrc_1_1pages_1_1receitas.html#a5a0e428ac1458e7010df38e7bc28eddf", null ],
-      [ "processar_item", "namespacesrc_1_1pages_1_1receitas.html#a94e6950e6525742e7cd916879ce29379", null ],
-=======
       [ "clear_form_receita", "namespacesrc_1_1pages_1_1receitas.html#a11d4a23310b2cb630b18193de1fafd09", null ],
       [ "processar_item", "namespacesrc_1_1pages_1_1receitas.html#afcb99e3e5c963d4dc38bc09029e65f10", null ],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
       [ "_data_edit_val", "namespacesrc_1_1pages_1_1receitas.html#aaced86384b5ad298b4f6cc4dd23ac069", null ],
       [ "cadastrar", "namespacesrc_1_1pages_1_1receitas.html#a891f748302ce7d3f7f5653e370edea77", null ],
       [ "cancelar", "namespacesrc_1_1pages_1_1receitas.html#a81f648e1457d1c63ba1fae59c940c385", null ],
       [ "cat_atual", "namespacesrc_1_1pages_1_1receitas.html#a76f5c31d1f1d654bd4a2b003797bc6f9", null ],
       [ "categoria", "namespacesrc_1_1pages_1_1receitas.html#a942b8f53aa14024f00431dca7b8f65e3", null ],
       [ "categoria_edit", "namespacesrc_1_1pages_1_1receitas.html#a327294483a1791771bde35bba4d7d3ac", null ],
-      [ "CATEGORIAS", "namespacesrc_1_1pages_1_1receitas.html#abde53f32c085579cc159b115af901f49", null ],
+      [ "CATEGORIAS", "namespacesrc_1_1pages_1_1receitas.html#ae951a053fc05e7628d412c8366e06e3f", null ],
       [ "cats_ordenadas", "namespacesrc_1_1pages_1_1receitas.html#aa071c217e8d3911527d4cce3ec9e73a4", null ],
       [ "chaves_ordenadas", "namespacesrc_1_1pages_1_1receitas.html#a5d2b32b9809ba8e440e35650238954e8", null ],
       [ "col_btn_del", "namespacesrc_1_1pages_1_1receitas.html#a8c5168ba9b1be0c7adc2d9db0977b26e", null ],
@@ -598,7 +546,7 @@ var namespacesrc_1_1pages =
       [ "grupo_mes", "namespacesrc_1_1pages_1_1receitas.html#ae88c9f32150f5ba61f171cdc31768e73", null ],
       [ "grupos_receitas", "namespacesrc_1_1pages_1_1receitas.html#a84330d00a4496c1f12da1af55c41c8e6", null ],
       [ "i", "namespacesrc_1_1pages_1_1receitas.html#a78303e6613258b8a66f2c155f441882e", null ],
-      [ "idx_cat", "namespacesrc_1_1pages_1_1receitas.html#ae08a45789f08765b887c1fe97eb67ac6", null ],
+      [ "idx_cat", "namespacesrc_1_1pages_1_1receitas.html#a7c5a0b944fe7894f58476af72986c8b2", null ],
       [ "index_edit", "namespacesrc_1_1pages_1_1receitas.html#ac4806cdc646b5739c755ff376555f441", null ],
       [ "key", "namespacesrc_1_1pages_1_1receitas.html#aaa112578d6e183fe8403346ba5f4c607", null ],
       [ "key_prefix", "namespacesrc_1_1pages_1_1receitas.html#aee6fd3223c3213f5567466b5dd78fc14", null ],

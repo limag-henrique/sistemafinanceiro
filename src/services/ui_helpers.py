@@ -8,9 +8,11 @@ escondidos em expanders opcionais, visíveis só para debug.
  
 from __future__ import annotations
  
+from pathlib import Path
 import traceback
  
 import streamlit as st
+import streamlit.components.v1 as components
  
 from src.exceptions import (
     APIExternaError,
@@ -21,6 +23,69 @@ from src.exceptions import (
     SistemaFinanceiroError,
     ValidacaoError,
 )
+
+_COMPONENT_DIR = Path(__file__).resolve().parents[1] / "components" / "currency_input"
+_currency_input_component = components.declare_component(
+    "currency_input",
+    path=str(_COMPONENT_DIR),
+)
+
+
+def formatar_moeda_br(valor: float | int | str | None) -> str:
+    """Formata um valor numerico no padrao brasileiro, sem simbolo."""
+    try:
+        numero = float(valor or 0)
+    except (TypeError, ValueError):
+        numero = 0.0
+
+    texto = f"{numero:,.2f}"
+    return texto.replace(",", "_").replace(".", ",").replace("_", ".")
+
+
+def parse_moeda_br(valor: float | int | str | None) -> float:
+    """Converte texto monetario brasileiro para float."""
+    if valor is None:
+        return 0.0
+    if isinstance(valor, (float, int)):
+        return float(valor)
+
+    texto = str(valor).strip()
+    if not texto:
+        return 0.0
+
+    texto = texto.replace("R$", "").replace(" ", "")
+    if "," in texto:
+        texto = texto.replace(".", "").replace(",", ".")
+    else:
+        texto = texto.replace(".", "")
+        if texto.isdigit():
+            texto = f"{int(texto) / 100:.2f}"
+
+    try:
+        return float(texto)
+    except ValueError:
+        return 0.0
+
+
+def moeda_input(
+    label: str,
+    *,
+    value: float = 0.0,
+    key: str,
+    min_value: float = 0.0,
+    help: str | None = None,
+) -> float:
+    """Exibe um input monetario com mascara de centavos e retorna float."""
+    valor = _currency_input_component(
+        label=label,
+        value=formatar_moeda_br(value),
+        min_value=min_value,
+        help=help,
+        key=key,
+        default=float(value),
+    )
+    valor_float = parse_moeda_br(valor)
+    return max(float(min_value), valor_float)
  
 # ---------------------------------------------------------------------------
 # Mapeamento de exceções → mensagens amigáveis

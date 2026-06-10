@@ -137,15 +137,11 @@ Variables</h2></td></tr>
 <tr class="memitem:ae328661c0feab3f33251a786dee10e2f" id="r_ae328661c0feab3f33251a786dee10e2f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae328661c0feab3f33251a786dee10e2f">vertical_alignment</a></td></tr>
 <tr class="memitem:adfffea93089a858adb0f3e2dc485ee8c" id="r_adfffea93089a858adb0f3e2dc485ee8c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#adfffea93089a858adb0f3e2dc485ee8c">descricao</a> = st.text_input(&quot;Descrição do gasto&quot;, <a class="el" href="#a67a29a72f79274031803224a7b195b25">key</a>=f&quot;{<a class="el" href="#affe5c6d9075c652460567c67b78c7ae9">key_prefix</a>}_desc&quot;)</td></tr>
 <tr class="memitem:abf4768219463f8684d8573f509eea69d" id="r_abf4768219463f8684d8573f509eea69d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#abf4768219463f8684d8573f509eea69d">repetir</a> = st.checkbox(&quot;Repetir lançamento?&quot;, key=f&quot;{<a class="el" href="#affe5c6d9075c652460567c67b78c7ae9">key_prefix</a>}_repetir&quot;)</td></tr>
-<<<<<<< HEAD
-<tr class="memitem:adb8664fc83da18146a5ceba498a3b008" id="r_adb8664fc83da18146a5ceba498a3b008"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#adb8664fc83da18146a5ceba498a3b008">repeticoes</a> = st.number_input(&quot;Quantas vezes?&quot;, min_value=1, step=1, value=1, <a class="el" href="#a67a29a72f79274031803224a7b195b25">key</a>=f&quot;{<a class="el" href="#affe5c6d9075c652460567c67b78c7ae9">key_prefix</a>}_repeticoes&quot;)</td></tr>
-=======
 <tr class="memitem:a2a05120ab5bed3913957b1243600bb09" id="r_a2a05120ab5bed3913957b1243600bb09"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2a05120ab5bed3913957b1243600bb09">repeticoes</a> = st.number_input(&quot;Quantas vezes?&quot;, min_value=1, step=1, value=1, <a class="el" href="#a67a29a72f79274031803224a7b195b25">key</a>=f&quot;{<a class="el" href="#affe5c6d9075c652460567c67b78c7ae9">key_prefix</a>}_repeticoes&quot;)</td></tr>
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
 <tr class="memitem:ab1615ce98dfabce2e86382f8f336caa2" id="r_ab1615ce98dfabce2e86382f8f336caa2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab1615ce98dfabce2e86382f8f336caa2">col_val</a></td></tr>
 <tr class="memitem:af1635641eb2f42f1ac4d89a5b3a07f55" id="r_af1635641eb2f42f1ac4d89a5b3a07f55"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af1635641eb2f42f1ac4d89a5b3a07f55">col_data</a></td></tr>
 <tr class="memitem:a0f4863d9e76685c7a64d89869305c228" id="r_a0f4863d9e76685c7a64d89869305c228"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0f4863d9e76685c7a64d89869305c228">col_cat</a></td></tr>
-<tr class="memitem:a8ce07d237d088c986178484bf83d7c60" id="r_a8ce07d237d088c986178484bf83d7c60"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a8ce07d237d088c986178484bf83d7c60">valor</a> = st.number_input(&quot;Valor (R$)&quot;, min_value=0.0, step=10.0, format=&quot;%.2f&quot;, <a class="el" href="#a67a29a72f79274031803224a7b195b25">key</a>=f&quot;{<a class="el" href="#affe5c6d9075c652460567c67b78c7ae9">key_prefix</a>}_valor&quot;)</td></tr>
+<tr class="memitem:a8ce07d237d088c986178484bf83d7c60" id="r_a8ce07d237d088c986178484bf83d7c60"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a8ce07d237d088c986178484bf83d7c60">valor</a> = moeda_input(&quot;Valor (R$)&quot;, min_value=0.0, <a class="el" href="#a67a29a72f79274031803224a7b195b25">key</a>=f&quot;{<a class="el" href="#affe5c6d9075c652460567c67b78c7ae9">key_prefix</a>}_valor&quot;)</td></tr>
 <tr class="memitem:a17b0a4d5d47e7564caa8cda28f25c746" id="r_a17b0a4d5d47e7564caa8cda28f25c746"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a17b0a4d5d47e7564caa8cda28f25c746">data</a> = st.date_input(&quot;Data&quot;, value=datetime.date.today(), format=&quot;DD/MM/YYYY&quot;, <a class="el" href="#a67a29a72f79274031803224a7b195b25">key</a>=f&quot;{<a class="el" href="#affe5c6d9075c652460567c67b78c7ae9">key_prefix</a>}_data&quot;)</td></tr>
 <tr class="memitem:a8161242cc4ab0e0c6e360cfe5d692d6e" id="r_a8161242cc4ab0e0c6e360cfe5d692d6e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a8161242cc4ab0e0c6e360cfe5d692d6e">categoria</a> = st.selectbox(&quot;Categoria&quot;, options=<a class="el" href="#aea102c244be8e79ebffdead4708841b7">CATEGORIAS</a>, format_func=lambda x: x.capitalize(), <a class="el" href="#a67a29a72f79274031803224a7b195b25">key</a>=f&quot;{<a class="el" href="#affe5c6d9075c652460567c67b78c7ae9">key_prefix</a>}_cat&quot;)</td></tr>
 <tr class="memitem:a151d4aea506bececb6024c1d32099c2f" id="r_a151d4aea506bececb6024c1d32099c2f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a151d4aea506bececb6024c1d32099c2f">cadastrar</a> = st.button(&quot;Adicionar Despesa&quot;)</td></tr>
@@ -154,12 +150,8 @@ Variables</h2></td></tr>
 <tr class="memitem:a67408ab3dfa4f702d396b73637a47c6d" id="r_a67408ab3dfa4f702d396b73637a47c6d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a67408ab3dfa4f702d396b73637a47c6d">des</a> = st.session_state.despesas[<a class="el" href="#a443ee773e79db354f52257de09626f39">index_edit</a>]</td></tr>
 <tr class="memitem:a97880fe6a849dd79da5c9a0246bb5ac4" id="r_a97880fe6a849dd79da5c9a0246bb5ac4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a97880fe6a849dd79da5c9a0246bb5ac4">desc_edit</a> = st.text_input(&quot;Descrição do gasto&quot;, value=<a class="el" href="#a67408ab3dfa4f702d396b73637a47c6d">des</a>[&quot;descricao&quot;], <a class="el" href="#a67a29a72f79274031803224a7b195b25">key</a>=&quot;edit_desc_des&quot;)</td></tr>
 <tr class="memitem:a32799334d584879d9c022b4040118ce5" id="r_a32799334d584879d9c022b4040118ce5"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a32799334d584879d9c022b4040118ce5">repetir_edit</a> = st.checkbox(&quot;Repetir mês que vem?&quot;, value=des.get(&quot;repetir&quot;, False), <a class="el" href="#a67a29a72f79274031803224a7b195b25">key</a>=&quot;edit_repetir_des&quot;)</td></tr>
-<<<<<<< HEAD
-<tr class="memitem:a7dea50289660dc8ebd530461248a4dc5" id="r_a7dea50289660dc8ebd530461248a4dc5"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7dea50289660dc8ebd530461248a4dc5">repeticoes_edit</a> = st.number_input(&quot;Quantas vezes?&quot;, min_value=1, step=1, value=des.get(&quot;repeticoes&quot;, 1), <a class="el" href="#a67a29a72f79274031803224a7b195b25">key</a>=&quot;edit_repeticoes_des&quot;)</td></tr>
-=======
 <tr class="memitem:a9e1189e40d902f74983ed53dd16325df" id="r_a9e1189e40d902f74983ed53dd16325df"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9e1189e40d902f74983ed53dd16325df">repeticoes_edit</a> = st.number_input(&quot;Quantas vezes?&quot;, min_value=1, step=1, value=des.get(&quot;repeticoes&quot;, 1), <a class="el" href="#a67a29a72f79274031803224a7b195b25">key</a>=&quot;edit_repeticoes_des&quot;)</td></tr>
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
-<tr class="memitem:a10919c222c2bda668088eca6ce5afbf3" id="r_a10919c222c2bda668088eca6ce5afbf3"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a10919c222c2bda668088eca6ce5afbf3">valor_edit</a> = st.number_input(&quot;Valor (R$)&quot;, value=float(<a class="el" href="#a67408ab3dfa4f702d396b73637a47c6d">des</a>[&quot;valor&quot;]), min_value=0.0, step=10.0, format=&quot;%.2f&quot;, <a class="el" href="#a67a29a72f79274031803224a7b195b25">key</a>=&quot;edit_valor_des&quot;)</td></tr>
+<tr class="memitem:a10919c222c2bda668088eca6ce5afbf3" id="r_a10919c222c2bda668088eca6ce5afbf3"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a10919c222c2bda668088eca6ce5afbf3">valor_edit</a> = moeda_input(&quot;Valor (R$)&quot;, value=float(<a class="el" href="#a67408ab3dfa4f702d396b73637a47c6d">des</a>[&quot;valor&quot;]), min_value=0.0, <a class="el" href="#a67a29a72f79274031803224a7b195b25">key</a>=&quot;edit_valor_des&quot;)</td></tr>
 <tr class="memitem:aa3e276532155cc9209e46748a0613cac" id="r_aa3e276532155cc9209e46748a0613cac"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa3e276532155cc9209e46748a0613cac">_data_edit_val</a> = datetime.datetime.strptime(<a class="el" href="#a67408ab3dfa4f702d396b73637a47c6d">des</a>[&quot;data&quot;], &quot;%Y-%m-%d&quot;).date()</td></tr>
 <tr class="memitem:a344a30e60b9f3777b839efdb508d5883" id="r_a344a30e60b9f3777b839efdb508d5883"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a344a30e60b9f3777b839efdb508d5883">data_edit</a> = st.date_input(&quot;Data&quot;, value=<a class="el" href="#aa3e276532155cc9209e46748a0613cac">_data_edit_val</a>, format=&quot;DD/MM/YYYY&quot;, <a class="el" href="#a67a29a72f79274031803224a7b195b25">key</a>=&quot;edit_data_des&quot;)</td></tr>
 <tr class="memitem:a76f5c31d1f1d654bd4a2b003797bc6f9" id="r_a76f5c31d1f1d654bd4a2b003797bc6f9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a76f5c31d1f1d654bd4a2b003797bc6f9">cat_atual</a> = <a class="el" href="#a67408ab3dfa4f702d396b73637a47c6d">des</a>[&quot;categoria&quot;]</td></tr>
@@ -899,11 +891,7 @@ Interface Streamlit para cadastro, edição e visualização de despesas.
 <div class="memproto">
       <table class="memname">
         <tr>
-<<<<<<< HEAD
-          <td class="memname">int src.pages.despesas.repeticoes = st.number_input(&quot;Quantas vezes?&quot;, min_value=1, step=1, value=1, <a class="el" href="#a67a29a72f79274031803224a7b195b25">key</a>=f&quot;{<a class="el" href="#affe5c6d9075c652460567c67b78c7ae9">key_prefix</a>}_repeticoes&quot;)</td>
-=======
           <td class="memname">int repeticoes = st.number_input(&quot;Quantas vezes?&quot;, min_value=1, step=1, value=1, <a class="el" href="#a67a29a72f79274031803224a7b195b25">key</a>=f&quot;{<a class="el" href="#affe5c6d9075c652460567c67b78c7ae9">key_prefix</a>}_repeticoes&quot;)</td>
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
         </tr>
       </table>
 </div><div class="memdoc">
@@ -917,11 +905,7 @@ Interface Streamlit para cadastro, edição e visualização de despesas.
 <div class="memproto">
       <table class="memname">
         <tr>
-<<<<<<< HEAD
-          <td class="memname">int src.pages.despesas.repeticoes_edit = st.number_input(&quot;Quantas vezes?&quot;, min_value=1, step=1, value=des.get(&quot;repeticoes&quot;, 1), <a class="el" href="#a67a29a72f79274031803224a7b195b25">key</a>=&quot;edit_repeticoes_des&quot;)</td>
-=======
           <td class="memname">int repeticoes_edit = st.number_input(&quot;Quantas vezes?&quot;, min_value=1, step=1, value=des.get(&quot;repeticoes&quot;, 1), <a class="el" href="#a67a29a72f79274031803224a7b195b25">key</a>=&quot;edit_repeticoes_des&quot;)</td>
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1005,7 +989,7 @@ Interface Streamlit para cadastro, edição e visualização de despesas.
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">src.pages.despesas.valor = st.number_input(&quot;Valor (R$)&quot;, min_value=0.0, step=10.0, format=&quot;%.2f&quot;, <a class="el" href="#a67a29a72f79274031803224a7b195b25">key</a>=f&quot;{<a class="el" href="#affe5c6d9075c652460567c67b78c7ae9">key_prefix</a>}_valor&quot;)</td>
+          <td class="memname">src.pages.despesas.valor = moeda_input(&quot;Valor (R$)&quot;, min_value=0.0, <a class="el" href="#a67a29a72f79274031803224a7b195b25">key</a>=f&quot;{<a class="el" href="#affe5c6d9075c652460567c67b78c7ae9">key_prefix</a>}_valor&quot;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1019,7 +1003,7 @@ Interface Streamlit para cadastro, edição e visualização de despesas.
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">src.pages.despesas.valor_edit = st.number_input(&quot;Valor (R$)&quot;, value=float(<a class="el" href="#a67408ab3dfa4f702d396b73637a47c6d">des</a>[&quot;valor&quot;]), min_value=0.0, step=10.0, format=&quot;%.2f&quot;, <a class="el" href="#a67a29a72f79274031803224a7b195b25">key</a>=&quot;edit_valor_des&quot;)</td>
+          <td class="memname">src.pages.despesas.valor_edit = moeda_input(&quot;Valor (R$)&quot;, value=float(<a class="el" href="#a67408ab3dfa4f702d396b73637a47c6d">des</a>[&quot;valor&quot;]), min_value=0.0, <a class="el" href="#a67a29a72f79274031803224a7b195b25">key</a>=&quot;edit_valor_des&quot;)</td>
         </tr>
       </table>
 </div><div class="memdoc">

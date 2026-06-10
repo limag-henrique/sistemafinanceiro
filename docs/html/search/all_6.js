@@ -4,7 +4,7 @@ var searchData=
   ['falta_1',['falta',['../namespacesrc_1_1pages_1_1menu.html#a389fd83cbbda202400cdf51ea43ce175',1,'src.pages.menu.falta'],['../namespacesrc_1_1pages_1_1metas.html#a0e01cb3605f32eddc95867b9a6650d06',1,'src.pages.metas.falta']]],
   ['falta_5ftext_2',['falta_text',['../namespacesrc_1_1pages_1_1menu.html#afddf05a9626a6396ad5c3891e45ef6a8',1,'src::pages::menu']]],
   ['feedback_5fsucesso_3',['feedback_sucesso',['../namespaceui__helpers.html#a4af2a560a738cd7e5047d0ced87fdc0b',1,'ui_helpers']]],
-  ['fetch_5fhistorical_5fprice_4',['fetch_historical_price',['../namespacesrc_1_1pages_1_1investimentos.html#a9cac8aa3eb8fd05c4b2535420bfb01eb',1,'src::pages::investimentos']]],
+  ['fetch_5fhistorical_5fprice_4',['fetch_historical_price',['../namespacesrc_1_1pages_1_1investimentos.html#a2e3786f8ead311ea64b102ac390085af',1,'src::pages::investimentos']]],
   ['fig_5fbarras_5',['fig_barras',['../namespacesrc_1_1pages_1_1menu.html#ae666a31d5c60916e9862f09230ec9bf1',1,'src::pages::menu']]],
   ['fig_5fcorr_6',['fig_corr',['../namespacesrc_1_1pages_1_1portfolio.html#a21a862ba63a77dc404a54edd4abbaf37',1,'src::pages::portfolio']]],
   ['fig_5fdiario_7',['fig_diario',['../namespacesrc_1_1pages_1_1menu.html#a1ace9883d442baa848d274b5dcf6a713',1,'src::pages::menu']]],
@@ -31,7 +31,8 @@ var searchData=
   ['form_5fkey_5freceita_28',['form_key_receita',['../namespacesrc_1_1pages_1_1receitas.html#a01339336ba42afcbb480f580d8a51ba9',1,'src::pages::receitas']]],
   ['format_29',['format',['../namespacesrc_1_1pages_1_1menu.html#a27e95b0f6bb6b23c8ad181a0220dbe49',1,'src::pages::menu']]],
   ['formatar_5fdata_5fbr_30',['formatar_data_br',['../namespacevalidadores.html#a32a7e178dbee25ebc228313d9e2878de',1,'validadores']]],
-  ['from_5fdict_31',['from_dict',['../classsrc_1_1contratos_1_1ativo_1_1_ativo.html#a4fdcbc33666f135215423343fa1bcf3d',1,'src.contratos.ativo.Ativo.from_dict()'],['../classsrc_1_1contratos_1_1transacao_1_1_transacao.html#a75eb33465ed6bb8b6db2df2d0a2dc500',1,'src.contratos.transacao.Transacao.from_dict()'],['../classativos_1_1_ativo_negociavel.html#a7e5b0704000f583575aabe5b7d8d0168',1,'ativos.AtivoNegociavel.from_dict()'],['../classativos_1_1_renda_fixa.html#a39cf0afe01fe5f5de5d5c992efd2535f',1,'ativos.RendaFixa.from_dict()'],['../classdespesa_1_1_despesa.html#a3bb8c6272a0134c6e24356c4e3e362fe',1,'despesa.Despesa.from_dict()'],['../classmeta_1_1_meta.html#ac567efd3f3fa467a629281cacfa2a894',1,'meta.Meta.from_dict()'],['../classreceita_1_1_receita.html#a08e43aeddabcb81303b757de653155cb',1,'receita.Receita.from_dict()']]],
-  ['fronteira_32',['fronteira',['../namespacesrc_1_1pages_1_1portfolio.html#ab4180e6bddc4d68214297c91cdf4dcaa',1,'src::pages::portfolio']]],
-  ['fv_33',['fv',['../namespacesrc_1_1pages_1_1metas.html#a1eb3cc34144fcbec218682d08e88932a',1,'src::pages::metas']]]
+  ['formatar_5fmoeda_5fbr_31',['formatar_moeda_br',['../namespaceui__helpers.html#a2ec906fa107e9c457531ee02eb42053f',1,'ui_helpers']]],
+  ['from_5fdict_32',['from_dict',['../classsrc_1_1contratos_1_1ativo_1_1_ativo.html#a4fdcbc33666f135215423343fa1bcf3d',1,'src.contratos.ativo.Ativo.from_dict()'],['../classsrc_1_1contratos_1_1transacao_1_1_transacao.html#a75eb33465ed6bb8b6db2df2d0a2dc500',1,'src.contratos.transacao.Transacao.from_dict()'],['../classativos_1_1_ativo_negociavel.html#a7e5b0704000f583575aabe5b7d8d0168',1,'ativos.AtivoNegociavel.from_dict()'],['../classativos_1_1_renda_fixa.html#a39cf0afe01fe5f5de5d5c992efd2535f',1,'ativos.RendaFixa.from_dict()'],['../classdespesa_1_1_despesa.html#a3bb8c6272a0134c6e24356c4e3e362fe',1,'despesa.Despesa.from_dict()'],['../classmeta_1_1_meta.html#ac567efd3f3fa467a629281cacfa2a894',1,'meta.Meta.from_dict()'],['../classreceita_1_1_receita.html#a08e43aeddabcb81303b757de653155cb',1,'receita.Receita.from_dict()']]],
+  ['fronteira_33',['fronteira',['../namespacesrc_1_1pages_1_1portfolio.html#ab4180e6bddc4d68214297c91cdf4dcaa',1,'src::pages::portfolio']]],
+  ['fv_34',['fv',['../namespacesrc_1_1pages_1_1metas.html#a1eb3cc34144fcbec218682d08e88932a',1,'src::pages::metas']]]
 ];

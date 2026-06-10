@@ -6,11 +6,14 @@ var searchData=
   ['obter_5fipca_3',['obter_ipca',['../namespacetaxa__service.html#a5ccce3174c8509bfb0846080763765f4',1,'taxa_service']]],
   ['obter_5fnome_4',['obter_nome',['../classusuario__service_1_1_usuario_service.html#adf3ef23e9248c7f534de05c130218234',1,'usuario_service::UsuarioService']]],
   ['obter_5fpreco_5fcotacao_5',['obter_preco_cotacao',['../classportfolio__service_1_1_portfolio_service.html#aad1d17b1618ba98be3dec972a16e4a51',1,'portfolio_service::PortfolioService']]],
-  ['obter_5ftaxa_6',['obter_taxa',['../classcofrinho_1_1_cofrinho.html#a77b44dede0b20530d68d11eff57c26ce',1,'cofrinho::Cofrinho']]],
-  ['obter_5ftaxa_5fcom_5ffallback_7',['obter_taxa_com_fallback',['../classsrc_1_1contratos_1_1cofrinho_1_1_meta_financeira.html#a7e5163872cc3b63aa27fdd7a9ed29c08',1,'src::contratos::cofrinho::MetaFinanceira']]],
-  ['obter_5ftaxa_5fselic_5fcdi_8',['obter_taxa_selic_cdi',['../namespacetaxa__service.html#a3fd105ee150ab454864446eae57d756f',1,'taxa_service']]],
-  ['obter_5ftaxas_9',['obter_taxas',['../namespacetaxa__service.html#a60848ea03d4f7142b2ccc185f2eef502',1,'taxa_service']]],
-  ['obter_5fusuario_5fativo_10',['obter_usuario_ativo',['../namespacestorage__service.html#af39543ccef8993d1be1ed74c02773755',1,'storage_service']]],
-  ['obter_5fvalor_11',['obter_valor',['../namespacecache__service.html#a963d9f1f68a72c8ec1b90dba5c2c9830',1,'cache_service']]],
-  ['otimizar_5fportfolio_12',['otimizar_portfolio',['../namespacemarkowitz.html#a231d98ef5b769d157bfba3efb1ce8a34',1,'markowitz']]]
+  ['obter_5fpreco_5fhistorico_6',['obter_preco_historico',['../classportfolio__service_1_1_portfolio_service.html#a1e2821b54386049ce2320a78da56f30e',1,'portfolio_service::PortfolioService']]],
+  ['obter_5fpreco_5fhistorico_5finvestimento_7',['obter_preco_historico_investimento',['../classportfolio__service_1_1_portfolio_service.html#abbe0081654ceb98bb5a53852a4333d45',1,'portfolio_service::PortfolioService']]],
+  ['obter_5fpreco_5fno_5fmapa_8',['obter_preco_no_mapa',['../classportfolio__service_1_1_portfolio_service.html#a66e2c708828641a975e2233ad972bfa3',1,'portfolio_service::PortfolioService']]],
+  ['obter_5ftaxa_9',['obter_taxa',['../classcofrinho_1_1_cofrinho.html#a77b44dede0b20530d68d11eff57c26ce',1,'cofrinho::Cofrinho']]],
+  ['obter_5ftaxa_5fcom_5ffallback_10',['obter_taxa_com_fallback',['../classsrc_1_1contratos_1_1cofrinho_1_1_meta_financeira.html#a7e5163872cc3b63aa27fdd7a9ed29c08',1,'src::contratos::cofrinho::MetaFinanceira']]],
+  ['obter_5ftaxa_5fselic_5fcdi_11',['obter_taxa_selic_cdi',['../namespacetaxa__service.html#a3fd105ee150ab454864446eae57d756f',1,'taxa_service']]],
+  ['obter_5ftaxas_12',['obter_taxas',['../namespacetaxa__service.html#a60848ea03d4f7142b2ccc185f2eef502',1,'taxa_service']]],
+  ['obter_5fusuario_5fativo_13',['obter_usuario_ativo',['../namespacestorage__service.html#af39543ccef8993d1be1ed74c02773755',1,'storage_service']]],
+  ['obter_5fvalor_14',['obter_valor',['../namespacecache__service.html#a963d9f1f68a72c8ec1b90dba5c2c9830',1,'cache_service']]],
+  ['otimizar_5fportfolio_15',['otimizar_portfolio',['../namespacemarkowitz.html#a231d98ef5b769d157bfba3efb1ce8a34',1,'markowitz']]]
 ];

@@ -1,19 +1,19 @@
 {
     "yfinance_preco_SNDK": {
         "valor": 1646.5400390625,
-        "atualizado_em": "2026-06-09T19:52:14"
+        "atualizado_em": "2026-06-09T21:17:59"
     },
     "yfinance_preco_AMD": {
         "valor": 475.5050048828125,
-        "atualizado_em": "2026-06-09T19:52:14"
+        "atualizado_em": "2026-06-09T21:17:59"
     },
     "yfinance_preco_NVDA": {
         "valor": 208.19000244140625,
         "atualizado_em": "2026-06-09T19:46:05"
     },
     "yfinance_preco_BRL=X": {
-        "valor": 5.1757001876831055,
-        "atualizado_em": "2026-06-09T19:52:14"
+        "valor": 5.203100204467773,
+        "atualizado_em": "2026-06-09T21:17:59"
     },
     "yfinance_preco_GOOGL": {
         "valor": 364.260009765625,
@@ -21,7 +21,7 @@
     },
     "yfinance_preco_MU": {
         "valor": 935.8900146484375,
-        "atualizado_em": "2026-06-09T19:52:14"
+        "atualizado_em": "2026-06-09T21:17:59"
     },
     "bcb_432": {
         "valor": 14.5,
@@ -30,15 +30,15 @@
     },
     "bacen_4389": {
         "valor": 0.14400000000000002,
-        "atualizado_em": "2026-06-09T19:52:12"
+        "atualizado_em": "2026-06-09T21:32:34"
     },
     "yfinance_preco_GOOG": {
         "valor": 362.2900085449219,
-        "atualizado_em": "2026-06-09T19:52:14"
+        "atualizado_em": "2026-06-09T21:17:59"
     },
     "yfinance_preco_AAPL": {
         "valor": 290.54998779296875,
-        "atualizado_em": "2026-06-09T19:52:14"
+        "atualizado_em": "2026-06-09T20:54:04"
     },
     "yfinance_preco_MGLU3.SA": {
         "valor": 5.440000057220459,

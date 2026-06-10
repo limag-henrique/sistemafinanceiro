@@ -10,7 +10,7 @@ from src.exceptions import ValidacaoError
 
 from src.services.portfolio_service import PortfolioService
 from src.services.storage_service import salvar_dados, carregar_dados
-from src.services.ui_helpers import exibir_erro_amigavel, feedback_sucesso
+from src.services.ui_helpers import exibir_erro_amigavel, feedback_sucesso, moeda_input
 from src.services.validadores import normalizar_data, ticker_valido, valor_positivo
 
 st.title("Gerenciamento de Investimentos")
@@ -63,8 +63,10 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
         if termo_busca != st.session_state.get("busca_termo_anterior", "") or st.session_state.get("is_usd_asset_anterior", None) != is_usd_asset:
             st.session_state.busca_termo_anterior = termo_busca
             st.session_state.is_usd_asset_anterior = is_usd_asset
-            if "selectbox_ativo" in st.session_state:
-                del st.session_state["selectbox_ativo"]
+            selectbox_key_anterior = st.session_state.pop("selectbox_ativo_key_atual", None)
+            if selectbox_key_anterior:
+                st.session_state.pop(selectbox_key_anterior, None)
+            st.session_state.pop("selectbox_ativo", None)
     
     if termo_busca:
         from src.services.yfinance_client import buscar_ativos_por_nome
@@ -135,8 +137,12 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
             opcoes.append(f"[ETF Internacional] {r['symbol']} - {r.get('longname', 'Desconhecido')} ({r.get('exchDisp', '')})")
             
         idx_default = 1 if len(opcoes) > 1 else 0
+        termo_key = "".join(c if c.isalnum() else "_" for c in termo_busca.strip().upper())
+        modo_key = "usd" if is_usd_asset else "brl"
+        selectbox_key = f"selectbox_ativo_{modo_key}_{termo_key}"
+        st.session_state.selectbox_ativo_key_atual = selectbox_key
         with col_selecao:
-            ativo_selecionado = st.selectbox("Selecione um Ativo", opcoes, key="selectbox_ativo", index=idx_default)
+            ativo_selecionado = st.selectbox("Selecione um Ativo", opcoes, key=selectbox_key, index=idx_default)
         
         nome_final = ""
         is_custom = False
@@ -172,7 +178,7 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                     st.markdown("---")
                     col_rf1, col_rf2, col_adm1, col_adm2 = st.columns(4)
                     with col_rf1:
-                        valor_aplicado = st.number_input("Valor Aplicado (R$)", min_value=0.01, step=100.0, value=1000.0, format="%.2f")
+                        valor_aplicado = moeda_input("Valor Aplicado (R$)", value=1000.0, min_value=0.01, key="valor_aplicado_rf")
                     with col_rf2:
                         plataforma = st.text_input("Plataforma/Corretora", placeholder="Ex: XP, App").strip()
                     with col_adm1:
@@ -279,11 +285,11 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                         col_preco, col_qtd, col_cambio = st.columns(3)
                         with col_preco:
                             preco_key = f"preco_compra_{nome_final}_{data_compra.isoformat()}_{tipo_operacao}"
-                            preco_compra = st.number_input("Preço de Compra (Unidade em Dólar)", min_value=0.0, step=1.0, value=float(preco_buscado), format="%.2f", key=preco_key)
+                            preco_compra = moeda_input("Preço de Compra (Unidade em Dólar)", value=float(preco_buscado), min_value=0.0, key=preco_key)
                         with col_qtd:
                             quantidade = st.number_input("Quantidade Adquirida", min_value=0.0001, step=0.0001, value=1.0, format="%.4f")
                         with col_cambio:
-                            taxa_cambio = st.number_input("Taxa de Câmbio (R$ / US$)", min_value=0.0, step=0.01, value=5.30, format="%.2f", help="Cotação do dólar no momento da compra.")
+                            taxa_cambio = moeda_input("Taxa de Câmbio (R$ / US$)", value=5.30, min_value=0.0, key="taxa_cambio_compra", help="Cotação do dólar no momento da compra.")
                     else:
                         col_tipo, col_plat, col_vazia, col_sug = st.columns([1, 1, 1, 2])
                         with col_tipo:
@@ -298,7 +304,7 @@ if tipo_operacao in ["Ativo em Real", "Ativo em Dólar"]:
                         col_preco, col_qtd = st.columns(2)
                         with col_preco:
                             preco_key = f"preco_compra_{nome_final}_{data_compra.isoformat()}_{tipo_operacao}"
-                            preco_compra = st.number_input("Preço de Compra (Unidade)", min_value=0.0, step=1.0, value=float(preco_buscado), format="%.2f", key=preco_key)
+                            preco_compra = moeda_input("Preço de Compra (Unidade)", value=float(preco_buscado), min_value=0.0, key=preco_key)
                         with col_qtd:
                             quantidade = st.number_input("Quantidade Adquirida", min_value=0.0001, step=0.0001, value=1.0, format="%.4f")
 
@@ -459,11 +465,12 @@ else:
                         st.session_state.pop(f"aporte_preco_{i}", None)
 
                     if is_renda_fixa:
-                        aporte_valor = col_ap2.number_input(
-                            "Valor do Aporte (R$)",
-                            min_value=0.01, step=100.0, value=100.0,
-                            format="%.2f", key=f"aporte_valor_{i}"
-                        )
+                        with col_ap2:
+                            aporte_valor = moeda_input(
+                                "Valor do Aporte (R$)",
+                                value=100.0, min_value=0.01,
+                                key=f"aporte_valor_{i}"
+                            )
                         aporte_qtd = 1.0
                         aporte_preco = aporte_valor
                     else:
@@ -478,17 +485,19 @@ else:
                             preco_sugerido = float(inv_dict.get("preco_compra", 0.0))
 
                         col_ap3, col_ap4 = st.columns(2)
-                        aporte_preco = col_ap3.number_input(
-                            "Preço Unitário" + (" (US$)" if is_usd else " (R$)"),
-                            min_value=0.0, step=1.0, value=float(preco_sugerido),
-                            format="%.2f", key=f"aporte_preco_{i}"
-                        )
-                        if is_usd:
-                            aporte_cambio = col_ap4.number_input(
-                                "Taxa de Câmbio (R$/US$)",
-                                min_value=0.01, step=0.01, value=5.30,
-                                format="%.2f", key=f"aporte_cambio_{i}"
+                        with col_ap3:
+                            aporte_preco = moeda_input(
+                                "Preço Unitário" + (" (US$)" if is_usd else " (R$)"),
+                                value=float(preco_sugerido), min_value=0.0,
+                                key=f"aporte_preco_{i}"
                             )
+                        if is_usd:
+                            with col_ap4:
+                                aporte_cambio = moeda_input(
+                                    "Taxa de Câmbio (R$/US$)",
+                                    value=5.30, min_value=0.01,
+                                    key=f"aporte_cambio_{i}"
+                                )
                         else:
                             aporte_cambio = 1.0
                         aporte_valor = aporte_qtd * aporte_preco
@@ -509,11 +518,11 @@ else:
                                 f"Data", value=aporte.get("data", ""),
                                 key=f"ed_data_{i}_{idx_a}"
                             )
-                            ed_valor = col_ed2.number_input(
-                                f"Valor (R$)", value=float(aporte.get("valor", 0)),
-                                min_value=0.0, step=1.0, format="%.2f",
-                                key=f"ed_valor_{i}_{idx_a}"
-                            )
+                            with col_ed2:
+                                ed_valor = moeda_input(
+                                    f"Valor (R$)", value=float(aporte.get("valor", 0)),
+                                    min_value=0.0, key=f"ed_valor_{i}_{idx_a}"
+                                )
                             ed_qtd = col_ed3.number_input(
                                 f"Quantidade", value=float(aporte.get("quantidade", 0)),
                                 min_value=0.0001, step=0.0001, format="%.4f",
@@ -679,8 +688,10 @@ else:
                     if f"edit_preco_{i}" not in st.session_state:
                         st.session_state[f"edit_preco_{i}"] = val_preco_inicial
 
-                    novo_preco = col_preco.number_input("Preço de Compra", min_value=0.0, step=0.01, key=f"edit_preco_{i}")
-                    nova_taxa = col_taxa.number_input("Taxa Câmbio (R$/US$)", value=float(taxa_antiga), min_value=0.0, step=0.01, key=f"edit_taxa_{i}")
+                    with col_preco:
+                        novo_preco = moeda_input("Preço de Compra", value=float(st.session_state[f"edit_preco_{i}"]), min_value=0.0, key=f"edit_preco_{i}")
+                    with col_taxa:
+                        nova_taxa = moeda_input("Taxa Câmbio (R$/US$)", value=float(taxa_antiga), min_value=0.0, key=f"edit_taxa_{i}")
                 else:
                     col_qtd, col_preco = st.columns(2)
                     nova_qtd = col_qtd.number_input("Quantidade", value=float(qtd), min_value=0.0001, step=0.0001, format="%.4f", key=f"edit_qtd_{i}")
@@ -689,7 +700,8 @@ else:
                     if f"edit_preco_{i}" not in st.session_state:
                         st.session_state[f"edit_preco_{i}"] = val_preco_inicial
                         
-                    novo_preco = col_preco.number_input("Preço de Compra", min_value=0.0, step=0.01, key=f"edit_preco_{i}")
+                    with col_preco:
+                        novo_preco = moeda_input("Preço de Compra", value=float(st.session_state[f"edit_preco_{i}"]), min_value=0.0, key=f"edit_preco_{i}")
                     nova_taxa = 1.0
 
                 st.markdown("---")
@@ -813,8 +825,21 @@ else:
                     except (ValueError, TypeError):
                         _dt_venda = datetime.date.today()
                     nova_data_venda = col_venda1.date_input("Data de Venda", value=_dt_venda, format="DD/MM/YYYY", key=f"edit_venda_{i}")
-                    novo_preco_venda = col_venda2.number_input("Preço de Venda (Unitário)", value=preco_venda_default, min_value=0.0, step=0.01, help="Deixe o valor sugerido para usar o fechamento atual.")
-                    novas_taxas_venda = col_venda3.number_input("Taxas de Venda (Total)", value=float(inv_dict.get("taxas_venda", 0.0)), min_value=0.0, step=1.0)
+                    with col_venda2:
+                        novo_preco_venda = moeda_input(
+                            "Preço de Venda (Unitário)",
+                            value=preco_venda_default,
+                            min_value=0.0,
+                            key=f"preco_venda_{i}",
+                            help="Deixe o valor sugerido para usar o fechamento atual."
+                        )
+                    with col_venda3:
+                        novas_taxas_venda = moeda_input(
+                            "Taxas de Venda (Total)",
+                            value=float(inv_dict.get("taxas_venda", 0.0)),
+                            min_value=0.0,
+                            key=f"taxas_venda_{i}"
+                        )
 
                     if tipo_venda == "Venda Parcial":
                         qtd_vendida = st.number_input("Quantidade Vendida", min_value=0.0001, max_value=float(qtd), value=float(qtd)/2, step=0.0001, format="%.4f")

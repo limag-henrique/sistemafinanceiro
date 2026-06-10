@@ -1,6 +1,6 @@
 var investimentos_8py =
 [
-    [ "src.pages.investimentos.fetch_historical_price", "namespacesrc_1_1pages_1_1investimentos.html#a9cac8aa3eb8fd05c4b2535420bfb01eb", null ],
+    [ "src.pages.investimentos.fetch_historical_price", "namespacesrc_1_1pages_1_1investimentos.html#a2e3786f8ead311ea64b102ac390085af", null ],
     [ "src.pages.investimentos._dt_compra", "namespacesrc_1_1pages_1_1investimentos.html#a09e8dcdd1841eaaa22a806e2d49e79cb", null ],
     [ "src.pages.investimentos._dt_venda", "namespacesrc_1_1pages_1_1investimentos.html#a0181fa27af5efdaa18ddf3ee9ae4a3e2", null ],
     [ "src.pages.investimentos.acao_atual", "namespacesrc_1_1pages_1_1investimentos.html#a41ec9318f22eed1209f81cbe4c13ea96", null ],
@@ -8,6 +8,7 @@ var investimentos_8py =
     [ "src.pages.investimentos.acoes_intl", "namespacesrc_1_1pages_1_1investimentos.html#a4abc3f7c1c292534df261f170105f0d5", null ],
     [ "src.pages.investimentos.aporte_cambio", "namespacesrc_1_1pages_1_1investimentos.html#a767aef75570068691cfcc71fdb194791", null ],
     [ "src.pages.investimentos.aporte_data", "namespacesrc_1_1pages_1_1investimentos.html#a6583e643d0e16710e3098e3d6affd509", null ],
+    [ "src.pages.investimentos.aporte_data_key", "namespacesrc_1_1pages_1_1investimentos.html#add3e8e59dc95fbbe7da3552213128cd1", null ],
     [ "src.pages.investimentos.aporte_preco", "namespacesrc_1_1pages_1_1investimentos.html#aea3c4500d0b951f324d78d2f338f3834", null ],
     [ "src.pages.investimentos.aporte_qtd", "namespacesrc_1_1pages_1_1investimentos.html#a182e6d5bd506480a11ad12dff7b039aa", null ],
     [ "src.pages.investimentos.aporte_valor", "namespacesrc_1_1pages_1_1investimentos.html#a0b859952483c8cef1a5e572df276c25d", null ],
@@ -57,14 +58,9 @@ var investimentos_8py =
     [ "src.pages.investimentos.dados_aportes", "namespacesrc_1_1pages_1_1investimentos.html#a143f6682d64504aa6097b3d9aa22112d", null ],
     [ "src.pages.investimentos.data", "namespacesrc_1_1pages_1_1investimentos.html#aff999881f9625a2dc7a39f87e035351f", null ],
     [ "src.pages.investimentos.data_compra", "namespacesrc_1_1pages_1_1investimentos.html#a1cb4a18254c33f5f1732811a350f0548", null ],
-    [ "src.pages.investimentos.data_fim", "namespacesrc_1_1pages_1_1investimentos.html#aeb5ec8c2dc2ff31635c35f859bed4af6", null ],
     [ "src.pages.investimentos.data_ok", "namespacesrc_1_1pages_1_1investimentos.html#add6643aac147dba26b4d0eb245a90e42", null ],
     [ "src.pages.investimentos.df_aportes", "namespacesrc_1_1pages_1_1investimentos.html#a3088faf3a5ab0ee94f254865c21541c7", null ],
-<<<<<<< HEAD
-    [ "src.pages.investimentos.dias_resgate", "namespacesrc_1_1pages_1_1investimentos.html#af616ce58049d7ca939a13eaf4805763d", null ],
-=======
     [ "src.pages.investimentos.dias_resgate", "namespacesrc_1_1pages_1_1investimentos.html#a118f826c210c28f632a332c18b2c1219", null ],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
     [ "src.pages.investimentos.dt_v_str", "namespacesrc_1_1pages_1_1investimentos.html#ae49b5de5c44fe49377333ec72ac337f9", null ],
     [ "src.pages.investimentos.ed_data", "namespacesrc_1_1pages_1_1investimentos.html#a76e481667651ec6afcf318622eeeb22e", null ],
     [ "src.pages.investimentos.ed_qtd", "namespacesrc_1_1pages_1_1investimentos.html#a801705c0fffdb58ccfc19b5746d0a5cf", null ],
@@ -76,12 +72,7 @@ var investimentos_8py =
     [ "src.pages.investimentos.fiis", "namespacesrc_1_1pages_1_1investimentos.html#a10b22013989c7ff8c8b55cbe4ae53a98", null ],
     [ "src.pages.investimentos.height", "namespacesrc_1_1pages_1_1investimentos.html#ae1fb5ebc142bdc54489e63b1be76e528", null ],
     [ "src.pages.investimentos.hide_index", "namespacesrc_1_1pages_1_1investimentos.html#ae55c46b1d38fe999f55a412fb8d0d94c", null ],
-    [ "src.pages.investimentos.historico", "namespacesrc_1_1pages_1_1investimentos.html#ad949cbe65645be0d21c364ddbe19d4bf", null ],
-<<<<<<< HEAD
-    [ "src.pages.investimentos.historico_text", "namespacesrc_1_1pages_1_1investimentos.html#adaeb2f2e975627af51b87b4662169fff", null ],
-=======
     [ "src.pages.investimentos.historico_text", "namespacesrc_1_1pages_1_1investimentos.html#a89707d9469615044829ef210f1734238", null ],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
     [ "src.pages.investimentos.idx_default", "namespacesrc_1_1pages_1_1investimentos.html#a38b2f3c3e71eddc808bdc4a73cfc1bae", null ],
     [ "src.pages.investimentos.idx_sugerido", "namespacesrc_1_1pages_1_1investimentos.html#abad7975671f1688de4fa80e7ee702dc0", null ],
     [ "src.pages.investimentos.inv_atualizado", "namespacesrc_1_1pages_1_1investimentos.html#ab45d11b091bb91be68ce9f84d29f41b1", null ],
@@ -90,12 +81,8 @@ var investimentos_8py =
     [ "src.pages.investimentos.inv_restante", "namespacesrc_1_1pages_1_1investimentos.html#ac00d471a2535a9a58f3405e30fd70839", null ],
     [ "src.pages.investimentos.inv_vendido", "namespacesrc_1_1pages_1_1investimentos.html#a3d4a1257b7733329c018d0367cdfd413", null ],
     [ "src.pages.investimentos.investimentos", "namespacesrc_1_1pages_1_1investimentos.html#aa259059f5108a70b24d421865a4b4d2c", null ],
-<<<<<<< HEAD
-    [ "src.pages.investimentos.is_custom", "namespacesrc_1_1pages_1_1investimentos.html#a00fa5d22ac606f0784f822a007ca6066", null ],
-=======
     [ "src.pages.investimentos.is_custom", "namespacesrc_1_1pages_1_1investimentos.html#a71bd2e83f027ed92204568ffebd4319e", null ],
     [ "src.pages.investimentos.is_custom_inv", "namespacesrc_1_1pages_1_1investimentos.html#a0277f31d84a2a5dddd6f85e00a416d73", null ],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
     [ "src.pages.investimentos.is_expanded", "namespacesrc_1_1pages_1_1investimentos.html#af5786bd95aa1b9bd44d68148bf6b8188", null ],
     [ "src.pages.investimentos.is_renda_fixa", "namespacesrc_1_1pages_1_1investimentos.html#a63fcfbae074cffe1b862f337366d7a78", null ],
     [ "src.pages.investimentos.is_renda_fixa_local", "namespacesrc_1_1pages_1_1investimentos.html#a7b3c7da1b89ee6a31aeb01d5cbdaa43d", null ],
@@ -112,6 +99,7 @@ var investimentos_8py =
     [ "src.pages.investimentos.metas", "namespacesrc_1_1pages_1_1investimentos.html#a692160af33926cea2f2ba097b25d58fb", null ],
     [ "src.pages.investimentos.metas_modificadas", "namespacesrc_1_1pages_1_1investimentos.html#a7969540cffa83751b49624a2cd27c089", null ],
     [ "src.pages.investimentos.modificar_anteriores", "namespacesrc_1_1pages_1_1investimentos.html#ae0b79c559b92864e049a55ed502a5905", null ],
+    [ "src.pages.investimentos.modo_key", "namespacesrc_1_1pages_1_1investimentos.html#a217dc79c0525f886870fa76c4fe36949", null ],
     [ "src.pages.investimentos.modo_taxa", "namespacesrc_1_1pages_1_1investimentos.html#a9ed0100d96b70be73c6515e191b20d53", null ],
     [ "src.pages.investimentos.moeda", "namespacesrc_1_1pages_1_1investimentos.html#a29d9773fdb2196eb3b88c1321a0ececc", null ],
     [ "src.pages.investimentos.nome", "namespacesrc_1_1pages_1_1investimentos.html#afeaa2adac2fbfb134228acf1e10d9a7e", null ],
@@ -141,6 +129,8 @@ var investimentos_8py =
     [ "src.pages.investimentos.preco_atual_sugerido", "namespacesrc_1_1pages_1_1investimentos.html#a3855ea96b584011350812b27b176ab61", null ],
     [ "src.pages.investimentos.preco_buscado", "namespacesrc_1_1pages_1_1investimentos.html#ad8d6f7a0c7dc5c883d5620776f4745e7", null ],
     [ "src.pages.investimentos.preco_compra", "namespacesrc_1_1pages_1_1investimentos.html#af0b96ca01f2498abad2712c1cf05ef0a", null ],
+    [ "src.pages.investimentos.preco_historico", "namespacesrc_1_1pages_1_1investimentos.html#ae1e56bbfe807da486942356e5bdbfe79", null ],
+    [ "src.pages.investimentos.preco_key", "namespacesrc_1_1pages_1_1investimentos.html#a2e61014256efb1eaa6b4f493f1d51f84", null ],
     [ "src.pages.investimentos.preco_medio", "namespacesrc_1_1pages_1_1investimentos.html#a38c5bf1dd0c145879cfba10f7bb17d41", null ],
     [ "src.pages.investimentos.preco_ok", "namespacesrc_1_1pages_1_1investimentos.html#a9474367c929a9681bb16d5f242f65e95", null ],
     [ "src.pages.investimentos.preco_sugerido", "namespacesrc_1_1pages_1_1investimentos.html#abdb1ea3774ca3d17f984efe669e05597", null ],
@@ -158,12 +148,11 @@ var investimentos_8py =
     [ "src.pages.investimentos.resultados", "namespacesrc_1_1pages_1_1investimentos.html#af3aec91027cd64afbcdcb96c251433e9", null ],
     [ "src.pages.investimentos.resultados_rf", "namespacesrc_1_1pages_1_1investimentos.html#a41fda88c379431c986ceabae96cc32e5", null ],
     [ "src.pages.investimentos.reverter_venda", "namespacesrc_1_1pages_1_1investimentos.html#ac1a53d7d7d4217c874142273b6e89853", null ],
-<<<<<<< HEAD
-    [ "src.pages.investimentos.rf_data", "namespacesrc_1_1pages_1_1investimentos.html#af5c8438f4d9041d29108d6c97d6afd4d", null ],
-=======
     [ "src.pages.investimentos.rf_data", "namespacesrc_1_1pages_1_1investimentos.html#a978cd405ca9ca504c767c3dae850927b", null ],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
     [ "src.pages.investimentos.rf_data_selecionada", "namespacesrc_1_1pages_1_1investimentos.html#a39fb47ee5036fc5db922e905753fe720", null ],
+    [ "src.pages.investimentos.selectbox_ativo_key_atual", "namespacesrc_1_1pages_1_1investimentos.html#a12d272d893144b31da64b3ef9fff7399", null ],
+    [ "src.pages.investimentos.selectbox_key", "namespacesrc_1_1pages_1_1investimentos.html#a09006cef6ef3c780186a01f7812f29b6", null ],
+    [ "src.pages.investimentos.selectbox_key_anterior", "namespacesrc_1_1pages_1_1investimentos.html#ab7872d1b0dcc16076c62d456732766d9", null ],
     [ "src.pages.investimentos.status_atual", "namespacesrc_1_1pages_1_1investimentos.html#a112e40464aa4056085900a8f327f2b6f", null ],
     [ "src.pages.investimentos.submit_aporte", "namespacesrc_1_1pages_1_1investimentos.html#accef0ad73c5bde29c1a2ff8038951cfb", null ],
     [ "src.pages.investimentos.submit_delete", "namespacesrc_1_1pages_1_1investimentos.html#ad60b2845e9446598a8ffd7ce5746aa5f", null ],
@@ -171,16 +160,13 @@ var investimentos_8py =
     [ "src.pages.investimentos.submit_venda", "namespacesrc_1_1pages_1_1investimentos.html#a39d36961e8cb3d5fd157cd8462c2edc6", null ],
     [ "src.pages.investimentos.symbol", "namespacesrc_1_1pages_1_1investimentos.html#a0e6aff71867b705257efbb4ed269ed04", null ],
     [ "src.pages.investimentos.taxa", "namespacesrc_1_1pages_1_1investimentos.html#ab09c3821455e696ddb2862026f61f43d", null ],
-<<<<<<< HEAD
-    [ "src.pages.investimentos.taxa_administracao", "namespacesrc_1_1pages_1_1investimentos.html#ac44c02795c64b3d34b123d1b44f495bb", null ],
-=======
     [ "src.pages.investimentos.taxa_administracao", "namespacesrc_1_1pages_1_1investimentos.html#ab47e5e51d999da03d88cd4d29a27792e", null ],
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
     [ "src.pages.investimentos.taxa_antiga", "namespacesrc_1_1pages_1_1investimentos.html#a42b30f5e8572caf45ceb7c8e9fad672d", null ],
     [ "src.pages.investimentos.taxa_cambio", "namespacesrc_1_1pages_1_1investimentos.html#a4d45249819f2a3a5981d7f510c0c9dc5", null ],
     [ "src.pages.investimentos.taxa_fixa_adc", "namespacesrc_1_1pages_1_1investimentos.html#ab780fe2c393036049f2bd98fda92da67", null ],
     [ "src.pages.investimentos.taxa_ok", "namespacesrc_1_1pages_1_1investimentos.html#a4959f81fb7376c3a5e80bbc622df0cff", null ],
     [ "src.pages.investimentos.termo_busca", "namespacesrc_1_1pages_1_1investimentos.html#ab423bd1d51f8cda7ce0b036f72b467ea", null ],
+    [ "src.pages.investimentos.termo_key", "namespacesrc_1_1pages_1_1investimentos.html#aabea9b69feea04af5ddda2a112e595e3", null ],
     [ "src.pages.investimentos.ticker_busca", "namespacesrc_1_1pages_1_1investimentos.html#a8d5d158e20d4982594cefdea2399851d", null ],
     [ "src.pages.investimentos.tipo", "namespacesrc_1_1pages_1_1investimentos.html#a48f69db1432162f576236490316d3512", null ],
     [ "src.pages.investimentos.tipo_ativo", "namespacesrc_1_1pages_1_1investimentos.html#acfccb9a77af7103f27d8d54f1e4638d9", null ],

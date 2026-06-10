@@ -3,8 +3,10 @@ VENV ?= .venv
 
 ifeq ($(OS),Windows_NT)
 	VENV_PYTHON = $(VENV)/Scripts/python
+	OPEN_CMD = $(PYTHON) -c "import os, tempfile; path=os.path.realpath('docs/html/index.html'); f=tempfile.NamedTemporaryFile(mode='w', delete=False, suffix='.url'); f.write('[InternetShortcut]\nURL=file:///' + path.replace('\\\\', '/')); f.close(); os.startfile(f.name)"
 else
 	VENV_PYTHON = $(VENV)/bin/python
+	OPEN_CMD = $(PYTHON) -c "import webbrowser, os; webbrowser.open('file://' + os.path.realpath('docs/html/index.html'))"
 endif
 
 .PHONY: all install run test clean docs docs-open
@@ -30,4 +32,4 @@ docs:
 	doxygen Doxyfile
 
 docs-open: docs
-	$(PYTHON) -c "import webbrowser, os; webbrowser.open('file://' + os.path.realpath('docs/html/index.html'))"
+	$(OPEN_CMD)

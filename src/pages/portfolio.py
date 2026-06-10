@@ -25,7 +25,7 @@ if not investimentos:
     st.success("Nenhum investimento registrado no momento.")
 else:
     from src.services.portfolio_service import PortfolioService
-    from src.services.ui_helpers import exibir_erro_amigavel
+    from src.services.ui_helpers import exibir_erro_amigavel, moeda_input
     from src.services.validadores import normalizar_data
 
     investimentos_dicts = [PortfolioService.normalizar_investimento(inv) for inv in investimentos]
@@ -197,6 +197,7 @@ else:
     st.subheader("Rendimento por Ativo")
 
     col_rend1, col_rend2 = st.columns(2)
+    cotacao_dolar_relatorio = PortfolioService.cotacao_dolar(precos)
 
     with col_rend1:
         # Barras horizontais comparando rendimento de cada ativo
@@ -224,21 +225,22 @@ else:
     with col_rend2:
         # Tabela: Valor Pago vs Valor Atual
         st.markdown("**Posição Atualizada por Ativo**")
-        df_tabela_resumo = df_investimentos[["nome", "valor_investido_brl", "valor_atual", "proventos_recebidos", "rendimento", "lucro_usd"]].copy()
-        df_tabela_resumo["lucro_usd"] = df_investimentos.apply(lambda x: f"US$ {x['lucro_usd']:+.2f}" if x.get("operacao_usd") else "-", axis=1)
-        df_tabela_resumo.columns = ["Ativo", "Valor Pago (R$)", "Valor Atual (R$)", "Proventos (R$)", "Rendimento (%)", "Lucro (US$)"]
+        df_tabela_resumo = df_investimentos[["nome", "valor_investido_brl", "valor_atual", "rendimento", "lucro_prejuizo"]].copy()
+        df_tabela_resumo.columns = ["Ativo", "Valor Pago (R$)", "Valor Atual (R$)", "Rendimento (%)", "Lucro (R$)"]
         
         st.dataframe(
             df_tabela_resumo.style.format({
-                "Valor Pago (R$)": "R$ {:,.2f}",
-                "Valor Atual (R$)": "R$ {:,.2f}",
-                "Proventos (R$)": "R$ {:,.2f}",
-                "Rendimento (%)": "{:+.2f}%"
+                "Valor Pago (R$)": "{:,.2f}",
+                "Valor Atual (R$)": "{:,.2f}",
+                "Rendimento (%)": "{:+.2f}%",
+                "Lucro (R$)": "{:+,.2f}"
             }),
             width="stretch",
             height=350,
             hide_index=True
         )
+        cotacao_formatada = f"{cotacao_dolar_relatorio:.2f}".replace(".", ",")
+        st.caption(f"\\*Valor do câmbio usado para calcular o Lucro: R${cotacao_formatada}")
 
     # Lista de Ativos
     st.markdown("---")
@@ -503,7 +505,8 @@ else:
             
         col_form1, col_form2 = st.columns(2)
         anos_projecao = col_form1.slider("Anos de Projeção", min_value=1, max_value=30, value=5)
-        aporte_anual = col_form2.number_input("Aporte Anual Estimado (R$)", min_value=0.0, value=0.0, step=1000.0, format="%.2f")
+        with col_form2:
+            aporte_anual = moeda_input("Aporte Anual Estimado (R$)", min_value=0.0, key="aporte_anual_estimado")
         
         if st.button("Projetar Crescimento", type="primary"):
             df_proj = gerar_projecao_crescimento(total_atual_inv, retorno_base, risco_base, anos_projecao, aporte_anual)

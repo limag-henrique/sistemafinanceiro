@@ -9,7 +9,7 @@ from src.exceptions import ValidacaoError
 
 from src.models.meta import Meta
 from src.services.storage_service import carregar_dados, salvar_dados
-from src.services.ui_helpers import exibir_erro_amigavel, feedback_sucesso
+from src.services.ui_helpers import exibir_erro_amigavel, feedback_sucesso, moeda_input
 from src.services.transacao_service import TransacaoService
 from src.services.portfolio_service import PortfolioService
 from src.services.yfinance_client import buscar_precos_multiplos
@@ -68,10 +68,10 @@ with st.form("nova_meta_form", clear_on_submit=True, enter_to_submit=False):
     col1, col2 = st.columns(2)
     with col1:
         nome = st.text_input("Nome da Meta")
-        valor_alvo = st.number_input("Valor Alvo (R$)", min_value=0.0, step=100.0, format="%.2f")
+        valor_alvo = moeda_input("Valor Alvo (R$)", min_value=0.0, key="novo_valor_alvo")
     with col2:
         prazo_meses = st.number_input("Prazo (Meses)", min_value=1, step=1)
-        montante_atual = st.number_input("Montante Atual (R$)", min_value=0.0, step=100.0, format="%.2f")
+        montante_atual = moeda_input("Montante Atual (R$)", min_value=0.0, key="novo_montante_atual")
 
     ativos_vinculados_novos = st.multiselect("Vincular a Investimentos", opcoes_investimentos, key="novo_ativo_vinc", placeholder="Escolha uma opção")
 
@@ -110,11 +110,11 @@ if st.session_state.meta_editando is not None:
             col1, col2 = st.columns(2)
             with col1:
                 nome_edit = st.text_input("Nome da Meta", value=meta["nome"])
-                valor_alvo_edit = st.number_input("Valor Alvo (R$)", value=float(meta["valor_alvo"]), min_value=0.0, step=100.0, format="%.2f")
+                valor_alvo_edit = moeda_input("Valor Alvo (R$)", value=float(meta["valor_alvo"]), min_value=0.0, key=f"edit_valor_alvo_{index_edit}")
             with col2:
                 prazo_meses_edit = st.number_input("Prazo (Meses)", value=int(meta["prazo_meses"]), min_value=1, step=1)
                 if not ativos_vinculados_edit:
-                    montante_atual_edit = st.number_input("Montante Atual (R$)", value=float(meta.get("valor_atual", 0.0)), min_value=0.0, step=100.0, format="%.2f")
+                    montante_atual_edit = moeda_input("Montante Atual (R$)", value=float(meta.get("valor_atual", 0.0)), min_value=0.0, key=f"edit_montante_atual_{index_edit}")
                 else:
                     montante_atual_edit = 0.0
                 

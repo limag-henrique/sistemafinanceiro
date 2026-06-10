@@ -18,33 +18,9 @@ var searchData=
   ['renda_5ffixa_5fbr_2epy_15',['renda_fixa_br.py',['../renda__fixa__br_8py.html',1,'']]],
   ['renda_5ffixa_5fresultados_5fcache_16',['renda_fixa_resultados_cache',['../namespacesrc_1_1pages_1_1investimentos.html#a3a245e3f41a645caba92fabd7db71fbb',1,'src::pages::investimentos']]],
   ['rendafixa_17',['RendaFixa',['../classativos_1_1_renda_fixa.html',1,'ativos']]],
-<<<<<<< HEAD
-  ['rendimento_5fmedio_18',['rendimento_medio',['../namespacesrc_1_1pages_1_1portfolio.html#a42ef92af57afbd9327df373f9ea446a9',1,'src::pages::portfolio']]],
-  ['repeticoes_19',['repeticoes',['../classdespesa_1_1_despesa.html#a0e18ca96bd9c0708774500b17e2294b4',1,'despesa.Despesa.repeticoes()'],['../classreceita_1_1_receita.html#adfad9699da49844d41e64ddd625a34ce',1,'receita.Receita.repeticoes()'],['../namespacesrc_1_1pages_1_1despesas.html#adb8664fc83da18146a5ceba498a3b008',1,'src.pages.despesas.repeticoes'],['../namespacesrc_1_1pages_1_1receitas.html#a9f50106c7996799ff338a446e3af6b67',1,'src.pages.receitas.repeticoes']]],
-  ['repeticoes_5fedit_20',['repeticoes_edit',['../namespacesrc_1_1pages_1_1despesas.html#a7dea50289660dc8ebd530461248a4dc5',1,'src.pages.despesas.repeticoes_edit'],['../namespacesrc_1_1pages_1_1receitas.html#a3474372ca5874e3091951172e620a756',1,'src.pages.receitas.repeticoes_edit']]],
-  ['repetir_21',['repetir',['../classdespesa_1_1_despesa.html#a04a99a3fe4bd20528b80055b0315f491',1,'despesa.Despesa.repetir()'],['../classreceita_1_1_receita.html#a55f4a887821176c8fdc20c6381f9d65e',1,'receita.Receita.repetir()'],['../namespacesrc_1_1pages_1_1despesas.html#abf4768219463f8684d8573f509eea69d',1,'src.pages.despesas.repetir'],['../namespacesrc_1_1pages_1_1receitas.html#a37c092ee253f09e10e700353a44f366f',1,'src.pages.receitas.repetir']]],
-  ['repetir_5fedit_22',['repetir_edit',['../namespacesrc_1_1pages_1_1despesas.html#a32799334d584879d9c022b4040118ce5',1,'src.pages.despesas.repetir_edit'],['../namespacesrc_1_1pages_1_1receitas.html#a79adacc630b95d9e89dfbdcb99c5b889',1,'src.pages.receitas.repetir_edit']]],
-  ['repetir_5fstr_23',['repetir_str',['../namespacesrc_1_1pages_1_1despesas.html#acb8cda781bf6af1293b73e4b0f2a13e0',1,'src.pages.despesas.repetir_str'],['../namespacesrc_1_1pages_1_1receitas.html#a4df06ee83f06c5d215887fa3c0a62b40',1,'src.pages.receitas.repetir_str']]],
-  ['res_24',['res',['../namespacesrc_1_1pages_1_1portfolio.html#a5a181137c370fe37c0184a85b04dd59b',1,'src::pages::portfolio']]],
-  ['resposta_25',['resposta',['../namespacesrc_1_1pages_1_1portfolio.html#ae684faceeb80d5ea89f415de005e1b60',1,'src::pages::portfolio']]],
-  ['resultado_26',['resultado',['../namespacesrc_1_1pages_1_1metas.html#a9aa326bf053f0810f7bc86d05d4c5d42',1,'src::pages::metas']]],
-  ['resultado_5fmarkowitz_27',['resultado_markowitz',['../namespacesrc_1_1pages_1_1portfolio.html#a006dfc1e018c4b23e2b434b513380271',1,'src::pages::portfolio']]],
-  ['resultados_28',['resultados',['../namespacesrc_1_1pages_1_1investimentos.html#af3aec91027cd64afbcdcb96c251433e9',1,'src::pages::investimentos']]],
-  ['resultados_5frf_29',['resultados_rf',['../namespacesrc_1_1pages_1_1investimentos.html#a41fda88c379431c986ceabae96cc32e5',1,'src::pages::investimentos']]],
-  ['resumo_5fproventos_30',['resumo_proventos',['../namespaceproventos__service.html#a68add1497371c1e16808775cff277b13',1,'proventos_service']]],
-  ['ret_5fesp_31',['ret_esp',['../namespacesrc_1_1pages_1_1portfolio.html#a21c34e7ce159375844945b95072b43e4',1,'src::pages::portfolio']]],
-  ['retorno_5fbase_32',['retorno_base',['../namespacesrc_1_1pages_1_1portfolio.html#ae3965eeffd56e719e047764f44330eb4',1,'src::pages::portfolio']]],
-  ['retorno_5festimado_33',['retorno_estimado',['../classsrc_1_1contratos_1_1ativo_1_1_ativo.html#a7129ceb03f2c8aaa1cf0bc471ba8531a',1,'src.contratos.ativo.Ativo.retorno_estimado()'],['../classativos_1_1_ativo_negociavel.html#a37c9185b719c19aafaef6930174428e5',1,'ativos.AtivoNegociavel.retorno_estimado()'],['../classativos_1_1_renda_fixa.html#a79552c52c04ecc48192866328e708951',1,'ativos.RendaFixa.retorno_estimado()']]],
-  ['retorno_5fpadrao_34',['RETORNO_PADRAO',['../classativos_1_1_ativo_negociavel.html#a6f65ef7186ae4fe5e2839c48955c629f',1,'ativos.AtivoNegociavel.RETORNO_PADRAO'],['../classativos_1_1_acao.html',1,'ativos.Acao.RETORNO_PADRAO'],['../classativos_1_1_f_i_i.html',1,'ativos.FII.RETORNO_PADRAO']]],
-  ['reverter_5fvenda_35',['reverter_venda',['../namespacesrc_1_1pages_1_1investimentos.html#ac1a53d7d7d4217c874142273b6e89853',1,'src::pages::investimentos']]],
-  ['rf_5fdata_36',['rf_data',['../namespacesrc_1_1pages_1_1investimentos.html#af5c8438f4d9041d29108d6c97d6afd4d',1,'src::pages::investimentos']]],
-  ['rf_5fdata_5fselecionada_37',['rf_data_selecionada',['../namespacesrc_1_1pages_1_1investimentos.html#a39fb47ee5036fc5db922e905753fe720',1,'src::pages::investimentos']]],
-  ['risco_5fbase_38',['risco_base',['../namespacesrc_1_1pages_1_1portfolio.html#acc1f3c1a5df85985e818fea390aca495',1,'src::pages::portfolio']]],
-  ['rsc_5fesp_39',['rsc_esp',['../namespacesrc_1_1pages_1_1portfolio.html#a8366b63635d9f6c13f147dfd6f05e2b9',1,'src::pages::portfolio']]]
-=======
   ['rendimento_5fmedio_18',['rendimento_medio',['../namespacesrc_1_1pages_1_1portfolio.html#a4de47f8b699303e2620bb00376629c4a',1,'src::pages::portfolio']]],
   ['rendimentos_5fponderados_19',['rendimentos_ponderados',['../namespacesrc_1_1pages_1_1portfolio.html#af0aa6b15113c913ea83a2d619824d52a',1,'src::pages::portfolio']]],
-  ['repeticoes_20',['repeticoes',['../classdespesa_1_1_despesa.html#a0e18ca96bd9c0708774500b17e2294b4',1,'despesa.Despesa.repeticoes()'],['../classreceita_1_1_receita.html#adfad9699da49844d41e64ddd625a34ce',1,'receita.Receita.repeticoes()'],['../namespacesrc_1_1pages_1_1despesas.html#a2a05120ab5bed3913957b1243600bb09',1,'src.pages.despesas.repeticoes'],['../namespacesrc_1_1pages_1_1receitas.html#a2a05120ab5bed3913957b1243600bb09',1,'src.pages.receitas.repeticoes']]],
+  ['repeticoes_20',['repeticoes',['../classdespesa_1_1_despesa.html#a0e18ca96bd9c0708774500b17e2294b4',1,'despesa.Despesa.repeticoes()'],['../classreceita_1_1_receita.html#adfad9699da49844d41e64ddd625a34ce',1,'receita.Receita.repeticoes()'],['../namespacesrc_1_1pages_1_1despesas.html#a2a05120ab5bed3913957b1243600bb09',1,'src.pages.despesas.repeticoes'],['../namespacesrc_1_1pages_1_1menu.html#a5061c64647cad0f6d227c6eb22da9cd8',1,'src.pages.menu.repeticoes'],['../namespacesrc_1_1pages_1_1receitas.html#a2a05120ab5bed3913957b1243600bb09',1,'src.pages.receitas.repeticoes']]],
   ['repeticoes_5fedit_21',['repeticoes_edit',['../namespacesrc_1_1pages_1_1despesas.html#a9e1189e40d902f74983ed53dd16325df',1,'src.pages.despesas.repeticoes_edit'],['../namespacesrc_1_1pages_1_1receitas.html#a9e1189e40d902f74983ed53dd16325df',1,'src.pages.receitas.repeticoes_edit']]],
   ['repetir_22',['repetir',['../classdespesa_1_1_despesa.html#a04a99a3fe4bd20528b80055b0315f491',1,'despesa.Despesa.repetir()'],['../classreceita_1_1_receita.html#a55f4a887821176c8fdc20c6381f9d65e',1,'receita.Receita.repetir()'],['../namespacesrc_1_1pages_1_1despesas.html#abf4768219463f8684d8573f509eea69d',1,'src.pages.despesas.repetir'],['../namespacesrc_1_1pages_1_1receitas.html#a37c092ee253f09e10e700353a44f366f',1,'src.pages.receitas.repetir']]],
   ['repetir_5fedit_23',['repetir_edit',['../namespacesrc_1_1pages_1_1despesas.html#a32799334d584879d9c022b4040118ce5',1,'src.pages.despesas.repetir_edit'],['../namespacesrc_1_1pages_1_1receitas.html#a79adacc630b95d9e89dfbdcb99c5b889',1,'src.pages.receitas.repetir_edit']]],
@@ -65,5 +41,4 @@ var searchData=
   ['rf_5fdata_5fselecionada_38',['rf_data_selecionada',['../namespacesrc_1_1pages_1_1investimentos.html#a39fb47ee5036fc5db922e905753fe720',1,'src::pages::investimentos']]],
   ['risco_5fbase_39',['risco_base',['../namespacesrc_1_1pages_1_1portfolio.html#acc1f3c1a5df85985e818fea390aca495',1,'src::pages::portfolio']]],
   ['rsc_5fesp_40',['rsc_esp',['../namespacesrc_1_1pages_1_1portfolio.html#a8366b63635d9f6c13f147dfd6f05e2b9',1,'src::pages::portfolio']]]
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
 ];

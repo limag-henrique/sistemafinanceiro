@@ -139,13 +139,9 @@ Variables</h2></td></tr>
 <tr class="memitem:ad0dccdf7ceecc633c94c47798babc3bd" id="r_ad0dccdf7ceecc633c94c47798babc3bd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad0dccdf7ceecc633c94c47798babc3bd">col1</a></td></tr>
 <tr class="memitem:aad2dfbe85433fa3ebb3b89c9c2ab29e3" id="r_aad2dfbe85433fa3ebb3b89c9c2ab29e3"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aad2dfbe85433fa3ebb3b89c9c2ab29e3">col2</a></td></tr>
 <tr class="memitem:a7d32668e3ed3583e3cd4c22e16148c95" id="r_a7d32668e3ed3583e3cd4c22e16148c95"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7d32668e3ed3583e3cd4c22e16148c95">nome</a> = st.text_input(&quot;Nome da Meta&quot;)</td></tr>
-<tr class="memitem:aadb37966bae6a8e07432e582e6f91363" id="r_aadb37966bae6a8e07432e582e6f91363"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aadb37966bae6a8e07432e582e6f91363">valor_alvo</a> = st.number_input(&quot;Valor Alvo (R$)&quot;, min_value=0.0, step=100.0, format=&quot;%.2f&quot;)</td></tr>
+<tr class="memitem:aadb37966bae6a8e07432e582e6f91363" id="r_aadb37966bae6a8e07432e582e6f91363"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aadb37966bae6a8e07432e582e6f91363">valor_alvo</a> = moeda_input(&quot;Valor Alvo (R$)&quot;, min_value=0.0, key=&quot;novo_valor_alvo&quot;)</td></tr>
 <tr class="memitem:adce49181b9cbf0054934f0201cb2e605" id="r_adce49181b9cbf0054934f0201cb2e605"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#adce49181b9cbf0054934f0201cb2e605">prazo_meses</a> = st.number_input(&quot;Prazo (Meses)&quot;, min_value=1, step=1)</td></tr>
-<<<<<<< HEAD
-<tr class="memitem:a77631864e6e5d48e76f890de50e94178" id="r_a77631864e6e5d48e76f890de50e94178"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a77631864e6e5d48e76f890de50e94178">montante_atual</a> = st.number_input(&quot;Montante Atual (R$)&quot;, min_value=0.0, step=100.0, format=&quot;%.2f&quot;)</td></tr>
-=======
-<tr class="memitem:a2d060d1c2fd3d7f163f1a995f4252c17" id="r_a2d060d1c2fd3d7f163f1a995f4252c17"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2d060d1c2fd3d7f163f1a995f4252c17">montante_atual</a> = st.number_input(&quot;Montante Atual (R$)&quot;, min_value=0.0, step=100.0, format=&quot;%.2f&quot;)</td></tr>
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
+<tr class="memitem:a2d060d1c2fd3d7f163f1a995f4252c17" id="r_a2d060d1c2fd3d7f163f1a995f4252c17"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2d060d1c2fd3d7f163f1a995f4252c17">montante_atual</a> = moeda_input(&quot;Montante Atual (R$)&quot;, min_value=0.0, key=&quot;novo_montante_atual&quot;)</td></tr>
 <tr class="memitem:a1b113166f9afc4010d5d77e51869dcdf" id="r_a1b113166f9afc4010d5d77e51869dcdf"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1b113166f9afc4010d5d77e51869dcdf">ativos_vinculados_novos</a> = st.multiselect(&quot;Vincular a Investimentos&quot;, <a class="el" href="#a2f749a0b1fae9f8225d0f164310cfb79">opcoes_investimentos</a>, key=&quot;novo_ativo_vinc&quot;, placeholder=&quot;Escolha uma opção&quot;)</td></tr>
 <tr class="memitem:abcd48266663cc16871c4eaa243fd7037" id="r_abcd48266663cc16871c4eaa243fd7037"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#abcd48266663cc16871c4eaa243fd7037">cadastrar</a> = st.form_submit_button(&quot;Adicionar Meta&quot;)</td></tr>
 <tr class="memitem:a31afc081dd9a01dc3159380554ba8785" id="r_a31afc081dd9a01dc3159380554ba8785"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a31afc081dd9a01dc3159380554ba8785">nova</a> = Meta(<a class="el" href="#a7d32668e3ed3583e3cd4c22e16148c95">nome</a>=<a class="el" href="#a7d32668e3ed3583e3cd4c22e16148c95">nome</a>, <a class="el" href="#aadb37966bae6a8e07432e582e6f91363">valor_alvo</a>=<a class="el" href="#aadb37966bae6a8e07432e582e6f91363">valor_alvo</a>, <a class="el" href="#adce49181b9cbf0054934f0201cb2e605">prazo_meses</a>=<a class="el" href="#adce49181b9cbf0054934f0201cb2e605">prazo_meses</a>, <a class="el" href="#afe385d7c9cfe364958fc52484f033386">valor_atual</a>=<a class="el" href="#a2d060d1c2fd3d7f163f1a995f4252c17">montante_atual</a>, <a class="el" href="#a982bfa0bf9cdfa366b82f3a0d8812cbd">ativos_vinculados</a>=<a class="el" href="#a1b113166f9afc4010d5d77e51869dcdf">ativos_vinculados_novos</a>).to_dict()</td></tr>
@@ -155,9 +151,9 @@ Variables</h2></td></tr>
 <tr class="memitem:ab04f35a90ceff5e48e72866ffa38bcae" id="r_ab04f35a90ceff5e48e72866ffa38bcae"><td class="memItemLeft">list&#160;</td><td class="memItemRight"><a class="el" href="#ab04f35a90ceff5e48e72866ffa38bcae">ativos_validos</a> = [a for a in <a class="el" href="#aa7f019a2ee8ef50a027e87b1a650cdc3">ativos_atuais</a> if a in <a class="el" href="#a2f749a0b1fae9f8225d0f164310cfb79">opcoes_investimentos</a>]</td></tr>
 <tr class="memitem:a46f44027a297d6a1e66ba8cdeb61a3ea" id="r_a46f44027a297d6a1e66ba8cdeb61a3ea"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a46f44027a297d6a1e66ba8cdeb61a3ea">ativos_vinculados_edit</a> = st.multiselect(&quot;Vincular a Investimentos&quot;, <a class="el" href="#a2f749a0b1fae9f8225d0f164310cfb79">opcoes_investimentos</a>, default=<a class="el" href="#ab04f35a90ceff5e48e72866ffa38bcae">ativos_validos</a>, key=f&quot;edit_ativo_{<a class="el" href="#a21aa94ab2efe54a84311eb3055e72b6a">index_edit</a>}&quot;, placeholder=&quot;Escolha uma opção&quot;)</td></tr>
 <tr class="memitem:a5fe87f4dae40e0e1d21a594ef9f3dd3a" id="r_a5fe87f4dae40e0e1d21a594ef9f3dd3a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5fe87f4dae40e0e1d21a594ef9f3dd3a">nome_edit</a> = st.text_input(&quot;Nome da Meta&quot;, value=<a class="el" href="#aa3d596004c08f855dc80c976df0ef814">meta</a>[&quot;nome&quot;])</td></tr>
-<tr class="memitem:ad47f74c582074ec97cb8574492a03c82" id="r_ad47f74c582074ec97cb8574492a03c82"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad47f74c582074ec97cb8574492a03c82">valor_alvo_edit</a> = st.number_input(&quot;Valor Alvo (R$)&quot;, value=float(<a class="el" href="#aa3d596004c08f855dc80c976df0ef814">meta</a>[&quot;valor_alvo&quot;]), min_value=0.0, step=100.0, format=&quot;%.2f&quot;)</td></tr>
+<tr class="memitem:ad47f74c582074ec97cb8574492a03c82" id="r_ad47f74c582074ec97cb8574492a03c82"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad47f74c582074ec97cb8574492a03c82">valor_alvo_edit</a> = moeda_input(&quot;Valor Alvo (R$)&quot;, value=float(<a class="el" href="#aa3d596004c08f855dc80c976df0ef814">meta</a>[&quot;valor_alvo&quot;]), min_value=0.0, key=f&quot;edit_valor_alvo_{<a class="el" href="#a21aa94ab2efe54a84311eb3055e72b6a">index_edit</a>}&quot;)</td></tr>
 <tr class="memitem:aa7b6e0c3c4c2c7aad38ca0b6be628771" id="r_aa7b6e0c3c4c2c7aad38ca0b6be628771"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa7b6e0c3c4c2c7aad38ca0b6be628771">prazo_meses_edit</a> = st.number_input(&quot;Prazo (Meses)&quot;, value=int(<a class="el" href="#aa3d596004c08f855dc80c976df0ef814">meta</a>[&quot;prazo_meses&quot;]), min_value=1, step=1)</td></tr>
-<tr class="memitem:a0c3dcede366afc6d8b45e085ef05e7c2" id="r_a0c3dcede366afc6d8b45e085ef05e7c2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0c3dcede366afc6d8b45e085ef05e7c2">montante_atual_edit</a> = st.number_input(&quot;Montante Atual (R$)&quot;, value=float(meta.get(&quot;valor_atual&quot;, 0.0)), min_value=0.0, step=100.0, format=&quot;%.2f&quot;)</td></tr>
+<tr class="memitem:a0c3dcede366afc6d8b45e085ef05e7c2" id="r_a0c3dcede366afc6d8b45e085ef05e7c2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0c3dcede366afc6d8b45e085ef05e7c2">montante_atual_edit</a> = moeda_input(&quot;Montante Atual (R$)&quot;, value=float(meta.get(&quot;valor_atual&quot;, 0.0)), min_value=0.0, key=f&quot;edit_montante_atual_{<a class="el" href="#a21aa94ab2efe54a84311eb3055e72b6a">index_edit</a>}&quot;)</td></tr>
 <tr class="memitem:af167ce6563f8811825bec8b8c18833c4" id="r_af167ce6563f8811825bec8b8c18833c4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af167ce6563f8811825bec8b8c18833c4">col_salvar</a></td></tr>
 <tr class="memitem:a812872aafea1ad5882a41e6e357772a9" id="r_a812872aafea1ad5882a41e6e357772a9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a812872aafea1ad5882a41e6e357772a9">col_cancelar</a></td></tr>
 <tr class="memitem:a0259964b06e8e9d6e63426041c301d06" id="r_a0259964b06e8e9d6e63426041c301d06"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0259964b06e8e9d6e63426041c301d06">salvar</a> = col_salvar.form_submit_button(&quot;Salvar Alterações&quot;)</td></tr>
@@ -184,21 +180,6 @@ Variables</h2></td></tr>
 <tr class="memitem:a16a495ead577eead6d9082b8194184cf" id="r_a16a495ead577eead6d9082b8194184cf"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a16a495ead577eead6d9082b8194184cf">col_m3</a></td></tr>
 <tr class="memitem:ab1fe075d94a6b4ebc7c6c406bb5cb87c" id="r_ab1fe075d94a6b4ebc7c6c406bb5cb87c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab1fe075d94a6b4ebc7c6c406bb5cb87c">delta_color</a></td></tr>
 <tr class="memitem:aff84d10d16701d0a3e74a30542cc5a7d" id="r_aff84d10d16701d0a3e74a30542cc5a7d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aff84d10d16701d0a3e74a30542cc5a7d">prazo</a> = <a class="el" href="#a8db594e6834307378f27609fd45e3df5">m</a>[&quot;prazo_meses&quot;]</td></tr>
-<<<<<<< HEAD
-<tr class="memitem:a40a86b909208352692104a05a7f61478" id="r_a40a86b909208352692104a05a7f61478"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#a40a86b909208352692104a05a7f61478">sugestao</a> = &quot;Renda Fixa (baixo risco), como Tesouro Selic ou CDB com liquidez diária.&quot;</td></tr>
-<tr class="memitem:a9aa326bf053f0810f7bc86d05d4c5d42" id="r_a9aa326bf053f0810f7bc86d05d4c5d42"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9aa326bf053f0810f7bc86d05d4c5d42">resultado</a> = TransacaoService.aplicar_aporte_em_meta(<a class="el" href="#a6a496a2de294fd573ded235d396e3d30">meta_obj</a>)</td></tr>
-<tr class="memitem:a8fe9e339cefc21e68090be3af47f1200" id="r_a8fe9e339cefc21e68090be3af47f1200"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a8fe9e339cefc21e68090be3af47f1200">fluxo</a> = TransacaoService.gerar_fluxo_caixa()</td></tr>
-<tr class="memitem:a217d02ca0de69ed21ee1ac14ca76ddff" id="r_a217d02ca0de69ed21ee1ac14ca76ddff"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a217d02ca0de69ed21ee1ac14ca76ddff">saldo_aporte</a> = fluxo.saldo_disponivel_aporte()</td></tr>
-<tr class="memitem:a011a5b85cee1e1de2bb5b67cc0b7fed7" id="r_a011a5b85cee1e1de2bb5b67cc0b7fed7"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a011a5b85cee1e1de2bb5b67cc0b7fed7">maior_tempo_meses</a> = 0.0</td></tr>
-<tr class="memitem:a54a04738efa46063d3004ce06626cf80" id="r_a54a04738efa46063d3004ce06626cf80"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a54a04738efa46063d3004ce06626cf80">total_restante</a> = 0.0</td></tr>
-<tr class="memitem:a36fca452e6d4f881901ce201fd5d9b88" id="r_a36fca452e6d4f881901ce201fd5d9b88"><td class="memItemLeft">list&#160;</td><td class="memItemRight"><a class="el" href="#a36fca452e6d4f881901ce201fd5d9b88">metas_ativas</a> = []</td></tr>
-<tr class="memitem:a46b98f039c0f5a1841bdaf2bab7410e8" id="r_a46b98f039c0f5a1841bdaf2bab7410e8"><td class="memItemLeft">list&#160;</td><td class="memItemRight"><a class="el" href="#a46b98f039c0f5a1841bdaf2bab7410e8">taxas</a> = [meta_obj.taxa_media_ativo(a) for a in <a class="el" href="#ae54fdfda581c7f1bb0ce435c6f234ec7">ativos_vinculados</a>]</td></tr>
-<tr class="memitem:aab1bda329fcc256c416456b560a6a227" id="r_aab1bda329fcc256c416456b560a6a227"><td class="memItemLeft">list&#160;</td><td class="memItemRight"><a class="el" href="#aab1bda329fcc256c416456b560a6a227">taxa_anual_media</a> = sum(<a class="el" href="#a46b98f039c0f5a1841bdaf2bab7410e8">taxas</a>) / len(<a class="el" href="#a46b98f039c0f5a1841bdaf2bab7410e8">taxas</a>) if <a class="el" href="#a46b98f039c0f5a1841bdaf2bab7410e8">taxas</a> else meta_obj.taxa_anual</td></tr>
-<tr class="memitem:a4c2a7973b9a89322cecf0bf0a6aa0da3" id="r_a4c2a7973b9a89322cecf0bf0a6aa0da3"><td class="memItemLeft">tuple&#160;</td><td class="memItemRight"><a class="el" href="#a4c2a7973b9a89322cecf0bf0a6aa0da3">i_rate</a> = (1 + <a class="el" href="#aab1bda329fcc256c416456b560a6a227">taxa_anual_media</a>) ** (1 / 12) - 1</td></tr>
-<tr class="memitem:a77c81d37d022f0f7538b8cab896c83b3" id="r_a77c81d37d022f0f7538b8cab896c83b3"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a77c81d37d022f0f7538b8cab896c83b3">alcançavel</a> = <a class="el" href="#ac647f035629861236a26133e0018dd51">True</a></td></tr>
-<tr class="memitem:a5312f0bdf2836724ef1aa1ca083e06b8" id="r_a5312f0bdf2836724ef1aa1ca083e06b8"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a5312f0bdf2836724ef1aa1ca083e06b8">prop</a> = meta_ativa[&quot;falta&quot;] / <a class="el" href="#a54a04738efa46063d3004ce06626cf80">total_restante</a> if <a class="el" href="#a54a04738efa46063d3004ce06626cf80">total_restante</a> &gt; 0 else 0</td></tr>
-<tr class="memitem:adffc9499ed0f0be0347492df05977407" id="r_adffc9499ed0f0be0347492df05977407"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#adffc9499ed0f0be0347492df05977407">pmt</a> = max(0.0, <a class="el" href="#a217d02ca0de69ed21ee1ac14ca76ddff">saldo_aporte</a>) * <a class="el" href="#a5312f0bdf2836724ef1aa1ca083e06b8">prop</a></td></tr>
-=======
 <tr class="memitem:aab1f9dcbd803924206108d01e23ba663" id="r_aab1f9dcbd803924206108d01e23ba663"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#aab1f9dcbd803924206108d01e23ba663">sugestao</a> = &quot;Renda Fixa (baixo risco), como Tesouro Selic ou CDB com liquidez diária.&quot;</td></tr>
 <tr class="memitem:a9aa326bf053f0810f7bc86d05d4c5d42" id="r_a9aa326bf053f0810f7bc86d05d4c5d42"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9aa326bf053f0810f7bc86d05d4c5d42">resultado</a> = TransacaoService.aplicar_aporte_em_meta(<a class="el" href="#a6a496a2de294fd573ded235d396e3d30">meta_obj</a>)</td></tr>
 <tr class="memitem:a8fe9e339cefc21e68090be3af47f1200" id="r_a8fe9e339cefc21e68090be3af47f1200"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a8fe9e339cefc21e68090be3af47f1200">fluxo</a> = TransacaoService.gerar_fluxo_caixa()</td></tr>
@@ -212,20 +193,14 @@ Variables</h2></td></tr>
 <tr class="memitem:a43b6086387d9c8845400514c6a95a10a" id="r_a43b6086387d9c8845400514c6a95a10a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a43b6086387d9c8845400514c6a95a10a">alcançavel</a> = <a class="el" href="#ac647f035629861236a26133e0018dd51">True</a></td></tr>
 <tr class="memitem:a5312f0bdf2836724ef1aa1ca083e06b8" id="r_a5312f0bdf2836724ef1aa1ca083e06b8"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a5312f0bdf2836724ef1aa1ca083e06b8">prop</a> = meta_ativa[&quot;falta&quot;] / <a class="el" href="#a54a04738efa46063d3004ce06626cf80">total_restante</a> if <a class="el" href="#a54a04738efa46063d3004ce06626cf80">total_restante</a> &gt; 0 else 0</td></tr>
 <tr class="memitem:adffc9499ed0f0be0347492df05977407" id="r_adffc9499ed0f0be0347492df05977407"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#adffc9499ed0f0be0347492df05977407">pmt</a> = max(0.0, <a class="el" href="#a6e2796b27c237b7aa32eeb857534a3e8">saldo_aporte</a>) * <a class="el" href="#a5312f0bdf2836724ef1aa1ca083e06b8">prop</a></td></tr>
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
 <tr class="memitem:a1eb3cc34144fcbec218682d08e88932a" id="r_a1eb3cc34144fcbec218682d08e88932a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1eb3cc34144fcbec218682d08e88932a">fv</a> = meta_ativa[&quot;valor_alvo&quot;]</td></tr>
 <tr class="memitem:aff8340c2be05252b52bb0716a8732ebf" id="r_aff8340c2be05252b52bb0716a8732ebf"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aff8340c2be05252b52bb0716a8732ebf">pv</a> = meta_ativa[&quot;montante_atual&quot;]</td></tr>
 <tr class="memitem:a404b0780c515e9c40e7050a1a458651f" id="r_a404b0780c515e9c40e7050a1a458651f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a404b0780c515e9c40e7050a1a458651f">i</a> = meta_ativa[&quot;taxa_mensal&quot;]</td></tr>
 <tr class="memitem:a1602ef6aef100199d14decb1aebffffc" id="r_a1602ef6aef100199d14decb1aebffffc"><td class="memItemLeft">tuple&#160;</td><td class="memItemRight"><a class="el" href="#a1602ef6aef100199d14decb1aebffffc">meses</a> = (<a class="el" href="#a1eb3cc34144fcbec218682d08e88932a">fv</a> - <a class="el" href="#aff8340c2be05252b52bb0716a8732ebf">pv</a>) / <a class="el" href="#adffc9499ed0f0be0347492df05977407">pmt</a></td></tr>
 <tr class="memitem:acc930914b4fcef5f4c7dd2c3f76b021c" id="r_acc930914b4fcef5f4c7dd2c3f76b021c"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#acc930914b4fcef5f4c7dd2c3f76b021c">numerador</a> = <a class="el" href="#a1eb3cc34144fcbec218682d08e88932a">fv</a> * <a class="el" href="#a404b0780c515e9c40e7050a1a458651f">i</a> + <a class="el" href="#adffc9499ed0f0be0347492df05977407">pmt</a></td></tr>
 <tr class="memitem:a12aad9bde6b2d52013cbd9ac1057a125" id="r_a12aad9bde6b2d52013cbd9ac1057a125"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a12aad9bde6b2d52013cbd9ac1057a125">denominador</a> = <a class="el" href="#aff8340c2be05252b52bb0716a8732ebf">pv</a> * <a class="el" href="#a404b0780c515e9c40e7050a1a458651f">i</a> + <a class="el" href="#adffc9499ed0f0be0347492df05977407">pmt</a></td></tr>
-<<<<<<< HEAD
-<tr class="memitem:aae1c7d9b9bc455d32399263912129ad0" id="r_aae1c7d9b9bc455d32399263912129ad0"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#aae1c7d9b9bc455d32399263912129ad0">tempo_str</a> = f&quot;**{maior_tempo_meses:.1f} <a class="el" href="#a1602ef6aef100199d14decb1aebffffc">meses</a>**&quot;</td></tr>
-<tr class="memitem:a2db59fedcf9be21d10a0f936e4a59d57" id="r_a2db59fedcf9be21d10a0f936e4a59d57"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2db59fedcf9be21d10a0f936e4a59d57">anos</a> = int(<a class="el" href="#a011a5b85cee1e1de2bb5b67cc0b7fed7">maior_tempo_meses</a> // 12)</td></tr>
-=======
 <tr class="memitem:a743bddbc68cbe93ea69d6447cff83ff3" id="r_a743bddbc68cbe93ea69d6447cff83ff3"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#a743bddbc68cbe93ea69d6447cff83ff3">tempo_str</a> = f&quot;**{maior_tempo_meses:.1f} <a class="el" href="#a1602ef6aef100199d14decb1aebffffc">meses</a>**&quot;</td></tr>
 <tr class="memitem:a2db59fedcf9be21d10a0f936e4a59d57" id="r_a2db59fedcf9be21d10a0f936e4a59d57"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2db59fedcf9be21d10a0f936e4a59d57">anos</a> = int(<a class="el" href="#a88acdd0f820669221d82229c8d5c96d5">maior_tempo_meses</a> // 12)</td></tr>
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><pre class="fragment">@file src/pages/metas.py
@@ -283,23 +258,14 @@ Interface Streamlit para criação, acompanhamento e gestão de metas financeira
 </div>
 </div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
-<<<<<<< HEAD
-<a id="a77c81d37d022f0f7538b8cab896c83b3" name="a77c81d37d022f0f7538b8cab896c83b3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a77c81d37d022f0f7538b8cab896c83b3">&#9670;&#160;</a></span>alcançavel</h2>
-=======
 <a id="a43b6086387d9c8845400514c6a95a10a" name="a43b6086387d9c8845400514c6a95a10a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a43b6086387d9c8845400514c6a95a10a">&#9670;&#160;</a></span>alcançavel</h2>
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-<<<<<<< HEAD
-          <td class="memname">bool src.pages.metas.alcançavel = <a class="el" href="#ac647f035629861236a26133e0018dd51">True</a></td>
-=======
           <td class="memname">bool alcançavel = <a class="el" href="#ac647f035629861236a26133e0018dd51">True</a></td>
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
         </tr>
       </table>
 </div><div class="memdoc">
@@ -313,9 +279,6 @@ Interface Streamlit para criação, acompanhamento e gestão de metas financeira
 <div class="memproto">
       <table class="memname">
         <tr>
-<<<<<<< HEAD
-          <td class="memname">src.pages.metas.anos = int(<a class="el" href="#a011a5b85cee1e1de2bb5b67cc0b7fed7">maior_tempo_meses</a> // 12)</td>
-=======
           <td class="memname">src.pages.metas.anos = int(<a class="el" href="#a88acdd0f820669221d82229c8d5c96d5">maior_tempo_meses</a> // 12)</td>
         </tr>
       </table>
@@ -331,7 +294,6 @@ Interface Streamlit para criação, acompanhamento e gestão de metas financeira
       <table class="memname">
         <tr>
           <td class="memname">float aporte_sugerido = meta_obj.calcular_aporte_mensal()</td>
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
         </tr>
       </table>
 </div><div class="memdoc">
@@ -772,23 +734,14 @@ Interface Streamlit para criação, acompanhamento e gestão de metas financeira
 
 </div>
 </div>
-<<<<<<< HEAD
-<a id="a4c2a7973b9a89322cecf0bf0a6aa0da3" name="a4c2a7973b9a89322cecf0bf0a6aa0da3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4c2a7973b9a89322cecf0bf0a6aa0da3">&#9670;&#160;</a></span>i_rate</h2>
-=======
 <a id="a115e0bb65f234f1b6ed753f18b030dae" name="a115e0bb65f234f1b6ed753f18b030dae"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a115e0bb65f234f1b6ed753f18b030dae">&#9670;&#160;</a></span>i_rate</h2>
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-<<<<<<< HEAD
-          <td class="memname">float src.pages.metas.i_rate = (1 + <a class="el" href="#aab1bda329fcc256c416456b560a6a227">taxa_anual_media</a>) ** (1 / 12) - 1</td>
-=======
           <td class="memname">float i_rate = (1 + <a class="el" href="#aab1bda329fcc256c416456b560a6a227">taxa_anual_media</a>) ** (1 / 12) - 1</td>
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
         </tr>
       </table>
 </div><div class="memdoc">
@@ -859,20 +812,6 @@ Interface Streamlit para criação, acompanhamento e gestão de metas financeira
       <table class="memname">
         <tr>
           <td class="memname">tuple maior_tempo_meses = 0.0</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a011a5b85cee1e1de2bb5b67cc0b7fed7" name="a011a5b85cee1e1de2bb5b67cc0b7fed7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a011a5b85cee1e1de2bb5b67cc0b7fed7">&#9670;&#160;</a></span>maior_tempo_meses</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">tuple src.pages.metas.maior_tempo_meses = 0.0</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -951,23 +890,6 @@ Interface Streamlit para criação, acompanhamento e gestão de metas financeira
 </div>
 <a id="a36fca452e6d4f881901ce201fd5d9b88" name="a36fca452e6d4f881901ce201fd5d9b88"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a36fca452e6d4f881901ce201fd5d9b88">&#9670;&#160;</a></span>metas_ativas</h2>
-<<<<<<< HEAD
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">list src.pages.metas.metas_ativas = []</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a77631864e6e5d48e76f890de50e94178" name="a77631864e6e5d48e76f890de50e94178"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a77631864e6e5d48e76f890de50e94178">&#9670;&#160;</a></span>montante_atual</h2>
-=======
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
 
 <div class="memitem">
 <div class="memproto">
@@ -987,15 +909,13 @@ Interface Streamlit para criação, acompanhamento e gestão de metas financeira
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">float montante_atual = st.number_input(&quot;Montante Atual (R$)&quot;, min_value=0.0, step=100.0, format=&quot;%.2f&quot;)</td>
+          <td class="memname">float montante_atual = moeda_input(&quot;Montante Atual (R$)&quot;, min_value=0.0, key=&quot;novo_montante_atual&quot;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<<<<<<< HEAD
-=======
 <a id="a0c3dcede366afc6d8b45e085ef05e7c2" name="a0c3dcede366afc6d8b45e085ef05e7c2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0c3dcede366afc6d8b45e085ef05e7c2">&#9670;&#160;</a></span>montante_atual_edit</h2>
 
@@ -1003,14 +923,13 @@ Interface Streamlit para criação, acompanhamento e gestão de metas financeira
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">float montante_atual_edit = st.number_input(&quot;Montante Atual (R$)&quot;, value=float(meta.get(&quot;valor_atual&quot;, 0.0)), min_value=0.0, step=100.0, format=&quot;%.2f&quot;)</td>
+          <td class="memname">float montante_atual_edit = moeda_input(&quot;Montante Atual (R$)&quot;, value=float(meta.get(&quot;valor_atual&quot;, 0.0)), min_value=0.0, key=f&quot;edit_montante_atual_{<a class="el" href="#a21aa94ab2efe54a84311eb3055e72b6a">index_edit</a>}&quot;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 </div>
 </div>
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
 <a id="a7d32668e3ed3583e3cd4c22e16148c95" name="a7d32668e3ed3583e3cd4c22e16148c95"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7d32668e3ed3583e3cd4c22e16148c95">&#9670;&#160;</a></span>nome</h2>
 
@@ -1081,20 +1000,6 @@ Interface Streamlit para criação, acompanhamento e gestão de metas financeira
 
 </div>
 </div>
-<a id="acc930914b4fcef5f4c7dd2c3f76b021c" name="acc930914b4fcef5f4c7dd2c3f76b021c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acc930914b4fcef5f4c7dd2c3f76b021c">&#9670;&#160;</a></span>numerador</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">float src.pages.metas.numerador = <a class="el" href="#a1eb3cc34144fcbec218682d08e88932a">fv</a> * <a class="el" href="#a404b0780c515e9c40e7050a1a458651f">i</a> + <a class="el" href="#adffc9499ed0f0be0347492df05977407">pmt</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a2f749a0b1fae9f8225d0f164310cfb79" name="a2f749a0b1fae9f8225d0f164310cfb79"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2f749a0b1fae9f8225d0f164310cfb79">&#9670;&#160;</a></span>opcoes_investimentos</h2>
 
@@ -1116,11 +1021,7 @@ Interface Streamlit para criação, acompanhamento e gestão de metas financeira
 <div class="memproto">
       <table class="memname">
         <tr>
-<<<<<<< HEAD
-          <td class="memname">float src.pages.metas.pmt = max(0.0, <a class="el" href="#a217d02ca0de69ed21ee1ac14ca76ddff">saldo_aporte</a>) * <a class="el" href="#a5312f0bdf2836724ef1aa1ca083e06b8">prop</a></td>
-=======
           <td class="memname">float src.pages.metas.pmt = max(0.0, <a class="el" href="#a6e2796b27c237b7aa32eeb857534a3e8">saldo_aporte</a>) * <a class="el" href="#a5312f0bdf2836724ef1aa1ca083e06b8">prop</a></td>
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1185,51 +1086,6 @@ Interface Streamlit para criação, acompanhamento e gestão de metas financeira
 </div>
 <a id="a5312f0bdf2836724ef1aa1ca083e06b8" name="a5312f0bdf2836724ef1aa1ca083e06b8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5312f0bdf2836724ef1aa1ca083e06b8">&#9670;&#160;</a></span>prop</h2>
-<<<<<<< HEAD
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">float src.pages.metas.prop = meta_ativa[&quot;falta&quot;] / <a class="el" href="#a54a04738efa46063d3004ce06626cf80">total_restante</a> if <a class="el" href="#a54a04738efa46063d3004ce06626cf80">total_restante</a> &gt; 0 else 0</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="aff8340c2be05252b52bb0716a8732ebf" name="aff8340c2be05252b52bb0716a8732ebf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aff8340c2be05252b52bb0716a8732ebf">&#9670;&#160;</a></span>pv</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">src.pages.metas.pv = meta_ativa[&quot;montante_atual&quot;]</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a9aa326bf053f0810f7bc86d05d4c5d42" name="a9aa326bf053f0810f7bc86d05d4c5d42"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9aa326bf053f0810f7bc86d05d4c5d42">&#9670;&#160;</a></span>resultado</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">src.pages.metas.resultado = TransacaoService.aplicar_aporte_em_meta(<a class="el" href="#a6a496a2de294fd573ded235d396e3d30">meta_obj</a>)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a217d02ca0de69ed21ee1ac14ca76ddff" name="a217d02ca0de69ed21ee1ac14ca76ddff"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a217d02ca0de69ed21ee1ac14ca76ddff">&#9670;&#160;</a></span>saldo_aporte</h2>
-=======
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
 
 <div class="memitem">
 <div class="memproto">
@@ -1314,7 +1170,6 @@ Interface Streamlit para criação, acompanhamento e gestão de metas financeira
 </div>
 <a id="aab1bda329fcc256c416456b560a6a227" name="aab1bda329fcc256c416456b560a6a227"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aab1bda329fcc256c416456b560a6a227">&#9670;&#160;</a></span>taxa_anual_media</h2>
-<<<<<<< HEAD
 
 <div class="memitem">
 <div class="memproto">
@@ -1334,56 +1189,11 @@ Interface Streamlit para criação, acompanhamento e gestão de metas financeira
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">list src.pages.metas.taxas = [meta_obj.taxa_media_ativo(a) for a in <a class="el" href="#ae54fdfda581c7f1bb0ce435c6f234ec7">ativos_vinculados</a>]</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="aae1c7d9b9bc455d32399263912129ad0" name="aae1c7d9b9bc455d32399263912129ad0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aae1c7d9b9bc455d32399263912129ad0">&#9670;&#160;</a></span>tempo_str</h2>
-=======
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-<<<<<<< HEAD
-          <td class="memname">str src.pages.metas.tempo_str = f&quot;**{maior_tempo_meses:.1f} <a class="el" href="#a1602ef6aef100199d14decb1aebffffc">meses</a>**&quot;</td>
-=======
-          <td class="memname">list src.pages.metas.taxa_anual_media = sum(<a class="el" href="#a46b98f039c0f5a1841bdaf2bab7410e8">taxas</a>) / len(<a class="el" href="#a46b98f039c0f5a1841bdaf2bab7410e8">taxas</a>) if <a class="el" href="#a46b98f039c0f5a1841bdaf2bab7410e8">taxas</a> else meta_obj.taxa_anual</td>
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<<<<<<< HEAD
-<a id="a54a04738efa46063d3004ce06626cf80" name="a54a04738efa46063d3004ce06626cf80"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a54a04738efa46063d3004ce06626cf80">&#9670;&#160;</a></span>total_restante</h2>
-=======
-<a id="a46b98f039c0f5a1841bdaf2bab7410e8" name="a46b98f039c0f5a1841bdaf2bab7410e8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a46b98f039c0f5a1841bdaf2bab7410e8">&#9670;&#160;</a></span>taxas</h2>
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-<<<<<<< HEAD
-          <td class="memname">float src.pages.metas.total_restante = 0.0</td>
-=======
           <td class="memname">list src.pages.metas.taxas = [meta_obj.taxa_media_ativo(a) for a in <a class="el" href="#a982bfa0bf9cdfa366b82f3a0d8812cbd">ativos_vinculados</a>]</td>
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
         </tr>
       </table>
 </div><div class="memdoc">
 
-<<<<<<< HEAD
-=======
 </div>
 </div>
 <a id="a743bddbc68cbe93ea69d6447cff83ff3" name="a743bddbc68cbe93ea69d6447cff83ff3"></a>
@@ -1412,7 +1222,6 @@ Interface Streamlit para criação, acompanhamento e gestão de metas financeira
       </table>
 </div><div class="memdoc">
 
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
 </div>
 </div>
 <a id="ac647f035629861236a26133e0018dd51" name="ac647f035629861236a26133e0018dd51"></a>
@@ -1450,7 +1259,7 @@ Interface Streamlit para criação, acompanhamento e gestão de metas financeira
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">src.pages.metas.valor_alvo = st.number_input(&quot;Valor Alvo (R$)&quot;, min_value=0.0, step=100.0, format=&quot;%.2f&quot;)</td>
+          <td class="memname">src.pages.metas.valor_alvo = moeda_input(&quot;Valor Alvo (R$)&quot;, min_value=0.0, key=&quot;novo_valor_alvo&quot;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1464,7 +1273,7 @@ Interface Streamlit para criação, acompanhamento e gestão de metas financeira
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">src.pages.metas.valor_alvo_edit = st.number_input(&quot;Valor Alvo (R$)&quot;, value=float(<a class="el" href="#aa3d596004c08f855dc80c976df0ef814">meta</a>[&quot;valor_alvo&quot;]), min_value=0.0, step=100.0, format=&quot;%.2f&quot;)</td>
+          <td class="memname">src.pages.metas.valor_alvo_edit = moeda_input(&quot;Valor Alvo (R$)&quot;, value=float(<a class="el" href="#aa3d596004c08f855dc80c976df0ef814">meta</a>[&quot;valor_alvo&quot;]), min_value=0.0, key=f&quot;edit_valor_alvo_{<a class="el" href="#a21aa94ab2efe54a84311eb3055e72b6a">index_edit</a>}&quot;)</td>
         </tr>
       </table>
 </div><div class="memdoc">

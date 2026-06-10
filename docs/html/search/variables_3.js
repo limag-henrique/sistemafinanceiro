@@ -9,7 +9,7 @@ var searchData=
   ['cat_5fmais_5fcara_6',['cat_mais_cara',['../namespacesrc_1_1pages_1_1menu.html#aeb0f2c755efd8ae74b7d366f9082e6b0',1,'src::pages::menu']]],
   ['categoria_7',['categoria',['../namespacesrc_1_1pages_1_1despesas.html#a8161242cc4ab0e0c6e360cfe5d692d6e',1,'src.pages.despesas.categoria'],['../namespacesrc_1_1pages_1_1receitas.html#a942b8f53aa14024f00431dca7b8f65e3',1,'src.pages.receitas.categoria']]],
   ['categoria_5fedit_8',['categoria_edit',['../namespacesrc_1_1pages_1_1despesas.html#a55aa86319be845926eb23fdf356cf612',1,'src.pages.despesas.categoria_edit'],['../namespacesrc_1_1pages_1_1receitas.html#a327294483a1791771bde35bba4d7d3ac',1,'src.pages.receitas.categoria_edit']]],
-  ['categorias_9',['CATEGORIAS',['../namespacesrc_1_1pages_1_1despesas.html#aea102c244be8e79ebffdead4708841b7',1,'src.pages.despesas.CATEGORIAS'],['../namespacesrc_1_1pages_1_1receitas.html#abde53f32c085579cc159b115af901f49',1,'src.pages.receitas.CATEGORIAS']]],
+  ['categorias_9',['CATEGORIAS',['../namespacesrc_1_1pages_1_1despesas.html#aea102c244be8e79ebffdead4708841b7',1,'src.pages.despesas.CATEGORIAS'],['../namespacesrc_1_1pages_1_1receitas.html#ae951a053fc05e7628d412c8366e06e3f',1,'src.pages.receitas.CATEGORIAS']]],
   ['categorias_5fvalidas_10',['CATEGORIAS_VALIDAS',['../classdespesa_1_1_despesa.html#a17fa92517f90baeda1687dddfb130e2a',1,'despesa.Despesa.CATEGORIAS_VALIDAS'],['../classreceita_1_1_receita.html#acc9416ee72ae2ef6301483567727ead6',1,'receita.Receita.CATEGORIAS_VALIDAS']]],
   ['cats_5fordenadas_11',['cats_ordenadas',['../namespacesrc_1_1pages_1_1despesas.html#aee39b598febe7aa518ae988a7d8c018f',1,'src.pages.despesas.cats_ordenadas'],['../namespacesrc_1_1pages_1_1receitas.html#aa071c217e8d3911527d4cce3ec9e73a4',1,'src.pages.receitas.cats_ordenadas']]],
   ['chaves_5fordenadas_12',['chaves_ordenadas',['../namespacesrc_1_1pages_1_1despesas.html#af531c41e3e089cbb95946c8d627d0f38',1,'src.pages.despesas.chaves_ordenadas'],['../namespacesrc_1_1pages_1_1receitas.html#a5d2b32b9809ba8e440e35650238954e8',1,'src.pages.receitas.chaves_ordenadas']]],
@@ -78,15 +78,6 @@ var searchData=
   ['col_5ftaxa_75',['col_taxa',['../namespacesrc_1_1pages_1_1investimentos.html#aef835967c42010619cb2ab810e7bcf69',1,'src::pages::investimentos']]],
   ['col_5ftipo_76',['col_tipo',['../namespacesrc_1_1pages_1_1investimentos.html#ab4883f06b83f6a81c9157049379f04eb',1,'src::pages::investimentos']]],
   ['col_5fval_77',['col_val',['../namespacesrc_1_1pages_1_1despesas.html#ab1615ce98dfabce2e86382f8f336caa2',1,'src.pages.despesas.col_val'],['../namespacesrc_1_1pages_1_1receitas.html#a51308e5dfd18b7753b9f25fd92132eec',1,'src.pages.receitas.col_val']]],
-<<<<<<< HEAD
-  ['col_5fvenda1_78',['col_venda1',['../namespacesrc_1_1pages_1_1investimentos.html#a352314e46eba7fd507b096537ce18766',1,'src::pages::investimentos']]],
-  ['col_5fvenda2_79',['col_venda2',['../namespacesrc_1_1pages_1_1investimentos.html#a60eaa7375d5117651d04de240e93b1cc',1,'src::pages::investimentos']]],
-  ['col_5fvenda3_80',['col_venda3',['../namespacesrc_1_1pages_1_1investimentos.html#a10a00838bf6222f54c716e1229a9afd9',1,'src::pages::investimentos']]],
-  ['color_5fprogress_81',['color_progress',['../namespacesrc_1_1pages_1_1menu.html#ad91856003449f0650d5b158f1835ab60',1,'src::pages::menu']]],
-  ['columns_82',['columns',['../namespacesrc_1_1pages_1_1portfolio.html#a9e879b85cb6d07d075f23115f331868d',1,'src::pages::portfolio']]],
-  ['cores_83',['cores',['../namespacesrc_1_1pages_1_1portfolio.html#a6d6f32a707e682e3280d8cc5afce0ebb',1,'src::pages::portfolio']]],
-  ['cripto_84',['cripto',['../namespacesrc_1_1pages_1_1investimentos.html#aa03c37336555a478dbe7d0b8e717dc7a',1,'src::pages::investimentos']]]
-=======
   ['col_5fvazia_78',['col_vazia',['../namespacesrc_1_1pages_1_1investimentos.html#afc392a871b25f05574e005616941e1e6',1,'src::pages::investimentos']]],
   ['col_5fvenda1_79',['col_venda1',['../namespacesrc_1_1pages_1_1investimentos.html#a352314e46eba7fd507b096537ce18766',1,'src::pages::investimentos']]],
   ['col_5fvenda2_80',['col_venda2',['../namespacesrc_1_1pages_1_1investimentos.html#a60eaa7375d5117651d04de240e93b1cc',1,'src::pages::investimentos']]],
@@ -94,6 +85,7 @@ var searchData=
   ['color_5fprogress_82',['color_progress',['../namespacesrc_1_1pages_1_1menu.html#ad91856003449f0650d5b158f1835ab60',1,'src::pages::menu']]],
   ['columns_83',['columns',['../namespacesrc_1_1pages_1_1portfolio.html#a9e879b85cb6d07d075f23115f331868d',1,'src::pages::portfolio']]],
   ['cores_84',['cores',['../namespacesrc_1_1pages_1_1portfolio.html#a6d6f32a707e682e3280d8cc5afce0ebb',1,'src::pages::portfolio']]],
-  ['cripto_85',['cripto',['../namespacesrc_1_1pages_1_1investimentos.html#aa03c37336555a478dbe7d0b8e717dc7a',1,'src::pages::investimentos']]]
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
+  ['cotacao_5fdolar_5frelatorio_85',['cotacao_dolar_relatorio',['../namespacesrc_1_1pages_1_1portfolio.html#ab03c136b4ece650819c72f1a9e386faa',1,'src::pages::portfolio']]],
+  ['cotacao_5fformatada_86',['cotacao_formatada',['../namespacesrc_1_1pages_1_1portfolio.html#a13c99503bdb6c1c8e1ca709972015af8',1,'src::pages::portfolio']]],
+  ['cripto_87',['cripto',['../namespacesrc_1_1pages_1_1investimentos.html#aa03c37336555a478dbe7d0b8e717dc7a',1,'src::pages::investimentos']]]
 ];

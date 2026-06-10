@@ -4,7 +4,7 @@ Interface Streamlit para cadastro, edição e visualização de receitas.
 
 import datetime
 import streamlit as st
-from src.services.ui_helpers import exibir_erro_amigavel, feedback_sucesso
+from src.services.ui_helpers import exibir_erro_amigavel, feedback_sucesso, moeda_input
 from src.services.transacao_service import TransacaoService
 st.title("Gerenciamento de Receitas")
 
@@ -46,7 +46,7 @@ with st.container():
 
     col_val, col_data, col_cat = st.columns(3)
     with col_val:
-        valor = st.number_input("Valor (R$)", min_value=0.0, step=10.0, format="%.2f", key=f"{key_prefix}_valor")
+        valor = moeda_input("Valor (R$)", min_value=0.0, key=f"{key_prefix}_valor")
     with col_data:
         data = st.date_input("Data", value=datetime.date.today(), format="DD/MM/YYYY", key=f"{key_prefix}_data")
     with col_cat:
@@ -101,7 +101,7 @@ if st.session_state.receita_editando is not None:
 
             col_val, col_data, col_cat = st.columns(3)
             with col_val:
-                valor_edit = st.number_input("Valor (R$)", value=float(rec["valor"]), min_value=0.0, step=10.0, format="%.2f", key="edit_valor_rec")
+                valor_edit = moeda_input("Valor (R$)", value=float(rec["valor"]), min_value=0.0, key="edit_valor_rec")
             with col_data:
                 try:
                     if "-" in rec["data"]:

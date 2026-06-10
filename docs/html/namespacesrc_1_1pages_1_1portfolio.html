@@ -140,7 +140,7 @@ Variables</h2></td></tr>
 <tr class="memitem:adca0b3702f09452a96d85ceaf3ca1121" id="r_adca0b3702f09452a96d85ceaf3ca1121"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#adca0b3702f09452a96d85ceaf3ca1121">total_atual_inv</a> = <a class="el" href="#a03b1477a0740dbe6e8e931a3f9db8b54">df_investimentos</a>[&quot;valor_atual&quot;].sum()</td></tr>
 <tr class="memitem:af0aa6b15113c913ea83a2d619824d52a" id="r_af0aa6b15113c913ea83a2d619824d52a"><td class="memItemLeft">tuple&#160;</td><td class="memItemRight"><a class="el" href="#af0aa6b15113c913ea83a2d619824d52a">rendimentos_ponderados</a> = (<a class="el" href="#a03b1477a0740dbe6e8e931a3f9db8b54">df_investimentos</a>[&quot;rendimento&quot;] / 100) * <a class="el" href="#a03b1477a0740dbe6e8e931a3f9db8b54">df_investimentos</a>[&quot;valor_investido_brl&quot;]</td></tr>
 <tr class="memitem:a4de47f8b699303e2620bb00376629c4a" id="r_a4de47f8b699303e2620bb00376629c4a"><td class="memItemLeft">tuple&#160;</td><td class="memItemRight"><a class="el" href="#a4de47f8b699303e2620bb00376629c4a">rendimento_medio</a> = (rendimentos_ponderados.sum() / <a class="el" href="#ac24807e74dcf4caef528ec70da4b4e98">total_investido</a>) * 100</td></tr>
-<tr class="memitem:a448ab2c58904546434b41235351bacc9" id="r_a448ab2c58904546434b41235351bacc9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a448ab2c58904546434b41235351bacc9">lucro_total</a> = <a class="el" href="#adca0b3702f09452a96d85ceaf3ca1121">total_atual_inv</a> - <a class="el" href="#ac24807e74dcf4caef528ec70da4b4e98">total_investido</a></td></tr>
+<tr class="memitem:a448ab2c58904546434b41235351bacc9" id="r_a448ab2c58904546434b41235351bacc9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a448ab2c58904546434b41235351bacc9">lucro_total</a> = <a class="el" href="#a03b1477a0740dbe6e8e931a3f9db8b54">df_investimentos</a>[&quot;lucro_prejuizo&quot;].sum()</td></tr>
 <tr class="memitem:a361fe791acaacdd60fc5e41bdc9a2d54" id="r_a361fe791acaacdd60fc5e41bdc9a2d54"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a361fe791acaacdd60fc5e41bdc9a2d54">col1</a></td></tr>
 <tr class="memitem:a727a90cde34ef4a0b31414770611033e" id="r_a727a90cde34ef4a0b31414770611033e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a727a90cde34ef4a0b31414770611033e">col2</a></td></tr>
 <tr class="memitem:a5ec440ef31e34add0fe4ea57c32cbec2" id="r_a5ec440ef31e34add0fe4ea57c32cbec2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5ec440ef31e34add0fe4ea57c32cbec2">col3</a></td></tr>
@@ -148,6 +148,7 @@ Variables</h2></td></tr>
 <tr class="memitem:a36fa946f60249b9f70fee0f0246146ac" id="r_a36fa946f60249b9f70fee0f0246146ac"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a36fa946f60249b9f70fee0f0246146ac">delta</a></td></tr>
 <tr class="memitem:aa8f23f8219583a3fe0f08a9dbd2863b1" id="r_aa8f23f8219583a3fe0f08a9dbd2863b1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa8f23f8219583a3fe0f08a9dbd2863b1">col_rend1</a></td></tr>
 <tr class="memitem:a146e9694a68ea61b330b910e1a7d9eb4" id="r_a146e9694a68ea61b330b910e1a7d9eb4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a146e9694a68ea61b330b910e1a7d9eb4">col_rend2</a></td></tr>
+<tr class="memitem:ab03c136b4ece650819c72f1a9e386faa" id="r_ab03c136b4ece650819c72f1a9e386faa"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab03c136b4ece650819c72f1a9e386faa">cotacao_dolar_relatorio</a> = PortfolioService.cotacao_dolar(<a class="el" href="#af84101004003463c42f13cb3019af7b3">precos</a>)</td></tr>
 <tr class="memitem:aac8c4731d0d11559d7d77d12a98271b3" id="r_aac8c4731d0d11559d7d77d12a98271b3"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aac8c4731d0d11559d7d77d12a98271b3">df_rend</a> = df_investimentos.sort_values(&quot;rendimento&quot;)</td></tr>
 <tr class="memitem:a6d6f32a707e682e3280d8cc5afce0ebb" id="r_a6d6f32a707e682e3280d8cc5afce0ebb"><td class="memItemLeft">list&#160;</td><td class="memItemRight"><a class="el" href="#a6d6f32a707e682e3280d8cc5afce0ebb">cores</a> = [&quot;#e74c3c&quot; if r &lt; 0 else &quot;#2ecc71&quot; for r in <a class="el" href="#aac8c4731d0d11559d7d77d12a98271b3">df_rend</a>[&quot;rendimento&quot;]]</td></tr>
 <tr class="memitem:a09791a3956fafc49cc14a69424a5ddfb" id="r_a09791a3956fafc49cc14a69424a5ddfb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a09791a3956fafc49cc14a69424a5ddfb">fig_rend</a></td></tr>
@@ -157,17 +158,13 @@ Variables</h2></td></tr>
 <tr class="memitem:a8bac7de589c9f9e402c9cf6429654788" id="r_a8bac7de589c9f9e402c9cf6429654788"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a8bac7de589c9f9e402c9cf6429654788">margin</a></td></tr>
 <tr class="memitem:af0c165b1dc0ef485679a850b8229bc28" id="r_af0c165b1dc0ef485679a850b8229bc28"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af0c165b1dc0ef485679a850b8229bc28">height</a></td></tr>
 <tr class="memitem:a3d6d5b35266e8f671aeaffec646f2031" id="r_a3d6d5b35266e8f671aeaffec646f2031"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3d6d5b35266e8f671aeaffec646f2031">width</a></td></tr>
-<tr class="memitem:a6db64cf8cdb5f8cb9db86a7dd0e31e62" id="r_a6db64cf8cdb5f8cb9db86a7dd0e31e62"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6db64cf8cdb5f8cb9db86a7dd0e31e62">df_tabela_resumo</a> = <a class="el" href="#a03b1477a0740dbe6e8e931a3f9db8b54">df_investimentos</a>[[&quot;nome&quot;, &quot;valor_investido_brl&quot;, &quot;valor_atual&quot;, &quot;rendimento&quot;, &quot;lucro_usd&quot;]].copy()</td></tr>
+<tr class="memitem:a6db64cf8cdb5f8cb9db86a7dd0e31e62" id="r_a6db64cf8cdb5f8cb9db86a7dd0e31e62"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6db64cf8cdb5f8cb9db86a7dd0e31e62">df_tabela_resumo</a> = <a class="el" href="#a03b1477a0740dbe6e8e931a3f9db8b54">df_investimentos</a>[[&quot;nome&quot;, &quot;valor_investido_brl&quot;, &quot;valor_atual&quot;, &quot;rendimento&quot;, &quot;lucro_prejuizo&quot;]].copy()</td></tr>
 <tr class="memitem:a9e879b85cb6d07d075f23115f331868d" id="r_a9e879b85cb6d07d075f23115f331868d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9e879b85cb6d07d075f23115f331868d">columns</a></td></tr>
 <tr class="memitem:a414b2ec1718d7ca823b1fd0c6f0d52b4" id="r_a414b2ec1718d7ca823b1fd0c6f0d52b4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a414b2ec1718d7ca823b1fd0c6f0d52b4">hide_index</a></td></tr>
+<tr class="memitem:a13c99503bdb6c1c8e1ca709972015af8" id="r_a13c99503bdb6c1c8e1ca709972015af8"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#a13c99503bdb6c1c8e1ca709972015af8">cotacao_formatada</a> = f&quot;{cotacao_dolar_relatorio:.2f}&quot;.replace(&quot;.&quot;, &quot;,&quot;)</td></tr>
 <tr class="memitem:a6b900e058f61c73170ad809931d0d613" id="r_a6b900e058f61c73170ad809931d0d613"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6b900e058f61c73170ad809931d0d613">df_exibicao</a> = df_inv.copy()</td></tr>
-<<<<<<< HEAD
-<tr class="memitem:a1488711f17699328f8d4d3d88e462abd" id="r_a1488711f17699328f8d4d3d88e462abd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1488711f17699328f8d4d3d88e462abd">df_tabela</a> = <a class="el" href="#a6b900e058f61c73170ad809931d0d613">df_exibicao</a>[[&quot;nome&quot;, &quot;tipo&quot;, &quot;Ação&quot;, &quot;quantidade&quot;, &quot;Data Compra&quot;, &quot;Data Venda&quot;, &quot;valor_investido_brl&quot;, &quot;Retorno Calculado&quot;, &quot;Retorno Real&quot;, &quot;lucro_usd&quot;, &quot;ir_status&quot;]].copy()</td></tr>
-<tr class="memitem:ab0ad38df1cd24aa568bc588f132f1ded" id="r_ab0ad38df1cd24aa568bc588f132f1ded"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab0ad38df1cd24aa568bc588f132f1ded">event</a></td></tr>
-=======
 <tr class="memitem:a1c35c0e06ab15bd41374697e45eb5414" id="r_a1c35c0e06ab15bd41374697e45eb5414"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1c35c0e06ab15bd41374697e45eb5414">axis</a></td></tr>
-<tr class="memitem:a1488711f17699328f8d4d3d88e462abd" id="r_a1488711f17699328f8d4d3d88e462abd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1488711f17699328f8d4d3d88e462abd">df_tabela</a> = <a class="el" href="#a6b900e058f61c73170ad809931d0d613">df_exibicao</a>[[&quot;nome&quot;, &quot;tipo&quot;, &quot;Ação&quot;, &quot;quantidade&quot;, &quot;Data Compra&quot;, &quot;Data Venda&quot;, &quot;valor_investido_brl&quot;, &quot;Retorno Calculado&quot;, &quot;Retorno Real&quot;, &quot;lucro_usd&quot;, &quot;ir_status&quot;]].copy()</td></tr>
->>>>>>> 6dbe0fac42d9a8c2637082fe62f95ec70e85f9f6
+<tr class="memitem:a1488711f17699328f8d4d3d88e462abd" id="r_a1488711f17699328f8d4d3d88e462abd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1488711f17699328f8d4d3d88e462abd">df_tabela</a> = <a class="el" href="#a6b900e058f61c73170ad809931d0d613">df_exibicao</a>[[&quot;nome&quot;, &quot;tipo&quot;, &quot;Ação&quot;, &quot;quantidade&quot;, &quot;Data Compra&quot;, &quot;Data Venda&quot;, &quot;valor_investido_brl&quot;, &quot;Retorno Calculado&quot;, &quot;Retorno Real&quot;, &quot;lucro_usd_fmt&quot;, &quot;ir_status&quot;]].copy()</td></tr>
 <tr class="memitem:a563f518ed5336a25b5c9a69181334e9b" id="r_a563f518ed5336a25b5c9a69181334e9b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a563f518ed5336a25b5c9a69181334e9b">col_dist1</a></td></tr>
 <tr class="memitem:a44e4f7e262cfe70d2e8436aa1ae09145" id="r_a44e4f7e262cfe70d2e8436aa1ae09145"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a44e4f7e262cfe70d2e8436aa1ae09145">col_dist2</a></td></tr>
 <tr class="memitem:ac07801b8b9274d2b4cb2315e376c7e23" id="r_ac07801b8b9274d2b4cb2315e376c7e23"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac07801b8b9274d2b4cb2315e376c7e23">df_tipo</a> = df_investimentos.groupby(&quot;tipo&quot;)[&quot;valor_atual&quot;].sum().reset_index()</td></tr>
@@ -181,10 +178,10 @@ Variables</h2></td></tr>
 <tr class="memitem:aa92cf6ef66b5cda13210aeb04671cd11" id="r_aa92cf6ef66b5cda13210aeb04671cd11"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa92cf6ef66b5cda13210aeb04671cd11">tab_corr</a></td></tr>
 <tr class="memitem:acb26f246a34b0fe99572dba7b3408c0e" id="r_acb26f246a34b0fe99572dba7b3408c0e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acb26f246a34b0fe99572dba7b3408c0e">tab_pred</a></td></tr>
 <tr class="memitem:aeee6b081d0dc22badcc6c0336fb24b69" id="r_aeee6b081d0dc22badcc6c0336fb24b69"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aeee6b081d0dc22badcc6c0336fb24b69">tab_ia</a></td></tr>
-<tr class="memitem:a7092425d83c9264cd28f7786f5173adc" id="r_a7092425d83c9264cd28f7786f5173adc"><td class="memItemLeft">list&#160;</td><td class="memItemRight"><a class="el" href="#a7092425d83c9264cd28f7786f5173adc">ativos_otimizaveis</a></td></tr>
+<tr class="memitem:a4c810505344b0c20e93ab2e7a5a4ecf6" id="r_a4c810505344b0c20e93ab2e7a5a4ecf6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4c810505344b0c20e93ab2e7a5a4ecf6">ativos_otimizaveis</a></td></tr>
 <tr class="memitem:a254198f047242c5bf95149d8359012c4" id="r_a254198f047242c5bf95149d8359012c4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a254198f047242c5bf95149d8359012c4">expanded</a></td></tr>
 <tr class="memitem:a336355282431a19f4bd31259c55fac47" id="r_a336355282431a19f4bd31259c55fac47"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a336355282431a19f4bd31259c55fac47">type</a></td></tr>
-<tr class="memitem:a006dfc1e018c4b23e2b434b513380271" id="r_a006dfc1e018c4b23e2b434b513380271"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a006dfc1e018c4b23e2b434b513380271">resultado_markowitz</a> = otimizar_portfolio(<a class="el" href="#a7092425d83c9264cd28f7786f5173adc">ativos_otimizaveis</a>)</td></tr>
+<tr class="memitem:a006dfc1e018c4b23e2b434b513380271" id="r_a006dfc1e018c4b23e2b434b513380271"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a006dfc1e018c4b23e2b434b513380271">resultado_markowitz</a> = otimizar_portfolio(<a class="el" href="#a4c810505344b0c20e93ab2e7a5a4ecf6">ativos_otimizaveis</a>)</td></tr>
 <tr class="memitem:a67cb5abd327ec4a79a62cfb30f003ef8" id="r_a67cb5abd327ec4a79a62cfb30f003ef8"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a67cb5abd327ec4a79a62cfb30f003ef8">pesos</a> = <a class="el" href="#a006dfc1e018c4b23e2b434b513380271">resultado_markowitz</a>[&quot;pesos&quot;]</td></tr>
 <tr class="memitem:aad8669d66be8d8f039a198a9036fb29a" id="r_aad8669d66be8d8f039a198a9036fb29a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aad8669d66be8d8f039a198a9036fb29a">c1</a></td></tr>
 <tr class="memitem:ad823dc15af545411e1dcfae49f382076" id="r_ad823dc15af545411e1dcfae49f382076"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad823dc15af545411e1dcfae49f382076">c2</a></td></tr>
@@ -198,23 +195,23 @@ Variables</h2></td></tr>
 <tr class="memitem:ab4180e6bddc4d68214297c91cdf4dcaa" id="r_ab4180e6bddc4d68214297c91cdf4dcaa"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab4180e6bddc4d68214297c91cdf4dcaa">fronteira</a> = resultado_markowitz.get(&quot;fronteira_eficiente&quot;, [])</td></tr>
 <tr class="memitem:a279eeb07339776a12832a1f240d4b8d5" id="r_a279eeb07339776a12832a1f240d4b8d5"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a279eeb07339776a12832a1f240d4b8d5">df_fronteira</a> = pd.DataFrame(<a class="el" href="#ab4180e6bddc4d68214297c91cdf4dcaa">fronteira</a>)</td></tr>
 <tr class="memitem:accee5c6c6248e4a975efa489805fe191" id="r_accee5c6c6248e4a975efa489805fe191"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#accee5c6c6248e4a975efa489805fe191">fig_front</a></td></tr>
-<tr class="memitem:af40aa55c36102c0f2dc792ed2a00c1ca" id="r_af40aa55c36102c0f2dc792ed2a00c1ca"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af40aa55c36102c0f2dc792ed2a00c1ca">df_rv</a> = <a class="el" href="#a03b1477a0740dbe6e8e931a3f9db8b54">df_investimentos</a>[<a class="el" href="#a03b1477a0740dbe6e8e931a3f9db8b54">df_investimentos</a>[&quot;nome&quot;].isin(<a class="el" href="#a7092425d83c9264cd28f7786f5173adc">ativos_otimizaveis</a>)]</td></tr>
+<tr class="memitem:af40aa55c36102c0f2dc792ed2a00c1ca" id="r_af40aa55c36102c0f2dc792ed2a00c1ca"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af40aa55c36102c0f2dc792ed2a00c1ca">df_rv</a> = <a class="el" href="#a03b1477a0740dbe6e8e931a3f9db8b54">df_investimentos</a>[<a class="el" href="#a03b1477a0740dbe6e8e931a3f9db8b54">df_investimentos</a>[&quot;nome&quot;].isin(<a class="el" href="#a4c810505344b0c20e93ab2e7a5a4ecf6">ativos_otimizaveis</a>)]</td></tr>
 <tr class="memitem:ae959a610c9d49fecad8baa191fe2aad4" id="r_ae959a610c9d49fecad8baa191fe2aad4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae959a610c9d49fecad8baa191fe2aad4">total_rv</a> = <a class="el" href="#af40aa55c36102c0f2dc792ed2a00c1ca">df_rv</a>[&quot;valor_atual&quot;].sum()</td></tr>
 <tr class="memitem:a3ca5b031b6727db2cf85fef95a2a7021" id="r_a3ca5b031b6727db2cf85fef95a2a7021"><td class="memItemLeft">list&#160;</td><td class="memItemRight"><a class="el" href="#a3ca5b031b6727db2cf85fef95a2a7021">alertas</a> = []</td></tr>
 <tr class="memitem:a285411099aa455e229d88dac55a5e60b" id="r_a285411099aa455e229d88dac55a5e60b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a285411099aa455e229d88dac55a5e60b">valor_atual_ativo</a> = <a class="el" href="#af40aa55c36102c0f2dc792ed2a00c1ca">df_rv</a>[<a class="el" href="#af40aa55c36102c0f2dc792ed2a00c1ca">df_rv</a>[&quot;nome&quot;] == ativo][&quot;valor_atual&quot;].sum()</td></tr>
 <tr class="memitem:a5333078c3df3d7ee5deb9b933ced10ee" id="r_a5333078c3df3d7ee5deb9b933ced10ee"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5333078c3df3d7ee5deb9b933ced10ee">peso_atual</a> = <a class="el" href="#a285411099aa455e229d88dac55a5e60b">valor_atual_ativo</a> / <a class="el" href="#ae959a610c9d49fecad8baa191fe2aad4">total_rv</a></td></tr>
 <tr class="memitem:a7d0b9788c09f062ba9e25534d5f0db4e" id="r_a7d0b9788c09f062ba9e25534d5f0db4e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7d0b9788c09f062ba9e25534d5f0db4e">diferenca</a> = peso_ideal - <a class="el" href="#a5333078c3df3d7ee5deb9b933ced10ee">peso_atual</a></td></tr>
 <tr class="memitem:af32306a982a1d57c0290e059cfa69d1c" id="r_af32306a982a1d57c0290e059cfa69d1c"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#af32306a982a1d57c0290e059cfa69d1c">acao</a> = &quot;COMPRAR&quot; if <a class="el" href="#a7d0b9788c09f062ba9e25534d5f0db4e">diferenca</a> &gt; 0 else &quot;VENDER&quot;</td></tr>
-<tr class="memitem:a55178b63953d6e09ab45c42e3b19c929" id="r_a55178b63953d6e09ab45c42e3b19c929"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a55178b63953d6e09ab45c42e3b19c929">matriz</a> = calcular_matriz_correlacao(<a class="el" href="#a7092425d83c9264cd28f7786f5173adc">ativos_otimizaveis</a>)</td></tr>
+<tr class="memitem:a55178b63953d6e09ab45c42e3b19c929" id="r_a55178b63953d6e09ab45c42e3b19c929"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a55178b63953d6e09ab45c42e3b19c929">matriz</a> = calcular_matriz_correlacao(<a class="el" href="#a4c810505344b0c20e93ab2e7a5a4ecf6">ativos_otimizaveis</a>)</td></tr>
 <tr class="memitem:a21a862ba63a77dc404a54edd4abbaf37" id="r_a21a862ba63a77dc404a54edd4abbaf37"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a21a862ba63a77dc404a54edd4abbaf37">fig_corr</a></td></tr>
-<tr class="memitem:a74baef1e6c179c19232298009d7d334d" id="r_a74baef1e6c179c19232298009d7d334d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a74baef1e6c179c19232298009d7d334d">sugestoes</a> = sugerir_ativos_descorrelacionados(<a class="el" href="#a7092425d83c9264cd28f7786f5173adc">ativos_otimizaveis</a>)</td></tr>
+<tr class="memitem:a74baef1e6c179c19232298009d7d334d" id="r_a74baef1e6c179c19232298009d7d334d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a74baef1e6c179c19232298009d7d334d">sugestoes</a> = sugerir_ativos_descorrelacionados(<a class="el" href="#a4c810505344b0c20e93ab2e7a5a4ecf6">ativos_otimizaveis</a>)</td></tr>
 <tr class="memitem:af04029f6df56f7ec7524c611f04867ea" id="r_af04029f6df56f7ec7524c611f04867ea"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af04029f6df56f7ec7524c611f04867ea">df_sug</a> = pd.DataFrame(<a class="el" href="#a74baef1e6c179c19232298009d7d334d">sugestoes</a>)</td></tr>
 <tr class="memitem:ae3965eeffd56e719e047764f44330eb4" id="r_ae3965eeffd56e719e047764f44330eb4"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ae3965eeffd56e719e047764f44330eb4">retorno_base</a> = 0.10</td></tr>
 <tr class="memitem:acc1f3c1a5df85985e818fea390aca495" id="r_acc1f3c1a5df85985e818fea390aca495"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#acc1f3c1a5df85985e818fea390aca495">risco_base</a> = 0.15</td></tr>
 <tr class="memitem:a2d989ebb49a7a01e3d27787502c73dc7" id="r_a2d989ebb49a7a01e3d27787502c73dc7"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2d989ebb49a7a01e3d27787502c73dc7">col_form1</a></td></tr>
 <tr class="memitem:a78dac5faa4a80c8099a2267976f04e25" id="r_a78dac5faa4a80c8099a2267976f04e25"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a78dac5faa4a80c8099a2267976f04e25">col_form2</a></td></tr>
 <tr class="memitem:a509bee56fafbb38a5812c28a78642452" id="r_a509bee56fafbb38a5812c28a78642452"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a509bee56fafbb38a5812c28a78642452">anos_projecao</a> = col_form1.slider(&quot;Anos de Projeção&quot;, min_value=1, max_value=30, value=5)</td></tr>
-<tr class="memitem:ac7981b8dd205026b58ee23c5eba3b96b" id="r_ac7981b8dd205026b58ee23c5eba3b96b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac7981b8dd205026b58ee23c5eba3b96b">aporte_anual</a> = col_form2.number_input(&quot;Aporte Anual Estimado (R$)&quot;, min_value=0.0, value=0.0, step=1000.0, format=&quot;%.2f&quot;)</td></tr>
+<tr class="memitem:ac7981b8dd205026b58ee23c5eba3b96b" id="r_ac7981b8dd205026b58ee23c5eba3b96b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac7981b8dd205026b58ee23c5eba3b96b">aporte_anual</a> = moeda_input(&quot;Aporte Anual Estimado (R$)&quot;, min_value=0.0, key=&quot;aporte_anual_estimado&quot;)</td></tr>
 <tr class="memitem:a7c92e94d8f7f5eb9f56372d4e8c84f3b" id="r_a7c92e94d8f7f5eb9f56372d4e8c84f3b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7c92e94d8f7f5eb9f56372d4e8c84f3b">df_proj</a> = gerar_projecao_crescimento(<a class="el" href="#adca0b3702f09452a96d85ceaf3ca1121">total_atual_inv</a>, <a class="el" href="#ae3965eeffd56e719e047764f44330eb4">retorno_base</a>, <a class="el" href="#acc1f3c1a5df85985e818fea390aca495">risco_base</a>, <a class="el" href="#a509bee56fafbb38a5812c28a78642452">anos_projecao</a>, <a class="el" href="#ac7981b8dd205026b58ee23c5eba3b96b">aporte_anual</a>)</td></tr>
 <tr class="memitem:a52f43c4724d40e38404725f977cc9e71" id="r_a52f43c4724d40e38404725f977cc9e71"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a52f43c4724d40e38404725f977cc9e71">fig_proj</a> = go.Figure()</td></tr>
 <tr class="memitem:acd963ca8623c93052d2bb7f931753465" id="r_acd963ca8623c93052d2bb7f931753465"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acd963ca8623c93052d2bb7f931753465">hovermode</a></td></tr>
@@ -307,29 +304,29 @@ Dashboard de carteira com análise de rendimento, distribuição e projeções.
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">src.pages.portfolio.aporte_anual = col_form2.number_input(&quot;Aporte Anual Estimado (R$)&quot;, min_value=0.0, value=0.0, step=1000.0, format=&quot;%.2f&quot;)</td>
+          <td class="memname">src.pages.portfolio.aporte_anual = moeda_input(&quot;Aporte Anual Estimado (R$)&quot;, min_value=0.0, key=&quot;aporte_anual_estimado&quot;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="a7092425d83c9264cd28f7786f5173adc" name="a7092425d83c9264cd28f7786f5173adc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7092425d83c9264cd28f7786f5173adc">&#9670;&#160;</a></span>ativos_otimizaveis</h2>
+<a id="a4c810505344b0c20e93ab2e7a5a4ecf6" name="a4c810505344b0c20e93ab2e7a5a4ecf6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c810505344b0c20e93ab2e7a5a4ecf6">&#9670;&#160;</a></span>ativos_otimizaveis</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">list src.pages.portfolio.ativos_otimizaveis</td>
+          <td class="memname">src.pages.portfolio.ativos_otimizaveis</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Initial value:</b><div class="fragment"><div class="line">=  [</div>
+<b>Initial value:</b><div class="fragment"><div class="line">=  list(dict.fromkeys([</div>
 <div class="line">        inv[<span class="stringliteral">&quot;nome&quot;</span>] <span class="keywordflow">for</span> inv <span class="keywordflow">in</span> investimentos_dicts </div>
 <div class="line">        <span class="keywordflow">if</span> inv[<span class="stringliteral">&quot;tipo&quot;</span>].lower() <span class="keywordflow">in</span> [<span class="stringliteral">&quot;ação&quot;</span>, <span class="stringliteral">&quot;acao&quot;</span>, <span class="stringliteral">&quot;fii&quot;</span>, <span class="stringliteral">&quot;etf&quot;</span>, <span class="stringliteral">&quot;bdr&quot;</span>, <span class="stringliteral">&quot;criptomoeda&quot;</span>]</div>
 <div class="line">        <span class="keywordflow">and</span> inv.get(<span class="stringliteral">&quot;status&quot;</span>, <span class="stringliteral">&quot;Ativo&quot;</span>) != <span class="stringliteral">&quot;Vendido&quot;</span></div>
-<div class="line">    ]</div>
+<div class="line">    ]))</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -543,6 +540,34 @@ Dashboard de carteira com análise de rendimento, distribuição e projeções.
 
 </div>
 </div>
+<a id="ab03c136b4ece650819c72f1a9e386faa" name="ab03c136b4ece650819c72f1a9e386faa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab03c136b4ece650819c72f1a9e386faa">&#9670;&#160;</a></span>cotacao_dolar_relatorio</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.pages.portfolio.cotacao_dolar_relatorio = PortfolioService.cotacao_dolar(<a class="el" href="#af84101004003463c42f13cb3019af7b3">precos</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a13c99503bdb6c1c8e1ca709972015af8" name="a13c99503bdb6c1c8e1ca709972015af8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13c99503bdb6c1c8e1ca709972015af8">&#9670;&#160;</a></span>cotacao_formatada</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">str src.pages.portfolio.cotacao_formatada = f&quot;{cotacao_dolar_relatorio:.2f}&quot;.replace(&quot;.&quot;, &quot;,&quot;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a36fa946f60249b9f70fee0f0246146ac" name="a36fa946f60249b9f70fee0f0246146ac"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a36fa946f60249b9f70fee0f0246146ac">&#9670;&#160;</a></span>delta</h2>
 
@@ -680,7 +705,7 @@ Dashboard de carteira com análise de rendimento, distribuição e projeções.
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">src.pages.portfolio.df_rv = <a class="el" href="#a03b1477a0740dbe6e8e931a3f9db8b54">df_investimentos</a>[<a class="el" href="#a03b1477a0740dbe6e8e931a3f9db8b54">df_investimentos</a>[&quot;nome&quot;].isin(<a class="el" href="#a7092425d83c9264cd28f7786f5173adc">ativos_otimizaveis</a>)]</td>
+          <td class="memname">src.pages.portfolio.df_rv = <a class="el" href="#a03b1477a0740dbe6e8e931a3f9db8b54">df_investimentos</a>[<a class="el" href="#a03b1477a0740dbe6e8e931a3f9db8b54">df_investimentos</a>[&quot;nome&quot;].isin(<a class="el" href="#a4c810505344b0c20e93ab2e7a5a4ecf6">ativos_otimizaveis</a>)]</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -708,7 +733,7 @@ Dashboard de carteira com análise de rendimento, distribuição e projeções.
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">src.pages.portfolio.df_tabela = <a class="el" href="#a6b900e058f61c73170ad809931d0d613">df_exibicao</a>[[&quot;nome&quot;, &quot;tipo&quot;, &quot;Ação&quot;, &quot;quantidade&quot;, &quot;Data Compra&quot;, &quot;Data Venda&quot;, &quot;valor_investido_brl&quot;, &quot;Retorno Calculado&quot;, &quot;Retorno Real&quot;, &quot;lucro_usd&quot;, &quot;ir_status&quot;]].copy()</td>
+          <td class="memname">src.pages.portfolio.df_tabela = <a class="el" href="#a6b900e058f61c73170ad809931d0d613">df_exibicao</a>[[&quot;nome&quot;, &quot;tipo&quot;, &quot;Ação&quot;, &quot;quantidade&quot;, &quot;Data Compra&quot;, &quot;Data Venda&quot;, &quot;valor_investido_brl&quot;, &quot;Retorno Calculado&quot;, &quot;Retorno Real&quot;, &quot;lucro_usd_fmt&quot;, &quot;ir_status&quot;]].copy()</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -722,7 +747,7 @@ Dashboard de carteira com análise de rendimento, distribuição e projeções.
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">src.pages.portfolio.df_tabela_resumo = <a class="el" href="#a03b1477a0740dbe6e8e931a3f9db8b54">df_investimentos</a>[[&quot;nome&quot;, &quot;valor_investido_brl&quot;, &quot;valor_atual&quot;, &quot;rendimento&quot;, &quot;lucro_usd&quot;]].copy()</td>
+          <td class="memname">src.pages.portfolio.df_tabela_resumo = <a class="el" href="#a03b1477a0740dbe6e8e931a3f9db8b54">df_investimentos</a>[[&quot;nome&quot;, &quot;valor_investido_brl&quot;, &quot;valor_atual&quot;, &quot;rendimento&quot;, &quot;lucro_prejuizo&quot;]].copy()</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -755,27 +780,6 @@ Dashboard de carteira com análise de rendimento, distribuição e projeções.
       </table>
 </div><div class="memdoc">
 
-</div>
-</div>
-<a id="ab0ad38df1cd24aa568bc588f132f1ded" name="ab0ad38df1cd24aa568bc588f132f1ded"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab0ad38df1cd24aa568bc588f132f1ded">&#9670;&#160;</a></span>event</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">src.pages.portfolio.event</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Initial value:</b><div class="fragment"><div class="line"><span class="lineno">    1</span>=  st.dataframe(</div>
-<div class="line"><span class="lineno">    2</span>        df_tabela,</div>
-<div class="line"><span class="lineno">    3</span>        width=<span class="stringliteral">&quot;stretch&quot;</span>,</div>
-<div class="line"><span class="lineno">    4</span>        hide_index=<span class="keyword">True</span>,</div>
-<div class="line"><span class="lineno">    5</span>        on_select=<span class="stringliteral">&quot;rerun&quot;</span>,</div>
-<div class="line"><span class="lineno">    6</span>        selection_mode=<span class="stringliteral">&quot;single-row&quot;</span></div>
-<div class="line"><span class="lineno">    7</span>    )</div>
-</div><!-- fragment -->
 </div>
 </div>
 <a id="a254198f047242c5bf95149d8359012c4" name="a254198f047242c5bf95149d8359012c4"></a>
@@ -1056,7 +1060,7 @@ Dashboard de carteira com análise de rendimento, distribuição e projeções.
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">src.pages.portfolio.lucro_total = <a class="el" href="#adca0b3702f09452a96d85ceaf3ca1121">total_atual_inv</a> - <a class="el" href="#ac24807e74dcf4caef528ec70da4b4e98">total_investido</a></td>
+          <td class="memname">src.pages.portfolio.lucro_total = <a class="el" href="#a03b1477a0740dbe6e8e931a3f9db8b54">df_investimentos</a>[&quot;lucro_prejuizo&quot;].sum()</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1084,7 +1088,7 @@ Dashboard de carteira com análise de rendimento, distribuição e projeções.
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">src.pages.portfolio.matriz = calcular_matriz_correlacao(<a class="el" href="#a7092425d83c9264cd28f7786f5173adc">ativos_otimizaveis</a>)</td>
+          <td class="memname">src.pages.portfolio.matriz = calcular_matriz_correlacao(<a class="el" href="#a4c810505344b0c20e93ab2e7a5a4ecf6">ativos_otimizaveis</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1266,7 +1270,7 @@ Dashboard de carteira com análise de rendimento, distribuição e projeções.
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">src.pages.portfolio.resultado_markowitz = otimizar_portfolio(<a class="el" href="#a7092425d83c9264cd28f7786f5173adc">ativos_otimizaveis</a>)</td>
+          <td class="memname">src.pages.portfolio.resultado_markowitz = otimizar_portfolio(<a class="el" href="#a4c810505344b0c20e93ab2e7a5a4ecf6">ativos_otimizaveis</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1350,7 +1354,7 @@ Dashboard de carteira com análise de rendimento, distribuição e projeções.
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">src.pages.portfolio.sugestoes = sugerir_ativos_descorrelacionados(<a class="el" href="#a7092425d83c9264cd28f7786f5173adc">ativos_otimizaveis</a>)</td>
+          <td class="memname">src.pages.portfolio.sugestoes = sugerir_ativos_descorrelacionados(<a class="el" href="#a4c810505344b0c20e93ab2e7a5a4ecf6">ativos_otimizaveis</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">

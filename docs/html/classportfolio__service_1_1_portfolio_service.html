@@ -125,7 +125,11 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memitem:ac08352dfb8d095280c5764c134c920d5" id="r_ac08352dfb8d095280c5764c134c920d5"><td class="memItemLeft">list[str]&#160;</td><td class="memItemRight"><a class="el" href="#ac08352dfb8d095280c5764c134c920d5">chaves_cotacao</a> (investimento)</td></tr>
 <tr class="memitem:a237ad9419cf8d3e604d0c7428fd6d748" id="r_a237ad9419cf8d3e604d0c7428fd6d748"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#a237ad9419cf8d3e604d0c7428fd6d748">ticker_cotacao</a> (investimento)</td></tr>
 <tr class="memitem:aad1d17b1618ba98be3dec972a16e4a51" id="r_aad1d17b1618ba98be3dec972a16e4a51"><td class="memItemLeft">float|None&#160;</td><td class="memItemRight"><a class="el" href="#aad1d17b1618ba98be3dec972a16e4a51">obter_preco_cotacao</a> (investimento, dict[str, Any]|None precos)</td></tr>
-<tr class="memitem:ae486a029a84ec69a5ea2f48b74db743d" id="r_ae486a029a84ec69a5ea2f48b74db743d"><td class="memItemLeft">float|None&#160;</td><td class="memItemRight"><a class="el" href="#ae486a029a84ec69a5ea2f48b74db743d">cotacao_dolar</a> (dict[str, Any]|None precos, float|None default=5.0)</td></tr>
+<tr class="memitem:a66e2c708828641a975e2233ad972bfa3" id="r_a66e2c708828641a975e2233ad972bfa3"><td class="memItemLeft">float|None&#160;</td><td class="memItemRight"><a class="el" href="#a66e2c708828641a975e2233ad972bfa3">obter_preco_no_mapa</a> (investimento, dict[str, Any]|None precos)</td></tr>
+<tr class="memitem:a1e2821b54386049ce2320a78da56f30e" id="r_a1e2821b54386049ce2320a78da56f30e"><td class="memItemLeft">float|None&#160;</td><td class="memItemRight"><a class="el" href="#a1e2821b54386049ce2320a78da56f30e">obter_preco_historico</a> (str ticker, data_referencia, int janela_dias=7)</td></tr>
+<tr class="memitem:abbe0081654ceb98bb5a53852a4333d45" id="r_abbe0081654ceb98bb5a53852a4333d45"><td class="memItemLeft">float|None&#160;</td><td class="memItemRight"><a class="el" href="#abbe0081654ceb98bb5a53852a4333d45">obter_preco_historico_investimento</a> (investimento, data_referencia, int janela_dias=7)</td></tr>
+<tr class="memitem:a0232f58d7975063857e1cb21fcee9528" id="r_a0232f58d7975063857e1cb21fcee9528"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a0232f58d7975063857e1cb21fcee9528">calcular_proventos_recebidos</a> (investimento)</td></tr>
+<tr class="memitem:a77b45a0e0cf9948620adfcf0d5a44ae8" id="r_a77b45a0e0cf9948620adfcf0d5a44ae8"><td class="memItemLeft">float|None&#160;</td><td class="memItemRight"><a class="el" href="#a77b45a0e0cf9948620adfcf0d5a44ae8">cotacao_dolar</a> (dict[str, Any]|None precos, float|None default=5.0, bool usar_cache=True)</td></tr>
 <tr class="memitem:ae0ba9bc871d62f4ab9e60263a3976077" id="r_ae0ba9bc871d62f4ab9e60263a3976077"><td class="memItemLeft">list[str]&#160;</td><td class="memItemRight"><a class="el" href="#ae0ba9bc871d62f4ab9e60263a3976077">extrair_tickers_cotacao</a> (Iterable[dict[str, Any]] investimentos)</td></tr>
 <tr class="memitem:a93ddf12ee38231aa4db077db1834da1f" id="r_a93ddf12ee38231aa4db077db1834da1f"><td class="memItemLeft">tuple[list[str], list[str]]&#160;</td><td class="memItemRight"><a class="el" href="#a93ddf12ee38231aa4db077db1834da1f">extrair_tickers_pendentes</a> (Iterable[dict[str, Any]] investimentos, dict[str, Any]|None precos=None, bool forcar=False)</td></tr>
 <tr class="memitem:ac15bede655829530aef427dc7e89a2da" id="r_ac15bede655829530aef427dc7e89a2da"><td class="memItemLeft">dict[str, Any]&#160;</td><td class="memItemRight"><a class="el" href="#ac15bede655829530aef427dc7e89a2da">buscar_precos_pendentes</a> (Iterable[dict[str, Any]] investimentos, dict[str, Any]|None precos_existentes=None, bool forcar=False)</td></tr>
@@ -139,9 +143,36 @@ Static Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pro-static-methods" class="groupheader"><a id="pro-static-methods" name="pro-static-methods"></a>
 Static Protected Member Functions</h2></td></tr>
 <tr class="memitem:a857e4889c06895f807798494ff06ff2d" id="r_a857e4889c06895f807798494ff06ff2d"><td class="memItemLeft">float|None&#160;</td><td class="memItemRight"><a class="el" href="#a857e4889c06895f807798494ff06ff2d">_preco_valido</a> (valor)</td></tr>
+<tr class="memitem:ad0412ac6e1185230aad5121fcef3f630" id="r_ad0412ac6e1185230aad5121fcef3f630"><td class="memItemLeft">date|None&#160;</td><td class="memItemRight"><a class="el" href="#ad0412ac6e1185230aad5121fcef3f630">_parse_data</a> (valor)</td></tr>
+<tr class="memitem:a75ce4c065594e250de2503662153d428" id="r_a75ce4c065594e250de2503662153d428"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a75ce4c065594e250de2503662153d428">_tipo_recebe_proventos</a> (str tipo)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><pre class="fragment">Serviço de carteira para marcação a mercado e saneamento de registros.</pre> </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ad0412ac6e1185230aad5121fcef3f630" name="ad0412ac6e1185230aad5121fcef3f630"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0412ac6e1185230aad5121fcef3f630">&#9670;&#160;</a></span>_parse_data()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> date | None portfolio_service.PortfolioService._parse_data </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>valor</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a857e4889c06895f807798494ff06ff2d" name="a857e4889c06895f807798494ff06ff2d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a857e4889c06895f807798494ff06ff2d">&#9670;&#160;</a></span>_preco_valido()</h2>
 
@@ -155,6 +186,31 @@ Static Protected Member Functions</h2></td></tr>
           <td class="memname"> float | None portfolio_service.PortfolioService._preco_valido </td>
           <td>(</td>
           <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>valor</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a75ce4c065594e250de2503662153d428" name="a75ce4c065594e250de2503662153d428"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75ce4c065594e250de2503662153d428">&#9670;&#160;</a></span>_tipo_recebe_proventos()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> bool portfolio_service.PortfolioService._tipo_recebe_proventos </td>
+          <td>(</td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>tipo</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -249,6 +305,31 @@ Static Protected Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 <pre class="fragment">Calcula o preço médio ponderado pela quantidade dos aportes.</pre> 
+</div>
+</div>
+<a id="a0232f58d7975063857e1cb21fcee9528" name="a0232f58d7975063857e1cb21fcee9528"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0232f58d7975063857e1cb21fcee9528">&#9670;&#160;</a></span>calcular_proventos_recebidos()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> float portfolio_service.PortfolioService.calcular_proventos_recebidos </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>investimento</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<pre class="fragment">Calcula proventos recebidos desde a compra, respeitando aportes.</pre> 
 </div>
 </div>
 <a id="acd3eaa8134b160496df7a21c9b2d3bd8" name="acd3eaa8134b160496df7a21c9b2d3bd8"></a>
@@ -364,8 +445,8 @@ Static Protected Member Functions</h2></td></tr>
 <pre class="fragment">Retorna chaves possiveis para localizar a cotacao de um ativo.</pre> 
 </div>
 </div>
-<a id="ae486a029a84ec69a5ea2f48b74db743d" name="ae486a029a84ec69a5ea2f48b74db743d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae486a029a84ec69a5ea2f48b74db743d">&#9670;&#160;</a></span>cotacao_dolar()</h2>
+<a id="a77b45a0e0cf9948620adfcf0d5a44ae8" name="a77b45a0e0cf9948620adfcf0d5a44ae8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77b45a0e0cf9948620adfcf0d5a44ae8">&#9670;&#160;</a></span>cotacao_dolar()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -381,7 +462,12 @@ Static Protected Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float | None </td>          <td class="paramname"><span class="paramname"><em>default</em></span><span class="paramdefsep"> = </span><span class="paramdefval">5.0</span>&#160;)</td>
+          <td class="paramtype">float | None </td>          <td class="paramname"><span class="paramname"><em>default</em></span><span class="paramdefsep"> = </span><span class="paramdefval">5.0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool </td>          <td class="paramname"><span class="paramname"><em>usar_cache</em></span><span class="paramdefsep"> = </span><span class="paramdefval">True</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -504,6 +590,107 @@ Static Protected Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 <pre class="fragment">Busca o preco atual no mapa de cotacoes e no cache local.</pre> 
+</div>
+</div>
+<a id="a1e2821b54386049ce2320a78da56f30e" name="a1e2821b54386049ce2320a78da56f30e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e2821b54386049ce2320a78da56f30e">&#9670;&#160;</a></span>obter_preco_historico()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> float | None portfolio_service.PortfolioService.obter_preco_historico </td>
+          <td>(</td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>ticker</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>data_referencia</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int </td>          <td class="paramname"><span class="paramname"><em>janela_dias</em></span><span class="paramdefsep"> = </span><span class="paramdefval">7</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<pre class="fragment">Busca o primeiro fechamento disponivel a partir da data informada.
+
+Esta funcao nao cai para cotacao atual/cache: quando nao ha historico
+para a janela solicitada, retorna None para evitar sugestoes enganosas.
+</pre> 
+</div>
+</div>
+<a id="abbe0081654ceb98bb5a53852a4333d45" name="abbe0081654ceb98bb5a53852a4333d45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbe0081654ceb98bb5a53852a4333d45">&#9670;&#160;</a></span>obter_preco_historico_investimento()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> float | None portfolio_service.PortfolioService.obter_preco_historico_investimento </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>investimento</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>data_referencia</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int </td>          <td class="paramname"><span class="paramname"><em>janela_dias</em></span><span class="paramdefsep"> = </span><span class="paramdefval">7</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a66e2c708828641a975e2233ad972bfa3" name="a66e2c708828641a975e2233ad972bfa3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66e2c708828641a975e2233ad972bfa3">&#9670;&#160;</a></span>obter_preco_no_mapa()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> float | None portfolio_service.PortfolioService.obter_preco_no_mapa </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>investimento</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">dict[str, Any] | None</td>          <td class="paramname"><span class="paramname"><em>precos</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<pre class="fragment">Busca cotacao apenas no mapa informado, sem consultar cache local.</pre> 
 </div>
 </div>
 <a id="a46529f755906698cc531e38ccdb8c3cc" name="a46529f755906698cc531e38ccdb8c3cc"></a>
