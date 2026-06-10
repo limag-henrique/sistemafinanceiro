@@ -98,15 +98,14 @@ else:
                 valor_atual = valor_venda_total_brl
                 lucro_brl = valor_atual - valor_base
                 
-                valor_base_usd = float(row.get("preco_compra", 0)) * qtd
-                rendimento = (lucro_usd / valor_base_usd) * 100 if valor_base_usd > 0 else 0
+                rendimento = PortfolioService.calcular_rendimento_percentual(lucro_brl, valor_base)
             else:
                 valor_venda_total_brl = (preco_venda_unitario * qtd) - taxas_venda
                 valor_atual = valor_venda_total_brl
                 lucro_brl = valor_atual - valor_base
                 lucro_usd = 0
                 
-                rendimento = (lucro_brl / valor_base) * 100 if valor_base > 0 else 0
+                rendimento = PortfolioService.calcular_rendimento_percentual(lucro_brl, valor_base)
             
         else:
             # Ativos Ativos na Carteira
@@ -122,8 +121,7 @@ else:
                 # Lucro em BRL = diferença entre valor atual e custo original (inclui ganho cambial)
                 lucro_brl = valor_atual - valor_base
                     
-                valor_base_usd = preco_compra_unit * qtd
-                rendimento = (lucro_usd / valor_base_usd) * 100 if valor_base_usd > 0 else 0
+                rendimento = PortfolioService.calcular_rendimento_percentual(lucro_brl, valor_base)
             else:
                 # Ativo Nacional / Cripto BRL
                 if "renda fixa" in tipo or (row.get("is_custom") and "renda" in tipo):
@@ -152,7 +150,7 @@ else:
                     proventos_recebidos = PortfolioService.calcular_proventos_recebidos(row)
                     
                 lucro_brl = (valor_atual - valor_base) + proventos_recebidos
-                rendimento = (lucro_brl / valor_base) * 100 if valor_base > 0 else 0
+                rendimento = PortfolioService.calcular_rendimento_percentual(lucro_brl, valor_base)
                 lucro_usd = 0.0
 
         # Calcula o imposto de renda sobre o lucro

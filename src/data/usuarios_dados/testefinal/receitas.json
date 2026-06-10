@@ -1,0 +1,20 @@
+[
+    {
+        "descricao": "banco do brasil",
+        "valor": 3000.0,
+        "data": "2026-05-12",
+        "categoria": "salario",
+        "fixa": false,
+        "repetir": true,
+        "repeticoes": 3
+    },
+    {
+        "descricao": "upwork",
+        "valor": 3000.0,
+        "data": "2026-06-09",
+        "categoria": "freelance",
+        "fixa": false,
+        "repetir": false,
+        "repeticoes": 1
+    }
+]

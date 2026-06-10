@@ -65,6 +65,10 @@ class PortfolioService:
         dados = PortfolioService.normalizar_investimento(investimento)
         candidatos: list[str] = []
 
+        tipo = str(dados.get("tipo", "")).lower()
+        if dados.get("is_custom") or "renda fixa" in tipo:
+            return candidatos
+
         for campo in ("ticker", "nome"):
             valor_bruto = dados.get(campo)
             if valor_bruto is None or valor_bruto != valor_bruto:
@@ -322,6 +326,24 @@ class PortfolioService:
         qtd = valor_nao_negativo(quantidade, "quantidade")
         preco = valor_nao_negativo(preco_compra, "preço de compra")
         return round(qtd * preco, 2)
+
+    @staticmethod
+    def calcular_rendimento_percentual(lucro, valor_base) -> float:
+        """Calcula o rendimento percentual sobre o valor efetivamente investido."""
+        try:
+            lucro_float = float(lucro)
+            valor_base_float = float(valor_base)
+        except (TypeError, ValueError):
+            return 0.0
+
+        if (
+            valor_base_float <= 0
+            or valor_base_float != valor_base_float
+            or lucro_float != lucro_float
+        ):
+            return 0.0
+
+        return (lucro_float / valor_base_float) * 100
 
     @staticmethod
     def calcular_preco_medio_aportes(aportes: list[dict[str, Any]]) -> float:

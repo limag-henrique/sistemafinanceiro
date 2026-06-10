@@ -164,7 +164,7 @@ def test_preco_historico_sugerido_usa_fechamento_da_data(monkeypatch):
 
 
 def test_preco_historico_sugerido_nao_cai_para_cache_atual(monkeypatch):
-    monkeypatch.setattr(yfinance_client, "buscar_historico_datas", lambda ticker, inicio, fim: [])
+    monkeypatch.setattr(yfinance_client, "buscar_ohlc", lambda ticker, inicio, fim: pd.DataFrame())
     monkeypatch.setattr(cache_service, "obter_valor", lambda chave: 99.9)
 
     assert PortfolioService.obter_preco_historico("PETR4", "2024-01-06") is None
@@ -275,3 +275,18 @@ def test_aporte_usd_preserva_preco_medio_em_dolar_e_valor_pago_em_reais():
     assert ativo.preco_compra == pytest.approx(120.0)
     assert ativo.valor_pago == pytest.approx(1590.0)
     assert ativo.to_dict()["valor_investido"] == pytest.approx(1590.0)
+
+
+def test_rendimento_percentual_usa_lucro_sobre_valor_pago_em_reais():
+    valor_pago = 2209.7000122070312
+    valor_atual = 2458.7887669873307
+    lucro = valor_atual - valor_pago
+
+    rendimento = PortfolioService.calcular_rendimento_percentual(lucro, valor_pago)
+
+    assert rendimento == pytest.approx(11.27251452252614)
+
+
+def test_rendimento_percentual_retorna_zero_para_base_invalida():
+    assert PortfolioService.calcular_rendimento_percentual(100.0, 0.0) == 0.0
+    assert PortfolioService.calcular_rendimento_percentual(100.0, float("nan")) == 0.0

@@ -1,0 +1,10 @@
+[
+    {
+        "descricao": "básicos",
+        "valor": 3000.0,
+        "data": "2026-06-10",
+        "categoria": "essencial",
+        "repetir": false,
+        "repeticoes": 1
+    }
+]
