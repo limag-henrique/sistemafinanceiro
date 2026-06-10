@@ -41,7 +41,7 @@ python -m venv .venv
 .venv\Scripts\python -m streamlit run src/app.py
 ```
 
-### Acesso à aplicação
+## Acesso à aplicação
 
 Após executar o projeto com:
 
