@@ -47,6 +47,7 @@ Após executar o projeto com:
 
 ```bash
 make run
+```
 
 O Streamlit exibirá os endereços de acesso da aplicação:
 
