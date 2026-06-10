@@ -1,11 +1,41 @@
 # Changelog
 
-Todas as mudanças relevantes do projeto estão documentadas aqui.
+Este arquivo documenta as mudanças relevantes do projeto
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ---
 
-## [v1.0.0] — 2025-06-03
+## [v1.1.0] — 10 de junho de 2026
+
+### Funcionalidades novas
+
+- Integração com **Kraken** via WebSocket para cotações de criptomoedas em tempo real (`src/services/kraken_client.py`)
+- Máscara de input para todos os campos de valores monetários do sistema
+- Coluna de **Proventos (R$)** no relatório de portfolio — proventos agora computados no rendimento de Ações e FIIs
+
+### Correções
+
+- **Markowitz:** algoritmo agora é determinístico — resultados consistentes a cada execução
+- **Markowitz:** aviso exibido antes do botão quando há menos de 2 ativos de renda variável
+- **Portfolio:** percentual de rendimento agora considera taxas de câmbio diferentes para calcular lucro em ativos dolarizados
+- **Portfolio:** colunas da tabela de ativos corrigidas e reorganizadas
+- **Coluna Lucro US$:** exibe "-" para ativos negociados em real em vez de "US$ +0.00"
+- **BTC-USD:** classificado corretamente como "Criptomoeda" em vez de "Ação"
+- **Status IR:** detalhado por tipo de ativo — "Tributável (Ações > 20k) (15.0%)", "Retido na Fonte (Tabela Regressiva) (17.5%)", "Tributável (Exterior/Offshore) (15.0%)"
+- **Análise de Correlação:** justificativas personalizadas por ativo sugerido
+- **Gráficos:** datas exibidas em português (pt-BR)
+
+### Documentação
+
+- `docs/user_stories.md` atualizado com US07–US21 (carteira, proventos, Markowitz, autenticação, IA, IR)
+- `docs/crc.md` criado com cartões CRC completos em formato de tabela, incluindo `kraken_client`
+- `docs/CRC Yasmim - Página1.pdf` removido (substituído pelo `crc.md`)
+- Screenshots do sistema adicionados em `docs/img/`
+- README atualizado com instruções, arquitetura e descrição das funcionalidades
+
+---
+
+## [v1.0.0] — 3 de junho de 2026
 
 ### Funcionalidades novas
 
@@ -53,11 +83,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ### Correções
 
-- **Parsing BCB:** corrigido tratamento de vírgula como separador decimal (pt-BR) em valores retornados pelo SGS
+- **Parsing BCB:** corrigido tratamento de vírgula como separador decimal (pt-BR)
 - **CDI:** removida conversão mensal→anual incorreta — série 12 já retorna valor anual
-- **Timezone:** removido fuso horário do índice de todos os DataFrames do yfinance (evitava erros de comparação de datas)
-- **Destrutor virtual:** adicionado `finally: response.close()` em todas as chamadas HTTP para evitar vazamento de conexões
-- **Colunas ausentes:** adicionada verificação de colunas obrigatórias no retorno do yfinance antes de processar
+- **Timezone:** removido fuso horário do índice de todos os DataFrames do yfinance
+- **Conexões HTTP:** adicionado `finally: response.close()` em todas as chamadas para evitar vazamento
+- **Colunas ausentes:** verificação de colunas obrigatórias no retorno do yfinance antes de processar
 
 ### Programação Defensiva
 
@@ -69,7 +99,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
   - `ValueError` — dado retornado fora do intervalo esperado
 - Retry automático com backoff exponencial (até 3 tentativas: 2s → 4s → 8s)
 - Rate limit (HTTP 429) com respeito ao header `Retry-After`
-- Falha de DNS interrompe imediatamente (retry não ajuda)
+- Falha de DNS interrompe imediatamente
 - Erros 4xx fixos interrompem imediatamente
 
 ### Interface (Streamlit)
@@ -77,23 +107,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 - `exibir_erro_amigavel(erro, contexto)` — mensagens por tipo de exceção, sem stack trace para o usuário
 - `exibir_aviso_cache(endpoint, atualizado_em)` — aviso quando dado vem do cache offline
 - `exibir_sucesso(mensagem)` e `exibir_info_offline()` — helpers padronizados
-- `ValidacaoError` exibido como `st.warning` (amarelo) — erro do usuário, não do sistema
-- `APIExternaError` exibido como `st.warning` com hint de cache
+- `ValidacaoError` exibido como `st.warning` (amarelo)
 - Detalhes técnicos escondidos em expander colapsado
 
 ### Documentação
 
 - `docs/yfinance_client.md` — documentação completa de `buscar_ohlc` e demais funções
-- `docs/user_stories.md` — user stories do sistema
+- `docs/user_stories.md` — user stories US01–US06
 - Docstrings no padrão Google em todos os módulos novos
-
----
-
-## Como criar a tag v1.0.0
-
-```bash
-git tag -a v1.0.0 -m "Release v1.0.0 — sistema financeiro com integração yfinance, BCB, cache offline e otimização Markowitz"
-git push origin v1.0.0
-```
-
-Para ver a tag no GitHub: **repositório → Tags → v1.0.0**
