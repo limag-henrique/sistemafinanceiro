@@ -82,12 +82,13 @@ O sistema foi estruturado aplicando os princípios de Orientação a Objetos (Cl
 - **Otimização de Carteira (Markowitz):** Sugestão avançada de alocação visando a maximização do Índice de Sharpe para menor risco e maior retorno.
 - **Projeção e Metas (Cofrinhos):** Criação de objetivos financeiros e cálculo de viabilidade (aporte mensal vs. prazo estabelecido).
 - **Proventos e Dividendos:** Busca de histórico financeiro e cálculo automático de DY (Dividend Yield) dos últimos 12 meses.
+- **Apuração de Imposto de Renda:** Cálculo mensal de ganhos/prejuízos de vendas, separando ações, ETFs/BDRs, FIIs/FIAGROs, day trade, criptoativos e ativos no exterior, com indicação de código DARF, vencimento, IRRF informado, prejuízo acumulado e regra de imposto inferior a R$ 10.
 - **Cache Offline:** Persistência automática das cotações em base local para uso quando não houver conexão com a internet.
 
 ### Fora do Escopo:
 - Sistema multi-usuário com permissões complexas e persistência remota em bancos de dados relacionais nas nuvens (sistema conta com login protegido na sessão local).
 - Integração direta via Open Finance com corretoras (importação de histórico de negociação requer input manual dos primeiros dados).
-- Emissão e cálculo oficial de guia de pagamento de imposto de renda (DARF/B3).
+- Emissão/transmissão oficial do DARF nos sistemas da Receita Federal. O projeto calcula os dados de apuração para conferência e preenchimento, mas não efetua pagamento nem substitui os canais oficiais.
 
 ---
 
@@ -101,7 +102,11 @@ O sistema foi estruturado aplicando os princípios de Orientação a Objetos (Cl
    - Acesse a aba "Portfolio".
    - *Exemplo de entrada:* Selecione "Adicionar Ativo", Ticker: `PETR4.SA` (Ação), Quantidade: `100`, Preço Médio Pago: `R$ 35,00`.
    - *Saída:* O sistema consome a API do Yahoo Finance para buscar a cotação exata atual, calcula o Lucro/Prejuízo da sua posição em tela e atualiza o gráfico de pizza de alocação financeira do patrimônio.
-4. **Metas Financeiras:**
+4. **Apuração de IR/DARF:**
+   - Registre a venda de um ativo na tela "Gerenciar", informando preço unitário de venda, taxas, IRRF retido na nota e se a operação foi day trade.
+   - *Exemplo de entrada:* Venda de `BOVA11` com lucro de `R$ 2.500`.
+   - *Saída:* Na aba "Relatório", a seção "Apuração de Imposto de Renda" mostra resultado mensal, código DARF 6015, vencimento no último dia útil do mês seguinte e valor calculado.
+5. **Metas Financeiras:**
    - Crie uma meta: Nome "Trocar de Carro", Valor Alvo: `R$ 60.000`, Prazo: `24 meses`.
    - *Saída:* O sistema simula a rentabilidade futura atrelada à taxa Selic e retorna quanto deverá ser poupado mensalmente, com alertas caso o valor mensal estoure a renda livre calculada.
 
@@ -132,6 +137,7 @@ O sistema possui um modelo de tratamento de falhas contínuo em suas camadas cr�
   - `Timeout`, `ConnectionError`, `gaierror`: Se a rede cair ou o serviço estiver instável, esses erros são engolidos no backend e acionam o **Cache Offline** fallback. O sistema continua rodando com a última cotação salva em disco (`cache_api.json`).
   - `HTTPError`: Limitação de chamadas (Rate Limit/HTTP 429) tratada de forma silenciosa via Backoff Exponencial (tentativas de 2s, 4s, 8s de espera) sem que a View caia.
 - **Camada de Apresentação (View/Streamlit):** Os formulários possuem filtros severos de entrada. Em caso de tipos errados (ex: string onde seria valor), é levantada a classe `ValidacaoError` com emissão apenas de alertas amigáveis amarelos (`st.warning()`), blindando a execução de stack traces complexos para o usuário final.
+- **Apuração Tributária (`src/services/ir_service.py`):** O cálculo de IR valida datas e valores de venda, ignora registros incompletos, separa categorias tributárias, compensa prejuízos apenas dentro da modalidade correspondente e acumula imposto inferior a R$ 10 para meses posteriores.
 
 ---
 

@@ -815,7 +815,7 @@ else:
                 
                     tipo_venda = st.radio("Tipo de Venda", ["Venda Total", "Venda Parcial"], horizontal=True)
 
-                    col_venda1, col_venda2, col_venda3 = st.columns(3)
+                    col_venda1, col_venda2, col_venda3, col_venda4 = st.columns(4)
                     try:
                         dt_v_str = inv_dict.get("data_venda", datetime.date.today().strftime("%d/%m/%Y"))
                         if "-" in dt_v_str:
@@ -840,6 +840,26 @@ else:
                             min_value=0.0,
                             key=f"taxas_venda_{i}"
                         )
+                    with col_venda4:
+                        irrf_retido = moeda_input(
+                            "IRRF Retido",
+                            value=float(inv_dict.get("irrf_retido", 0.0)),
+                            min_value=0.0,
+                            key=f"irrf_retido_{i}",
+                            help="Valor de IRRF informado na nota de corretagem."
+                        )
+
+                    try:
+                        data_compra_ir = normalizar_data(inv_dict.get("data_compra"), "data de compra")
+                        data_venda_ir = normalizar_data(nova_data_venda, "data de venda")
+                        day_trade_default = data_compra_ir == data_venda_ir
+                    except Exception:
+                        day_trade_default = False
+                    day_trade_operacao = st.checkbox(
+                        "Operação day trade",
+                        value=bool(inv_dict.get("day_trade", day_trade_default)),
+                        key=f"day_trade_{i}"
+                    )
 
                     if tipo_venda == "Venda Parcial":
                         qtd_vendida = st.number_input("Quantidade Vendida", min_value=0.0001, max_value=float(qtd), value=float(qtd)/2, step=0.0001, format="%.4f")
@@ -856,11 +876,14 @@ else:
                                     "status": "Vendido",
                                     "data_venda": normalizar_data(nova_data_venda, "data de venda"),
                                     "preco_venda": novo_preco_venda,
-                                    "taxas_venda": novas_taxas_venda
+                                    "taxas_venda": novas_taxas_venda,
+                                    "irrf_retido": irrf_retido,
+                                    "day_trade": day_trade_operacao
                                 })
                                 st.session_state.investimentos[i] = inv_atualizado
                             else:
                                 # Venda Parcial: Dividir o investimento
+                                prop_vendida = qtd_vendida / float(qtd) if float(qtd) > 0 else 1.0
                                 inv_vendido = dict(inv_dict)
                                 inv_vendido.update({
                                     "status": "Vendido",
@@ -868,8 +891,12 @@ else:
                                     "valor_investido": qtd_vendida * float(inv_dict.get("preco_compra", 0)),
                                     "data_venda": normalizar_data(nova_data_venda, "data de venda"),
                                     "preco_venda": novo_preco_venda,
-                                    "taxas_venda": novas_taxas_venda
+                                    "taxas_venda": novas_taxas_venda,
+                                    "irrf_retido": irrf_retido,
+                                    "day_trade": day_trade_operacao
                                 })
+                                if inv_vendido.get("valor_pago") is not None:
+                                    inv_vendido["valor_pago"] = float(inv_vendido["valor_pago"]) * prop_vendida
                                 if "aportes" in inv_vendido:
                                     del inv_vendido["aportes"] # Limpar os aportes do item vendido para não duplicar no histórico
                                 

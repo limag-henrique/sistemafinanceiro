@@ -57,7 +57,7 @@ else:
 
     precos = st.session_state.get("precos_atuais", {})
 
-    from src.services.ir_service import calcular_imposto_renda
+    from src.services.ir_service import calcular_apuracao_mensal
     from src.services.bacen_client import calcular_rendimento_renda_fixa
 
 
@@ -77,6 +77,8 @@ else:
         
         preco_venda = row.get("preco_venda", 0)
         proventos_recebidos = 0.0
+        valor_venda_bruto_brl = 0.0
+        valor_venda_liquido_brl = 0.0
         
         # Base é sempre o valor investido original
         if is_usd:
@@ -94,13 +96,17 @@ else:
             if is_usd:
                 valor_venda_total_usd = (preco_venda_unitario * qtd) - taxas_venda
                 lucro_usd = valor_venda_total_usd - (float(row.get("preco_compra", 0)) * qtd)
+                valor_venda_bruto_brl = preco_venda_unitario * qtd * cotacao_dolar_atual
                 valor_venda_total_brl = valor_venda_total_usd * cotacao_dolar_atual
+                valor_venda_liquido_brl = valor_venda_total_brl
                 valor_atual = valor_venda_total_brl
                 lucro_brl = valor_atual - valor_base
                 
                 rendimento = PortfolioService.calcular_rendimento_percentual(lucro_brl, valor_base)
             else:
-                valor_venda_total_brl = (preco_venda_unitario * qtd) - taxas_venda
+                valor_venda_bruto_brl = preco_venda_unitario * qtd
+                valor_venda_total_brl = valor_venda_bruto_brl - taxas_venda
+                valor_venda_liquido_brl = valor_venda_total_brl
                 valor_atual = valor_venda_total_brl
                 lucro_brl = valor_atual - valor_base
                 lucro_usd = 0
@@ -153,15 +159,44 @@ else:
                 rendimento = PortfolioService.calcular_rendimento_percentual(lucro_brl, valor_base)
                 lucro_usd = 0.0
 
-        # Calcula o imposto de renda sobre o lucro
-        ir_info = calcular_imposto_renda(row, lucro_brl)
-        ir_status = f"{ir_info['status']} ({ir_info['aliquota']}%)" if ir_info['aliquota'] > 0 else ir_info['status']
-        ir_devido = ir_info['valor_devido']
+        ir_status = "Apuracao mensal na venda" if status == "Vendido" else "Apuracao somente na venda"
+        ir_devido = 0.0
 
-        return pd.Series([valor_atual, lucro_brl, rendimento, lucro_usd, ir_status, ir_devido, valor_base, proventos_recebidos])
+        return pd.Series([
+            valor_atual,
+            lucro_brl,
+            rendimento,
+            lucro_usd,
+            ir_status,
+            ir_devido,
+            valor_base,
+            proventos_recebidos,
+            valor_venda_bruto_brl,
+            valor_venda_liquido_brl,
+        ])
 
     res = df_inv.apply(calcular_valores, axis=1)
-    df_inv[["valor_atual", "lucro_prejuizo", "rendimento", "lucro_usd", "ir_status", "ir_devido", "valor_investido_brl", "proventos_recebidos"]] = res
+    df_inv[[
+        "valor_atual",
+        "lucro_prejuizo",
+        "rendimento",
+        "lucro_usd",
+        "ir_status",
+        "ir_devido",
+        "valor_investido_brl",
+        "proventos_recebidos",
+        "valor_venda_bruto_brl",
+        "valor_venda_liquido_brl",
+    ]] = res
+
+    apuracao_ir = calcular_apuracao_mensal(df_inv.to_dict(orient="records"))
+    for indice, detalhe_ir in apuracao_ir["detalhes_por_indice"].items():
+        df_inv.at[indice, "ir_status"] = detalhe_ir["status"]
+        df_inv.at[indice, "ir_devido"] = detalhe_ir["valor_devido"]
+        df_inv.at[indice, "ir_aliquota"] = detalhe_ir["aliquota"]
+        df_inv.at[indice, "ir_mes"] = detalhe_ir["mes"]
+        df_inv.at[indice, "ir_vencimento"] = detalhe_ir["vencimento"]
+        df_inv.at[indice, "ir_categoria"] = detalhe_ir["categoria"]
 
     # Garante que status exista
     if "status" not in df_inv.columns:
@@ -278,6 +313,91 @@ else:
         width="stretch",
         hide_index=True
     )
+
+    st.markdown("---")
+    st.subheader("Apuração de Imposto de Renda")
+
+    meses_ir = apuracao_ir.get("meses", [])
+    if not meses_ir:
+        st.info("Nenhuma venda registrada para apuração de IR.")
+    else:
+        def valor_total_impostos(mes):
+            imposto_bolsa = (
+                mes["valor_darf_6015"] if mes["valor_darf_6015"] > 0 else mes["imposto_bolsa"]
+            )
+            imposto_cripto = (
+                mes["valor_darf_4600"] if mes["valor_darf_4600"] > 0 else mes["imposto_cripto"]
+            )
+            imposto_exterior = (
+                mes["valor_darf_8523"] if mes["valor_darf_8523"] > 0 else mes["imposto_exterior"]
+            )
+            return imposto_bolsa + imposto_cripto + imposto_exterior
+
+        def status_imposto(mes):
+            tipos = []
+            if mes["valor_darf_6015"] > 0:
+                tipos.append("Bolsa (DARF 6015)")
+            elif mes["imposto_bolsa"] > 0 or mes["saldo_menor_10_bolsa"] > 0:
+                tipos.append("Bolsa acumulado (< R$ 10)")
+
+            if mes["valor_darf_4600"] > 0:
+                tipos.append("Cripto (DARF 4600)")
+            elif mes["imposto_cripto"] > 0:
+                tipos.append("Cripto calculado (< R$ 10)")
+
+            if mes["valor_darf_8523"] > 0:
+                tipos.append("Exterior")
+            elif mes["imposto_exterior"] > 0:
+                tipos.append("Exterior calculado (< R$ 10)")
+
+            return " + ".join(tipos) if tipos else "Sem imposto a pagar"
+
+        df_ir = pd.DataFrame([
+            {
+                "MÊS": mes["mes_rotulo"],
+                "VALOR TOTAL DE IMPOSTOS (R$)": valor_total_impostos(mes),
+                "STATUS": status_imposto(mes),
+            }
+            for mes in meses_ir
+        ])
+
+        st.dataframe(
+            df_ir.style.format({
+                "VALOR TOTAL DE IMPOSTOS (R$)": "{:,.2f}",
+            }),
+            width="stretch",
+            hide_index=True
+        )
+
+        with st.expander("Detalhamento das vendas usadas na apuração", expanded=False):
+            detalhes_ir = []
+            for mes in meses_ir:
+                for detalhe in mes["detalhes"]:
+                    detalhes_ir.append({
+                        "Mês": mes["mes_rotulo"],
+                        "Ativo": detalhe["nome"],
+                        "Categoria": detalhe["categoria"],
+                        "Data Venda": detalhe["data_venda"],
+                        "Venda Bruta (R$)": detalhe["venda_bruta"],
+                        "Lucro/Prejuízo (R$)": detalhe["lucro"],
+                        "IRRF (R$)": detalhe["irrf_retido"],
+                    })
+            if detalhes_ir:
+                df_detalhes_ir = pd.DataFrame(detalhes_ir)
+                st.dataframe(
+                    df_detalhes_ir.style.format({
+                        "Venda Bruta (R$)": "{:,.2f}",
+                        "Lucro/Prejuízo (R$)": "{:+,.2f}",
+                        "IRRF (R$)": "{:,.2f}",
+                    }),
+                    width="stretch",
+                    hide_index=True
+                )
+
+        st.caption(
+            "A apuração usa as vendas cadastradas, taxas e IRRF informado na nota. "
+            "O sistema calcula os dados para DARF, mas a emissão/pagamento oficial deve ser feita nos canais da Receita Federal."
+        )
 
 
     # Distribuição da Carteira e Plataformas

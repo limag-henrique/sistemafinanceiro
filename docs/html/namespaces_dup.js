@@ -31,7 +31,29 @@ var namespaces_dup =
       [ "ATIVOS_DIVERSIFICACAO", "namespaceinteligencia.html#a7668732af07bd90788ba4c16bf6ecd88", null ]
     ] ],
     [ "ir_service", "namespaceir__service.html", [
-      [ "calcular_imposto_renda", "namespaceir__service.html#a913eed92891c6eac0b1caada508864e9", null ]
+      [ "_aliquota_ganho_capital", "namespaceir__service.html#a46f8714d935fefbdc932beb31206172e", null ],
+      [ "_categoria_operacao", "namespaceir__service.html#ad55eef33eca2c242ca68fb493b8691ad", null ],
+      [ "_float", "namespaceir__service.html#ab04fe533832a988235c71df50719518a", null ],
+      [ "_imposto_sobre_base", "namespaceir__service.html#ad3df827d547d0e2253cc72bd30b8f5e9", null ],
+      [ "_mes_chave", "namespaceir__service.html#a8f0925ea77a70f1851b443984d130bd8", null ],
+      [ "_mes_rotulo", "namespaceir__service.html#ac97d3f76faa85992540687b8aa0dcad0", null ],
+      [ "_novo_mes", "namespaceir__service.html#aed4a3320d75e69f659b030678f9f10f6", null ],
+      [ "_parse_data", "namespaceir__service.html#a3c96507226f805ce975a70d994c84f23", null ],
+      [ "_registro_venda", "namespaceir__service.html#a203ef1f95496f173f0f5d428b79654b9", null ],
+      [ "_texto", "namespaceir__service.html#a1f2b15bcb4e4c05021f1c667a20a3f40", null ],
+      [ "_ultimo_dia_util_mes_seguinte", "namespaceir__service.html#a09a51ac2597750cab72c35e6c18511fd", null ],
+      [ "_usa_limite_isencao_acoes", "namespaceir__service.html#a4fcbcf1031d2aff413d35913294d6d45", null ],
+      [ "calcular_apuracao_mensal", "namespaceir__service.html#a3980c5a3c5b90703753627f48426cce5", null ],
+      [ "calcular_imposto_renda", "namespaceir__service.html#a913eed92891c6eac0b1caada508864e9", null ],
+      [ "ALIQUOTA_COMUM", "namespaceir__service.html#a1bbe2acebccac7b1ce69b80e7f8f2129", null ],
+      [ "ALIQUOTA_DAY_TRADE", "namespaceir__service.html#a33dce15e8ebe5bc5c9ed6f047c6dec5b", null ],
+      [ "ALIQUOTA_FII", "namespaceir__service.html#af5bb741966f7ebc2015d3ddf04fde24e", null ],
+      [ "CODIGO_DARF_BOLSA", "namespaceir__service.html#a373bc45267f9206b0b98204a7d9c6c4d", null ],
+      [ "CODIGO_DARF_CRIPTO", "namespaceir__service.html#a5ffbab403118b3e133db6a7d45bc5f48", null ],
+      [ "CODIGO_DARF_EXTERIOR", "namespaceir__service.html#ae202866c19b015df9202130ea945d58e", null ],
+      [ "LIMITE_ISENCAO_ACOES", "namespaceir__service.html#a7e185ec24bbd8a9ce87ddf9ee55c138d", null ],
+      [ "LIMITE_ISENCAO_CRIPTO", "namespaceir__service.html#a99710d1bf5bb9ba279f51d84784093f8", null ],
+      [ "VALOR_MINIMO_DARF", "namespaceir__service.html#a50241b7694f83ea2dedb09b0b3763669", null ]
     ] ],
     [ "kraken_client", "namespacekraken__client.html", [
       [ "_fetch_kraken_prices_ws", "namespacekraken__client.html#a62b2fb49e18b687c35bd16a024884c9b", null ],

@@ -29,5 +29,6 @@ var searchData=
   ['precos_5fsessao_26',['precos_sessao',['../namespacesrc_1_1pages_1_1portfolio.html#aa1078bd4e804f33919ed14186475f72e',1,'src::pages::portfolio']]],
   ['progresso_27',['progresso',['../namespacesrc_1_1pages_1_1menu.html#a2bd8cd267b2f86ed0b1d5d3672c6dd5e',1,'src.pages.menu.progresso'],['../namespacesrc_1_1pages_1_1metas.html#a25cf7a7f6e3f41d08f69fd28e37510c6',1,'src.pages.metas.progresso']]],
   ['prop_28',['prop',['../namespacesrc_1_1pages_1_1investimentos.html#a854bbd981f1787ea8bafd85ba92b3e42',1,'src.pages.investimentos.prop'],['../namespacesrc_1_1pages_1_1metas.html#a5312f0bdf2836724ef1aa1ca083e06b8',1,'src.pages.metas.prop']]],
-  ['pv_29',['pv',['../namespacesrc_1_1pages_1_1metas.html#aff8340c2be05252b52bb0716a8732ebf',1,'src::pages::metas']]]
+  ['prop_5fvendida_29',['prop_vendida',['../namespacesrc_1_1pages_1_1investimentos.html#aabd38e25a69bab47ffc0f8598352924c',1,'src::pages::investimentos']]],
+  ['pv_30',['pv',['../namespacesrc_1_1pages_1_1metas.html#aff8340c2be05252b52bb0716a8732ebf',1,'src::pages::metas']]]
 ];

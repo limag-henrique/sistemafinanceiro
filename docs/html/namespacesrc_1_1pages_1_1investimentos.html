@@ -305,13 +305,20 @@ Variables</h2></td></tr>
 <tr class="memitem:a352314e46eba7fd507b096537ce18766" id="r_a352314e46eba7fd507b096537ce18766"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a352314e46eba7fd507b096537ce18766">col_venda1</a></td></tr>
 <tr class="memitem:a60eaa7375d5117651d04de240e93b1cc" id="r_a60eaa7375d5117651d04de240e93b1cc"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a60eaa7375d5117651d04de240e93b1cc">col_venda2</a></td></tr>
 <tr class="memitem:a10a00838bf6222f54c716e1229a9afd9" id="r_a10a00838bf6222f54c716e1229a9afd9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a10a00838bf6222f54c716e1229a9afd9">col_venda3</a></td></tr>
+<tr class="memitem:a9f1240e344895db614d19c5d745aa3cb" id="r_a9f1240e344895db614d19c5d745aa3cb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9f1240e344895db614d19c5d745aa3cb">col_venda4</a></td></tr>
 <tr class="memitem:ae49b5de5c44fe49377333ec72ac337f9" id="r_ae49b5de5c44fe49377333ec72ac337f9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae49b5de5c44fe49377333ec72ac337f9">dt_v_str</a> = inv_dict.get(&quot;data_venda&quot;, datetime.date.today().strftime(&quot;%d/%m/%Y&quot;))</td></tr>
 <tr class="memitem:a0181fa27af5efdaa18ddf3ee9ae4a3e2" id="r_a0181fa27af5efdaa18ddf3ee9ae4a3e2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0181fa27af5efdaa18ddf3ee9ae4a3e2">_dt_venda</a> = datetime.datetime.strptime(<a class="el" href="#ae49b5de5c44fe49377333ec72ac337f9">dt_v_str</a>, &quot;%Y-%m-%d&quot;).date()</td></tr>
 <tr class="memitem:a60f178dbdfdc3abcd71a4d42139e17c0" id="r_a60f178dbdfdc3abcd71a4d42139e17c0"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a60f178dbdfdc3abcd71a4d42139e17c0">nova_data_venda</a> = col_venda1.date_input(&quot;Data de Venda&quot;, value=<a class="el" href="#a0181fa27af5efdaa18ddf3ee9ae4a3e2">_dt_venda</a>, format=&quot;DD/MM/YYYY&quot;, <a class="el" href="#aabbe0d830861558bc2967aa43fc43a6b">key</a>=f&quot;edit_venda_{i}&quot;)</td></tr>
 <tr class="memitem:a9004c7cc55f61ee5bd3bbb8a13bf5e39" id="r_a9004c7cc55f61ee5bd3bbb8a13bf5e39"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9004c7cc55f61ee5bd3bbb8a13bf5e39">novo_preco_venda</a></td></tr>
 <tr class="memitem:ae8687ec5e1d2007a4e13123a2b01f4f8" id="r_ae8687ec5e1d2007a4e13123a2b01f4f8"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae8687ec5e1d2007a4e13123a2b01f4f8">novas_taxas_venda</a></td></tr>
+<tr class="memitem:a797b90d4903fd69422810245ad87e79e" id="r_a797b90d4903fd69422810245ad87e79e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a797b90d4903fd69422810245ad87e79e">irrf_retido</a></td></tr>
+<tr class="memitem:a5133ac569c6c399f70bf25c58156157b" id="r_a5133ac569c6c399f70bf25c58156157b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5133ac569c6c399f70bf25c58156157b">data_compra_ir</a> = normalizar_data(inv_dict.get(&quot;data_compra&quot;), &quot;data de compra&quot;)</td></tr>
+<tr class="memitem:a1fd20bd7e64c1ff1408d8da473cda489" id="r_a1fd20bd7e64c1ff1408d8da473cda489"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1fd20bd7e64c1ff1408d8da473cda489">data_venda_ir</a> = normalizar_data(<a class="el" href="#a60f178dbdfdc3abcd71a4d42139e17c0">nova_data_venda</a>, &quot;data de venda&quot;)</td></tr>
+<tr class="memitem:a29e01cf60ad774f9ec466bac54b6dafe" id="r_a29e01cf60ad774f9ec466bac54b6dafe"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a29e01cf60ad774f9ec466bac54b6dafe">day_trade_default</a> = <a class="el" href="#a1fd20bd7e64c1ff1408d8da473cda489">data_venda_ir</a></td></tr>
+<tr class="memitem:a7148bbe913a56df7fd35059d01ff4522" id="r_a7148bbe913a56df7fd35059d01ff4522"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7148bbe913a56df7fd35059d01ff4522">day_trade_operacao</a></td></tr>
 <tr class="memitem:afcfe4e40c531769aa6a816d1746506ba" id="r_afcfe4e40c531769aa6a816d1746506ba"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afcfe4e40c531769aa6a816d1746506ba">qtd_vendida</a> = st.number_input(&quot;Quantidade Vendida&quot;, min_value=0.0001, max_value=float(<a class="el" href="#a17aade72af000c79e1b5c64167412981">qtd</a>), value=float(<a class="el" href="#a17aade72af000c79e1b5c64167412981">qtd</a>)/2, step=0.0001, format=&quot;%.4f&quot;)</td></tr>
 <tr class="memitem:a39d36961e8cb3d5fd157cd8462c2edc6" id="r_a39d36961e8cb3d5fd157cd8462c2edc6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a39d36961e8cb3d5fd157cd8462c2edc6">submit_venda</a> = st.form_submit_button(&quot;Confirmar Venda&quot;, <a class="el" href="#ae679f16f4f01a46b17f8c07de06b2a9d">type</a>=&quot;primary&quot;)</td></tr>
+<tr class="memitem:aabd38e25a69bab47ffc0f8598352924c" id="r_aabd38e25a69bab47ffc0f8598352924c"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aabd38e25a69bab47ffc0f8598352924c">prop_vendida</a> = <a class="el" href="#afcfe4e40c531769aa6a816d1746506ba">qtd_vendida</a> / float(<a class="el" href="#a17aade72af000c79e1b5c64167412981">qtd</a>) if float(<a class="el" href="#a17aade72af000c79e1b5c64167412981">qtd</a>) &gt; 0 else 1.0</td></tr>
 <tr class="memitem:a3d4a1257b7733329c018d0367cdfd413" id="r_a3d4a1257b7733329c018d0367cdfd413"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3d4a1257b7733329c018d0367cdfd413">inv_vendido</a> = dict(<a class="el" href="#a60d3e4441ae84f464dac6299628b1035">inv_dict</a>)</td></tr>
 <tr class="memitem:ac00d471a2535a9a58f3405e30fd70839" id="r_ac00d471a2535a9a58f3405e30fd70839"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac00d471a2535a9a58f3405e30fd70839">inv_restante</a> = st.session_state.investimentos[i]</td></tr>
 <tr class="memitem:a854bbd981f1787ea8bafd85ba92b3e42" id="r_a854bbd981f1787ea8bafd85ba92b3e42"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a854bbd981f1787ea8bafd85ba92b3e42">prop</a> = <a class="el" href="#aa6fb575fd2819cc41d213a9417f4b199">nova_qtd</a> / float(<a class="el" href="#a17aade72af000c79e1b5c64167412981">qtd</a>) if float(<a class="el" href="#a17aade72af000c79e1b5c64167412981">qtd</a>) &gt; 0 else 1.0</td></tr>
@@ -1117,6 +1124,20 @@ Interface Streamlit para cadastro e gestão de investimentos e aportes.
 
 </div>
 </div>
+<a id="a9f1240e344895db614d19c5d745aa3cb" name="a9f1240e344895db614d19c5d745aa3cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f1240e344895db614d19c5d745aa3cb">&#9670;&#160;</a></span>col_venda4</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.pages.investimentos.col_venda4</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="aa03c37336555a478dbe7d0b8e717dc7a" name="aa03c37336555a478dbe7d0b8e717dc7a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa03c37336555a478dbe7d0b8e717dc7a">&#9670;&#160;</a></span>cripto</h2>
 
@@ -1173,6 +1194,20 @@ Interface Streamlit para cadastro e gestão de investimentos e aportes.
 
 </div>
 </div>
+<a id="a5133ac569c6c399f70bf25c58156157b" name="a5133ac569c6c399f70bf25c58156157b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5133ac569c6c399f70bf25c58156157b">&#9670;&#160;</a></span>data_compra_ir</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.pages.investimentos.data_compra_ir = normalizar_data(inv_dict.get(&quot;data_compra&quot;), &quot;data de compra&quot;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="add6643aac147dba26b4d0eb245a90e42" name="add6643aac147dba26b4d0eb245a90e42"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#add6643aac147dba26b4d0eb245a90e42">&#9670;&#160;</a></span>data_ok</h2>
 
@@ -1185,6 +1220,53 @@ Interface Streamlit para cadastro e gestão de investimentos e aportes.
       </table>
 </div><div class="memdoc">
 
+</div>
+</div>
+<a id="a1fd20bd7e64c1ff1408d8da473cda489" name="a1fd20bd7e64c1ff1408d8da473cda489"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fd20bd7e64c1ff1408d8da473cda489">&#9670;&#160;</a></span>data_venda_ir</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.pages.investimentos.data_venda_ir = normalizar_data(<a class="el" href="#a60f178dbdfdc3abcd71a4d42139e17c0">nova_data_venda</a>, &quot;data de venda&quot;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a29e01cf60ad774f9ec466bac54b6dafe" name="a29e01cf60ad774f9ec466bac54b6dafe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29e01cf60ad774f9ec466bac54b6dafe">&#9670;&#160;</a></span>day_trade_default</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool day_trade_default = <a class="el" href="#a1fd20bd7e64c1ff1408d8da473cda489">data_venda_ir</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7148bbe913a56df7fd35059d01ff4522" name="a7148bbe913a56df7fd35059d01ff4522"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7148bbe913a56df7fd35059d01ff4522">&#9670;&#160;</a></span>day_trade_operacao</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.pages.investimentos.day_trade_operacao</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">=  st.checkbox(</div>
+<div class="line">                        <span class="stringliteral">&quot;Operação day trade&quot;</span>,</div>
+<div class="line">                        value=bool(inv_dict.get(<span class="stringliteral">&quot;day_trade&quot;</span>, day_trade_default)),</div>
+<div class="line">                        key=f<span class="stringliteral">&quot;day_trade_{i}&quot;</span></div>
+<div class="line">                    )</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a3088faf3a5ab0ee94f254865c21541c7" name="a3088faf3a5ab0ee94f254865c21541c7"></a>
@@ -1506,6 +1588,27 @@ Interface Streamlit para cadastro e gestão de investimentos e aportes.
       </table>
 </div><div class="memdoc">
 
+</div>
+</div>
+<a id="a797b90d4903fd69422810245ad87e79e" name="a797b90d4903fd69422810245ad87e79e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a797b90d4903fd69422810245ad87e79e">&#9670;&#160;</a></span>irrf_retido</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.pages.investimentos.irrf_retido</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">=  moeda_input(</div>
+<div class="line">                            <span class="stringliteral">&quot;IRRF Retido&quot;</span>,</div>
+<div class="line">                            value=float(inv_dict.get(<span class="stringliteral">&quot;irrf_retido&quot;</span>, 0.0)),</div>
+<div class="line">                            min_value=0.0,</div>
+<div class="line">                            key=f<span class="stringliteral">&quot;irrf_retido_{i}&quot;</span>,</div>
+<div class="line">                            help=<span class="stringliteral">&quot;Valor de IRRF informado na nota de corretagem.&quot;</span></div>
+<div class="line">                        )</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a71bd2e83f027ed92204568ffebd4319e" name="a71bd2e83f027ed92204568ffebd4319e"></a>
@@ -2341,6 +2444,20 @@ Interface Streamlit para cadastro e gestão de investimentos e aportes.
       <table class="memname">
         <tr>
           <td class="memname">int src.pages.investimentos.prop = <a class="el" href="#aa6fb575fd2819cc41d213a9417f4b199">nova_qtd</a> / float(<a class="el" href="#a17aade72af000c79e1b5c64167412981">qtd</a>) if float(<a class="el" href="#a17aade72af000c79e1b5c64167412981">qtd</a>) &gt; 0 else 1.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aabd38e25a69bab47ffc0f8598352924c" name="aabd38e25a69bab47ffc0f8598352924c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabd38e25a69bab47ffc0f8598352924c">&#9670;&#160;</a></span>prop_vendida</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int src.pages.investimentos.prop_vendida = <a class="el" href="#afcfe4e40c531769aa6a816d1746506ba">qtd_vendida</a> / float(<a class="el" href="#a17aade72af000c79e1b5c64167412981">qtd</a>) if float(<a class="el" href="#a17aade72af000c79e1b5c64167412981">qtd</a>) &gt; 0 else 1.0</td>
         </tr>
       </table>
 </div><div class="memdoc">

@@ -9,13 +9,14 @@ var searchData=
   ['valor_5fatual_5fativo_6',['valor_atual_ativo',['../namespacesrc_1_1pages_1_1portfolio.html#a285411099aa455e229d88dac55a5e60b',1,'src::pages::portfolio']]],
   ['valor_5fedit_7',['valor_edit',['../namespacesrc_1_1pages_1_1despesas.html#a10919c222c2bda668088eca6ce5afbf3',1,'src.pages.despesas.valor_edit'],['../namespacesrc_1_1pages_1_1receitas.html#a7d41fb03db7e89dac1a8c178cc34e20b',1,'src.pages.receitas.valor_edit']]],
   ['valor_5finvestido_8',['valor_investido',['../namespacesrc_1_1pages_1_1investimentos.html#a11c7a09f412baf4dc3e20a196ff946de',1,'src::pages::investimentos']]],
-  ['valor_5fok_9',['valor_ok',['../namespacesrc_1_1pages_1_1investimentos.html#a57ae085ade811cb702f34e54fbd2120f',1,'src::pages::investimentos']]],
-  ['valor_5fpago_10',['valor_pago',['../classativos_1_1_ativo_negociavel.html#a270cb866ab5feef30eeae7449525f161',1,'ativos.AtivoNegociavel.valor_pago'],['../namespacesrc_1_1pages_1_1investimentos.html#aef93cef8edbb5736c5ccf24d07e76c36',1,'src.pages.investimentos.valor_pago']]],
-  ['valor_5fpago_5fap_11',['valor_pago_ap',['../namespacesrc_1_1pages_1_1investimentos.html#adffd470dd44686b4251ca358aebeb8de',1,'src::pages::investimentos']]],
-  ['valor_5fpago_5faporte_12',['valor_pago_aporte',['../namespacesrc_1_1pages_1_1investimentos.html#a07e5055f20b3dbf46154e535f825b21a',1,'src::pages::investimentos']]],
-  ['valor_5fpago_5fok_13',['valor_pago_ok',['../namespacesrc_1_1pages_1_1investimentos.html#a7da4c965446397c6d5c263af2e975328',1,'src::pages::investimentos']]],
-  ['valor_5ftotal_14',['valor_total',['../namespacesrc_1_1pages_1_1investimentos.html#ab14ce6be6655fb2ec225b65289767846',1,'src::pages::investimentos']]],
-  ['valor_5ftotal_5fap_15',['valor_total_ap',['../namespacesrc_1_1pages_1_1investimentos.html#a0bd9283a069c6bd729c3e1f83d8e3fa1',1,'src::pages::investimentos']]],
-  ['value_16',['value',['../namespacesrc_1_1pages_1_1menu.html#a27f6b20d3d1680c35bdbebdeda72dc7a',1,'src::pages::menu']]],
-  ['vertical_5falignment_17',['vertical_alignment',['../namespacesrc_1_1pages_1_1despesas.html#ae328661c0feab3f33251a786dee10e2f',1,'src.pages.despesas.vertical_alignment'],['../namespacesrc_1_1pages_1_1receitas.html#a856873ddd5fe5a571d043dd62e388081',1,'src.pages.receitas.vertical_alignment']]]
+  ['valor_5fminimo_5fdarf_9',['VALOR_MINIMO_DARF',['../namespaceir__service.html#a50241b7694f83ea2dedb09b0b3763669',1,'ir_service']]],
+  ['valor_5fok_10',['valor_ok',['../namespacesrc_1_1pages_1_1investimentos.html#a57ae085ade811cb702f34e54fbd2120f',1,'src::pages::investimentos']]],
+  ['valor_5fpago_11',['valor_pago',['../classativos_1_1_ativo_negociavel.html#a270cb866ab5feef30eeae7449525f161',1,'ativos.AtivoNegociavel.valor_pago'],['../namespacesrc_1_1pages_1_1investimentos.html#aef93cef8edbb5736c5ccf24d07e76c36',1,'src.pages.investimentos.valor_pago']]],
+  ['valor_5fpago_5fap_12',['valor_pago_ap',['../namespacesrc_1_1pages_1_1investimentos.html#adffd470dd44686b4251ca358aebeb8de',1,'src::pages::investimentos']]],
+  ['valor_5fpago_5faporte_13',['valor_pago_aporte',['../namespacesrc_1_1pages_1_1investimentos.html#a07e5055f20b3dbf46154e535f825b21a',1,'src::pages::investimentos']]],
+  ['valor_5fpago_5fok_14',['valor_pago_ok',['../namespacesrc_1_1pages_1_1investimentos.html#a7da4c965446397c6d5c263af2e975328',1,'src::pages::investimentos']]],
+  ['valor_5ftotal_15',['valor_total',['../namespacesrc_1_1pages_1_1investimentos.html#ab14ce6be6655fb2ec225b65289767846',1,'src::pages::investimentos']]],
+  ['valor_5ftotal_5fap_16',['valor_total_ap',['../namespacesrc_1_1pages_1_1investimentos.html#a0bd9283a069c6bd729c3e1f83d8e3fa1',1,'src::pages::investimentos']]],
+  ['value_17',['value',['../namespacesrc_1_1pages_1_1menu.html#a27f6b20d3d1680c35bdbebdeda72dc7a',1,'src::pages::menu']]],
+  ['vertical_5falignment_18',['vertical_alignment',['../namespacesrc_1_1pages_1_1despesas.html#ae328661c0feab3f33251a786dee10e2f',1,'src.pages.despesas.vertical_alignment'],['../namespacesrc_1_1pages_1_1receitas.html#a856873ddd5fe5a571d043dd62e388081',1,'src.pages.receitas.vertical_alignment']]]
 ];

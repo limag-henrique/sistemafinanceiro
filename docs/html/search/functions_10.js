@@ -6,5 +6,6 @@ var searchData=
   ['salvar_5fmetas_5fatualizadas_3',['salvar_metas_atualizadas',['../namespacesrc_1_1pages_1_1metas.html#a7a58f47369d9340f60271191b9fae52d',1,'src::pages::metas']]],
   ['salvar_5fobjetos_4',['salvar_objetos',['../classtransacao__service_1_1_transacao_service.html#a5d7c17d7e47c6a930d2b6b1b3d5b7e20',1,'transacao_service::TransacaoService']]],
   ['salvar_5fvalor_5',['salvar_valor',['../namespacecache__service.html#a20653f1e2eee3adfb6c66d38fa58b7cc',1,'cache_service']]],
-  ['sugerir_5fativos_5fdescorrelacionados_6',['sugerir_ativos_descorrelacionados',['../namespaceinteligencia.html#a9efa201b3c2f0aa013a97cb6b2f34a2a',1,'inteligencia']]]
+  ['status_5fimposto_6',['status_imposto',['../namespacesrc_1_1pages_1_1portfolio.html#abea921b7a3d65bba65622022b9073579',1,'src::pages::portfolio']]],
+  ['sugerir_5fativos_5fdescorrelacionados_7',['sugerir_ativos_descorrelacionados',['../namespaceinteligencia.html#a9efa201b3c2f0aa013a97cb6b2f34a2a',1,'inteligencia']]]
 ];

@@ -11,7 +11,13 @@
         "plataforma": "Kraken",
         "operacao_usd": true,
         "is_custom": false,
-        "status": "Ativo"
+        "status": "Vendido",
+        "aportes": [],
+        "data_venda": "2026-06-10",
+        "preco_venda": 452.3999938964844,
+        "taxas_venda": 0.0,
+        "irrf_retido": 0.0,
+        "day_trade": false
     },
     {
         "nome": "MU",
@@ -39,7 +45,13 @@
         "plataforma": "Kraken",
         "operacao_usd": true,
         "is_custom": false,
-        "status": "Ativo"
+        "status": "Vendido",
+        "aportes": [],
+        "data_venda": "2026-06-10",
+        "preco_venda": 1643.23,
+        "taxas_venda": 0.0,
+        "irrf_retido": 0.0,
+        "day_trade": false
     },
     {
         "nome": "CDB PÓS-FIXADO (% DO CDI)",
@@ -81,11 +93,11 @@
         "ticker": "BTC-USD",
         "tipo": "Criptomoeda",
         "quantidade": 1.0,
-        "preco_compra": 110257.234375,
-        "valor_investido": 1102572.34375,
-        "valor_pago": 1102572.34375,
-        "data_compra": "2025-06-10",
-        "plataforma": "teste",
+        "preco_compra": 79277.1171875,
+        "valor_investido": 420168.72109375,
+        "valor_pago": 420168.72109375,
+        "data_compra": "2026-05-13",
+        "plataforma": "Não informada",
         "operacao_usd": true,
         "is_custom": false,
         "status": "Ativo"
