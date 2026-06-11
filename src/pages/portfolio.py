@@ -155,7 +155,7 @@ else:
                     valor_atual = qtd * preco_ativo
                     proventos_recebidos = PortfolioService.calcular_proventos_recebidos(row)
                     
-                lucro_brl = (valor_atual - valor_base) + proventos_recebidos
+                lucro_brl = PortfolioService.calcular_lucro_prejuizo(valor_atual, valor_base)
                 rendimento = PortfolioService.calcular_rendimento_percentual(lucro_brl, valor_base)
                 lucro_usd = 0.0
 

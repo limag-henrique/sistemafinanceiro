@@ -287,6 +287,17 @@ def test_rendimento_percentual_usa_lucro_sobre_valor_pago_em_reais():
     assert rendimento == pytest.approx(11.27251452252614)
 
 
+def test_lucro_e_rendimento_percentual_usam_valor_atual_menos_valor_pago():
+    valor_pago = 2855.45
+    valor_atual = 4131.000137329102
+
+    lucro = PortfolioService.calcular_lucro_prejuizo(valor_atual, valor_pago)
+    rendimento = PortfolioService.calcular_rendimento_percentual(lucro, valor_pago)
+
+    assert lucro == pytest.approx(1275.5501373291018)
+    assert rendimento == pytest.approx(44.67072220942765)
+
+
 def test_rendimento_percentual_retorna_zero_para_base_invalida():
     assert PortfolioService.calcular_rendimento_percentual(100.0, 0.0) == 0.0
     assert PortfolioService.calcular_rendimento_percentual(100.0, float("nan")) == 0.0

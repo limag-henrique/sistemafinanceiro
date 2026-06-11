@@ -328,6 +328,20 @@ class PortfolioService:
         return round(qtd * preco, 2)
 
     @staticmethod
+    def calcular_lucro_prejuizo(valor_atual, valor_base) -> float:
+        """Calcula lucro/prejuizo a partir dos valores exibidos na carteira."""
+        try:
+            valor_atual_float = float(valor_atual)
+            valor_base_float = float(valor_base)
+        except (TypeError, ValueError):
+            return 0.0
+
+        if valor_atual_float != valor_atual_float or valor_base_float != valor_base_float:
+            return 0.0
+
+        return valor_atual_float - valor_base_float
+
+    @staticmethod
     def calcular_rendimento_percentual(lucro, valor_base) -> float:
         """Calcula o rendimento percentual sobre o valor efetivamente investido."""
         try:

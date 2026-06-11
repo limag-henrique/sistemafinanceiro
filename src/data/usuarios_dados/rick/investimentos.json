@@ -89,16 +89,16 @@
         "taxas_venda": 0.0
     },
     {
-        "nome": "BTC-USD",
-        "ticker": "BTC-USD",
-        "tipo": "Criptomoeda",
-        "quantidade": 1.0,
-        "preco_compra": 79277.1171875,
-        "valor_investido": 420168.72109375,
-        "valor_pago": 420168.72109375,
-        "data_compra": "2026-05-13",
+        "nome": "PETR4.SA",
+        "ticker": "PETR4.SA",
+        "tipo": "Ação",
+        "quantidade": 100.0,
+        "preco_compra": 28.554533004760742,
+        "valor_investido": 2855.45,
+        "valor_pago": null,
+        "data_compra": "2025-06-11",
         "plataforma": "Não informada",
-        "operacao_usd": true,
+        "operacao_usd": false,
         "is_custom": false,
         "status": "Ativo"
     }
