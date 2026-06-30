@@ -1,12 +1,32 @@
 # Sistema Financeiro e Gestão de Investimentos
 
-[Link do Vídeo de Demonstração (se o limite pontuar, considerar só os primeiros 5 min)](https://drive.google.com/file/d/1lvhCmMNL6Vd6hbValZWJa7xLvFc0a1ms/view?usp=sharing)
+[Link do Vídeo de Demonstração](https://drive.google.com/file/d/1lvhCmMNL6Vd6hbValZWJa7xLvFc0a1ms/view?usp=sharing)
 
 ---
 
 ## Descrição
 
 Este projeto consiste em uma aplicação em Python com Streamlit para gestão financeira pessoal, incluindo controle de receitas, despesas, metas e investimentos. A arquitetura foi organizada em módulos separados para interface, regras de negócio, persistência local e testes automatizados, com foco em clareza, manutenção e integração com fontes financeiras externas.
+
+---
+
+### Telas do Sistema
+
+- **Página de Login**
+  
+  ![Página de Login](docs/img/pagina_de_login.png)
+
+- **Página Principal (Dashboard)**
+  
+  ![Página Principal](docs/img/pagina_principal.png)
+
+- **Gerenciamento de Investimentos**
+  
+  ![Gerenciamento de Investimentos](docs/img/gerenciamento_investimentos.png)
+
+- **Relatório de Investimentos**
+  
+  ![Relatório de Investimentos](docs/img/relatorio_investimentos.png)
 
 ---
 
@@ -109,26 +129,6 @@ O sistema foi estruturado aplicando os princípios de Orientação a Objetos (Cl
 5. **Metas Financeiras:**
    - Crie uma meta: Nome "Trocar de Carro", Valor Alvo: `R$ 60.000`, Prazo: `24 meses`.
    - *Saída:* O sistema simula a rentabilidade futura atrelada à taxa Selic e retorna quanto deverá ser poupado mensalmente, com alertas caso o valor mensal estoure a renda livre calculada.
-
-### Telas do Sistema
-
-- **Página de Login**
-  
-  ![Página de Login](docs/img/pagina_de_login.png)
-
-- **Página Principal (Dashboard)**
-  
-  ![Página Principal](docs/img/pagina_principal.png)
-
-- **Gerenciamento de Investimentos**
-  
-  ![Gerenciamento de Investimentos](docs/img/gerenciamento_investimentos.png)
-
-- **Relatório de Investimentos**
-  
-  ![Relatório de Investimentos](docs/img/relatorio_investimentos.png)
-
----
 
 ## 5. Tratamento de Exceções e Programação Defensiva
 
