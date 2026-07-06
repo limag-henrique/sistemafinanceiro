@@ -1,3 +1,5 @@
+-e .
+
 # Rode: "pip install -r requirements.txt" pra instalar tudo
 pandas
 numpy

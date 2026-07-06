@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sistemafinanceiro"
+version = "1.1.0"
+description = "Sistema de gestão financeira pessoal em Streamlit"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src", "src.*"]
