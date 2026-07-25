@@ -2,6 +2,8 @@
 
 [Link do Vídeo de Demonstração](https://drive.google.com/file/d/1lvhCmMNL6Vd6hbValZWJa7xLvFc0a1ms/view?usp=sharing)
 
+Acesse e teste em: https://sistemafinanceirpython.streamlit.app/
+
 ---
 
 ## Descrição
